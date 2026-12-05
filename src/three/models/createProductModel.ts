@@ -1,24 +1,30 @@
+import { packagingDisplayHeight } from '@/config/experience'
 import type { Ritual } from '@/types/ritual'
 import { GltfProduct } from './GltfProduct'
+import type { ModelContext } from './modelContext'
 import { ProceduralProduct } from './ProceduralProduct'
 import type { ProductModel } from './ProductModel'
 
 /**
  * Builds the model for a collection: its GLB when one is declared in the data,
- * otherwise the procedural stand-in. A GLB that fails to load falls back to the
+ * otherwise the procedural model. A GLB that fails to load falls back to the
  * procedural model, so a missing file never leaves a hole in the carousel.
  */
 export async function createProductModel(
   ritual: Ritual,
-  anisotropy: number,
+  context: ModelContext,
 ): Promise<ProductModel> {
-  const heightFactor = ritual.model.shape === 'flacon' ? 1.32 : 1
   if (ritual.model.glbUrl) {
     try {
-      return await GltfProduct.load(ritual.id, ritual.model.glbUrl, heightFactor)
+      return await GltfProduct.load(
+        ritual,
+        ritual.model.glbUrl,
+        packagingDisplayHeight[ritual.model.shape],
+        context,
+      )
     } catch (error) {
       console.warn(`[rituals] GLB for ${ritual.id} failed, using the procedural model.`, error)
     }
   }
-  return new ProceduralProduct(ritual, anisotropy)
+  return ProceduralProduct.create(ritual, context)
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   computeCarouselMetrics,
+  glideRotation,
   computeProductPose,
   getLayoutMode,
 } from '@/three/carousel/carouselLayout'
@@ -77,5 +78,36 @@ describe('carousel layout', () => {
     expect(getLayoutMode({ width: 375, height: 812 })).toBe('compact')
     expect(getLayoutMode({ width: 1024, height: 768 })).toBe('medium')
     expect(getLayoutMode({ width: 1440, height: 900 })).toBe('wide')
+  })
+})
+
+describe('glideRotation', () => {
+  it('is front-on at every resting position', () => {
+    for (const position of [-3, 0, 1, 2, 7]) {
+      expect(Math.abs(glideRotation(position) % (Math.PI * 2))).toBeCloseTo(0)
+    }
+  })
+
+  it('turns during the glide', () => {
+    expect(Math.abs(glideRotation(2.5))).toBeGreaterThan(0.5)
+  })
+})
+
+describe('glow', () => {
+  const metrics = computeCarouselMetrics({ width: 1440, height: 900 })
+
+  it('lights only the active product at rest', () => {
+    for (let index = 0; index < 8; index++) {
+      const pose = computeProductPose(index, 2, 8, metrics)
+      expect(pose.glow).toBe(index === 2 ? 1 : 0)
+    }
+  })
+
+  it('cross-fades between the outgoing and incoming product', () => {
+    const outgoing = computeProductPose(2, 2.5, 8, metrics).glow
+    const incoming = computeProductPose(3, 2.5, 8, metrics).glow
+    expect(outgoing).toBeCloseTo(0.5)
+    expect(incoming).toBeCloseTo(0.5)
+    expect(computeProductPose(1, 2.5, 8, metrics).glow).toBe(0)
   })
 })

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exportar GLB (herramienta de desarrollo)</title>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+        color: #ddd;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        padding: 16px;
+      }
+      canvas {
+        display: block;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        Herramienta de desarrollo: exporta el modelo procedural de una colección
+        (<code>?id=ayurveda</code>) a GLB, lo vuelve a importar y lo muestra.
+      </p>
+      <button id="download" disabled>Descargar GLB</button>
+      <div id="preview"></div>
+      <pre id="report">Exportando…</pre>
+    </main>
+    <script type="module">
+      import { exportAndPreview } from '/src/dev/exportPreview.ts'
+      exportAndPreview()
+    </script>
+  </body>
+</html>

@@ -1,7 +1,13 @@
-import { CylinderGeometry, LatheGeometry, Vector2, type BufferGeometry } from 'three'
-import type { PackagingShape } from '@/types/ritual'
 import {
-  createFlaconProfiles,
+  BufferAttribute,
+  CylinderGeometry,
+  LatheGeometry,
+  Vector2,
+  type BufferGeometry,
+} from 'three'
+import type { PackagingModel } from '@/types/packaging'
+import {
+  createFoamCanProfiles,
   createJarProfiles,
   type ProductProfiles,
   type ProfilePoint,
@@ -15,7 +21,6 @@ export interface ProductGeometry {
   lid: BufferGeometry
   /** Open cylinder that carries the printed label, just outside the body. */
   label: BufferGeometry
-  dispose(): void
 }
 
 function lathe(points: readonly ProfilePoint[]): LatheGeometry {
@@ -45,9 +50,32 @@ function remapVToHeight(geometry: BufferGeometry): void {
   uv.needsUpdate = true
 }
 
+/**
+ * Baked ambient occlusion in vertex colours: the neck under the lid and the
+ * underside of the base receive almost no light in a real packshot. This gives
+ * the dark seam between lid and body seen in studio photography.
+ */
+function bakeOcclusion(geometry: BufferGeometry, bodyTop: number): void {
+  const position = geometry.getAttribute('position')
+  const colors = new Float32Array(position.count * 3)
+  for (let i = 0; i < position.count; i++) {
+    const y = position.getY(i)
+    const radius = Math.hypot(position.getX(i), position.getZ(i))
+    let light = 1
+    if (y > bodyTop - 0.004) light = 0.18
+    else if (y > bodyTop - 0.02) light = 0.18 + ((bodyTop - 0.004 - y) / 0.016) * 0.82
+    if (y < -0.499 && radius < 0.4) light = Math.min(light, 0.45)
+    colors[i * 3] = light
+    colors[i * 3 + 1] = light
+    colors[i * 3 + 2] = light
+  }
+  geometry.setAttribute('color', new BufferAttribute(colors, 3))
+}
+
 function build(profiles: ProductProfiles): ProductGeometry {
   const body = lathe(profiles.body)
   remapVToHeight(body)
+  bakeOcclusion(body, profiles.bodyTop)
   const lid = lathe(profiles.lid)
 
   const { label: band } = profiles
@@ -63,32 +91,36 @@ function build(profiles: ProductProfiles): ProductGeometry {
   )
   label.translate(0, (band.top + band.bottom) / 2, 0)
 
-  return {
-    profiles,
-    body,
-    lid,
-    label,
-    dispose() {
-      body.dispose()
-      lid.dispose()
-      label.dispose()
-    },
-  }
+  return { profiles, body, lid, label }
 }
 
-const cache = new Map<PackagingShape, ProductGeometry>()
+export function createProfiles(model: PackagingModel): ProductProfiles {
+  return model.shape === 'cream-jar'
+    ? createJarProfiles(model.dimensions)
+    : createFoamCanProfiles(model.dimensions)
+}
 
-/** Geometry is shared by every product of the same shape. */
-export function getProductGeometry(shape: PackagingShape): ProductGeometry {
-  let geometry = cache.get(shape)
+const cache = new Map<string, ProductGeometry>()
+
+/**
+ * Geometry is shared by every product with the same shape and dimensions; a
+ * collection that overrides its dimensions gets its own.
+ */
+export function getProductGeometry(model: PackagingModel): ProductGeometry {
+  const key = `${model.shape}:${JSON.stringify(model.dimensions ?? {})}`
+  let geometry = cache.get(key)
   if (!geometry) {
-    geometry = build(shape === 'jar' ? createJarProfiles() : createFlaconProfiles())
-    cache.set(shape, geometry)
+    geometry = build(createProfiles(model))
+    cache.set(key, geometry)
   }
   return geometry
 }
 
 export function disposeProductGeometry(): void {
-  for (const geometry of cache.values()) geometry.dispose()
+  for (const geometry of cache.values()) {
+    geometry.body.dispose()
+    geometry.lid.dispose()
+    geometry.label.dispose()
+  }
   cache.clear()
 }

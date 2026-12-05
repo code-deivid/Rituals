@@ -6,6 +6,13 @@
  * y = -0.5. Every model, procedural or GLB, follows that convention, so the
  * carousel can place any of them without knowing what they are.
  */
+import {
+  DEFAULT_FOAM_CAN,
+  DEFAULT_JAR,
+  type FoamCanDimensions,
+  type JarDimensions,
+} from '@/types/packaging'
+
 export interface ProfilePoint {
   x: number
   y: number
@@ -16,6 +23,8 @@ export interface ProductProfiles {
   lid: ProfilePoint[]
   /** Vertical extent and radius of the printed area, in normalised units. */
   label: { bottom: number; top: number; radius: number; arc: number }
+  /** Top of the body (where the lid or cap starts), normalised. */
+  bodyTop: number
   /** Widest radius, in normalised units (useful for glow and layout). */
   maxRadius: number
 }
@@ -101,54 +110,48 @@ function normalise(points: ProfilePoint[], totalHeight: number): ProfilePoint[] 
 }
 
 /**
- * Whipped-cream jar: a squat frosted body with a soft rounded base and a small
- * shoulder, and a turned lid of almost the same diameter. Proportions follow the
- * art-direction reference (lid ≈ one third of the total height).
+ * Whipped body cream jar: a frosted body with a soft rounded base and a small
+ * shoulder, and a turned lid of almost the same diameter.
  */
-export function createJarProfiles(samples = 120): ProductProfiles {
-  const bodyHeight = 1.3
-  const baseCorner = 0.16
-  const shoulder = 0.05
-  const neckRadius = 0.93
-  const neckHeight = 0.09
-  const lidGap = 0.012
-  const lidHeight = 0.66
-  const lidRadius = 1.012
-  const lidTopCorner = 0.075
-  const lidBottomCorner = 0.022
-  const total = bodyHeight + lidGap + lidHeight
+export function createJarProfiles(
+  overrides: Partial<JarDimensions> = {},
+  samples = 120,
+): ProductProfiles {
+  const d: JarDimensions = { ...DEFAULT_JAR, ...overrides }
+  const total = d.bodyHeight + d.lidGap + d.lidHeight
 
   const body: ProfilePoint[] = [
     { x: 0, y: 0 },
-    { x: 1 - baseCorner, y: 0 },
-    ...arc(1 - baseCorner, baseCorner, baseCorner, baseCorner, -QUARTER, 0, 14),
-    { x: 1, y: bodyHeight - shoulder },
-    ...arc(1 - shoulder, bodyHeight - shoulder, shoulder, shoulder, 0, QUARTER, 8),
-    { x: neckRadius, y: bodyHeight },
-    { x: neckRadius, y: bodyHeight + neckHeight },
-    { x: 0, y: bodyHeight + neckHeight },
+    { x: 1 - d.baseCorner, y: 0 },
+    ...arc(1 - d.baseCorner, d.baseCorner, d.baseCorner, d.baseCorner, -QUARTER, 0, 14),
+    { x: 1, y: d.bodyHeight - d.shoulder },
+    ...arc(1 - d.shoulder, d.bodyHeight - d.shoulder, d.shoulder, d.shoulder, 0, QUARTER, 8),
+    { x: d.neckRadius, y: d.bodyHeight },
+    { x: d.neckRadius, y: d.bodyHeight + d.neckHeight },
+    { x: 0, y: d.bodyHeight + d.neckHeight },
   ]
 
-  const lidBottom = bodyHeight + lidGap
-  const lidTop = lidBottom + lidHeight
+  const lidBottom = d.bodyHeight + d.lidGap
+  const lidTop = lidBottom + d.lidHeight
+  const r = d.lidRadius
   const lid: ProfilePoint[] = [
     { x: 0, y: lidBottom },
-    { x: lidRadius - lidBottomCorner, y: lidBottom },
+    { x: r - d.lidBottomCorner, y: lidBottom },
     ...arc(
-      lidRadius - lidBottomCorner,
-      lidBottom + lidBottomCorner,
-      lidBottomCorner,
-      lidBottomCorner,
+      r - d.lidBottomCorner,
+      lidBottom + d.lidBottomCorner,
+      d.lidBottomCorner,
+      d.lidBottomCorner,
       -QUARTER,
       0,
       6,
     ),
-    { x: lidRadius, y: lidTop - lidTopCorner },
+    { x: r, y: lidTop - d.lidTopCorner },
     ...arc(
-      lidRadius - lidTopCorner,
-      lidTop - lidTopCorner,
-      lidTopCorner,
-      lidTopCorner,
+      r - d.lidTopCorner,
+      lidTop - d.lidTopCorner,
+      d.lidTopCorner,
+      d.lidTopCorner,
       0,
       QUARTER,
       12,
@@ -160,51 +163,61 @@ export function createJarProfiles(samples = 120): ProductProfiles {
     body: normalise(resampleByArcLength(body, samples), total),
     lid: normalise(resampleByArcLength(lid, Math.round(samples * 0.8)), total),
     label: {
-      bottom: 0.2 / total - 0.5,
-      top: 1.22 / total - 0.5,
+      bottom: d.labelBottom / total - 0.5,
+      top: d.labelTop / total - 0.5,
       radius: 1.0025 / total,
-      arc: Math.PI * 0.92,
+      arc: (d.labelArcDegrees * Math.PI) / 180,
     },
-    maxRadius: lidRadius / total,
+    bodyTop: d.bodyHeight / total - 0.5,
+    maxRadius: Math.max(1, r) / total,
   }
 }
 
 /**
- * Tall flacon for Homme: a straight body with a soft, elliptical shoulder, a
- * narrow neck and a cylindrical cap.
- *
- * PROVISIONAL: the proportions approximate a men's grooming bottle and must be
- * checked against the real Homme packshot before it is presented as final.
+ * Foaming shower gel can: a straight aluminium body, a domed shoulder hidden
+ * under a twist cap of almost the same diameter.
  */
-export function createFlaconProfiles(samples = 140): ProductProfiles {
-  const bodyRadius = 0.6
-  const bodyHeight = 1.72
-  const baseCorner = 0.09
-  const shoulderHeight = 0.3
-  const neckRadius = 0.22
-  const capBottom = 2.04
-  const capHeight = 0.5
-  const capRadius = 0.3
-  const capCorner = 0.035
-  const total = capBottom + capHeight
+export function createFoamCanProfiles(
+  overrides: Partial<FoamCanDimensions> = {},
+  samples = 160,
+): ProductProfiles {
+  const d: FoamCanDimensions = { ...DEFAULT_FOAM_CAN, ...overrides }
+  const capBottom = d.bodyHeight + d.capGap
+  const total = capBottom + d.capHeight
 
   const body: ProfilePoint[] = [
     { x: 0, y: 0 },
-    { x: bodyRadius - baseCorner, y: 0 },
-    ...arc(bodyRadius - baseCorner, baseCorner, baseCorner, baseCorner, -QUARTER, 0, 10),
-    { x: bodyRadius, y: bodyHeight },
-    ...arc(neckRadius, bodyHeight, bodyRadius - neckRadius, shoulderHeight, 0, QUARTER, 24),
-    { x: neckRadius, y: capBottom + 0.12 },
-    { x: 0, y: capBottom + 0.12 },
+    { x: 1 - d.baseCorner, y: 0 },
+    ...arc(1 - d.baseCorner, d.baseCorner, d.baseCorner, d.baseCorner, -QUARTER, 0, 10),
+    { x: 1, y: d.bodyHeight },
+    ...arc(d.neckRadius, d.bodyHeight, 1 - d.neckRadius, d.shoulderHeight, 0, QUARTER, 16),
+    { x: 0, y: d.bodyHeight + d.shoulderHeight },
   ]
 
-  const capTop = capBottom + capHeight
+  const capTop = capBottom + d.capHeight
+  const r = d.capRadius
   const lid: ProfilePoint[] = [
     { x: 0, y: capBottom },
-    { x: capRadius - capCorner, y: capBottom },
-    ...arc(capRadius - capCorner, capBottom + capCorner, capCorner, capCorner, -QUARTER, 0, 6),
-    { x: capRadius, y: capTop - capCorner },
-    ...arc(capRadius - capCorner, capTop - capCorner, capCorner, capCorner, 0, QUARTER, 6),
+    { x: r - d.capBottomCorner, y: capBottom },
+    ...arc(
+      r - d.capBottomCorner,
+      capBottom + d.capBottomCorner,
+      d.capBottomCorner,
+      d.capBottomCorner,
+      -QUARTER,
+      0,
+      6,
+    ),
+    { x: r, y: capTop - d.capTopCorner },
+    ...arc(
+      r - d.capTopCorner,
+      capTop - d.capTopCorner,
+      d.capTopCorner,
+      d.capTopCorner,
+      0,
+      QUARTER,
+      10,
+    ),
     { x: 0, y: capTop },
   ]
 
@@ -212,11 +225,22 @@ export function createFlaconProfiles(samples = 140): ProductProfiles {
     body: normalise(resampleByArcLength(body, samples), total),
     lid: normalise(resampleByArcLength(lid, Math.round(samples * 0.5)), total),
     label: {
-      bottom: 0.34 / total - 0.5,
-      top: 1.5 / total - 0.5,
-      radius: (bodyRadius * 1.004) / total,
-      arc: Math.PI * 0.85,
+      bottom: d.labelBottom / total - 0.5,
+      top: d.labelTop / total - 0.5,
+      radius: 1.003 / total,
+      arc: (d.labelArcDegrees * Math.PI) / 180,
     },
-    maxRadius: bodyRadius / total,
+    bodyTop: d.bodyHeight / total - 0.5,
+    maxRadius: 1 / total,
   }
+}
+
+/** Pixel size a label texture must have to wrap the band without distortion. */
+export function labelTextureSize(
+  profiles: ProductProfiles,
+  width: number,
+): { width: number; height: number } {
+  const { label } = profiles
+  const height = Math.round((width * (label.top - label.bottom)) / (label.radius * label.arc))
+  return { width, height }
 }

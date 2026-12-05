@@ -30,7 +30,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
     world,
     async (current) => {
       if (!current || carousel) return
-      carousel = new ProductCarousel(current.stage, current.lighting, rituals, {
+      carousel = new ProductCarousel(current, rituals, {
         initialIndex: activeIndex.value,
         reducedMotion: reducedMotion.value,
         onActiveChange: (index) => {

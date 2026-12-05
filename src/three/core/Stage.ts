@@ -5,6 +5,7 @@ import {
   SRGBColorSpace,
   WebGLRenderer,
 } from 'three'
+import { lightingConfig } from '@/config/experience'
 import { CAMERA_DISTANCE, CAMERA_FOV_DEGREES, type Viewport } from './screenSpace'
 
 /** Return `true` to request another frame (the callback is still animating). */
@@ -48,7 +49,7 @@ export class Stage {
     this.renderer.setClearColor(0x000000, 0)
     this.renderer.outputColorSpace = SRGBColorSpace
     this.renderer.toneMapping = ACESFilmicToneMapping
-    this.renderer.toneMappingExposure = 1.02
+    this.renderer.toneMappingExposure = lightingConfig.exposure
 
     this.camera.position.set(0, 0, CAMERA_DISTANCE)
     this.camera.lookAt(0, 0, 0)

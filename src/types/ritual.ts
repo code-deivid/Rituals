@@ -1,16 +1,28 @@
+import type { PackagingModel } from './packaging'
+
+export type { PackagingShape } from './packaging'
+
 export type RitualId =
   'sakura' | 'yozakura' | 'ayurveda' | 'mehr' | 'karma' | 'jing' | 'hammam' | 'homme'
-
-/** Packaging silhouettes the procedural modeller knows how to build. */
-export type PackagingShape = 'jar' | 'flacon'
 
 /** Surface treatment of the lid or cap. */
 export type LidFinish = 'wood' | 'metal' | 'matte'
 
 export interface Ingredient {
+  /** Name exactly as Rituals publishes it for the product. */
   name: string
-  /** Short, sourced note. Never a cosmetic claim we cannot attribute. */
+  /** Short note drawn from the official ingredient description. */
   note: string
+}
+
+/** The concrete product each collection is represented by. */
+export interface ReferenceProduct {
+  /** Official product name. */
+  name: string
+  /** Product type in Spanish, as on rituals.com/es-es. */
+  type: string
+  volume: string
+  url: string
 }
 
 export interface RitualColors {
@@ -24,19 +36,22 @@ export interface RitualColors {
   label: string
 }
 
-export interface RitualModel {
-  shape: PackagingShape
+export type RitualModel = PackagingModel & {
   lidFinish: LidFinish
   /** Path to a GLB in /public/models. `null` means the procedural model is used. */
   glbUrl: string | null
 }
 
+/**
+ * Optional image files in /public/textures. `null` means the file does not exist
+ * yet: no request is made and the procedural fallback is used directly.
+ */
 export interface RitualTextures {
-  /** Pre-rendered label texture. `null` means the label is drawn at runtime (provisional). */
+  /** Transparent print artwork for the label band (sRGB). */
   label: string | null
-  /** Colour map for the lid. `null` means a procedural grain is generated (provisional). */
+  /** Colour map of the lid or cap (sRGB). */
   lid: string | null
-  /** Height map for the lid relief. `null` means it is derived from the procedural grain. */
+  /** Height map of the lid relief (linear, greyscale). */
   lidBump: string | null
 }
 
@@ -48,15 +63,22 @@ export interface Ritual {
   summary: string
   /** Longer editorial description for detail views. */
   description: string
+  product: ReferenceProduct
+  /** Key ingredients of the reference product. */
   ingredients: Ingredient[]
+  /**
+   * Ingredients the collection as a whole is built around, when they differ from
+   * the reference product (for example rosemary in Hammam).
+   */
+  collectionIngredients: string[]
   colors: RitualColors
   /** Optional characters printed on the label (for example 桜). */
   labelGlyph: string | null
   model: RitualModel
   textures: RitualTextures
-  /** Still image used when WebGL is not available. */
-  fallbackImage: string
+  /** Still image used when WebGL is not available. `null` until supplied. */
+  fallbackImage: string | null
   officialUrl: string
-  /** Where the ingredient information was checked. */
+  /** Where the information was checked. */
   sources: string[]
 }

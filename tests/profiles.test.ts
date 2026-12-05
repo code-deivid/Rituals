@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
-  createFlaconProfiles,
+  createFoamCanProfiles,
   createJarProfiles,
+  labelTextureSize,
   profileLength,
   resampleByArcLength,
 } from '@/three/geometry/profiles'
 
 describe.each([
   ['jar', createJarProfiles()],
-  ['flacon', createFlaconProfiles()],
+  ['foam can', createFoamCanProfiles()],
 ])('%s profiles', (_name, profiles) => {
   it('spans exactly one unit, base at -0.5', () => {
     const ys = [...profiles.body, ...profiles.lid].map((p) => p.y)
@@ -28,6 +29,26 @@ describe.each([
     expect(profiles.label.top).toBeGreaterThan(profiles.label.bottom)
     const lidBottom = Math.min(...profiles.lid.map((p) => p.y))
     expect(profiles.label.top).toBeLessThan(lidBottom)
+  })
+})
+
+describe('parametric dimensions', () => {
+  it('a taller jar body moves the lid joint up', () => {
+    const base = createJarProfiles()
+    const tall = createJarProfiles({ bodyHeight: 1.6 })
+    expect(tall.bodyTop).toBeGreaterThan(base.bodyTop)
+  })
+
+  it('the foam can is much taller than wide', () => {
+    const can = createFoamCanProfiles()
+    expect(1 / (can.maxRadius * 2)).toBeGreaterThan(3)
+  })
+
+  it('label texture size follows the band aspect', () => {
+    const jar = createJarProfiles()
+    const { width, height } = labelTextureSize(jar, 2048)
+    const ratio = (jar.label.top - jar.label.bottom) / (jar.label.radius * jar.label.arc)
+    expect(height / width).toBeCloseTo(ratio, 2)
   })
 })
 

@@ -1,6 +1,6 @@
 import type { CanvasTexture } from 'three'
 import type { Ritual, RitualId } from '@/types/ritual'
-import type { ProductProfiles } from '../geometry/profiles'
+import { labelTextureSize, type ProductProfiles } from '../geometry/profiles'
 import { createCanvas, toTexture } from './canvas'
 
 /**
@@ -13,8 +13,6 @@ import { createCanvas, toTexture } from './canvas'
  * To replace it with official artwork, export a transparent PNG/WebP with the same
  * aspect ratio and set `textures.label` in the collection data (see ASSETS.md).
  */
-const LABEL_WIDTH = 2048
-
 export const LABEL_FONTS = {
   serif: '"Cormorant Garamond", Georgia, serif',
   sans: '"Geist Variable", "Geist", system-ui, sans-serif',
@@ -164,7 +162,10 @@ function drawMotif(context: Context, ritual: Ritual, x: number, y: number, size:
   context.restore()
 }
 
-/** Label for the cream jars: wordmark, collection name, glyph and motif. */
+/**
+ * Label for the cream jars. Line positions follow the art-direction reference:
+ * wordmark, "THE", collection name, optional glyph, motif and product type.
+ */
 function drawJarLabel(context: Context, ritual: Ritual, width: number, height: number) {
   const centerX = width / 2
   const unit = width * 0.034
@@ -174,54 +175,75 @@ function drawJarLabel(context: Context, ritual: Ritual, width: number, height: n
   context.textAlign = 'center'
   context.textBaseline = 'middle'
 
-  context.font = `500 ${unit * 1.02}px ${LABEL_FONTS.sans}`
-  spacedText(context, 'RITUALS...', centerX, height * 0.17, 0.34)
+  context.font = `500 ${unit * 0.9}px ${LABEL_FONTS.sans}`
+  spacedText(context, 'RITUALS...', centerX, height * 0.17, 0.36)
 
-  context.font = `600 ${unit * 0.78}px ${LABEL_FONTS.serif}`
+  context.font = `600 ${unit * 0.66}px ${LABEL_FONTS.serif}`
   spacedText(context, 'THE', centerX, height * 0.37, 0.12)
 
-  context.font = `600 ${unit * 1.02}px ${LABEL_FONTS.serif}`
-  spacedText(context, `RITUAL OF ${titleName}`, centerX, height * 0.47, 0.07)
+  context.font = `600 ${unit * 0.9}px ${LABEL_FONTS.serif}`
+  spacedText(context, `RITUAL OF ${titleName}`, centerX, height * 0.465, 0.07)
 
+  const productLine = ritual.product.name.replace(/^The Ritual of \w+ /, '').toLowerCase()
   if (ritual.labelGlyph) {
-    context.font = `500 ${unit * 1.05}px "Hiragino Mincho ProN", "Yu Mincho", serif`
-    spacedText(context, ritual.labelGlyph, centerX, height * 0.62, 0.05)
-    drawMotif(context, ritual, centerX, height * 0.79, unit * 0.62)
+    context.font = `500 ${unit * 0.9}px "Hiragino Mincho ProN", "Yu Mincho", serif`
+    spacedText(context, ritual.labelGlyph, centerX, height * 0.585, 0.05)
+    drawMotif(context, ritual, centerX, height * 0.705, unit * 0.48)
+    context.font = `500 ${unit * 0.92}px ${LABEL_FONTS.serif}`
+    spacedText(context, productLine, centerX, height * 0.84, 0.01)
   } else {
-    drawMotif(context, ritual, centerX, height * 0.68, unit * 0.78)
+    drawMotif(context, ritual, centerX, height * 0.645, unit * 0.62)
+    context.font = `500 ${unit * 0.95}px ${LABEL_FONTS.serif}`
+    spacedText(context, productLine, centerX, height * 0.82, 0.01)
   }
 }
 
-/** Label for the Homme flacon: a vertical, restrained composition. */
-function drawFlaconLabel(context: Context, ritual: Ritual, width: number, height: number) {
+/**
+ * Label for the Homme foam can: a tall, restrained composition printed on the
+ * dark aluminium body.
+ */
+function drawCanLabel(context: Context, ritual: Ritual, width: number, height: number) {
   const centerX = width / 2
-  const unit = width * 0.034
+  const unit = width * 0.04
 
   context.fillStyle = ritual.colors.label
   context.textAlign = 'center'
   context.textBaseline = 'middle'
 
   context.font = `500 ${unit * 0.95}px ${LABEL_FONTS.sans}`
-  spacedText(context, 'RITUALS...', centerX, height * 0.16, 0.34)
+  spacedText(context, 'RITUALS...', centerX, height * 0.1, 0.36)
 
-  context.font = `500 ${unit * 1.9}px ${LABEL_FONTS.serif}`
-  spacedText(context, ritual.shortName.toUpperCase(), centerX, height * 0.44, 0.22)
+  context.font = `500 ${unit * 2.1}px ${LABEL_FONTS.serif}`
+  spacedText(context, ritual.shortName.toUpperCase(), centerX, height * 0.24, 0.24)
 
-  drawMotif(context, ritual, centerX, height * 0.6, unit * 0.5)
+  drawMotif(context, ritual, centerX, height * 0.34, unit * 0.55)
+
+  context.font = `500 ${unit * 1.05}px ${LABEL_FONTS.serif}`
+  spacedText(
+    context,
+    ritual.product.name.replace(/^Homme /, '').toLowerCase(),
+    centerX,
+    height * 0.43,
+    0.01,
+  )
+
+  context.font = `500 ${unit * 0.6}px ${LABEL_FONTS.sans}`
+  spacedText(context, ritual.product.volume.toUpperCase(), centerX, height * 0.93, 0.2)
 }
+
+/** Width of the generated label canvas per packaging family. */
+const LABEL_WIDTHS = { 'cream-jar': 2048, 'foam-can': 1536 } as const
 
 export function createLabelTexture(
   ritual: Ritual,
   profiles: ProductProfiles,
   anisotropy: number,
 ): CanvasTexture {
-  const { label } = profiles
-  const arcLength = label.radius * label.arc
-  const height = Math.round((LABEL_WIDTH * (label.top - label.bottom)) / arcLength)
-  const { canvas, context } = createCanvas(LABEL_WIDTH, height)
+  const { width, height } = labelTextureSize(profiles, LABEL_WIDTHS[ritual.model.shape])
+  const { canvas, context } = createCanvas(width, height)
 
-  if (ritual.model.shape === 'flacon') drawFlaconLabel(context, ritual, LABEL_WIDTH, height)
-  else drawJarLabel(context, ritual, LABEL_WIDTH, height)
+  if (ritual.model.shape === 'foam-can') drawCanLabel(context, ritual, width, height)
+  else drawJarLabel(context, ritual, width, height)
 
   return toTexture(canvas, { color: true, anisotropy })
 }

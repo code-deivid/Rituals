@@ -26,13 +26,48 @@ describe('collection data', () => {
       expect(ritual.ingredients.length).toBeGreaterThan(0)
       expect(ritual.sources.length).toBeGreaterThan(0)
       for (const color of Object.values(ritual.colors)) expect(color).toMatch(/^#[0-9A-F]{6}$/i)
-      expect(ritual.officialUrl).toMatch(/^https:\/\/www\.rituals\.com\//)
-      expect(ritual.fallbackImage).toMatch(/^\/images\/products\//)
+      expect(ritual.officialUrl).toMatch(/^https:\/\/www\.rituals\.com\/es-es\/collection\//)
+      expect(ritual.product.url).toMatch(/^https:\/\/www\.rituals\.com\/es-es\/.+\.html$/)
+      expect(ritual.sources).toContain(ritual.product.url)
+      // Files that do not exist yet stay null: no request is ever made for them.
+      for (const path of [ritual.fallbackImage, ...Object.values(ritual.textures)]) {
+        if (path !== null) expect(path).toMatch(/^\/(images|textures)\//)
+      }
     },
   )
+
+  it('represents Homme by its 200 ml foaming shower gel, not a jar', () => {
+    const homme = rituals.find((ritual) => ritual.id === 'homme')
+    expect(homme?.product.name).toBe('Homme Foaming Shower Gel')
+    expect(homme?.product.volume).toBe('200 ml')
+    expect(homme?.model.shape).toBe('foam-can')
+  })
+
+  it('keeps Hammam product ingredients apart from the collection (rosemary)', () => {
+    const hammam = rituals.find((ritual) => ritual.id === 'hammam')
+    expect(hammam?.ingredients.map((i) => i.name)).toEqual(['Aceite de argán', 'Eucalipto'])
+    expect(hammam?.collectionIngredients).toContain('Romero')
+  })
 
   it('wraps indices in both directions', () => {
     expect(getRitualAt(-1).id).toBe('homme')
     expect(getRitualAt(8).id).toBe('sakura')
+  })
+  it('uses the final GLB only for Ayurveda and Mehr', () => {
+    const withGlb = rituals.filter((ritual) => ritual.model.glbUrl).map((ritual) => ritual.id)
+    expect(withGlb).toEqual(['ayurveda', 'mehr'])
+  })
+
+  it('points every GLB to a file in public/ with the exact same case', () => {
+    // Vercel builds on Linux, where paths are case-sensitive.
+    const files = Object.keys(import.meta.glob('../public/models/*.glb')).map((path) =>
+      path.replace('../public/models/', ''),
+    )
+    for (const ritual of rituals) {
+      const url = ritual.model.glbUrl
+      if (!url) continue
+      expect(url).toMatch(/^\/models\/[a-z0-9-]+\.glb$/)
+      expect(files).toContain(url.slice('/models/'.length))
+    }
   })
 })

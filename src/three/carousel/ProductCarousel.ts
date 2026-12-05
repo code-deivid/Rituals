@@ -1,18 +1,22 @@
 import { gsap } from 'gsap'
 import { Color, Group } from 'three'
 import type { Ritual } from '@/types/ritual'
-import { easings } from '@/utils/easing'
+import { carouselConfig, lightingConfig } from '@/config/experience'
+import type { ExperienceWorld } from '@/composables/useThreeScene'
+import { cubicBezier } from '@/utils/easing'
 import { ringDelta, wrap } from '@/utils/math'
 import type { StudioLighting } from '../lighting/studioLighting'
 import { pixelToWorld, worldPerPixel, type Viewport, type WorldPoint } from '../core/screenSpace'
 import type { Stage } from '../core/Stage'
 import { createGlowPool, type GlowPool } from '../materials/glowMaterial'
 import { createProductModel } from '../models/createProductModel'
+import type { ModelContext } from '../models/modelContext'
 import type { ProductModel } from '../models/ProductModel'
 import {
   computeCarouselMetrics,
   computeProductPose,
   createPose,
+  glideRotation,
   type CarouselMetrics,
   type ProductPose,
 } from './carouselLayout'
@@ -32,16 +36,8 @@ interface Slot {
   lightColor: Color
 }
 
-/** Duration of a one-step move. Longer jumps get a little more time. */
-const STEP_DURATION = 0.95
-/**
- * Peak extra Y rotation while gliding between two slots. The turn is a pure
- * function of the position (zero on every slot, maximum half-way), so it can
- * never jump, and every product settles front-on.
- */
-const SPIN_AMPLITUDE = Math.PI * 0.38
-/** Products never get more than this many steps ahead of the motion. */
-const MAX_LEAD = 2
+const ease = cubicBezier(...carouselConfig.transition.ease)
+const fadeEase = cubicBezier(0.25, 0.1, 0.25, 1)
 
 /**
  * The 3D carousel: owns the eight product models, their glow pools and the
@@ -66,16 +62,14 @@ export class ProductCarousel {
   private readonly removeResize: () => void
   private readonly stage: Stage
   private readonly lighting: StudioLighting
+  private readonly modelContext: ModelContext
   private readonly options: ProductCarouselOptions
 
-  constructor(
-    stage: Stage,
-    lighting: StudioLighting,
-    rituals: readonly Ritual[],
-    options: ProductCarouselOptions,
-  ) {
+  constructor(world: ExperienceWorld, rituals: readonly Ritual[], options: ProductCarouselOptions) {
+    const { stage } = world
     this.stage = stage
-    this.lighting = lighting
+    this.lighting = world.lighting
+    this.modelContext = { anisotropy: stage.maxAnisotropy, textures: world.textures }
     this.options = options
     this.group.name = 'product-carousel'
     this.group.visible = false
@@ -128,8 +122,8 @@ export class ProductCarousel {
       )
 
     for (const { slot } of order) {
-      if (this.disposed) return
-      const model = await createProductModel(slot.ritual, this.stage.maxAnisotropy)
+      if (this.isDisposed()) return
+      const model = await createProductModel(slot.ritual, this.modelContext)
       // The carousel may have been disposed while the model was being built.
       if (this.isDisposed()) {
         model.dispose()
@@ -156,7 +150,7 @@ export class ProductCarousel {
       gsap.to(this.motion, {
         reveal: 1,
         duration: this.options.reducedMotion ? 0 : 1.4,
-        ease: easings.surface,
+        ease: cubicBezier(0.3, 0, 0.15, 1),
         onUpdate: () => {
           this.stage.requestRender()
         },
@@ -187,7 +181,7 @@ export class ProductCarousel {
   step(direction: number): void {
     const next = this.target + Math.sign(direction)
     // Clamp how far the target may run ahead of the motion when keys repeat.
-    if (Math.abs(next - this.motion.position) > MAX_LEAD) return
+    if (Math.abs(next - this.motion.position) > carouselConfig.transition.maxLead) return
     this.moveTo(next, Math.sign(direction))
   }
 
@@ -198,7 +192,8 @@ export class ProductCarousel {
     const distance = Math.abs(target - this.motion.position)
     const duration = this.options.reducedMotion
       ? 0
-      : STEP_DURATION + Math.max(0, distance - 1) * 0.18
+      : carouselConfig.transition.stepDuration +
+        Math.max(0, distance - 1) * carouselConfig.transition.extraPerStep
     const onUpdate = () => {
       this.stage.requestRender()
     }
@@ -206,9 +201,14 @@ export class ProductCarousel {
     gsap.to(this.motion, {
       position: target,
       duration,
-      ease: easings.product,
+      ease,
       overwrite: 'auto',
       onUpdate,
+      // Land exactly on the slot: the active product ends centred and front-on.
+      onComplete: () => {
+        this.motion.position = target
+        this.stage.requestRender()
+      },
     })
 
     // Products turn the way they travel. Easing the sign avoids a flip when a
@@ -216,7 +216,7 @@ export class ProductCarousel {
     gsap.to(this.motion, {
       spinDirection: Math.sign(steps),
       duration: this.options.reducedMotion ? 0 : 0.35,
-      ease: easings.fade,
+      ease: fadeEase,
       overwrite: 'auto',
     })
   }
@@ -231,10 +231,7 @@ export class ProductCarousel {
 
     const { viewport } = this.stage
     const { position, spinDirection, reveal } = this.motion
-    const glide = position - Math.floor(position)
-    const spin = this.options.reducedMotion
-      ? 0
-      : -SPIN_AMPLITUDE * Math.sin(Math.PI * glide) * spinDirection
+    const spin = this.options.reducedMotion ? 0 : glideRotation(position, spinDirection)
     const rise = (1 - reveal) * this.metrics.activeHeight * 0.06
 
     for (let index = 0; index < this.slots.length; index++) {
@@ -251,7 +248,9 @@ export class ProductCarousel {
 
       if (model) {
         model.root.visible = onScreen
-        pixelToWorld(pose.x, pose.y + rise, viewport, pose.depth, this.point)
+        // Taller packaging stands on the same base line as the jars.
+        const baseShift = ((model.heightFactor - 1) * pose.height) / 2
+        pixelToWorld(pose.x, pose.y + rise - baseShift, viewport, pose.depth, this.point)
         model.root.position.set(this.point.x, this.point.y, this.point.z)
         model.root.scale.setScalar(pose.height * unit * model.heightFactor)
         model.root.rotation.z = pose.tiltZ
@@ -266,8 +265,13 @@ export class ProductCarousel {
       const width = model ? pose.height * model.heightFactor * model.radiusRatio * 2 : pose.height
       pixelToWorld(pose.x, pose.y + rise + pose.height * 0.5, viewport, glowDepth, this.point)
       slot.glow.mesh.position.set(this.point.x, this.point.y, this.point.z)
-      slot.glow.mesh.scale.set(width * 1.6 * glowUnit, pose.height * 0.34 * glowUnit, 1)
-      slot.glow.setIntensity(onScreen && model ? glow * 0.85 : 0)
+      const { glow: glowConfig } = carouselConfig
+      slot.glow.mesh.scale.set(
+        width * glowConfig.width * glowUnit,
+        pose.height * glowConfig.height * glowUnit,
+        1,
+      )
+      slot.glow.setIntensity(onScreen && model ? glow * glowConfig.intensity : 0)
     }
 
     this.updateAccentLight(position, reveal)
@@ -296,8 +300,8 @@ export class ProductCarousel {
     const accent = this.lighting.accent
     accent.color.copy(this.accentColor)
     accent.position.set(this.point.x, this.point.y, this.point.z)
-    accent.distance = metrics.activeHeight * unit * 2.4
-    accent.intensity = 1.6 * reveal * (metrics.activeHeight * unit) ** 2
+    accent.distance = metrics.activeHeight * unit * lightingConfig.accent.reach
+    accent.intensity = lightingConfig.accent.intensity * reveal * (metrics.activeHeight * unit) ** 2
   }
 
   dispose(): void {

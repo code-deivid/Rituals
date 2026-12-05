@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { packagingDisplayHeight } from '@/config/experience'
 import type { Ritual } from '@/types/ritual'
 
 /**
  * Shown instead of the 3D product when WebGL is unavailable: the collection's
- * still image, or a drawn silhouette in its colours while no photograph exists.
+ * packshot when one has been supplied (`fallbackImage`), otherwise a flat
+ * silhouette in its colours. A missing image is never requested.
  */
 const props = defineProps<{ ritual: Ritual; height: number }>()
 const imageFailed = ref(false)
@@ -14,32 +16,44 @@ watch(
     imageFailed.value = false
   },
 )
+
+const showImage = computed(() => props.ritual.fallbackImage !== null && !imageFailed.value)
+const displayHeight = computed(
+  () => props.height * packagingDisplayHeight[props.ritual.model.shape],
+)
 </script>
 
 <template>
   <div
     class="product-fallback"
-    :style="{ '--height': `${height}px`, '--glow': ritual.colors.light }"
+    :style="{
+      '--height': `${height}px`,
+      '--display-height': `${displayHeight}px`,
+      '--glow': ritual.colors.light,
+    }"
     aria-hidden="true"
   >
     <Transition name="fallback" mode="out-in">
       <img
-        v-if="!imageFailed"
+        v-if="showImage && ritual.fallbackImage"
         :key="ritual.fallbackImage"
         :src="ritual.fallbackImage"
         alt=""
         class="product-fallback__image"
         @error="imageFailed = true"
       />
-      <svg v-else :key="ritual.id" viewBox="0 0 100 100" class="product-fallback__image">
-        <template v-if="ritual.model.shape === 'jar'">
-          <rect x="6" y="38" width="88" height="60" rx="9" :fill="ritual.colors.primary" />
-          <rect x="5" y="4" width="90" height="32" rx="4" :fill="ritual.colors.secondary" />
-        </template>
-        <template v-else>
-          <rect x="30" y="26" width="40" height="72" rx="7" :fill="ritual.colors.primary" />
-          <rect x="40" y="4" width="20" height="20" rx="2" :fill="ritual.colors.secondary" />
-        </template>
+      <svg
+        v-else-if="ritual.model.shape === 'cream-jar'"
+        :key="ritual.id"
+        viewBox="0 0 100 100"
+        class="product-fallback__image"
+      >
+        <rect x="1" y="34" width="98" height="65" rx="7" :fill="ritual.colors.primary" />
+        <rect x="0" y="1" width="100" height="33" rx="3.5" :fill="ritual.colors.secondary" />
+      </svg>
+      <svg v-else :key="`${ritual.id}-can`" viewBox="0 0 30 100" class="product-fallback__image">
+        <rect x="0.5" y="20" width="29" height="79.5" rx="2" :fill="ritual.colors.primary" />
+        <rect x="0.7" y="0.5" width="28.6" height="19" rx="2" :fill="ritual.colors.secondary" />
       </svg>
     </Transition>
   </div>
@@ -48,8 +62,10 @@ watch(
 <style scoped lang="scss">
 .product-fallback {
   position: relative;
+  display: grid;
+  place-items: end center;
   width: var(--height);
-  height: var(--height);
+  height: var(--display-height);
 
   &::before {
     content: '';
@@ -67,7 +83,7 @@ watch(
 
 .product-fallback__image {
   position: relative;
-  width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: contain;
 }

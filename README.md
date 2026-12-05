@@ -22,6 +22,8 @@ Parámetros útiles en la URL: `#hero`, `#ingredients`, `#collections`, `#story`
 |---|---|---|
 | 1 | Arquitectura, geometría de envases, materiales, iluminación | Hecha |
 | 2 | Carrusel de 8 colecciones, navegación, rotaciones, transiciones | Hecha |
+| 2.5 | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central | Hecha |
+| 2.6 | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel | Hecha |
 | 3 | Hero, ingredientes y continuidad del producto entre escenas | Pendiente (escenas con contenido y estructura provisionales) |
 | 4 | Escena editorial, responsive fino, accesibilidad, optimización | Pendiente (aviso legal y botón de vuelta ya presentes) |
 | 5 | Validación visual Playwright + revisión Impeccable | Pendiente |
@@ -85,15 +87,41 @@ tests/                       Vitest
 
 ### Movimiento del carrusel
 
-Todo deriva de un único valor continuo, `position`, animado con GSAP
-(`cubic-bezier(.42,0,.08,1)`, 950 ms por paso). Para cada producto se calcula la distancia en el
-anillo y de ella salen, por interpolación, el desplazamiento horizontal, la escala, la
-inclinación (los laterales se inclinan hacia fuera), el giro hacia el centro, la presencia
-(atenuación) y el glow. El giro en Y durante el deslizamiento es `sin(π · fracción)`: cero en
-cada posición y máximo a mitad de camino, así nunca salta y todos los productos terminan de
-frente. El color del acento se mezcla entre las dos colecciones del tramo. Una nueva orden
-siempre parte de los valores vivos, por lo que interrumpir una transición la redirige sin
+Todo deriva de un único valor continuo, `position`, animado con GSAP. Para cada producto se
+calcula su distancia en el anillo y de ella salen, por interpolación, el desplazamiento
+horizontal, la escala **uniforme**, la inclinación, el giro hacia el centro, la presencia y el
+glow. El giro durante el deslizamiento es una función pura de la posición (`glideRotation`):
+
+- `full-turn` (por defecto, como en la referencia KALAPA): una vuelta completa por paso, de modo
+  que se ve el lateral y la parte trasera antes de quedar de frente;
+- `swing`: un balanceo de `sin(π · fracción)` con la amplitud configurada.
+
+En ambos modos el giro vale exactamente 0 en cada posición entera. Al terminar, la posición se
+fija en el entero de destino, así que el producto queda centrado y con la etiqueta de frente.
+Una orden nueva siempre parte de los valores vivos: interrumpir una transición la redirige sin
 saltos.
+
+### Configuración central
+
+`src/config/experience.ts` reúne todos los ajustes visuales, sin tocar ningún componente:
+
+- `carouselConfig.transition`: duración por paso, tiempo extra por paso adicional, curva y
+  adelanto máximo;
+- `carouselConfig.rotation`: modo (`full-turn` o `swing`), número de vueltas y amplitud;
+- `carouselConfig.layouts`: separación (`slotOffsets`), escala de los secundarios
+  (`slotScales`) y altura del producto principal para móvil, tablet y escritorio;
+- `carouselConfig.tilt`, `depthPerSlot` y `presence`: inclinación, profundidad y atenuación;
+- `carouselConfig.glow`: intensidad, tamaño y brillo interior de la base;
+- `lightingConfig`: exposición, entorno, luz principal, contraluces, relleno, acento y softboxes;
+- `packagingDisplayHeight`: altura de cada familia de envase respecto al tarro (los envases se
+  alinean sobre la misma base).
+
+### Envases
+
+`src/types/packaging.ts` describe dos familias, `cream-jar` (tarro de 220 ml) y `foam-can`
+(bote de espuma de 200 ml). Cada colección puede sobrescribir cualquier medida en
+`model.dimensions`, y la geometría se cachea por forma y dimensiones. Un sombreado bakeado en
+los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 ## Navegación
 
@@ -116,9 +144,34 @@ saltos.
 
 ### Modelos GLB (Blender)
 
+Estado actual de los modelos:
+
+| Colección | Modelo | Archivo |
+|---|---|---|
+| Ayurveda | GLB definitivo (Blender) | `public/models/ayurveda-final.glb` (479 KB) |
+| Mehr | GLB definitivo (Blender) | `public/models/mehr-final.glb` (470 KB) |
+| Sakura, Yozakura, Karma, Jing, Hammam, Homme | Procedural | — |
+
+Los dos GLB traen incrustadas la etiqueta (material `label`), las texturas y los materiales; la
+etiqueta procedural no se dibuja sobre ellos. Al cargarlos, `GltfProduct` hace los ajustes sin
+modificar el archivo:
+
+- **Pivote:** el eje de giro se sitúa en el centro del cuerpo (en el archivo, el tarro está
+  desplazado ~1,04 en X).
+- **Orientación:** gira el modelo para que el centro de los vértices de `label` quede de frente
+  (compensa los ~6,5° de rotación que traen los nodos).
+- **Escala:** normaliza la altura a 1 unidad con la base en −0,5, igual que el procedural; las
+  proporciones no se alteran.
+- **Materiales:** se clonan, se aplica anisotropía a las texturas y, como secundario, se
+  atenúan color, reflejos y clearcoat.
+
+Para añadir otro:
+
+
 1. Modela el envase con la etiqueta mirando a **+Z** (frente a cámara) y el eje vertical en Y.
 2. Agrupa todas las mallas de la tapa bajo un objeto llamado **`lid`**. El resto se trata como cuerpo.
-3. Exporta en GLB (glTF Binary), con +Y arriba y texturas incrustadas, a `public/models/<id>.glb`.
+3. Exporta en GLB (glTF Binary), con +Y arriba y texturas incrustadas, a `public/models/<id>.glb`
+   (nombre en minúsculas: Vercel distingue mayúsculas y un test lo comprueba).
    La escala da igual: el modelo se normaliza a 1 unidad de alto al cargarse.
 4. En `src/data/rituals.ts` pon `model.glbUrl: '/models/<id>.glb'`.
 
@@ -128,22 +181,48 @@ registra el decodificador en `GltfProduct.load`.
 
 ### Texturas
 
-- Etiqueta: PNG/WebP transparente en `public/textures/labels/<id>.webp`, con la proporción del
-  área de la etiqueta (ver `ASSETS.md`). Actualmente se generan en canvas (`labelTexture.ts`).
-- Tapa: mapa de color y de relieve en `public/textures/lids/`. Actualmente se generan vetas
-  procedurales compartidas (`lidTextures.ts`).
-- Los campos `textures.label`, `textures.lid` y `textures.lidBump` de cada colección ya están
-  tipados para estas rutas. Su carga con `TextureLoader` se conectará en la fase 4, junto con
-  la carga progresiva.
+Cada colección tiene tres campos en `rituals.ts`: `textures.label`, `textures.lid` y
+`textures.lidBump`. Los tamaños, formatos y carpetas están en `ASSETS.md`.
+
+- Si un campo es `null`, **no se hace ninguna petición** y se usa directamente el fallback
+  procedural (etiqueta en canvas y vetas generadas).
+- Con una ruta, `TextureLibrary` carga el archivo:
+  - una sola petición por archivo, compartida entre los usuarios y con contador de referencias;
+  - sRGB para el color y espacio lineal para el relieve, con anisotropía máxima;
+  - si el archivo falla, se muestra un aviso y se usa el fallback;
+  - el archivo se libera cuando nadie lo usa.
+- Los modelos se construyen uno por fotograma, empezando por el activo (carga progresiva).
+- En un GLB, el material llamado `label` recibe `textures.label` y el material `lid` recibe
+  `textures.lid` y `textures.lidBump`.
 
 ## Datos verificados
 
-Los ingredientes y las descripciones se contrastaron con páginas de rituals.com (y, para Homme,
-con distribuidores autorizados). Cada colección incluye sus fuentes en el campo `sources`. Hay
-que revisar dos puntos:
+Cada colección se representa con un producto concreto (`product`), cuya ficha en
+rituals.com/es-es se comprobó el 5 de diciembre de 2026 (todas las páginas respondieron 200):
 
-- **Homme:** su ficha no muestra ingredientes de la colección en rituals.com. «Madera de cedro y
-  vitamina E» procede de distribuidores. Su enlace apunta a la página de cuidado facial
-  masculino, porque no se confirmó una URL de colección.
-- **Hammam:** se usa «eucalipto y aceite de argán» (descripción de Rituals). No se encontró
-  ninguna fuente oficial para el romero.
+- Los ingredientes y las notas proceden de la descripción oficial de cada ingrediente en esa
+  ficha.
+- `collectionIngredients` recoge lo que añade la colección. Por ejemplo, la página de Hammam
+  menciona el romero, mientras que la crema corporal lista el aceite de argán y el eucalipto.
+- Homme se representa con el **Homme Foaming Shower Gel, 200 ml** (SKU 1119072), un bote negro
+  con cierre de giro. Su par de ingredientes es «Madera de cedro & Vitamin E Complex».
+- Los enlaces «Ver colección» apuntan a `https://www.rituals.com/es-es/collection/<id>`.
+
+## Despliegue provisional en Vercel
+
+El proyecto se despliega como una aplicación Vite estática (sin backend ni rutas de servidor).
+`vercel.json` fija la configuración:
+
+- **Framework** `vite`, instalación con `npm ci`, build con `npm run build` (typecheck + Vite)
+  y salida en `dist/`. Node ≥ 20.19 o ≥ 22.12 (`engines` en `package.json`, exigido por Vite 8).
+- **No indexable:** `<meta name="robots" content="noindex, nofollow">` en `index.html` y la
+  cabecera `X-Robots-Tag: noindex, nofollow` en todas las respuestas. No hay `robots.txt` con
+  `Disallow`, a propósito: si los buscadores no pueden rastrear la página, tampoco ven el
+  `noindex`. **Quita ambos antes del lanzamiento público.**
+- **Caché:** `/assets/*` lleva hash en el nombre y se cachea un año (`immutable`); los GLB de
+  `/models/*` no llevan hash, así que se revalidan cada hora.
+- El build solo incluye `index.html`, `assets/`, `favicon.svg`, los dos GLB finales y las
+  carpetas vacías de `public/textures/` (los `.gitkeep`, 0 bytes). La herramienta de
+  exportación (`tools/export-glb.html` y `src/dev/`) no forma parte del build.
+- Todas las rutas de recursos son absolutas desde la raíz (`/models/…`) y en minúsculas, así que
+  se comportan igual en Windows y en Linux.

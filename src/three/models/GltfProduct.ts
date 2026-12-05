@@ -1,6 +1,23 @@
-import { Box3, Color, Group, Mesh, Vector3, type Material, type Object3D } from 'three'
+import {
+  Box3,
+  Color,
+  Group,
+  Mesh,
+  MeshPhysicalMaterial,
+  MeshStandardMaterial,
+  Vector3,
+  type BufferGeometry,
+  type Material,
+  type Object3D,
+  type Texture,
+} from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import type { RitualId } from '@/types/ritual'
+import type { Ritual, RitualId } from '@/types/ritual'
+import {
+  externalTextureRequests,
+  type ExternalTextureRequests,
+  type ModelContext,
+} from './modelContext'
 import type { ProductModel } from './ProductModel'
 
 /**
@@ -9,7 +26,13 @@ import type { ProductModel } from './ProductModel'
  * Export guide (also in README.md):
  * - one object (or empty) named `lid` holding every lid mesh;
  * - everything else is treated as the body;
- * - label facing +Z, any scale: the model is normalised to 1 unit tall on load.
+ * - any position, scale or yaw: on load the model is pivoted on the axis of the
+ *   body, turned so the meshes using a material named `label` face the camera
+ *   (+Z), and normalised to 1 unit tall with its base at -0.5. The source file
+ *   is never modified;
+ * - optional: a material named `label` receives `textures.label`, and a
+ *   material named `lid` receives `textures.lid` / `textures.lidBump`, so a
+ *   GLB can share the artwork files used by the procedural model.
  */
 export class GltfProduct implements ProductModel {
   readonly root = new Group()
@@ -22,6 +45,8 @@ export class GltfProduct implements ProductModel {
   /** Product heights per unit of the lid's parent space, measured once on load. */
   private lidUnit = 1
   private readonly tintable: { material: Material & { color?: Color }; base: Color }[] = []
+  /** Reflective materials, dimmed with presence like the procedural ones. */
+  private readonly reflective: { material: MeshStandardMaterial; clearcoat: number }[] = []
 
   readonly id: RitualId
 
@@ -32,41 +57,156 @@ export class GltfProduct implements ProductModel {
     this.root.name = `product-${id}`
   }
 
-  static async load(id: RitualId, url: string, heightFactor = 1): Promise<GltfProduct> {
-    const product = new GltfProduct(id, heightFactor)
+  private context: ModelContext | null = null
+  private requests: ExternalTextureRequests | null = null
+  /** glTF UVs are not flipped: the shared textures are cloned with flipY off. */
+  private readonly clonedTextures: Texture[] = []
+
+  static async load(
+    ritual: Ritual,
+    url: string,
+    heightFactor: number,
+    context: ModelContext,
+  ): Promise<GltfProduct> {
+    const product = new GltfProduct(ritual.id, heightFactor)
     const gltf = await new GLTFLoader().loadAsync(url)
-    product.adopt(gltf.scene)
+    product.adopt(gltf.scene, context.anisotropy)
+
+    const requests = externalTextureRequests(ritual)
+    product.context = context
+    product.requests = requests
+    const [label, lid, lidBump] = await Promise.all([
+      context.textures.acquire(requests.label),
+      context.textures.acquire(requests.lid),
+      context.textures.acquire(requests.lidBump),
+    ])
+    product.applyExternalTextures({ label, lid, lidBump })
     return product
   }
 
-  private adopt(scene: Group): void {
-    const box = new Box3().setFromObject(scene)
-    const size = box.getSize(new Vector3())
-    const center = box.getCenter(new Vector3())
+  private applyExternalTextures(textures: {
+    label: Texture | null
+    lid: Texture | null
+    lidBump: Texture | null
+  }): void {
+    const forGltf = (texture: Texture | null) => {
+      if (!texture) return null
+      const clone = texture.clone()
+      clone.flipY = false
+      clone.needsUpdate = true
+      this.clonedTextures.push(clone)
+      return clone
+    }
+    const label = forGltf(textures.label)
+    const lid = forGltf(textures.lid)
+    const lidBump = forGltf(textures.lidBump)
+
+    this.root.traverse((node) => {
+      if (!(node instanceof Mesh)) return
+      const materials = (
+        Array.isArray(node.material) ? node.material : [node.material]
+      ) as Material[]
+      for (const material of materials) {
+        if (!(material instanceof MeshStandardMaterial)) continue
+        const name = material.name.toLowerCase()
+        if (name === 'label' && label) material.map = label
+        if (name === 'lid' && lid) material.map = lid
+        if (name === 'lid' && lidBump) material.bumpMap = lidBump
+        material.needsUpdate = true
+      }
+    })
+  }
+
+  private adopt(scene: Group, anisotropy: number): void {
+    scene.updateMatrixWorld(true)
+    this.lid = scene.getObjectByName('lid') ?? null
+    const isLidPart = (node: Object3D): boolean => {
+      for (let current: Object3D | null = node; current; current = current.parent) {
+        if (current === this.lid) return true
+      }
+      return false
+    }
+
+    // The body's axis is the pivot: the product must spin on itself, whatever
+    // offset it was authored with.
+    const full = new Box3().setFromObject(scene)
+    const body = new Box3()
+    scene.traverse((node) => {
+      if (node instanceof Mesh && !isLidPart(node)) body.expandByObject(node)
+    })
+    const axisSource = body.isEmpty() ? full : body
+    const axis = axisSource.getCenter(new Vector3())
+    const size = full.getSize(new Vector3())
+
+    // Front-on at rest: turn the label towards the camera.
+    const labelCentre = new Vector3()
+    const vertex = new Vector3()
+    let labelVertices = 0
+    scene.traverse((node) => {
+      if (!(node instanceof Mesh)) return
+      const material = node.material as Material | Material[]
+      const names = (Array.isArray(material) ? material : [material]).map((entry) =>
+        entry.name.toLowerCase(),
+      )
+      if (!names.includes('label')) return
+      const position = (node.geometry as BufferGeometry).getAttribute('position')
+      for (let i = 0; i < position.count; i++) {
+        labelCentre.add(vertex.fromBufferAttribute(position, i).applyMatrix4(node.matrixWorld))
+      }
+      labelVertices += position.count
+    })
+    const yaw =
+      labelVertices > 0
+        ? Math.atan2(labelCentre.x / labelVertices - axis.x, labelCentre.z / labelVertices - axis.z)
+        : 0
+
     const scale = 1 / size.y
-    scene.position.set(-center.x * scale, -center.y * scale, -center.z * scale)
-    scene.scale.setScalar(scale)
-    this.radiusRatio = (Math.max(size.x, size.z) / 2) * scale
+    scene.position.set(-axis.x, -(full.min.y + size.y / 2), -axis.z)
+    const align = new Group()
+    align.name = 'gltf-align'
+    align.rotation.y = -yaw
+    align.add(scene)
+    const normalise = new Group()
+    normalise.name = 'gltf-normalise'
+    normalise.scale.setScalar(scale)
+    normalise.add(align)
+
+    // Widest extent from the axis (exact for a body of revolution).
+    const radius = Math.max(
+      axis.x - full.min.x,
+      full.max.x - axis.x,
+      axis.z - full.min.z,
+      full.max.z - axis.z,
+    )
+    this.radiusRatio = radius * scale
 
     scene.traverse((node) => {
-      if (node.name.toLowerCase() === 'lid' && !this.lid) this.lid = node
-      if (node instanceof Mesh) {
-        // Clone materials so dimming one product never dims another.
-        const materials = (Array.isArray(node.material) ? node.material : [node.material]).map(
-          (material: Material) => material.clone(),
-        )
-        node.material = Array.isArray(node.material) ? materials : materials[0]
-        for (const material of materials as (Material & { color?: Color })[]) {
-          if (material.color) this.tintable.push({ material, base: material.color.clone() })
+      if (!(node instanceof Mesh)) return
+      // Clone materials so dimming one product never dims another.
+      const materials = (Array.isArray(node.material) ? node.material : [node.material]).map(
+        (material: Material) => material.clone(),
+      )
+      node.material = Array.isArray(node.material) ? materials : materials[0]
+      for (const material of materials as (Material & { color?: Color })[]) {
+        if (material.color) this.tintable.push({ material, base: material.color.clone() })
+        if (material instanceof MeshStandardMaterial) {
+          this.reflective.push({
+            material,
+            clearcoat: material instanceof MeshPhysicalMaterial ? material.clearcoat : 0,
+          })
+          for (const map of [material.map, material.emissiveMap, material.roughnessMap]) {
+            if (map) map.anisotropy = anisotropy
+          }
         }
       }
     })
+
     this.lidRestY = this.lid?.position.y ?? 0
-    // Measured before the scene joins the posed hierarchy, so only the
-    // normalisation scale (and any authored scales) are included.
-    scene.updateMatrixWorld(true)
+    normalise.updateMatrixWorld(true)
+    // Product heights per unit of the lid's parent space, so a lift of 0.1 always
+    // means a tenth of the product's height.
     this.lidUnit = this.lid?.parent?.getWorldScale(new Vector3()).y ?? 1
-    this.turn.add(scene)
+    this.turn.add(normalise)
   }
 
   setTurn(radians: number): void {
@@ -80,6 +220,12 @@ export class GltfProduct implements ProductModel {
 
   setPresence(value: number): void {
     for (const { material, base } of this.tintable) material.color?.copy(base).multiplyScalar(value)
+    // Same falloff as ProceduralProduct, so secondaries match whatever their model.
+    const reflections = 0.25 + value * 0.75
+    for (const { material, clearcoat } of this.reflective) {
+      material.envMapIntensity = reflections
+      if (material instanceof MeshPhysicalMaterial) material.clearcoat = clearcoat * reflections
+    }
   }
 
   setBaseGlow(): void {
@@ -88,6 +234,12 @@ export class GltfProduct implements ProductModel {
 
   dispose(): void {
     this.root.removeFromParent()
+    for (const texture of this.clonedTextures) texture.dispose()
+    if (this.context && this.requests) {
+      this.context.textures.release(this.requests.label)
+      this.context.textures.release(this.requests.lid)
+      this.context.textures.release(this.requests.lidBump)
+    }
     this.root.traverse((node) => {
       if (node instanceof Mesh) {
         node.geometry.dispose()

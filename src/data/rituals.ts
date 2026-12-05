@@ -3,57 +3,84 @@ import type { Ritual, RitualId } from '@/types/ritual'
 /**
  * Single source of truth for the eight collections.
  *
- * Ingredients and notes were checked against rituals.com product and collection
- * pages (and, where Rituals publishes no page, against authorised retailers). The
- * `sources` array of each entry lists where. Do not add cosmetic claims,
- * percentages or ingredients without a source.
+ * Every collection is represented by one concrete product (`product`). Its key
+ * ingredients and notes come from that product's official page on
+ * rituals.com/es-es (checked on 5 December 2026; every URL answered 200).
+ * `collectionIngredients` lists what the wider collection is built around when
+ * it differs from the product. Do not add claims, percentages or ingredients
+ * without an official source.
  *
- * Colours are approximations taken from product photography and the art-direction
- * reference. They are provisional until checked against official packshots.
+ * Colours were measured on the art-direction reference (Ayurveda, Yozakura,
+ * Mehr, Sakura, Hammam) and corrected for the lighting of the shot. Karma, Jing
+ * and Homme do not appear in the reference: their colours are approximations
+ * until official packshots are supplied (see ASSETS.md).
+ *
+ * Textures: set a path (relative to /public) once the file exists. While a field
+ * is `null` no request is made and the procedural fallback is drawn.
  */
 export const rituals: readonly Ritual[] = [
   {
     id: 'sakura',
     name: 'The Ritual of Sakura',
     shortName: 'Sakura',
-    summary: 'Leche de arroz y el aroma dulce y delicado de la flor de cerezo.',
+    summary: 'Leche de arroz relajante y el dulce aroma de la flor de cerezo.',
     description:
-      'Una colección inspirada en la flor de cerezo japonesa, que combina su aroma delicado con la leche de arroz.',
+      'Las flores del cerezo son símbolo de renovación y pureza en la cultura japonesa. La colección las une a la leche de arroz.',
+    product: {
+      name: 'The Ritual of Sakura Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-sakura-body-cream-220ml-1118773.html',
+    },
     ingredients: [
-      { name: 'Flor de cerezo', note: 'Aroma dulce y delicado, con notas verdes y lácteas.' },
-      { name: 'Leche de arroz', note: 'Ingrediente nutritivo que acompaña a la flor de cerezo.' },
+      {
+        name: 'Flor de cerezo',
+        note: 'Símbolo de renovación y pureza en Japón, preciada por su aroma suave y floral.',
+      },
+      {
+        name: 'Leche de arroz',
+        note: 'En Asia, el arroz es símbolo de abundancia, felicidad y fertilidad.',
+      },
     ],
-    colors: { primary: '#E8D5D7', secondary: '#EEE8E1', light: '#F4C3CF', label: '#A0727E' },
+    collectionIngredients: ['Flor de cerezo', 'Leche de arroz'],
+    colors: { primary: '#D8C4C1', secondary: '#F2F0EC', light: '#F4C3CF', label: '#9C6F78' },
     labelGlyph: '桜',
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/sakura.webp',
-    officialUrl: 'https://www.rituals.com/en-us/collection/sakura',
-    sources: ['https://www.rituals.com/en-us/collection/sakura'],
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/sakura',
+    sources: [
+      'https://www.rituals.com/es-es/collection/sakura',
+      'https://www.rituals.com/es-es/the-ritual-of-sakura-body-cream-220ml-1118773.html',
+    ],
   },
   {
     id: 'yozakura',
     name: 'The Ritual of Yozakura',
     shortName: 'Yozakura',
-    summary: 'Arroz negro y cerezo Yoshino, inspirados en los cerezos en flor bajo la noche.',
+    summary: 'El aroma etéreo de la cereza Yoshino y el arroz negro.',
     description:
-      'Yozakura es la contemplación nocturna de los cerezos en flor. La colección reúne el arroz negro y la flor del cerezo Yoshino.',
+      'Yozakura es la contemplación nocturna de los cerezos en flor. La colección reúne el arroz negro y la cereza Yoshino.',
+    product: {
+      name: 'The Ritual of Yozakura Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-yozakura-body-cream-220ml-1118771.html',
+    },
     ingredients: [
-      { name: 'Arroz negro', note: 'Uno de los dos ingredientes que dan nombre a la colección.' },
-      {
-        name: 'Cerezo Yoshino',
-        note: 'Extracto de la flor del cerezo Yoshino (Prunus yedoensis).',
-      },
+      { name: 'Arroz negro', note: 'Conocido por su poder antioxidante.' },
+      { name: 'Cereza Yoshino', note: 'Extraída de las flores del cerezo Yoshino.' },
     ],
-    colors: { primary: '#8B3A8C', secondary: '#4E2340', light: '#C150D8', label: '#F2E6EE' },
+    collectionIngredients: ['Arroz negro', 'Cereza Yoshino'],
+    colors: { primary: '#93307E', secondary: '#6A2C45', light: '#C150D8', label: '#F2E6EE' },
     labelGlyph: '夜桜',
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/yozakura.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/collection/yozakura',
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/yozakura',
     sources: [
-      'https://www.rituals.com/en-gb/collection/yozakura',
-      'https://www.rituals.com/en-us/mag/home-and-lifestyle/yozakura-explained-1IA1dK7tgkfB2b1jjOFllm',
+      'https://www.rituals.com/es-es/collection/yozakura',
+      'https://www.rituals.com/es-es/the-ritual-of-yozakura-body-cream-220ml-1118771.html',
     ],
   },
   {
@@ -63,120 +90,197 @@ export const rituals: readonly Ritual[] = [
     summary: 'Aceite de almendra dulce y el delicado aroma de la rosa de la India.',
     description:
       'Inspirada en la antigua filosofía india del Ayurveda, la colección une la rosa de la India y el aceite de almendra dulce.',
+    product: {
+      name: 'The Ritual of Ayurveda Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-ayurveda-body-cream-220ml-1118767.html',
+    },
     ingredients: [
-      { name: 'Rosa de la India', note: 'La nota floral que define la colección.' },
-      { name: 'Aceite de almendra dulce', note: 'Aceite vegetal presente en toda la gama.' },
+      {
+        name: 'Rosa de la India',
+        note: 'Símbolo universal de pureza y amor, conocida por su aroma dulce y delicado.',
+      },
+      {
+        name: 'Aceite de almendra dulce',
+        note: 'Aceite aromático rico en omegas y vitaminas, suave y nutritivo.',
+      },
     ],
-    colors: { primary: '#A81C1C', secondary: '#9A1A19', light: '#FF3B2F', label: '#E4C27E' },
+    collectionIngredients: ['Rosa de la India', 'Aceite de almendra dulce'],
+    colors: { primary: '#B3383A', secondary: '#D21C20', light: '#FF3B2F', label: '#E7C27F' },
     labelGlyph: null,
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    // Final model, modelled in Blender. The procedural jar remains the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/ayurveda-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/ayurveda.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/collection/ayurveda',
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/ayurveda',
     sources: [
-      'https://www.rituals.com/en-gb/collection/ayurveda',
-      'https://www.rituals.com/collection-story-ayurveda.html',
+      'https://www.rituals.com/es-es/collection/ayurveda',
+      'https://www.rituals.com/es-es/the-ritual-of-ayurveda-body-cream-220ml-1118767.html',
     ],
   },
   {
     id: 'mehr',
     name: 'The Ritual of Mehr',
     shortName: 'Mehr',
-    summary: 'Naranja dulce y madera de cedro, un aroma cítrico y cálido.',
+    summary: 'Revitalizante naranja dulce y relajante madera de cedro.',
     description:
       'Una colección construida alrededor del aroma vivo de la naranja dulce, equilibrado por la calidez de la madera de cedro.',
+    product: {
+      name: 'The Ritual of Mehr Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-mehr-body-cream-220ml-1121191.html',
+    },
     ingredients: [
-      { name: 'Naranja dulce', note: 'Procede de la piel de la naranja dulce.' },
-      { name: 'Madera de cedro', note: 'Aporta la base amaderada de la fragancia.' },
+      { name: 'Madera de cedro', note: 'Su aceite es conocido por calmar el cuerpo y la mente.' },
+      {
+        name: 'Naranja dulce',
+        note: 'Su olor dulce, fresco y chispeante estimula la energía y el buen humor.',
+      },
     ],
-    colors: { primary: '#DD7317', secondary: '#C9A253', light: '#FF8B1E', label: '#FFF3E2' },
+    collectionIngredients: ['Naranja dulce', 'Madera de cedro'],
+    colors: { primary: '#DC7230', secondary: '#D8B56E', light: '#FF8B1E', label: '#FFF3E2' },
     labelGlyph: null,
-    model: { shape: 'jar', lidFinish: 'metal', glbUrl: null },
+    // Final model, modelled in Blender. The procedural jar remains the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'metal', glbUrl: '/models/mehr-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/mehr.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/collection/mehr',
-    sources: ['https://www.rituals.com/en-gb/collection/mehr'],
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/mehr',
+    sources: [
+      'https://www.rituals.com/es-es/collection/mehr',
+      'https://www.rituals.com/es-es/the-ritual-of-mehr-body-cream-220ml-1121191.html',
+    ],
   },
   {
     id: 'karma',
     name: 'The Ritual of Karma',
     shortName: 'Karma',
-    summary: 'Flor de loto y té blanco, con una fragancia fresca y floral.',
+    summary: 'Flor de loto y té blanco, con una fragancia fresca y ligeramente floral.',
     description:
       'Inspirada en la antigua creencia hindú del karma, la colección invita a irradiar positividad y amabilidad.',
+    product: {
+      name: 'The Ritual of Karma Body Cream',
+      type: 'Crema corporal intensa',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-karma-body-cream-220ml-1118770.html',
+    },
     ingredients: [
-      { name: 'Flor de loto', note: 'Símbolo de pureza en la tradición hindú.' },
-      { name: 'Té blanco', note: 'Aporta una fragancia fresca y floral.' },
+      {
+        name: 'Té blanco',
+        note: 'Té no oxidado que aporta una fragancia herbácea, fresca y limpia.',
+      },
+      {
+        name: 'Flor de loto',
+        note: 'Símbolo de la pureza, la belleza y la sabiduría.',
+      },
     ],
+    collectionIngredients: ['Flor de loto', 'Té blanco'],
     colors: { primary: '#5DB2B6', secondary: '#D9C3A1', light: '#46D6DE', label: '#F4FBFB' },
     labelGlyph: null,
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/karma.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/collection/karma/body-care',
-    sources: ['https://www.rituals.com/en-gb/collection/karma/body-care'],
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/karma',
+    sources: [
+      'https://www.rituals.com/es-es/collection/karma',
+      'https://www.rituals.com/es-es/the-ritual-of-karma-body-cream-220ml-1118770.html',
+    ],
   },
   {
     id: 'jing',
     name: 'The Ritual of Jing',
     shortName: 'Jing',
-    summary: 'Flor de loto y azufaifo, inspirados en el concepto chino de la calma.',
+    summary: 'Relajante jínjol y el aroma floral de la flor de loto.',
     description:
-      'Jing representa la calma y la serenidad en la antigua tradición china. La colección une la flor de loto y el azufaifo.',
+      'Jing representa la calma y la serenidad en la antigua tradición china. La colección une la flor de loto y el jínjol.',
+    product: {
+      name: 'The Ritual of Jing Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-jing-body-cream-220ml-1118769.html',
+    },
     ingredients: [
-      { name: 'Flor de loto', note: 'El loto blanco es también un símbolo de paz.' },
-      { name: 'Azufaifo', note: 'Sus semillas se emplean en la medicina tradicional china.' },
+      { name: 'Flor de loto', note: 'Símbolo de la pureza, la belleza y la sabiduría.' },
+      {
+        name: 'Jínjol',
+        note: 'En la medicina tradicional china se emplea para favorecer un estado de calma.',
+      },
     ],
+    collectionIngredients: ['Flor de loto', 'Jínjol'],
     colors: { primary: '#9FB89A', secondary: '#D6C29E', light: '#9EE0A6', label: '#F5F8F1' },
     labelGlyph: null,
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/jing.webp',
-    officialUrl: 'https://www.rituals.com/en-us/collection/jing',
-    sources: ['https://www.rituals.com/en-us/collection/jing'],
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/jing',
+    sources: [
+      'https://www.rituals.com/es-es/collection/jing',
+      'https://www.rituals.com/es-es/the-ritual-of-jing-body-cream-220ml-1118769.html',
+    ],
   },
   {
     id: 'hammam',
     name: 'The Ritual of Hammam',
     shortName: 'Hammam',
-    summary: 'Eucalipto y aceite de argán, inspirados en las antiguas tradiciones del hammam.',
+    summary: 'Refrescante eucalipto y nutritivo aceite de argán, como en un verdadero hamán.',
     description:
-      'Una colección que parte de los antiguos rituales de limpieza del hammam, con eucalipto y aceite de argán.',
+      'Una colección que parte de las tradiciones de limpieza más antiguas, con aceite de argán, eucalipto y romero.',
+    product: {
+      name: 'The Ritual of Hammam Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/the-ritual-of-hammam-body-cream-220ml-1118768.html',
+    },
     ingredients: [
-      { name: 'Eucalipto', note: 'La nota aromática principal de la colección.' },
-      { name: 'Aceite de argán', note: 'Uno de los ingredientes de origen natural de la gama.' },
+      {
+        name: 'Aceite de argán',
+        note: 'Procede de uno de los árboles más antiguos del mundo, que solo crece en el suroeste de Marruecos.',
+      },
+      { name: 'Eucalipto', note: 'Árbol aromático cuyo aceite es famoso por su aroma fresco.' },
     ],
-    colors: { primary: '#1B5C8C', secondary: '#5A3A25', light: '#2D8DFF', label: '#EAF2FA' },
+    // The collection page adds rosemary; the body cream itself lists argan and eucalyptus.
+    collectionIngredients: ['Aceite de argán', 'Eucalipto', 'Romero'],
+    colors: { primary: '#1D5884', secondary: '#9A7562', light: '#2D8DFF', label: '#EAF2FA' },
     labelGlyph: null,
-    model: { shape: 'jar', lidFinish: 'wood', glbUrl: null },
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/hammam.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/collection/hammam',
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/hammam',
     sources: [
-      'https://www.rituals.com/en-gb/collection/hammam',
-      'https://www.rituals.com/en-us/collection-story-hammam.html',
+      'https://www.rituals.com/es-es/collection/hammam',
+      'https://www.rituals.com/es-es/the-ritual-of-hammam-body-cream-220ml-1118768.html',
     ],
   },
   {
     id: 'homme',
     name: 'Homme',
     shortName: 'Homme',
-    summary: 'Madera de cedro y vitamina E, inspirados en los legendarios guerreros de Japón.',
+    summary: 'Madera de cedro y un potente complejo de vitamina E.',
     description:
-      'Una línea de cuidado masculino inspirada en los guerreros de Japón, para quienes el aseo meticuloso era una forma de fortaleza.',
+      'La línea masculina de Rituals: en su cuidado corporal y capilar, la madera de cedro y la vitamina E forman un complejo de alto rendimiento.',
+    product: {
+      name: 'Homme Foaming Shower Gel',
+      type: 'Gel de ducha en espuma',
+      volume: '200 ml',
+      url: 'https://www.rituals.com/es-es/rituals-homme-shower-foam-1119072.html',
+    },
     ingredients: [
-      { name: 'Madera de cedro', note: 'La nota amaderada que define la línea.' },
-      { name: 'Vitamina E', note: 'Forma parte del complejo de la gama de ducha y cuerpo.' },
+      { name: 'Madera de cedro', note: 'Su aceite es conocido por calmar el cuerpo y la mente.' },
+      { name: 'Vitamina E', note: 'Forma, con la madera de cedro, el complejo de la gama.' },
     ],
-    colors: { primary: '#2A2B2E', secondary: '#141416', light: '#C9A46A', label: '#D8D2C6' },
+    collectionIngredients: ['Madera de cedro', 'Vitamina E'],
+    colors: { primary: '#1F1F21', secondary: '#121214', light: '#C9A46A', label: '#D6D0C4' },
     labelGlyph: null,
-    model: { shape: 'flacon', lidFinish: 'matte', glbUrl: null },
+    model: { shape: 'foam-can', lidFinish: 'matte', glbUrl: null },
     textures: { label: null, lid: null, lidBump: null },
-    fallbackImage: '/images/products/homme.webp',
-    officialUrl: 'https://www.rituals.com/en-gb/beauty/for-him/mens-face-care',
+    fallbackImage: null,
+    officialUrl: 'https://www.rituals.com/es-es/collection/homme',
     sources: [
-      'https://www.rituals.com/en-us/beauty/for-him/mens-face-care',
-      'https://www.lookfantastic.com/brands/rituals/the-ritual-of-samurai.list',
+      'https://www.rituals.com/es-es/collection/homme',
+      'https://www.rituals.com/es-es/collection/homme/body-hair',
+      'https://www.rituals.com/es-es/rituals-homme-shower-foam-1119072.html',
+      'https://www.rituals.com/es-es/rituals-homme-shower-foam-50ml-1119070.html',
     ],
   },
 ]
