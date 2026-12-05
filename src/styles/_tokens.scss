@@ -1,0 +1,33 @@
+// Design tokens. Exposed as CSS custom properties so components and the
+// canvas layer read the same values.
+:root {
+  --color-night: #080808;
+  --color-ivory: #f3eee6;
+  --color-ivory-muted: rgb(243 238 230 / 78%);
+  --color-ivory-faint: rgb(243 238 230 / 52%);
+  --color-ivory-warm: #ece4d8;
+  --color-sand: #e6dccd;
+  --color-ink: #1b1611;
+  --color-ink-muted: #5b5045;
+  --color-pill: #f3ebdd;
+
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Layout unit drawn on a 1440×900 canvas, as in the references.
+  --u: min(calc(100vw / 1440), calc(100svh / 900));
+
+  --ease-product: cubic-bezier(0.42, 0, 0.08, 1);
+  --ease-surface: cubic-bezier(0.3, 0, 0.15, 1);
+  --ease-fade: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --scene-duration: 1100ms;
+  --tap-target: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --scene-duration: 220ms;
+  }
+}
