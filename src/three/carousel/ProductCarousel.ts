@@ -21,6 +21,12 @@ import {
   type ProductPose,
 } from './carouselLayout'
 
+/**
+ * Replaces the active product's pose while the carousel is focused (the ritual
+ * experience). It receives the carousel's own pose and may change any field.
+ */
+export type ActivePoseHook = (pose: ProductPose, viewport: Viewport) => void
+
 export interface ProductCarouselOptions {
   initialIndex: number
   reducedMotion: boolean
@@ -53,6 +59,12 @@ export class ProductCarousel {
 
   private readonly slots: Slot[]
   private readonly motion = { position: 0, spinDirection: 1, reveal: 0 }
+  /** 0 = carousel; 1 = only the active product remains (ritual experience). */
+  private focus = 0
+  /** Product kept on stage while focused (by index), whatever is centred. */
+  private focusIndex: number | null = null
+  private activePoseHook: ActivePoseHook | null = null
+  private accentScale = 1
   private target: number
   private visible = false
   private disposed = false
@@ -160,6 +172,32 @@ export class ProductCarousel {
     this.stage.requestRender()
   }
 
+  /**
+   * Fades the carousel towards its active product: the others slide outwards
+   * and dim away. Driven continuously (0–1) by the ritual transition.
+   */
+  setFocus(amount: number, index: number | null): void {
+    this.focus = Math.min(1, Math.max(0, amount))
+    this.focusIndex = index
+    this.stage.requestRender()
+  }
+
+  setActivePoseHook(hook: ActivePoseHook | null): void {
+    this.activePoseHook = hook
+    this.stage.requestRender()
+  }
+
+  /** Multiplies the accent light, for per-ritual lighting. */
+  setAccentScale(scale: number): void {
+    this.accentScale = scale
+    this.stage.requestRender()
+  }
+
+  /** Index of the product at the centre right now (not the navigation target). */
+  get centredIndex(): number {
+    return wrap(Math.round(this.motion.position), this.count)
+  }
+
   setReducedMotion(reduced: boolean): void {
     this.options.reducedMotion = reduced
   }
@@ -233,18 +271,31 @@ export class ProductCarousel {
     const { position, spinDirection, reveal } = this.motion
     const spin = this.options.reducedMotion ? 0 : glideRotation(position, spinDirection)
     const rise = (1 - reveal) * this.metrics.activeHeight * 0.06
+    const centred = this.focusIndex ?? this.centredIndex
+    const focus = this.focus * this.focus * (3 - 2 * this.focus)
+    let activePose: ProductPose | null = null
 
     for (let index = 0; index < this.slots.length; index++) {
       const slot = this.slots[index]
       if (!slot) continue
       const pose = computeProductPose(index, position, this.count, this.metrics, slot.pose)
+      if (index === centred) {
+        this.activePoseHook?.(pose, viewport)
+        activePose = pose
+      } else if (focus > 0) {
+        // The other products drift outwards, shrink a little and dim away.
+        pose.x += Math.sign(pose.distance || 1) * focus * viewport.width * 0.34
+        pose.height *= 1 - 0.14 * focus
+        pose.presence *= 1 - focus
+      }
       const model = slot.model
       const unit = worldPerPixel(viewport.height, pose.depth)
       const presence = pose.presence * reveal
       const glow = pose.glow * reveal
 
       // Products far outside the screen are skipped entirely.
-      const onScreen = Math.abs(pose.distance) < this.count / 2 - 0.25
+      const onScreen =
+        Math.abs(pose.distance) < this.count / 2 - 0.25 && (index === centred || focus < 0.999)
 
       if (model) {
         model.root.visible = onScreen
@@ -253,8 +304,10 @@ export class ProductCarousel {
         pixelToWorld(pose.x, pose.y + rise - baseShift, viewport, pose.depth, this.point)
         model.root.position.set(this.point.x, this.point.y, this.point.z)
         model.root.scale.setScalar(pose.height * unit * model.heightFactor)
-        model.root.rotation.z = pose.tiltZ
+        model.root.rotation.set(pose.tiltX, 0, pose.tiltZ)
         model.setTurn(pose.turnY + spin)
+        model.setLidLift(pose.lidLift)
+        model.setLidTilt(pose.lidTilt)
         model.setPresence(presence)
         model.setBaseGlow(glow)
       }
@@ -274,11 +327,16 @@ export class ProductCarousel {
       slot.glow.setIntensity(onScreen && model ? glow * glowConfig.intensity : 0)
     }
 
-    this.updateAccentLight(position, reveal)
+    this.updateAccentLight(position, reveal, activePose, focus)
   }
 
   /** Colour blends between the two collections the carousel is travelling between. */
-  private updateAccentLight(position: number, reveal: number): void {
+  private updateAccentLight(
+    position: number,
+    reveal: number,
+    activePose: ProductPose | null,
+    focus: number,
+  ): void {
     const from = this.slots[wrap(Math.floor(position), this.count)]
     const to = this.slots[wrap(Math.ceil(position), this.count)]
     if (!from || !to) return
@@ -289,19 +347,22 @@ export class ProductCarousel {
     const metrics = this.metrics
     const depth = 1.4
     const unit = worldPerPixel(viewport.height, depth)
-    pixelToWorld(
-      metrics.centerX,
-      metrics.activeBottom - metrics.activeHeight * 0.02,
-      viewport,
-      depth,
-      this.point,
-    )
+    // In the experience the light follows the product wherever it travels.
+    const follow = activePose ? focus : 0
+    const x = metrics.centerX + ((activePose?.x ?? metrics.centerX) - metrics.centerX) * follow
+    const height =
+      metrics.activeHeight + ((activePose?.height ?? 0) - metrics.activeHeight) * follow
+    const bottom =
+      metrics.activeBottom +
+      ((activePose ? activePose.y + activePose.height / 2 : 0) - metrics.activeBottom) * follow
+    pixelToWorld(x, bottom - height * 0.02, viewport, depth, this.point)
 
     const accent = this.lighting.accent
     accent.color.copy(this.accentColor)
     accent.position.set(this.point.x, this.point.y, this.point.z)
-    accent.distance = metrics.activeHeight * unit * lightingConfig.accent.reach
-    accent.intensity = lightingConfig.accent.intensity * reveal * (metrics.activeHeight * unit) ** 2
+    accent.distance = height * unit * lightingConfig.accent.reach
+    accent.intensity =
+      lightingConfig.accent.intensity * this.accentScale * reveal * (height * unit) ** 2
   }
 
   dispose(): void {

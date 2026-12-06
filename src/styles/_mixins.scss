@@ -25,3 +25,57 @@
   letter-spacing: $spacing;
   padding-left: $spacing;
 }
+
+/** Ivory pill used by the primary actions (links and buttons look the same). */
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: var(--tap-target);
+  padding: 0 1.9em;
+  border-radius: 999px;
+  background: var(--color-pill);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: max(14px, calc(15 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.4s var(--ease-fade),
+    transform 0.5s var(--ease-out);
+
+  @include focus-ring(var(--color-ivory));
+
+  @media (hover: hover) {
+    &:hover {
+      background: #fff;
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/** Outlined counterpart of `pill`, for secondary actions on dark backgrounds. */
+@mixin pill-outline {
+  @include pill;
+
+  background: transparent;
+  color: var(--color-ivory);
+  box-shadow: inset 0 0 0 1px var(--color-ivory-faint);
+  transition:
+    box-shadow 0.4s var(--ease-fade),
+    background-color 0.4s var(--ease-fade),
+    transform 0.5s var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      background: rgb(243 238 230 / 6%);
+      box-shadow: inset 0 0 0 1px var(--color-ivory);
+    }
+  }
+}

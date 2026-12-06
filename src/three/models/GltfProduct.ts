@@ -61,6 +61,7 @@ export class GltfProduct implements ProductModel {
   private readonly turn = new Group()
   private lid: Object3D | null = null
   private lidRestY = 0
+  private lidRestRotationX = 0
   /** Product heights per unit of the lid's parent space, measured once on load. */
   private lidUnit = 1
   private readonly tintable: { material: Material & { color?: Color }; base: Color }[] = []
@@ -222,6 +223,7 @@ export class GltfProduct implements ProductModel {
     })
 
     this.lidRestY = this.lid?.position.y ?? 0
+    this.lidRestRotationX = this.lid?.rotation.x ?? 0
     normalise.updateMatrixWorld(true)
     // Product heights per unit of the lid's parent space, so a lift of 0.1 always
     // means a tenth of the product's height.
@@ -236,6 +238,11 @@ export class GltfProduct implements ProductModel {
   setLidLift(amount: number): void {
     if (!this.lid) return
     this.lid.position.y = this.lidRestY + amount / (this.lidUnit || 1)
+  }
+
+  setLidTilt(radians: number): void {
+    // The lid node's origin is its own centre, so it pivots in place.
+    if (this.lid) this.lid.rotation.x = this.lidRestRotationX + radians
   }
 
   setPresence(value: number): void {

@@ -17,6 +17,10 @@ export interface StudioLighting {
   readonly group: Group
   /** Coloured light that sits just in front of the active product's base. */
   readonly accent: PointLight
+  /** Warm key light from the upper left. */
+  readonly key: DirectionalLight
+  /** The two cool rim lights behind the products. */
+  readonly rims: readonly DirectionalLight[]
   readonly environment: Texture
   dispose(): void
 }
@@ -63,16 +67,17 @@ export function createStudioLighting(renderer: WebGLRenderer): StudioLighting {
   const group = new Group()
   group.name = 'studio-lighting'
 
-  for (const spec of [
+  const [key, rimLeft, rimRight] = [
     lightingConfig.key,
     lightingConfig.rimLeft,
     lightingConfig.rimRight,
     lightingConfig.fill,
-  ]) {
+  ].map((spec) => {
     const light = new DirectionalLight(new Color(spec.color), spec.intensity)
     light.position.set(spec.position[0], spec.position[1], spec.position[2])
     group.add(light)
-  }
+    return light
+  }) as [DirectionalLight, DirectionalLight, DirectionalLight, DirectionalLight]
 
   const accent = new PointLight(new Color('#ffffff'), 0, 2.6, 2)
   group.add(accent)
@@ -80,6 +85,8 @@ export function createStudioLighting(renderer: WebGLRenderer): StudioLighting {
   return {
     group,
     accent,
+    key,
+    rims: [rimLeft, rimRight],
     environment,
     dispose() {
       environment.dispose()

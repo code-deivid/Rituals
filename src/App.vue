@@ -1,63 +1,55 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import ExperienceStage from '@/components/experience/ExperienceStage.vue'
-import SceneBackdrop from '@/components/experience/SceneBackdrop.vue'
-import SceneLayer from '@/components/experience/SceneLayer.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
+import { provideCarouselBridge } from '@/composables/useCarouselBridge'
 import { provideExperienceNavigation } from '@/composables/useExperienceNavigation'
-import { useReducedMotion } from '@/composables/useReducedMotion'
+import { getExperience } from '@/data/experiences'
+import { getRitualIndex, rituals } from '@/data/rituals'
 import CollectionsScene from '@/scenes/CollectionsScene.vue'
-import HeroScene from '@/scenes/HeroScene.vue'
-import IngredientsScene from '@/scenes/IngredientsScene.vue'
-import StoryScene from '@/scenes/StoryScene.vue'
-import { sceneIndex, type SceneId } from '@/utils/sceneMachine'
+import RitualScene from '@/scenes/RitualScene.vue'
 
 /**
- * Phases 1–2 focus on the collections carousel, so the experience opens there.
- * Switch to 'hero' once phase 3 lands (any scene can be opened with #scene-id).
+ * The collections carousel is the permanent home. "Descubrir ritual" opens the
+ * collection's individual experience on top of it, in the same WebGL canvas:
+ * the carousel hands its product over and takes it back on return.
  */
-const INITIAL_SCENE: SceneId = 'collections'
+const navigation = provideExperienceNavigation()
+provideCarouselBridge()
 
-const reducedMotion = useReducedMotion()
-const navigation = provideExperienceNavigation({ initialScene: INITIAL_SCENE, reducedMotion })
-const scene = navigation.scene
-
-// Direction of the last move, so leaving scenes exit the right way.
-const direction = ref<1 | -1>(1)
-watch(scene, (next, previous) => {
-  direction.value = sceneIndex(next) >= sceneIndex(previous) ? 1 : -1
+const view = navigation.view
+const open = computed(() => {
+  const id = navigation.ritualId.value
+  if (view.value !== 'ritual' || !id) return null
+  const ritual = rituals.find((entry) => entry.id === id)
+  const experience = getExperience(id)
+  return ritual && experience ? { ritual, experience, index: getRitualIndex(id) } : null
 })
 
-const sceneNames: Record<SceneId, string> = {
-  hero: 'Inicio',
-  ingredients: 'Ingredientes',
-  collections: 'Colecciones',
-  story: 'Filosofía',
-}
-const announcement = computed(() => `Escena: ${sceneNames[scene.value]}`)
-const tone = computed(() => (scene.value === 'collections' ? 'light' : 'dark'))
+const announcement = computed(() =>
+  open.value ? `Experiencia: ${open.value.ritual.name}` : 'Colecciones',
+)
 </script>
 
 <template>
-  <ExperienceStage :canvas-visible="scene === 'collections'">
-    <SceneBackdrop :scene="scene" />
-
+  <ExperienceStage>
     <main>
-      <SceneLayer :active="scene === 'hero'" :direction="direction">
-        <HeroScene @continue="navigation.next" />
-      </SceneLayer>
-      <SceneLayer :active="scene === 'ingredients'" :direction="direction">
-        <IngredientsScene />
-      </SceneLayer>
-      <SceneLayer :active="scene === 'collections'" :direction="direction">
-        <CollectionsScene :active="scene === 'collections'" />
-      </SceneLayer>
-      <SceneLayer :active="scene === 'story'" :direction="direction">
-        <StoryScene @explore="navigation.goTo('collections')" />
-      </SceneLayer>
+      <CollectionsScene :focused="view === 'ritual'" />
+      <!-- Rendered into <body> (Teleport) so the document can scroll. -->
+      <RitualScene
+        v-if="open"
+        :key="open.ritual.id"
+        :experience="open.experience"
+        :ritual="open.ritual"
+        :index="open.index"
+      />
     </main>
-
-    <SiteHeader :scene="scene" :tone="tone" @navigate="navigation.goTo" />
-    <p class="visually-hidden" aria-live="polite">{{ announcement }}</p>
   </ExperienceStage>
+
+  <SiteHeader
+    :view="view"
+    :busy="navigation.phase.value !== 'idle'"
+    @back="navigation.closeRitual"
+  />
+  <p class="visually-hidden" aria-live="polite">{{ announcement }}</p>
 </template>

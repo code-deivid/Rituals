@@ -1,141 +1,163 @@
 import {
-  computed,
   inject,
   onBeforeUnmount,
   onMounted,
   provide,
-  shallowRef,
-  type ComputedRef,
+  readonly,
+  ref,
   type InjectionKey,
   type Ref,
 } from 'vue'
-import {
-  SCENES,
-  createSceneMachineState,
-  sceneIndex,
-  transitionScene,
-  type SceneId,
-  type SceneMachineEvent,
-  type SceneMachineState,
-} from '@/utils/sceneMachine'
+import { hasExperience } from '@/data/experiences'
+import { rituals } from '@/data/rituals'
+import type { RitualId } from '@/types/ritual'
 import { WheelGestureDetector, normaliseWheelDelta } from '@/utils/wheelGesture'
 
-/** How long a scene change takes, in ms. Matches the CSS scene transition. */
-export const SCENE_TRANSITION_MS = 1100
-const REDUCED_TRANSITION_MS = 220
 /** Minimum swipe length, in px, before a touch counts as a gesture. */
 const SWIPE_THRESHOLD = 40
 
-type HorizontalHandler = (direction: 1 | -1) => void
+/**
+ * The carousel is the permanent home; a ritual experience opens on top of it.
+ * - `collections`: the carousel takes wheel, keys and swipes; the page does not scroll.
+ * - `ritual`: the document scrolls natively and nothing is intercepted
+ *   (Escape goes back).
+ */
+export type ExperienceView = 'collections' | 'ritual'
+/** `entering` and `leaving` cover the cinematic transition between the two views. */
+export type ViewPhase = 'idle' | 'entering' | 'leaving'
+
+type StepHandler = (direction: 1 | -1) => void
 
 export interface ExperienceNavigation {
-  state: Readonly<Ref<SceneMachineState>>
-  scene: ComputedRef<SceneId>
-  index: ComputedRef<number>
-  next(): void
-  previous(): void
-  goTo(scene: SceneId): void
-  /** Registers the handler for horizontal input while `scene` is active. */
-  onHorizontal(scene: SceneId, handler: HorizontalHandler): () => void
+  view: Readonly<Ref<ExperienceView>>
+  phase: Readonly<Ref<ViewPhase>>
+  /** Collection whose experience is open (or was the last one opened). */
+  ritualId: Readonly<Ref<RitualId | null>>
+  openRitual(id: RitualId): void
+  /** Asks to leave; the experience plays its exit and then calls `finishClose`. */
+  closeRitual(): void
+  finishOpen(): void
+  finishClose(): void
+  /** Registers the carousel's step handler (wheel, arrows, swipes). */
+  onCarouselStep(handler: StepHandler): () => void
 }
 
 const NavigationKey: InjectionKey<ExperienceNavigation> = Symbol('experience-navigation')
+const ROUTE_PREFIX = '#ritual/'
 
 function isEditable(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
   return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
 }
 
-function isActivatable(target: EventTarget | null): boolean {
-  return target instanceof HTMLElement && ['BUTTON', 'A', 'SUMMARY'].includes(target.tagName)
-}
-
-function sceneFromHash(): SceneId | null {
-  const hash = window.location.hash.slice(1)
-  return (SCENES as readonly string[]).includes(hash) ? (hash as SceneId) : null
+/** `#ritual/ayurveda` → 'ayurveda', only for collections that have an experience. */
+export function ritualFromHash(hash: string): RitualId | null {
+  if (!hash.startsWith(ROUTE_PREFIX)) return null
+  const id = hash.slice(ROUTE_PREFIX.length)
+  const ritual = rituals.find((entry) => entry.id === id)
+  return ritual && hasExperience(ritual.id) ? ritual.id : null
 }
 
 /**
- * Owns the scene state machine and every global input that drives it.
+ * Owns the view state and every global input of the home carousel.
  *
- * Nothing is prevented by default: the document simply does not scroll, so
- * browser shortcuts, zoom, Tab and screen-reader commands keep working. The
- * current scene is mirrored in the URL hash with `replaceState`, so a reload
- * returns to the same place without polluting the history.
+ * Nothing is prevented by default. In the carousel the document simply does not
+ * scroll; in an experience it scrolls natively. Opening an experience pushes a
+ * history entry, so the browser's back button returns to the carousel.
  */
-export function provideExperienceNavigation(options: {
-  initialScene: SceneId
-  reducedMotion: Readonly<Ref<boolean>>
-}): ExperienceNavigation {
-  const state = shallowRef(createSceneMachineState(sceneFromHash() ?? options.initialScene))
-  const horizontalHandlers = new Map<SceneId, HorizontalHandler>()
-  let transitionTimer = 0
+export function provideExperienceNavigation(): ExperienceNavigation {
+  const initialRitual = ritualFromHash(window.location.hash)
+  const view = ref<ExperienceView>(initialRitual ? 'ritual' : 'collections')
+  const phase = ref<ViewPhase>(initialRitual ? 'entering' : 'idle')
+  const ritualId = ref<RitualId | null>(initialRitual)
+  let stepHandler: StepHandler | null = null
 
-  function dispatch(event: SceneMachineEvent) {
-    const before = state.value
-    const after = transitionScene(before, event)
-    state.value = after
-
-    if (after.scene !== before.scene) {
-      window.clearTimeout(transitionTimer)
-      const duration = options.reducedMotion.value ? REDUCED_TRANSITION_MS : SCENE_TRANSITION_MS
-      transitionTimer = window.setTimeout(() => {
-        dispatch({ type: 'TRANSITION_END', now: performance.now() })
-      }, duration)
-      history.replaceState(null, '', `#${after.scene}`)
-    }
+  if (initialRitual) {
+    // A deep link still gets a carousel entry to go back to.
+    history.replaceState(null, '', window.location.pathname + window.location.search)
+    history.pushState({ ritual: initialRitual }, '', `${ROUTE_PREFIX}${initialRitual}`)
   }
 
+  function open(id: RitualId) {
+    ritualId.value = id
+    view.value = 'ritual'
+    phase.value = 'entering'
+  }
+
+  function requestClose() {
+    if (view.value !== 'ritual' || phase.value === 'leaving') return
+    phase.value = 'leaving'
+  }
+
+  const navigation: ExperienceNavigation = {
+    view: readonly(view),
+    phase: readonly(phase),
+    ritualId: readonly(ritualId),
+    openRitual(id) {
+      if (view.value !== 'collections' || phase.value !== 'idle' || !hasExperience(id)) return
+      history.pushState({ ritual: id }, '', `${ROUTE_PREFIX}${id}`)
+      open(id)
+    },
+    closeRitual() {
+      if (view.value !== 'ritual' || phase.value === 'leaving') return
+      const state = history.state as { ritual?: string } | null
+      // Going back keeps the history tidy; popstate then starts the exit.
+      if (state?.ritual) history.back()
+      else requestClose()
+    },
+    finishOpen() {
+      if (phase.value === 'entering') phase.value = 'idle'
+    },
+    finishClose() {
+      view.value = 'collections'
+      phase.value = 'idle'
+      if (window.location.hash.startsWith(ROUTE_PREFIX)) {
+        history.replaceState(null, '', window.location.pathname + window.location.search)
+      }
+    },
+    onCarouselStep(handler) {
+      stepHandler = handler
+      return () => {
+        if (stepHandler === handler) stepHandler = null
+      }
+    },
+  }
+
+  const carouselInput = () => view.value === 'collections' && phase.value === 'idle'
   const step = (direction: 1 | -1) => {
-    dispatch({ type: 'STEP', direction, now: performance.now() })
+    if (carouselInput()) stepHandler?.(direction)
   }
-  const horizontal = (direction: 1 | -1) => horizontalHandlers.get(state.value.scene)?.(direction)
+
+  function handlePopState() {
+    const id = ritualFromHash(window.location.hash)
+    if (id && view.value === 'collections') open(id)
+    else if (!id && view.value === 'ritual') requestClose()
+  }
 
   const verticalWheel = new WheelGestureDetector()
   const horizontalWheel = new WheelGestureDetector({ threshold: 30 })
 
   function handleWheel(event: WheelEvent) {
-    if (event.ctrlKey) return // pinch-zoom on trackpads
+    if (event.ctrlKey || !carouselInput()) return // pinch-zoom, or native scrolling
     const now = performance.now()
     const dx = normaliseWheelDelta(event.deltaX, event.deltaMode, window.innerWidth)
     const dy = normaliseWheelDelta(event.deltaY, event.deltaMode, window.innerHeight)
-    if (Math.abs(dx) > Math.abs(dy) * 1.2) {
-      const direction = horizontalWheel.push(dx, now)
-      if (direction !== 0) horizontal(direction)
-    } else {
-      const direction = verticalWheel.push(dy, now)
-      if (direction !== 0) step(direction)
-    }
+    const direction =
+      Math.abs(dx) > Math.abs(dy) * 1.2
+        ? horizontalWheel.push(dx, now)
+        : verticalWheel.push(dy, now)
+    if (direction !== 0) step(direction)
   }
 
   function handleKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
     if (isEditable(event.target)) return
-    switch (event.key) {
-      case 'ArrowDown':
-      case 'PageDown':
-        step(1)
-        break
-      case 'ArrowUp':
-      case 'PageUp':
-        step(-1)
-        break
-      case ' ':
-        if (!isActivatable(event.target)) step(event.shiftKey ? -1 : 1)
-        break
-      case 'ArrowRight':
-        horizontal(1)
-        break
-      case 'ArrowLeft':
-        horizontal(-1)
-        break
-      case 'Home':
-        dispatch({ type: 'GOTO', scene: SCENES[0] })
-        break
-      case 'End':
-        dispatch({ type: 'GOTO', scene: SCENES[SCENES.length - 1] ?? 'story' })
-        break
+    if (view.value === 'ritual') {
+      if (event.key === 'Escape') navigation.closeRitual()
+      return
     }
+    if (event.key === 'ArrowRight') step(1)
+    else if (event.key === 'ArrowLeft') step(-1)
   }
 
   let touchStart: { x: number; y: number } | null = null
@@ -145,13 +167,13 @@ export function provideExperienceNavigation(options: {
   }
   function handleTouchEnd(event: TouchEvent) {
     const touch = event.changedTouches[0]
-    if (!touchStart || !touch) return
+    if (!touchStart || !touch || !carouselInput()) return
     const dx = touch.clientX - touchStart.x
     const dy = touch.clientY - touchStart.y
     touchStart = null
     if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_THRESHOLD) return
-    // Swiping left reveals the next item, swiping up reveals the next scene.
-    if (Math.abs(dx) > Math.abs(dy)) horizontal(dx < 0 ? 1 : -1)
+    // Swiping left (or up) reveals the next collection.
+    if (Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1)
     else step(dy < 0 ? 1 : -1)
   }
 
@@ -160,34 +182,17 @@ export function provideExperienceNavigation(options: {
     window.addEventListener('keydown', handleKeydown)
     window.addEventListener('touchstart', handleTouchStart, { passive: true })
     window.addEventListener('touchend', handleTouchEnd, { passive: true })
+    window.addEventListener('popstate', handlePopState)
   })
 
   onBeforeUnmount(() => {
-    window.clearTimeout(transitionTimer)
     window.removeEventListener('wheel', handleWheel)
     window.removeEventListener('keydown', handleKeydown)
     window.removeEventListener('touchstart', handleTouchStart)
     window.removeEventListener('touchend', handleTouchEnd)
+    window.removeEventListener('popstate', handlePopState)
   })
 
-  const navigation: ExperienceNavigation = {
-    state,
-    scene: computed(() => state.value.scene),
-    index: computed(() => sceneIndex(state.value.scene)),
-    next: () => {
-      step(1)
-    },
-    previous: () => {
-      step(-1)
-    },
-    goTo: (scene) => {
-      dispatch({ type: 'GOTO', scene })
-    },
-    onHorizontal(scene, handler) {
-      horizontalHandlers.set(scene, handler)
-      return () => horizontalHandlers.delete(scene)
-    },
-  }
   provide(NavigationKey, navigation)
   return navigation
 }

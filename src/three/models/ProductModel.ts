@@ -23,6 +23,8 @@ export interface ProductModel {
   setTurn(radians: number): void
   /** Lifts the lid, in product heights. 0 is closed. */
   setLidLift(amount: number): void
+  /** Leans the lid towards the camera around its own centre, in radians. 0 is level. */
+  setLidTilt(radians: number): void
   /** 1 for the active product, lower to recede into the background. */
   setPresence(value: number): void
   /** Inner glow near the base, 0–1. */

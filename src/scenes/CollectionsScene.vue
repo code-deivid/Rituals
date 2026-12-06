@@ -1,30 +1,27 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, toRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import CarouselCaption from '@/components/carousel/CarouselCaption.vue'
 import CarouselControls from '@/components/carousel/CarouselControls.vue'
 import ProductFallback from '@/components/carousel/ProductFallback.vue'
-import { SCENE_TRANSITION_MS, useExperienceNavigation } from '@/composables/useExperienceNavigation'
+import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useProductCarousel } from '@/composables/useProductCarousel'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { INITIAL_RITUAL_ID, getRitualAt, getRitualIndex, rituals } from '@/data/rituals'
 
-const props = defineProps<{ active: boolean }>()
+/**
+ * The home of the experience: the collections carousel. It is never unmounted.
+ * When a ritual opens (`focused`), its texts and controls fade away while the
+ * 3D carousel hands its active product over to the experience.
+ */
+const props = defineProps<{ focused: boolean }>()
 
 const reducedMotion = useReducedMotion()
 const navigation = useExperienceNavigation()
-
-// The 3D products stay rendered until the scene has finished fading out.
-const productsVisible = ref(props.active)
-let hideTimer = 0
-watch(toRef(props, 'active'), (active) => {
-  window.clearTimeout(hideTimer)
-  if (active) productsVisible.value = true
-  else hideTimer = window.setTimeout(() => (productsVisible.value = false), SCENE_TRANSITION_MS)
-})
+const root = useTemplateRef<HTMLElement>('root')
 
 const carousel = useProductCarousel({
-  initialIndex: getRitualIndex(INITIAL_RITUAL_ID),
-  visible: productsVisible,
+  initialIndex: getRitualIndex(navigation.ritualId.value ?? INITIAL_RITUAL_ID),
+  visible: ref(true),
   reducedMotion,
 })
 
@@ -41,19 +38,42 @@ const layoutStyle = computed(() => {
   }
 })
 
-const removeHorizontal = navigation.onHorizontal('collections', (direction) => {
+const removeStep = navigation.onCarouselStep((direction) => {
   if (direction > 0) carousel.next()
   else carousel.previous()
 })
 
+function discover() {
+  navigation.openRitual(ritual.value.id)
+}
+
+// Back from an experience: focus returns to the button that opened it.
+watch(
+  () => props.focused,
+  async (focused, wasFocused) => {
+    if (focused || !wasFocused) return
+    await nextTick()
+    const active = document.activeElement
+    if (!active || active === document.body || !root.value?.contains(active)) {
+      root.value?.querySelector<HTMLElement>('[data-discover]')?.focus({ preventScroll: true })
+    }
+  },
+)
+
 onBeforeUnmount(() => {
-  window.clearTimeout(hideTimer)
-  removeHorizontal()
+  removeStep()
 })
 </script>
 
 <template>
-  <section class="collections" aria-labelledby="collections-title" :style="layoutStyle">
+  <section
+    ref="root"
+    class="collections"
+    :class="{ 'is-focused': focused }"
+    aria-labelledby="collections-title"
+    :style="layoutStyle"
+    :inert="focused"
+  >
     <header class="collections__header">
       <h2 id="collections-title" class="collections__title">Descubre tu ritual</h2>
       <p class="collections__subtitle">Un momento para ti</p>
@@ -76,6 +96,7 @@ onBeforeUnmount(() => {
         :next-ritual="nextRitual"
         @previous="carousel.previous"
         @next="carousel.next"
+        @discover="discover"
       />
       <p class="collections__position" aria-hidden="true">
         {{ String(carousel.activeIndex.value + 1).padStart(2, '0') }}
@@ -102,6 +123,52 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   color: var(--color-ivory);
+}
+
+// Texts and controls leave first when a ritual opens, and come back last.
+.collections__header,
+.collections__details,
+.collections__fallback {
+  transition:
+    opacity 0.9s var(--ease-fade) 0.5s,
+    transform 1.1s var(--ease-surface) 0.4s,
+    filter 0.9s var(--ease-fade) 0.5s;
+
+  .is-focused & {
+    opacity: 0;
+    filter: blur(6px);
+    transition:
+      opacity 0.55s var(--ease-fade),
+      transform 0.8s var(--ease-surface),
+      filter 0.55s var(--ease-fade);
+  }
+}
+
+.is-focused .collections__header {
+  transform: translateY(-14px);
+}
+
+.is-focused .collections__details {
+  transform: translate(-50%, 18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collections__header,
+  .collections__details,
+  .collections__fallback,
+  .is-focused .collections__header,
+  .is-focused .collections__details {
+    filter: none;
+    transition: opacity 0.2s linear;
+  }
+
+  .is-focused .collections__header {
+    transform: none;
+  }
+
+  .is-focused .collections__details {
+    transform: translateX(-50%);
+  }
 }
 
 .collections__header {

@@ -13,8 +13,9 @@ npm run test        # Vitest
 npm run build       # typecheck + build de producción
 ```
 
-Parámetros útiles en la URL: `#hero`, `#ingredients`, `#collections`, `#story` abren una escena;
-`?webgl=off` fuerza el fallback sin WebGL; `?motion=reduce` fuerza el movimiento reducido.
+La web abre directamente en el carrusel de colecciones. Parámetros útiles en la URL:
+`#ritual/ayurveda` abre la experiencia de Ayurveda; `?webgl=off` fuerza el fallback sin WebGL;
+`?motion=reduce` fuerza el movimiento reducido.
 
 ## Estado por fases
 
@@ -25,11 +26,12 @@ Parámetros útiles en la URL: `#hero`, `#ingredients`, `#collections`, `#story`
 | 2.5 | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central | Hecha |
 | 2.6 | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel | Hecha |
 | 2.7 | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento | Hecha |
-| 3 | Hero, ingredientes y continuidad del producto entre escenas | Pendiente (escenas con contenido y estructura provisionales) |
-| 4 | Escena editorial, responsive fino, accesibilidad, optimización | Pendiente (aviso legal y botón de vuelta ya presentes) |
-| 5 | Validación visual Playwright + revisión Impeccable | Pendiente |
+| 3 | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto | Hecha (solo Ayurveda) |
+| 4 | Experiencias de las demás colecciones, Homme, recursos definitivos de ingredientes | Pendiente |
+| 5 | Validación visual Playwright + revisión Impeccable finales | Pendiente |
 
-Mientras se desarrolla la fase 3, la experiencia abre en el carrusel (`INITIAL_SCENE` en `src/App.vue`).
+Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
+han retirado: el carrusel es la portada permanente.
 
 ## Arquitectura
 
@@ -47,19 +49,25 @@ src/
     models/                  Interfaz ProductModel + procedural + adaptador GLB
     carousel/carouselLayout  Layout puro del carrusel (testeado)
     carousel/ProductCarousel Modelos, glow, luz de acento y animación (GSAP)
-  composables/               Puente Vue ↔ Three y navegación
+    ritual/RitualDirector    Coreografía 3D de una experiencia de ritual
+    ritual/IngredientAtmosphere  Atmósfera de partículas (visual PROVISIONAL)
+  types/experience.ts        Tipos de las experiencias (poses, capítulos, ingredientes)
+  data/experiences/          Una experiencia por archivo + registro (`index.ts`)
+  experience/choreography.ts Motor de coreografía puro (keyframes, scroll → capítulo)
+  composables/               Puente Vue ↔ Three, navegación, scroll del ritual
   components/                experience/, carousel/, layout/, ui/
-  scenes/                    Las cuatro escenas a pantalla completa
-  utils/                     Máquina de estados, gestos de rueda, easing, matemáticas
+  scenes/                    CollectionsScene (portada) y RitualScene (experiencia)
+  utils/                     Gestos de rueda, easing, matemáticas
 tests/                       Vitest
 ```
 
 ### Capas en pantalla
 
-1. `SceneBackdrop`: color de fondo de la escena (#080808 en el carrusel, marfil en las demás).
-2. `<canvas>` WebGL único (`ExperienceStage`), transparente, sin eventos de puntero.
-3. Interfaces HTML de cada escena (`SceneLayer`), con todo el texto en HTML semántico.
-4. `SiteHeader` con la marca y la navegación entre escenas.
+1. `ExperienceStage` (z-index 1, fijo): fondo #080808 y el `<canvas>` WebGL único, sin eventos
+   de puntero, más la interfaz HTML del carrusel.
+2. `RitualScene` (z-index 2), teletransportada a `<body>`: una pista de desplazamiento en el
+   flujo normal del documento y una capa fija con los textos de cada capítulo.
+3. `SiteHeader` (z-index 20): la marca y, dentro de una experiencia, «Colecciones».
 
 ## Cómo funciona Three.js aquí
 
@@ -126,20 +134,65 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 ## Navegación
 
-- `utils/sceneMachine.ts`: máquina de estados pura (hero → ingredients → collections → story).
-  Durante una transición guarda **un único** paso pendiente, que se reproduce al terminar si
-  tiene menos de 1,6 s. Nunca salta dos escenas.
-- `utils/wheelGesture.ts`: convierte la rueda en gestos discretos (silencio de 180 ms, pico por
-  encima del máximo reciente que decae, umbral de 24 px). Un golpe de trackpad con toda su
-  inercia produce exactamente un paso (testeado).
-- Vertical (rueda, ↑ ↓, Re Pág/Av Pág, espacio, deslizar arriba/abajo) cambia de escena.
-  Horizontal (rueda lateral, ← →, deslizar izquierda/derecha, flechas en pantalla) cambia de
-  colección, con navegación circular.
-- **No se bloquea nada:** no hay `preventDefault`. El documento simplemente no se desplaza, así
-  que el zoom, Tab, los atajos del navegador y los lectores de pantalla siguen funcionando. La
-  escena actual se refleja en el hash con `replaceState`.
-- Las escenas inactivas son `inert`. El nombre y la descripción de la colección se anuncian en
-  una región `aria-live`, y la lista completa de colecciones permanece en el HTML.
+- `composables/useExperienceNavigation.ts` guarda la vista (`collections` o `ritual`) y la fase
+  (`idle`, `entering`, `leaving`). Abrir una experiencia añade una entrada al historial
+  (`#ritual/<id>`), así que el botón Atrás del navegador vuelve al carrusel. Un enlace directo
+  también deja una entrada del carrusel detrás.
+- En el carrusel, la rueda (vertical u horizontal), ← → y deslizar cambian de colección, con
+  navegación circular. `utils/wheelGesture.ts` convierte la rueda en gestos discretos: un golpe
+  de trackpad con toda su inercia produce exactamente un paso (testeado).
+- Dentro de una experiencia **no se intercepta nada**: el documento se desplaza de forma nativa
+  (rueda, teclado, barra espaciadora, Inicio/Fin, táctil). Escape, «Colecciones», la marca y
+  «Volver a las colecciones» regresan al carrusel con la misma colección seleccionada.
+- No hay `preventDefault` en ninguna parte. El carrusel es `inert` mientras hay una experiencia
+  abierta, el foco pasa al título de la experiencia al entrar y vuelve a «Descubrir ritual» al
+  salir. Los cambios de vista se anuncian en una región `aria-live`.
+
+## Experiencias de ritual
+
+Cada colección puede tener una experiencia individual. **Solo Ayurveda la tiene por ahora**; las
+demás conservan el enlace «Ver colección» a rituals.com en el carrusel.
+
+### Cómo funciona
+
+1. **Entrada (escena A).** «Descubrir ritual» monta `RitualScene`. `RitualDirector` toma
+   prestado el modelo activo del carrusel (el mismo objeto: no se recrea nada ni se recarga el
+   GLB) mediante `ProductCarousel.setActivePoseHook`. Un único valor `transition` (GSAP, 2 s)
+   lleva el carrusel a modo foco: los secundarios se apartan, encogen y se apagan, los textos y
+   controles del carrusel se desvanecen, y el producto pasa de su pose del carrusel a la primera
+   pose de la experiencia. La luz se interpola hacia la iluminación propia del ritual.
+2. **Scroll.** `useRitualScroll` mide las secciones de la pista y convierte `scrollY` en una
+   «posición de capítulo» continua (2,5 = mitad del tercer capítulo). El navegador desplaza la
+   página con normalidad; el producto suaviza su propio movimiento (seguimiento exponencial).
+3. **Coreografía.** Cada experiencia define keyframes anclados a capítulos (`{ chapter, at }`)
+   con solo los valores que cambian: posición en fracciones de la ventana, tamaño, giro,
+   inclinación, elevación e inclinación de la tapa y resplandor. `samplePose` interpola con una
+   curva quíntica, así que es determinista y **reversible**: subir reproduce el mismo camino al
+   revés. Hay una coreografía `wide` (escritorio) y otra `narrow` (vertical/móvil).
+4. **Textos.** Cada capítulo calcula su visibilidad con `chapterReveal` y la pasa a CSS como
+   `--reveal` (opacidad, desplazamiento y desenfoque). Los textos que van bajo el producto se
+   colocan a partir de la propia coreografía.
+5. **Salida.** El texto se desvanece, el producto vuelve por el camino más corto a su pose del
+   carrusel (`transition` 1 → 0) y los secundarios regresan. Después se desmonta la experiencia.
+
+La cámara no se mueve: el «movimiento de cámara» se hace en espacio de pantalla (posición,
+escala y profundidad del producto), porque la colocación en píxeles depende de un FOV fijo.
+
+Con `prefers-reduced-motion` la entrada y la salida duran 0,35 s, el producto no gira ni se
+inclina (la tapa sí se eleva para mostrar la apertura), la atmósfera se atenúa y los textos solo
+cambian de opacidad. Sin WebGL se muestra la silueta del envase en la introducción y el cierre.
+
+### Añadir la experiencia de otra colección
+
+1. Crear `src/data/experiences/<id>.ts` con un `RitualExperience`: color de interfaz, iluminación,
+   ingredientes (con su visual: `atmosphere`, `image` o `model`), capítulos, coreografías `wide`
+   y `narrow`, cierre y fuentes oficiales.
+2. Registrarla en `src/data/experiences/index.ts`.
+
+No hace falta tocar componentes ni código 3D: el carrusel mostrará «Descubrir ritual» para esa
+colección y `tests/experiences.test.ts` comprobará la integridad de los datos. Los visuales
+`image` y `model` de ingredientes están tipados pero **todavía no tienen renderizador**; habrá que
+implementarlo cuando existan los recursos (ver `ASSETS.md`, sección 6).
 
 ## Sustituir modelos y texturas
 

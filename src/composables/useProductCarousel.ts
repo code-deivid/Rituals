@@ -4,6 +4,7 @@ import { ProductCarousel } from '@/three/carousel/ProductCarousel'
 import { computeCarouselMetrics, type CarouselMetrics } from '@/three/carousel/carouselLayout'
 import { loadLabelFonts } from '@/three/materials/labelTexture'
 import { ringDelta, wrap } from '@/utils/math'
+import { useCarouselBridge } from './useCarouselBridge'
 import { useThreeScene } from './useThreeScene'
 
 interface Options {
@@ -18,6 +19,7 @@ interface Options {
  */
 export function useProductCarousel({ initialIndex, visible, reducedMotion }: Options) {
   const { world, supported } = useThreeScene()
+  const bridge = useCarouselBridge()
   const activeIndex = ref(initialIndex)
   const metrics = shallowRef<CarouselMetrics>(
     computeCarouselMetrics({ width: window.innerWidth, height: window.innerHeight }),
@@ -30,7 +32,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
     world,
     async (current) => {
       if (!current || carousel) return
-      carousel = new ProductCarousel(current, rituals, {
+      const created = new ProductCarousel(current, rituals, {
         initialIndex: activeIndex.value,
         reducedMotion: reducedMotion.value,
         onActiveChange: (index) => {
@@ -40,10 +42,13 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
           metrics.value = next
         },
       })
-      metrics.value = carousel.metrics
-      carousel.setVisible(visible.value)
+      carousel = created
+      metrics.value = created.metrics
+      if (bridge) bridge.value = created
+      created.setVisible(visible.value)
       await loadLabelFonts()
-      await carousel.load()
+      // The scene may have been unmounted while the fonts loaded.
+      if (carousel === created) await created.load()
     },
     { immediate: true },
   )
@@ -81,6 +86,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
     window.removeEventListener('resize', handleResize)
     carousel?.dispose()
     carousel = null
+    if (bridge) bridge.value = null
   })
 
   return {

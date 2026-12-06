@@ -86,6 +86,10 @@ export class ProceduralProduct implements ProductModel {
     this.lidGroup.position.y = amount
   }
 
+  setLidTilt(radians: number): void {
+    this.lidGroup.rotation.x = radians
+  }
+
   setPresence(value: number): void {
     this.materials.setPresence(value)
   }

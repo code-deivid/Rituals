@@ -39,9 +39,14 @@ export interface ProductPose {
   /** World-space depth (towards the camera is positive). */
   depth: number
   tiltZ: number
+  /** Lean towards the camera. Always 0 in the carousel; set by the ritual experience. */
+  tiltX: number
   turnY: number
   presence: number
   glow: number
+  /** Lid lift (product heights) and lid lean. Always 0 in the carousel. */
+  lidLift: number
+  lidTilt: number
 }
 
 const DEG = Math.PI / 180
@@ -97,7 +102,20 @@ export function computeCarouselMetrics(viewport: Viewport): CarouselMetrics {
 }
 
 export function createPose(): ProductPose {
-  return { distance: 0, x: 0, y: 0, height: 0, depth: 0, tiltZ: 0, turnY: 0, presence: 1, glow: 0 }
+  return {
+    distance: 0,
+    x: 0,
+    y: 0,
+    height: 0,
+    depth: 0,
+    tiltZ: 0,
+    tiltX: 0,
+    turnY: 0,
+    presence: 1,
+    glow: 0,
+    lidLift: 0,
+    lidTilt: 0,
+  }
 }
 
 /**
@@ -135,6 +153,9 @@ export function computeProductPose(
   out.height = metrics.activeHeight * sampleTable(metrics.slotScales, away)
   const { tilt, rotation, presence, glow } = carouselConfig
   out.depth = -carouselConfig.depthPerSlot * Math.min(away, 3)
+  out.tiltX = 0
+  out.lidLift = 0
+  out.lidTilt = 0
   // Side products lean outwards: right ones to the right, left ones to the left.
   out.tiltZ =
     -side * (tilt.firstSlotDegrees * DEG * near + tilt.perSlotDegrees * DEG * Math.max(away - 1, 0))
