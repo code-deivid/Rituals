@@ -5,11 +5,11 @@ import {
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
+  Texture,
   Vector3,
   type BufferGeometry,
   type Material,
   type Object3D,
-  type Texture,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Ritual, RitualId } from '@/types/ritual'
@@ -21,18 +21,37 @@ import {
 import type { ProductModel } from './ProductModel'
 
 /**
+ * True when `name` is `part` or a Blender duplicate of it: `lid`, `lid.001`, and
+ * `lid001` (GLTFLoader strips the dots from node names, not from material names).
+ */
+export function isPartName(name: string, part: 'lid' | 'label'): boolean {
+  const lower = name.toLowerCase()
+  if (!lower.startsWith(part)) return false
+  return /^(?:\.?\d+)?$/.test(lower.slice(part.length))
+}
+
+/** Every texture a material references (map, normalMap, roughnessMap…). */
+function texturesOf(material: Material): Texture[] {
+  return Object.values(material).filter((value): value is Texture => value instanceof Texture)
+}
+
+/**
  * Adapter for products modelled in Blender and exported as GLB.
  *
  * Export guide (also in README.md):
- * - one object (or empty) named `lid` holding every lid mesh;
+ * - one object (or empty) named `lid` holding every lid mesh (Blender
+ *   duplicates such as `lid.001` are accepted, as are `label.003` materials);
  * - everything else is treated as the body;
  * - any position, scale or yaw: on load the model is pivoted on the axis of the
  *   body, turned so the meshes using a material named `label` face the camera
  *   (+Z), and normalised to 1 unit tall with its base at -0.5. The source file
  *   is never modified;
+ * - the materials are used as authored (colours, embedded textures, roughness,
+ *   metalness, normal maps, clearcoat, second UV set): nothing is recoloured;
  * - optional: a material named `label` receives `textures.label`, and a
  *   material named `lid` receives `textures.lid` / `textures.lidBump`, so a
- *   GLB can share the artwork files used by the procedural model.
+ *   GLB can share the artwork files used by the procedural model. Only when
+ *   those fields are set in rituals.ts; with `null` the GLB is untouched.
  */
 export class GltfProduct implements ProductModel {
   readonly root = new Group()
@@ -108,18 +127,22 @@ export class GltfProduct implements ProductModel {
       ) as Material[]
       for (const material of materials) {
         if (!(material instanceof MeshStandardMaterial)) continue
-        const name = material.name.toLowerCase()
-        if (name === 'label' && label) material.map = label
-        if (name === 'lid' && lid) material.map = lid
-        if (name === 'lid' && lidBump) material.bumpMap = lidBump
-        material.needsUpdate = true
+        const isLabel = isPartName(material.name, 'label')
+        const isLid = isPartName(material.name, 'lid')
+        if (isLabel && label) material.map = label
+        if (isLid && lid) material.map = lid
+        if (isLid && lidBump) material.bumpMap = lidBump
+        if ((isLabel && label) || (isLid && (lid || lidBump))) material.needsUpdate = true
       }
     })
   }
 
   private adopt(scene: Group, anisotropy: number): void {
     scene.updateMatrixWorld(true)
-    this.lid = scene.getObjectByName('lid') ?? null
+    // Topmost node named like the lid (pre-order traversal meets parents first).
+    scene.traverse((node) => {
+      if (!this.lid && isPartName(node.name, 'lid')) this.lid = node
+    })
     const isLidPart = (node: Object3D): boolean => {
       for (let current: Object3D | null = node; current; current = current.parent) {
         if (current === this.lid) return true
@@ -145,10 +168,9 @@ export class GltfProduct implements ProductModel {
     scene.traverse((node) => {
       if (!(node instanceof Mesh)) return
       const material = node.material as Material | Material[]
-      const names = (Array.isArray(material) ? material : [material]).map((entry) =>
-        entry.name.toLowerCase(),
-      )
-      if (!names.includes('label')) return
+      const materials = Array.isArray(material) ? material : [material]
+      if (!materials.some((entry) => isPartName(entry.name, 'label'))) return
+      // GLTFLoader gives every primitive its own mesh, so all of it is label.
       const position = (node.geometry as BufferGeometry).getAttribute('position')
       for (let i = 0; i < position.count; i++) {
         labelCentre.add(vertex.fromBufferAttribute(position, i).applyMatrix4(node.matrixWorld))
@@ -194,9 +216,7 @@ export class GltfProduct implements ProductModel {
             material,
             clearcoat: material instanceof MeshPhysicalMaterial ? material.clearcoat : 0,
           })
-          for (const map of [material.map, material.emissiveMap, material.roughnessMap]) {
-            if (map) map.anisotropy = anisotropy
-          }
+          for (const map of texturesOf(material)) map.anisotropy = anisotropy
         }
       }
     })
@@ -244,7 +264,11 @@ export class GltfProduct implements ProductModel {
       if (node instanceof Mesh) {
         node.geometry.dispose()
         const materials = Array.isArray(node.material) ? node.material : [node.material]
-        for (const material of materials as Material[]) material.dispose()
+        for (const material of materials as Material[]) {
+          // Embedded GLB textures belong to this product only.
+          for (const texture of texturesOf(material)) texture.dispose()
+          material.dispose()
+        }
       }
     })
   }

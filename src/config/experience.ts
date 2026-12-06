@@ -134,7 +134,7 @@ export const lightingConfig = {
   rimRight: { color: '#e8eefc', intensity: 1.25, position: [5, 2, -4] as const },
   fill: { color: '#ffffff', intensity: 0.3, position: [2, -1, 6] as const },
   /** Coloured light at the base of the active product. */
-  accent: { intensity: 1.6, reach: 2.4 },
+  accent: { intensity: 0.7, reach: 2.4 },
   /**
    * Soft boxes added to the environment: they draw the long vertical highlights
    * of product photography on the lids and the clearcoat.

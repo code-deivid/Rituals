@@ -24,6 +24,7 @@ Parámetros útiles en la URL: `#hero`, `#ingredients`, `#collections`, `#story`
 | 2 | Carrusel de 8 colecciones, navegación, rotaciones, transiciones | Hecha |
 | 2.5 | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central | Hecha |
 | 2.6 | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel | Hecha |
+| 2.7 | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento | Hecha |
 | 3 | Hero, ingredientes y continuidad del producto entre escenas | Pendiente (escenas con contenido y estructura provisionales) |
 | 4 | Escena editorial, responsive fino, accesibilidad, optimización | Pendiente (aviso legal y botón de vuelta ya presentes) |
 | 5 | Validación visual Playwright + revisión Impeccable | Pendiente |
@@ -146,24 +147,36 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 Estado actual de los modelos:
 
-| Colección | Modelo | Archivo |
-|---|---|---|
-| Ayurveda | GLB definitivo (Blender) | `public/models/ayurveda-final.glb` (479 KB) |
-| Mehr | GLB definitivo (Blender) | `public/models/mehr-final.glb` (470 KB) |
-| Sakura, Yozakura, Karma, Jing, Hammam, Homme | Procedural | — |
+| Colección | Modelo | Archivo | Peso |
+|---|---|---|---|
+| Sakura | GLB definitivo (Blender) | `public/models/sakura-final.glb` | 470 KB |
+| Yozakura | GLB definitivo (Blender) | `public/models/yozkura-final.glb` (así se llama el archivo) | 482 KB |
+| Ayurveda | GLB definitivo (Blender) | `public/models/ayurveda-final.glb` | 1,24 MB |
+| Mehr | GLB definitivo (Blender) | `public/models/mehr-final.glb` | 882 KB |
+| Karma | GLB definitivo (Blender) | `public/models/karma-final.glb` | 873 KB |
+| Jing | GLB definitivo (Blender) | `public/models/jing-final.glb` | 478 KB |
+| Hammam | GLB definitivo (Blender) | `public/models/hammam-final.glb` | 1,60 MB |
+| Homme | Procedural (bote de espuma) | — | — |
 
-Los dos GLB traen incrustadas la etiqueta (material `label`), las texturas y los materiales; la
-etiqueta procedural no se dibuja sobre ellos. Al cargarlos, `GltfProduct` hace los ajustes sin
-modificar el archivo:
+Los GLB traen incrustadas la etiqueta, las texturas y los materiales PBR (color, roughness,
+metalness, normal maps, clearcoat y, en varios, un degradado del cuerpo en el segundo juego de
+UV). Se usan tal cual: no se recolorean, no se sustituye la etiqueta y no se genera ninguna
+etiqueta procedural encima. Si el GLB no carga, se usa el procedural como respaldo.
 
-- **Pivote:** el eje de giro se sitúa en el centro del cuerpo (en el archivo, el tarro está
-  desplazado ~1,04 en X).
+Al cargarlos, `GltfProduct` hace estos ajustes sin modificar el archivo:
+
+- **Nombres:** acepta `lid`/`label` y sus duplicados de Blender (`lid.001`, `label.003`;
+  GLTFLoader quita el punto de los nodos, así que también `lid001`). No presupone que todos
+  los archivos tengan la misma estructura de materiales.
+- **Pivote:** el eje de giro se sitúa en el centro del cuerpo (los archivos traen el tarro
+  desplazado en X: ~1,04 en Ayurveda, ~−0,31 en el resto).
 - **Orientación:** gira el modelo para que el centro de los vértices de `label` quede de frente
   (compensa los ~6,5° de rotación que traen los nodos).
-- **Escala:** normaliza la altura a 1 unidad con la base en −0,5, igual que el procedural; las
-  proporciones no se alteran.
-- **Materiales:** se clonan, se aplica anisotropía a las texturas y, como secundario, se
-  atenúan color, reflejos y clearcoat.
+- **Escala:** escala uniforme a 1 unidad de alto con la base en −0,5, igual que el procedural;
+  ningún eje se deforma.
+- **Materiales:** se clonan por producto, se aplica anisotropía a todas sus texturas y, como
+  secundario, se atenúan color, reflejos y clearcoat. Al liberar el producto se liberan también
+  sus texturas incrustadas.
 
 Para añadir otro:
 
@@ -173,7 +186,8 @@ Para añadir otro:
 3. Exporta en GLB (glTF Binary), con +Y arriba y texturas incrustadas, a `public/models/<id>.glb`
    (nombre en minúsculas: Vercel distingue mayúsculas y un test lo comprueba).
    La escala da igual: el modelo se normaliza a 1 unidad de alto al cargarse.
-4. En `src/data/rituals.ts` pon `model.glbUrl: '/models/<id>.glb'`.
+4. En `src/data/rituals.ts` pon `model.glbUrl: '/models/<id>.glb'`. Los tests comprueban que el
+   archivo existe con ese nombre exacto y que dos colecciones no comparten GLB.
 
 `GltfProduct` implementa la misma interfaz `ProductModel` que el modelo procedural. Si el GLB
 falla al cargar, se usa el procedural automáticamente. Si comprimes con meshopt o Draco,
@@ -219,9 +233,11 @@ El proyecto se despliega como una aplicación Vite estática (sin backend ni rut
   cabecera `X-Robots-Tag: noindex, nofollow` en todas las respuestas. No hay `robots.txt` con
   `Disallow`, a propósito: si los buscadores no pueden rastrear la página, tampoco ven el
   `noindex`. **Quita ambos antes del lanzamiento público.**
-- **Caché:** `/assets/*` lleva hash en el nombre y se cachea un año (`immutable`); los GLB de
-  `/models/*` no llevan hash, así que se revalidan cada hora.
-- El build solo incluye `index.html`, `assets/`, `favicon.svg`, los dos GLB finales y las
+- **Caché:** `/assets/*` lleva hash en el nombre y se cachea un año (`immutable`). Los GLB de
+  `/models/*` no llevan hash y se han sustituido varias veces con el mismo nombre, así que se
+  revalidan en cada visita (`max-age=0, must-revalidate`): si no han cambiado, la respuesta es
+  un 304 sin cuerpo.
+- El build solo incluye `index.html`, `assets/`, `favicon.svg`, los siete GLB finales (6,2 MB) y las
   carpetas vacías de `public/textures/` (los `.gitkeep`, 0 bytes). La herramienta de
   exportación (`tools/export-glb.html` y `src/dev/`) no forma parte del build.
 - Todas las rutas de recursos son absolutas desde la raíz (`/models/…`) y en minúsculas, así que

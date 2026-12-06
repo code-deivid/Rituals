@@ -53,9 +53,18 @@ describe('collection data', () => {
     expect(getRitualAt(-1).id).toBe('homme')
     expect(getRitualAt(8).id).toBe('sakura')
   })
-  it('uses the final GLB only for Ayurveda and Mehr', () => {
-    const withGlb = rituals.filter((ritual) => ritual.model.glbUrl).map((ritual) => ritual.id)
-    expect(withGlb).toEqual(['ayurveda', 'mehr'])
+  it('uses a final GLB for every collection except Homme', () => {
+    const procedural = rituals.filter((ritual) => !ritual.model.glbUrl).map((ritual) => ritual.id)
+    expect(procedural).toEqual(['homme'])
+  })
+
+  it('never points two collections to the same GLB', () => {
+    const urls = rituals.flatMap((ritual) => (ritual.model.glbUrl ? [ritual.model.glbUrl] : []))
+    expect(new Set(urls).size).toBe(urls.length)
+  })
+
+  it('leaves the embedded GLB labels untouched (no external label textures)', () => {
+    for (const ritual of rituals) if (ritual.model.glbUrl) expect(ritual.textures.label).toBeNull()
   })
 
   it('points every GLB to a file in public/ with the exact same case', () => {

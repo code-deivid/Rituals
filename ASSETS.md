@@ -1,14 +1,14 @@
 # Recursos gráficos necesarios
 
-**Ayurveda y Mehr** usan modelos GLB definitivos aportados por el autor del proyecto y
-modelados en Blender (`public/models/ayurveda-final.glb` y `public/models/mehr-final.glb`), con
-la etiqueta, las texturas y los materiales incrustados. Para esas dos colecciones, los campos
-`textures` siguen en `null`, porque el GLB ya trae su etiqueta.
+**Siete colecciones** (Sakura, Yozakura, Ayurveda, Mehr, Karma, Jing y Hammam) usan modelos
+GLB definitivos aportados por el autor del proyecto, modelados y texturizados en Blender
+(`public/models/<id>-final.glb`), con la etiqueta, las texturas y los materiales incrustados.
+Para ellas los campos `textures` siguen en `null`, porque el GLB ya trae su etiqueta.
 
-Las **otras seis colecciones** siguen siendo **provisionales y generadas por código**:
-geometría torneada, etiquetas compuestas en canvas con Cormorant Garamond y Geist, y vetas
-procedurales. No se ha descargado ni reutilizado ninguna fotografía, modelo, artwork ni marca de
-terceros, y nada de lo provisional debe presentarse como oficial.
+**Homme** sigue siendo **provisional y generado por código**: geometría torneada, etiqueta
+compuesta en canvas con Cormorant Garamond y Geist. Lo mismo vale para el modelo procedural de
+respaldo de las demás colecciones. No se ha descargado ni reutilizado ninguna fotografía, modelo,
+artwork ni marca de terceros, y nada de lo provisional debe presentarse como oficial.
 
 Mientras un campo de `src/data/rituals.ts` valga `null`, **no se hace ninguna petición HTTP**:
 se dibuja directamente el fallback procedural. Para usar un archivo:
@@ -68,7 +68,7 @@ Convenciones comunes:
 | `lid.webp` | `public/textures/<id>/` | **2048 × 1024 px** | No | Color de la tapa (veta de madera, cepillado metálico, tapón mate). No se tiñe: el color va en la imagen | Recomendado |
 | `lid-bump.webp` | `public/textures/<id>/` | **2048 × 1024 px** | No | Relieve de la tapa | Opcional |
 | `<id>.webp` | `public/images/products/` | Tarros: **1600 × 1600 px**. Homme: **640 × 2000 px** | Sí (recorte limpio) | Packshot de `fallbackImage`, mostrado **solo sin WebGL**. Debe ser una foto oficial o propia, con derechos | Recomendado |
-| `<id>-final.glb` | `public/models/` | < 1,5 MB (los actuales: ~480 KB) | — | Sustituye al modelo procedural (ver README). Nombre en minúsculas | Hecho: Ayurveda y Mehr. Opcional para el resto |
+| `<id>-final.glb` | `public/models/` | < 1,5 MB (actuales: 470 KB – 1,6 MB) | — | Sustituye al modelo procedural (ver README). Nombre en minúsculas | Hecho: todas salvo Homme |
 
 **Cambio de dimensiones respecto a la fase 2:**
 
@@ -114,19 +114,34 @@ referencia. Los de las demás colecciones se midieron sobre esa imagen.
 
 ## 5. Notas sobre los GLB actuales
 
-| | Ayurveda | Mehr |
-|---|---|---|
-| Archivo | `ayurveda-final.glb`, 479 KB | `mehr-final.glb`, 470 KB |
-| Geometría | Cuerpo 2.295 vért. / 4.476 triángulos; tapa 1.100 / 1.532 | Igual |
-| Etiqueta | PNG 1500 × 1500 «ayurveda-label-rojo» | PNG 1500 × 1500 «mehr-label-naranja» |
-| Tapa | Madera lacada (textura de veta 1024 × 512) | Metálica dorada (textura 1024 × 512, metallic 1) |
-| Extensiones | `KHR_materials_clearcoat` | `KHR_materials_clearcoat` |
+Todos comparten la misma malla (cuerpo 2.295 vértices y tapa 1.100; 6.008 triángulos por
+producto) y solo usan la extensión `KHR_materials_clearcoat`. Difieren en materiales y texturas:
+
+| Colección | Archivo | Peso | Cuerpo | Tapa | VRAM aprox. |
+|---|---|---|---|---|---|
+| Sakura | `sakura-final.glb` | 470 KB | Color plano | Madera clara (veta 1024 × 512) | 14 MB |
+| Yozakura | `yozkura-final.glb` | 482 KB | Color plano | Madera oscura (veta 1024 × 512) | 14 MB |
+| Ayurveda | `ayurveda-final.glb` | 1,24 MB | Degradado (UV 2) + roughness satinado | Madera lacada: color, roughness y normal 1024 × 512 | 20 MB |
+| Mehr | `mehr-final.glb` | 882 KB | Degradado (UV 2) + roughness satinado | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB |
+| Karma | `karma-final.glb` | 873 KB | Degradado (UV 2) + roughness satinado | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB |
+| Jing | `jing-final.glb` | 478 KB | Color plano | Madera clara (veta 1024 × 512) | 14 MB |
+| Hammam | `hammam-final.glb` | 1,60 MB | Degradado (UV 2) + roughness satinado | Madera oscura: color, roughness y normal | 20 MB |
+
+Cada etiqueta es un PNG de 1500 × 1500. La VRAM incluye mipmaps; el total de los siete es de
+~120 MB.
 
 Puntos que solo se pueden corregir en Blender (la integración respeta el archivo):
 
-- La veta de la tapa va en horizontal por cómo están las UV; en el procedural va en vertical.
-- El clearcoat de las tapas refleja el entorno de estudio como manchas blancas difusas.
-- Mehr: el logotipo RITUALS... y el sol están impresos tono sobre tono en la propia textura, así
-  que se leen poco sobre el naranja. Es fiel a la textura, no un efecto del render.
-- El texto de las etiquetas está unos píxeles a la izquierda del centro de la imagen (~0,5°).
-- Ayurveda: el cuerpo usa el rojo de la tapa (#D21C20), más intenso que el procedural (#B3383A).
+- **Nombres:** Mehr usa `body.001`, `lid.001` y `label.001`; Sakura, Yozakura y Jing, `label.003`.
+  Funciona igual, pero conviene unificarlos.
+- **Yozakura:** el archivo se llama `yozkura-final.glb` (sin la «a»). Si se renombra, hay que
+  actualizar `rituals.ts`.
+- **Texturas repetidas:** cada GLB incrusta sus propias texturas, así que las comunes (oro
+  cepillado de Mehr y Karma, la veta `Image_0` de Sakura, Yozakura y Jing) se descargan y suben
+  a la GPU una vez por producto.
+- **Sakura, Yozakura y Jing:** conservan el material de cuerpo y de tapa anterior (clearcoat
+  0,45, rugosidad 0,28); el clearcoat de sus tapas refleja el estudio como manchas claras.
+- **Contraste de algunas etiquetas:** el texto blanco sobre el rosa claro de Sakura y el naranja
+  de Mehr tiene poco contraste en la propia textura.
+- **Mezcla de nombres:** varios archivos llevan una textura llamada «Karma frosted satin
+  roughness» aunque no sean Karma. Es solo un nombre.

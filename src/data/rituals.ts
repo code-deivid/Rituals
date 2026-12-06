@@ -45,7 +45,8 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Flor de cerezo', 'Leche de arroz'],
     colors: { primary: '#D8C4C1', secondary: '#F2F0EC', light: '#F4C3CF', label: '#9C6F78' },
     labelGlyph: '桜',
-    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
+    // Final model modelled in Blender; the procedural jar is only the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/sakura-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
     officialUrl: 'https://www.rituals.com/es-es/collection/sakura',
@@ -74,7 +75,8 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Arroz negro', 'Cereza Yoshino'],
     colors: { primary: '#93307E', secondary: '#6A2C45', light: '#C150D8', label: '#F2E6EE' },
     labelGlyph: '夜桜',
-    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
+    // Final model modelled in Blender (the file name is spelled "yozkura").
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/yozkura-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
     officialUrl: 'https://www.rituals.com/es-es/collection/yozakura',
@@ -109,7 +111,7 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Rosa de la India', 'Aceite de almendra dulce'],
     colors: { primary: '#B3383A', secondary: '#D21C20', light: '#FF3B2F', label: '#E7C27F' },
     labelGlyph: null,
-    // Final model, modelled in Blender. The procedural jar remains the fallback.
+    // Final model modelled in Blender; the procedural jar is only the fallback.
     model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/ayurveda-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
@@ -142,7 +144,7 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Naranja dulce', 'Madera de cedro'],
     colors: { primary: '#DC7230', secondary: '#D8B56E', light: '#FF8B1E', label: '#FFF3E2' },
     labelGlyph: null,
-    // Final model, modelled in Blender. The procedural jar remains the fallback.
+    // Final model modelled in Blender; the procedural jar is only the fallback.
     model: { shape: 'cream-jar', lidFinish: 'metal', glbUrl: '/models/mehr-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
@@ -178,7 +180,8 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Flor de loto', 'Té blanco'],
     colors: { primary: '#5DB2B6', secondary: '#D9C3A1', light: '#46D6DE', label: '#F4FBFB' },
     labelGlyph: null,
-    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
+    // Final model modelled in Blender; the procedural jar is only the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/karma-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
     officialUrl: 'https://www.rituals.com/es-es/collection/karma',
@@ -210,7 +213,8 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Flor de loto', 'Jínjol'],
     colors: { primary: '#9FB89A', secondary: '#D6C29E', light: '#9EE0A6', label: '#F5F8F1' },
     labelGlyph: null,
-    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
+    // Final model modelled in Blender; the procedural jar is only the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/jing-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
     officialUrl: 'https://www.rituals.com/es-es/collection/jing',
@@ -243,7 +247,8 @@ export const rituals: readonly Ritual[] = [
     collectionIngredients: ['Aceite de argán', 'Eucalipto', 'Romero'],
     colors: { primary: '#1D5884', secondary: '#9A7562', light: '#2D8DFF', label: '#EAF2FA' },
     labelGlyph: null,
-    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: null },
+    // Final model modelled in Blender; the procedural jar is only the fallback.
+    model: { shape: 'cream-jar', lidFinish: 'wood', glbUrl: '/models/hammam-final.glb' },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
     officialUrl: 'https://www.rituals.com/es-es/collection/hammam',
