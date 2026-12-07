@@ -12,7 +12,7 @@ import {
   type SceneAmount,
   type SceneAnchor,
 } from '@/experience/choreography'
-import type { RitualExperience, StagePose } from '@/types/experience'
+import type { ExperienceScene, RitualExperience, StagePose } from '@/types/experience'
 import { cubicBezier } from '@/utils/easing'
 import { clamp, lerp } from '@/utils/math'
 import type { ProductCarousel } from '../carousel/ProductCarousel'
@@ -20,6 +20,15 @@ import type { ProductPose } from '../carousel/carouselLayout'
 import type { Viewport } from '../core/screenSpace'
 import type { Stage } from '../core/Stage'
 import { ScenePedestal } from './ScenePedestal'
+
+/** One zone's scene, as the choreography sees it on this frame. */
+export interface SceneState {
+  scene: ExperienceScene
+  anchor: SceneAnchor
+  amount: SceneAmount
+  /** No photograph: the provisional 3D pedestal is drawn. */
+  provisional: boolean
+}
 
 /** Carousel → experience: the product comes forward (the HIVEN product curve). */
 const ENTER = { duration: 1.6, reducedDuration: 0.35, ease: cubicBezier(0.3, 0, 0.05, 1) } as const
@@ -43,8 +52,9 @@ const EXIT = { duration: 1.8, reducedDuration: 0.35, ease: cubicBezier(0.6, 0, 0
  * here is the product's real pose at that instant: the exit blends from it
  * straight to the carousel.
  *
- * It also owns the final scene's 3D part (the provisional pedestal) and its
- * lighting, both scaled by `transition` so they leave with the experience.
+ * It also owns the scenes' 3D part (a provisional pedestal for a scene without
+ * photograph) and their lighting, both scaled by `transition` so they leave
+ * with the experience.
  */
 export class RitualDirector {
   private readonly stage: Stage
@@ -66,11 +76,20 @@ export class RitualDirector {
   private readonly baseKeyColor: Color
   private readonly baseRims: { intensity: number; color: Color }[]
   private readonly rimTint: Color
-  private readonly sceneKeyTint: Color
-  private readonly sceneRimTint: Color
-  private readonly pedestal: ScenePedestal
-  private readonly scene: SceneAmount = { set: 0, contact: 0 }
-  private anchor: SceneAnchor | null = null
+  /** Provisional pedestals, created only for scenes without a photograph. */
+  private readonly pedestals = new Map<ExperienceScene, ScenePedestal>()
+  private scenes: readonly SceneState[] = []
+  /** Scene lighting of this frame: the weighted blend of the present scenes. */
+  private readonly sceneLook = {
+    weight: 0,
+    exposure: 0,
+    key: 0,
+    rim: 0,
+    accent: 0,
+    keyTint: new Color(),
+    rimTint: new Color(),
+  }
+  private readonly tint = new Color()
   private viewport: Viewport
 
   constructor(
@@ -96,13 +115,7 @@ export class RitualDirector {
       color: light.color.clone(),
     }))
     this.rimTint = new Color(experience.lighting.rimTint)
-    this.sceneKeyTint = new Color(experience.scene.lighting.keyTint)
-    this.sceneRimTint = new Color(experience.scene.lighting.rimTint)
     this.viewport = this.stage.viewport
-    this.pedestal = new ScenePedestal(this.stage.scene, {
-      provisional: true,
-      wood: experience.scene.provisional.wood,
-    })
 
     this.carousel.setActivePoseHook(this.applyPose)
   }
@@ -125,17 +138,12 @@ export class RitualDirector {
     if (this.motion.transition > 0) this.stage.requestRender()
   }
 
-  /**
-   * Final scene: where the pedestal is and how present the scene is.
-   * `provisional`: no photograph yet, so the 3D pedestal is drawn.
-   */
-  setScene(anchor: SceneAnchor, amount: SceneAmount, provisional: boolean): void {
-    this.anchor = anchor
-    this.scene.set = amount.set
-    this.scene.contact = amount.contact
-    this.pedestal.setProvisional(provisional)
+  /** The zones' scenes on this frame: where their pedestals are and how present. */
+  setScenes(scenes: readonly SceneState[]): void {
+    this.scenes = scenes
+    this.blendSceneLook()
     this.applyLighting(this.motion.transition)
-    this.updatePedestal()
+    this.updatePedestals()
     this.stage.requestRender()
   }
 
@@ -149,7 +157,8 @@ export class RitualDirector {
     this.carousel.setFocus(0, null)
     this.carousel.setAccentScale(1)
     this.applyLighting(0)
-    this.pedestal.dispose()
+    for (const pedestal of this.pedestals.values()) pedestal.dispose()
+    this.pedestals.clear()
     this.stage.requestRender()
   }
 
@@ -180,34 +189,79 @@ export class RitualDirector {
     // The other products leave a little ahead of the active one.
     this.carousel.setFocus(clamp(t * 1.35), this.index)
     this.applyLighting(t)
-    this.updatePedestal()
+    this.updatePedestals()
     this.stage.requestRender()
   }
 
-  private updatePedestal(): void {
-    if (!this.anchor) return
+  private updatePedestals(): void {
     const t = clamp(this.motion.transition)
-    this.pedestal.update(this.anchor, this.viewport, this.scene.set * t)
+    for (const { scene, anchor, amount, provisional } of this.scenes) {
+      let pedestal = this.pedestals.get(scene)
+      if (!pedestal && provisional) {
+        pedestal = new ScenePedestal(this.stage.scene, {
+          provisional: true,
+          wood: scene.provisional.wood,
+        })
+        this.pedestals.set(scene, pedestal)
+      }
+      if (!pedestal) continue
+      pedestal.setProvisional(provisional)
+      pedestal.update(anchor, this.viewport, amount.set * t)
+    }
   }
 
   /**
-   * Studio lighting → the experience's look → the final scene's look. `amount`
-   * is the carousel ⇄ experience transition, so everything returns to the
-   * studio as the product goes back.
+   * Weighted blend of the present scenes' lighting. Across a crossfade the
+   * weights add up to 1, so the light passes from one scene to the other.
+   */
+  private blendSceneLook(): void {
+    const look = this.sceneLook
+    look.weight = 0
+    look.exposure = look.key = look.rim = look.accent = 0
+    look.keyTint.setRGB(0, 0, 0)
+    look.rimTint.setRGB(0, 0, 0)
+    for (const { scene, amount } of this.scenes) {
+      const w = amount.weight
+      if (w <= 0) continue
+      const light = scene.lighting
+      look.weight += w
+      look.exposure += light.exposure * w
+      look.key += light.key * w
+      look.rim += light.rim * w
+      look.accent += light.accentIntensity * w
+      look.keyTint.add(this.tint.set(light.keyTint).multiplyScalar(w))
+      look.rimTint.add(this.tint.set(light.rimTint).multiplyScalar(w))
+    }
+    if (look.weight > 0) {
+      const inverse = 1 / look.weight
+      look.exposure *= inverse
+      look.key *= inverse
+      look.rim *= inverse
+      look.accent *= inverse
+      look.keyTint.multiplyScalar(inverse)
+      look.rimTint.multiplyScalar(inverse)
+    }
+    look.weight = Math.min(look.weight, 1)
+  }
+
+  /**
+   * Studio lighting → the experience's look → the scenes' look. `amount` is
+   * the carousel ⇄ experience transition, so everything returns to the studio
+   * as the product goes back.
    */
   private applyLighting(amount: number): void {
     const { lighting } = this.world
     const look = this.experience.lighting
-    const scene = this.experience.scene.lighting
-    const s = this.scene.set
+    const scene = this.sceneLook
+    const s = scene.weight
     const exposure = lerp(look.exposure, scene.exposure, s)
     const key = lerp(look.key, scene.key, s)
     const rim = lerp(look.rim, scene.rim, s)
-    const accent = lerp(look.accentIntensity, scene.accentIntensity, s)
+    const accent = lerp(look.accentIntensity, scene.accent, s)
 
     this.stage.renderer.toneMappingExposure = lerp(this.baseExposure, exposure, amount)
     lighting.key.intensity = this.baseKey * lerp(1, key, amount)
-    lighting.key.color.copy(this.baseKeyColor).lerp(this.sceneKeyTint, s * amount)
+    lighting.key.color.copy(this.baseKeyColor).lerp(scene.keyTint, s * amount)
     lighting.rims.forEach((light, i) => {
       const base = this.baseRims[i]
       if (!base) return
@@ -215,7 +269,7 @@ export class RitualDirector {
       light.color
         .copy(base.color)
         .lerp(this.rimTint, amount)
-        .lerp(this.sceneRimTint, s * amount)
+        .lerp(scene.rimTint, s * amount)
     })
     this.carousel.setAccentScale(lerp(1, accent / lightingConfig.accent.intensity, amount))
   }

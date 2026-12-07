@@ -26,6 +26,7 @@ import {
   resolvePoses,
   sceneAmountAt,
   sceneAnchor,
+  sceneFraming,
   type LayerVisibility,
   type SceneAmount,
   type TrackFrame,
@@ -53,7 +54,6 @@ const { world, supported } = useThreeScene()
 const carousel = useCarouselBridge()
 
 const root = useTemplateRef<HTMLElement>('root')
-const backdrop = useTemplateRef<HTMLElement>('backdrop')
 const fallbackProduct = useTemplateRef<HTMLElement>('fallbackProduct')
 const sections = ref<HTMLElement[]>([])
 /** The four zones are separate elements (not a v-for): each registers its slot. */
@@ -72,18 +72,31 @@ const isLeaving = () => leaving
 
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight })
 const narrow = computed(() => isNarrowViewport(viewport.value))
-const sceneFraming = computed(() =>
-  narrow.value ? props.experience.scene.framing.narrow : props.experience.scene.framing.wide,
+
+/** The zones that have a photographic scene, with their layout for this viewport. */
+const sceneZones = computed(() =>
+  ZONES.flatMap((kind, index) => {
+    const scene = props.experience.scenes[kind]
+    if (!scene) return []
+    const framing = sceneFraming(scene, viewport.value)
+    return [
+      {
+        kind,
+        index,
+        scene,
+        framing,
+        image: narrow.value ? scene.image.narrow : scene.image.wide,
+        rect: coverRect(framing, viewport.value),
+        anchor: sceneAnchor(framing, viewport.value, props.experience.productAspect),
+      },
+    ]
+  }),
 )
-const sceneImage = computed(() =>
-  narrow.value ? props.experience.scene.image.narrow : props.experience.scene.image.wide,
-)
-const sceneRect = computed(() => coverRect(sceneFraming.value, viewport.value))
-const anchor = computed(() => sceneAnchor(sceneFraming.value, viewport.value))
+const hasScene = computed(() => ZONES.map((kind) => Boolean(props.experience.scenes[kind])))
 const poses = computed(() =>
   resolvePoses(
     props.experience.poses,
-    props.experience.scene.framing,
+    props.experience.scenes,
     viewport.value,
     props.experience.productAspect,
   ),
@@ -100,18 +113,20 @@ function zoneStyle(kind: ZoneKind) {
     '--p-cx': `${Math.round(bounds.centerX)}px`,
     '--p-width': `${Math.round(bounds.right - bounds.left)}px`,
     '--p-height': `${Math.round(bounds.bottom - bounds.top)}px`,
+    ...sceneColors(kind),
   }
 }
 
-const sceneStyle = computed(() => {
-  const { palette } = props.experience.scene
+/** Text colours of a zone's scene, so the words stay legible on the photograph. */
+function sceneColors(kind: ZoneKind) {
+  const palette = props.experience.scenes[kind]?.palette
+  if (!palette) return {}
   return {
-    ...zoneStyle('closing'),
     '--scene-text': palette.text,
     '--scene-muted': palette.muted,
     '--scene-accent': palette.accent,
   }
-})
+}
 
 const arc = computed(() => ingredientArc(props.experience.ingredients.length))
 /** How far the highest ingredient drops (the heading sits just above it). */
@@ -132,7 +147,12 @@ function handleResize() {
 const arrival = { amount: 0 }
 const pose = createStagePose()
 const visibility: LayerVisibility = { enter: 0, leave: 0 }
-const scene: SceneAmount = { set: 0, contact: 0 }
+const sceneAmounts = new Map<number, SceneAmount>()
+const backdrops = ref<HTMLElement[]>([])
+/** One backdrop layer per scene, by zone index. */
+const backdropRef = (index: number) => (element: unknown) => {
+  if (element instanceof HTMLElement) backdrops.value[index] = element
+}
 const fallbackBase = computed(() => referenceSize(viewport.value) * 0.5)
 
 function paintFrame(frame: TrackFrame) {
@@ -144,9 +164,26 @@ function paintFrame(frame: TrackFrame) {
     element.style.setProperty('--out', visibility.leave.toFixed(4))
   })
 
-  sceneAmountAt(frame.progress, scene)
-  backdrop.value?.style.setProperty('--scene', scene.set.toFixed(4))
-  backdrop.value?.style.setProperty('--contact', scene.contact.toFixed(4))
+  // Each scene's photograph, contact shadow and share of the light.
+  let sceneWeight = 0
+  const states = sceneZones.value.map((entry) => {
+    let amount = sceneAmounts.get(entry.index)
+    if (!amount) {
+      amount = { set: 0, weight: 0, contact: 0 }
+      sceneAmounts.set(entry.index, amount)
+    }
+    sceneAmountAt(frame.progress, entry.index, hasScene.value, amount)
+    sceneWeight = Math.max(sceneWeight, amount.weight)
+    const layer = backdrops.value[entry.index]
+    layer?.style.setProperty('--scene', amount.set.toFixed(4))
+    layer?.style.setProperty('--contact', amount.contact.toFixed(4))
+    return {
+      scene: entry.scene,
+      anchor: entry.anchor,
+      amount,
+      provisional: entry.image === null,
+    }
+  })
 
   productPoseAt(
     frame,
@@ -156,7 +193,7 @@ function paintFrame(frame: TrackFrame) {
     pose,
   )
   director?.setPose(pose)
-  director?.setScene(anchor.value, scene, sceneImage.value === null)
+  director?.setScenes(states)
 
   // Without WebGL, the silhouette follows exactly the same path.
   const product = fallbackProduct.value
@@ -164,7 +201,7 @@ function paintFrame(frame: TrackFrame) {
     const pixels = poseToPixels(pose, viewport.value, { x: 0, y: 0, height: 0 })
     const scale = pixels.height / fallbackBase.value
     // Its glow belongs to the studio: it fades as the scene comes in.
-    product.style.setProperty('--fallback-glow', (1 - scene.set).toFixed(3))
+    product.style.setProperty('--fallback-glow', (1 - sceneWeight).toFixed(3))
     product.style.transform = `translate(${pixels.x.toFixed(1)}px, ${pixels.y.toFixed(1)}px) scale(${scale.toFixed(4)}) translate(-50%, -50%)`
   }
 }
@@ -174,8 +211,10 @@ const zones = useZoneNavigation(sections, {
   enabled: () => stage.value === 'shown',
   reducedMotion,
   onFrame: paintFrame,
-  // The ingredients stand above the product.
-  productBelow: (index) => ZONES[index] === 'ingredients',
+  // The ingredients stand above the product; on a scene's pedestal the
+  // product stays put while the text is read.
+  productAnchor: (index) =>
+    hasScene.value[index] ? 'fixed' : ZONES[index] === 'ingredients' ? 'bottom' : 'top',
 })
 const zone = zones.zone
 
@@ -282,18 +321,26 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Final scene, behind the canvas (it fades in during the last step). -->
+  <!-- Photographic scenes, behind the canvas; later zones are drawn on top. -->
   <Teleport to="body">
-    <div ref="backdrop" class="ritual-backdrop" :class="`is-${stage}`" aria-hidden="true">
-      <SceneBackdrop
-        :scene="experience.scene"
-        :image="sceneImage"
-        :framing="sceneFraming"
-        :rect="sceneRect"
-        :draw-pedestal="!supported"
-        :anchor="anchor"
-        :product-width="anchor.productHeight * experience.productAspect"
-      />
+    <div class="ritual-backdrops" :class="`is-${stage}`" aria-hidden="true">
+      <div
+        v-for="entry in sceneZones"
+        :key="entry.kind"
+        :ref="backdropRef(entry.index)"
+        class="ritual-backdrop"
+        :data-zone="entry.kind"
+      >
+        <SceneBackdrop
+          :scene="entry.scene"
+          :image="entry.image"
+          :framing="entry.framing"
+          :rect="entry.rect"
+          :draw-pedestal="!supported"
+          :anchor="entry.anchor"
+          :product-width="entry.anchor.productWidth"
+        />
+      </div>
     </div>
   </Teleport>
 
@@ -318,7 +365,7 @@ onBeforeUnmount(() => {
           :ref="sectionRef(0)"
           :inert="zone !== 0"
           class="zone zone--presentation"
-          :class="{ 'is-active': zone === 0 }"
+          :class="{ 'is-active': zone === 0, 'has-scene': hasScene[0] }"
           :style="zoneStyle('presentation')"
         >
           <header class="zone__presentation">
@@ -335,7 +382,7 @@ onBeforeUnmount(() => {
           :ref="sectionRef(1)"
           :inert="zone !== 1"
           class="zone zone--ingredients"
-          :class="{ 'is-active': zone === 1 }"
+          :class="{ 'is-active': zone === 1, 'has-scene': hasScene[1] }"
           :style="{ ...zoneStyle('ingredients'), '--min-drop': minDrop }"
         >
           <header class="zone__intro">
@@ -370,7 +417,7 @@ onBeforeUnmount(() => {
           :ref="sectionRef(2)"
           :inert="zone !== 2"
           class="zone zone--properties"
-          :class="{ 'is-active': zone === 2 }"
+          :class="{ 'is-active': zone === 2, 'has-scene': hasScene[2] }"
           :data-side="experience.properties.side"
           :style="zoneStyle('properties')"
         >
@@ -398,8 +445,8 @@ onBeforeUnmount(() => {
           :ref="sectionRef(3)"
           :inert="zone !== 3"
           class="zone zone--closing"
-          :class="{ 'is-active': zone === 3 }"
-          :style="sceneStyle"
+          :class="{ 'is-active': zone === 3, 'has-scene': hasScene[3] }"
+          :style="zoneStyle('closing')"
         >
           <footer class="closing">
             <p class="zone__eyebrow reveal" style="--d: 0">{{ experience.closing.eyebrow }}</p>
@@ -641,6 +688,15 @@ onBeforeUnmount(() => {
 
 // ---------- 3 · Properties ----------
 
+// Over a photograph, the words take the scene's colours and a soft shadow.
+.zone.has-scene {
+  --color-ivory: var(--scene-text);
+  --color-ivory-muted: var(--scene-muted);
+  --accent: var(--scene-accent);
+
+  text-shadow: 0 1px 18px rgb(0 0 0 / 40%);
+}
+
 .zone--properties {
   min-height: 100%;
 
@@ -762,22 +818,29 @@ onBeforeUnmount(() => {
 
 // ---------- Final scene backdrop (behind the canvas) ----------
 
-.ritual-backdrop {
+.ritual-backdrops {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  // Set every frame: the black gives way to the scene during the last step,
-  // with a slight settle of the picture (HIVEN: the plate zooms as it fades).
-  opacity: var(--scene, 0);
-  transform: scale(calc(1.03 - 0.03 * var(--scene, 0)));
-  transform-origin: 50% 70%;
 
   &.is-leaving {
     opacity: 0;
     transition: opacity 1.1s var(--ease-fade);
   }
+}
+
+// One layer per scene, in zone order (a later scene covers an earlier one
+// while they cross-fade). Set every frame: the picture settles slightly as it
+// appears (HIVEN: the plate zooms as it fades in).
+.ritual-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--scene, 0);
+  transform: scale(calc(1.03 - 0.03 * var(--scene, 0)));
+  transform-origin: 50% 70%;
 }
 
 // ---------- Fallback without WebGL ----------
@@ -854,6 +917,17 @@ onBeforeUnmount(() => {
     .properties {
       width: min(560px, 88vw);
       margin-inline: auto !important;
+    }
+
+    // On a scene, the product stands on the pedestal at the bottom: the
+    // properties are read above it, in a band that ends just over the lid and
+    // scrolls by itself, fading out at its lower edge.
+    &.has-scene {
+      bottom: calc(100% - var(--p-top) + max(10px, 1.5svh));
+      min-height: 0;
+      padding-top: max(76px, 10svh);
+      padding-bottom: max(28px, 4svh);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
     }
   }
 }

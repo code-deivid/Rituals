@@ -19,19 +19,19 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 
 ## Estado por fases
 
-| Fase | Contenido | Estado |
-|---|---|---|
-| 1 | Arquitectura, geometría de envases, materiales, iluminación | Hecha |
-| 2 | Carrusel de 8 colecciones, navegación, rotaciones, transiciones | Hecha |
-| 2.5 | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central | Hecha |
-| 2.6 | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel | Hecha |
-| 2.7 | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento | Hecha |
-| 3 | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto | Hecha (solo Ayurveda) |
-| 3.1 | Experiencia replanteada en cuatro zonas a pantalla completa (scroll por secciones, referencia HIVEN) | Sustituida por 3.2 |
-| 3.2 | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap | Sustituida por 3.3 |
-| 3.3 | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escena final con pedestal | Hecha (solo Ayurveda, fotografía provisional) |
-| 4 | Experiencias de las demás colecciones, Homme, recursos definitivos de ingredientes | Pendiente |
-| 5 | Validación visual Playwright + revisión Impeccable finales | Pendiente |
+| Fase | Contenido                                                                                                                                                          | Estado                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| 1    | Arquitectura, geometría de envases, materiales, iluminación                                                                                                        | Hecha                                            |
+| 2    | Carrusel de 8 colecciones, navegación, rotaciones, transiciones                                                                                                    | Hecha                                            |
+| 2.5  | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central                                                                    | Hecha                                            |
+| 2.6  | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel                                                         | Hecha                                            |
+| 2.7  | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento                                                                             | Hecha                                            |
+| 3    | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto                                                                                         | Hecha (solo Ayurveda)                            |
+| 3.1  | Experiencia replanteada en cuatro zonas a pantalla completa (scroll por secciones, referencia HIVEN)                                                               | Sustituida por 3.2                               |
+| 3.2  | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap                                                                       | Sustituida por 3.3                               |
+| 3.3  | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escenas fotográficas con pedestal en las zonas 3 y 4 | Hecha (solo Ayurveda, fotografías provisionales) |
+| 4    | Experiencias de las demás colecciones, Homme, recursos definitivos de ingredientes                                                                                 | Pendiente                                        |
+| 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                         | Pendiente                                        |
 
 Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
 han retirado: el carrusel es la portada permanente.
@@ -171,23 +171,25 @@ demás conservan el enlace «Ver colección» a rituals.com en el carrusel.
 
 La experiencia son **cuatro zonas a pantalla completa**, que son los puntos de reposo de una sola
 coreografía continua (`experience/choreography.ts`). Un valor, `progress` (0 → 3), describe todo:
-la pose del producto, la visibilidad de cada capa de texto y la presencia de la escena final.
+la pose del producto, la visibilidad de cada capa de texto y la presencia de cada escena.
 
 1. **Presentación.** Al pulsar «Descubrir ritual», los secundarios se apartan, los textos del
    carrusel se desvanecen y el bote se acerca y baja al centro, cerrado y de frente (1,6 s).
 2. **Ingredientes.** El producto crece, recortado por el borde inferior; los ingredientes aparecen
    encima, en arco (`ingredientArc`).
-3. **Propiedades.** El producto se desplaza a la izquierda, se reduce y sube; las propiedades
-   entran escalonadas desde la derecha.
-4. **Escena final.** Los textos se desvanecen; el producto va al centro, se reduce y desciende
-   hasta apoyarse en un pedestal. El negro da paso a la escena fotográfica, el resplandor inferior
-   se apaga y aparece una sombra de contacto. Arriba, una cita, «Ver la colección» y «Volver a las
-   colecciones». La tapa no se abre en ningún momento.
+3. **Propiedades.** Los ingredientes se desvanecen; el producto viaja a la izquierda, se reduce y
+   se posa en el pedestal de una escena fotográfica que sale del negro. El resplandor inferior se
+   apaga, aparece la sombra de contacto y las propiedades entran escalonadas a la derecha.
+4. **Escena final.** Las propiedades se desvanecen; el producto se eleva en un arco suave del
+   pedestal izquierdo al central (su sombra se va al despegar). La primera foto se oscurece y la
+   segunda surge de esa penumbra mientras el producto está en el aire, de modo que nunca se ven
+   los dos pedestales a la vez; al posarse aparece la nueva sombra. Arriba, una cita, «Ver la
+   colección» y «Volver a las colecciones». La tapa no se abre en ningún momento.
 
 ### Navegación por zonas
 
 - **Un gesto, una zona.** `useZoneNavigation` anima `progress` con un único tween de GSAP hasta la
-  zona siguiente (1,5 s, 1,6 s y 2 s según el tramo, `TRANSITIONS`). La transición se reproduce
+  zona siguiente (1,5 s, 1,9 s y 2,2 s según el tramo, `TRANSITIONS`). La transición se reproduce
   siempre completa; el visitante puede quedarse en una zona indefinidamente.
 - **Inercia.** `WheelGestureDetector` agrupa un golpe de trackpad con toda su inercia en un solo
   paso. Mientras una transición avanza, más gestos en la misma dirección no la alargan
@@ -201,7 +203,10 @@ la pose del producto, la visibilidad de cada capa de texto y la presencia de la 
 - **Zonas más altas que la pantalla** (las propiedades en un móvil pequeño): la capa se desplaza de
   forma nativa por dentro (`overflow-y: auto`, `overscroll-behavior: contain`); la rueda, el
   táctil y el teclado la leen hasta el final antes de pasar de zona, y el producto acompaña ese
-  desplazamiento.
+  desplazamiento, salvo en una zona con escena (`productAnchor: 'fixed'`): ahí sigue sobre su
+  pedestal. En vertical, las propiedades con escena se leen en una banda sobre el producto que se
+  desplaza por sí sola y se funde en su borde inferior; la rueda o el dedo fuera de la banda
+  también la desplazan.
 
 ### Cómo se anima
 
@@ -210,60 +215,65 @@ la pose del producto, la visibilidad de cada capa de texto y la presencia de la 
   anima nada por su cuenta.
 - **Canales por tramo.** X, Y, profundidad, escala, giro, inclinaciones y resplandor se mueven
   cada uno en su parte del tramo (`TRANSITIONS[i].channels`), con
-  `cubic-bezier(.45, 0, .2, 1)`. En el tramo hacia el pedestal el desplazamiento lateral termina a
-  mitad de camino y la bajada usa una curva propia (`dropEase`), de modo que el producto llega al
-  centro y después se posa. En vertical, la subida y la escala terminan antes (62 %) para no
+  `cubic-bezier(.45, 0, .2, 1)`. Al llegar a un pedestal (`LANDING`) el desplazamiento lateral
+  termina antes y la bajada usa una curva propia (`dropEase`), de modo que el producto llega sobre
+  el pedestal y después se posa. Entre dos pedestales (`PEDESTAL_TO_PEDESTAL`) todo se mueve a la
+  vez y el producto describe un arco (`lift`, 7,5 % de la altura) para despegarse de la superficie. En vertical, la subida y la escala terminan antes (62 %) para no
   cruzarse con el texto siguiente.
 - **Textos.** Cada fotograma fija `--in` y `--out` (0–1) en cada capa; los elementos entran
   escalonados (`--d`) y salen juntos (`LAYER_WINDOWS`).
-- **Escena.** `sceneAmountAt` da la presencia del fondo (`set`, del 15 % al 85 % del último
-  tramo) y de la sombra de contacto (`contact`, en el último 30 %, cuando el producto se posa). La
-  luz pasa a la de la escena (`scene.lighting`).
+- **Escenas.** `sceneAmountAt(progress, zona, hasScene)` da, para cada escena, la opacidad de su
+  foto (`set`), su peso en la luz (`weight`) y su sombra de contacto (`contact`). Desde el negro,
+  la foto aparece del 15 % al 85 % del tramo. Entre dos escenas, la primera se oscurece hasta un
+  10 % (`DIM_WINDOW`, 14–42 %) y la segunda, dibujada encima, aparece del 42 % al 72 %
+  (`REVEAL_WINDOW`): en ningún momento se superponen dos fotos visibles. La sombra se va en el
+  primer 12 % del despegue y llega en el último 30 % del aterrizaje. La luz del producto es la
+  mezcla ponderada de la de cada escena (`RitualDirector.setScenes`).
 - **La cámara no se mueve**: la colocación en píxeles depende de un FOV fijo.
 
 Con `prefers-reduced-motion` cada tramo dura 0,35 s, el producto solo cambia de posición y escala
 y los textos solo cambian de opacidad. Sin WebGL, la silueta del envase sigue el mismo recorrido.
 
-### Escena final y pedestal
+### Escenas fotográficas con pedestal
 
-Cada experiencia describe su escena en `scene` (`types/experience.ts`, `ExperienceScene`):
+Cualquier zona puede tener su escena opcional en `scenes` (`types/experience.ts`,
+`ExperienceScene`, por zona: `scenes.properties`, `scenes.closing`…). Las zonas sin escena
+conservan el escenario negro. Cada escena tiene:
 
-- `image.wide` / `image.narrow`: fotografía horizontal y vertical (o `null`).
-- `framing.wide` / `framing.narrow`: tamaño original de la imagen, punto de enfoque del recorte
-  (`focusX`, `focusY`), **punto de contacto** del producto en la imagen (`contactX`, `contactY`:
-  donde la base toca la superficie, un poco por delante del centro del pedestal, en fracciones de
-  la imagen), ancho del pedestal (`pedestalWidth`), tamaño final del producto respecto al pedestal
-  (`productScale`), perspectiva de la superficie (`surfaceRatio`: alto ÷ ancho de su elipse en la
-  foto) y línea del horizonte del decorado provisional.
-- `lighting`: exposición, luz principal y su tono, contraluces y su tono, acento.
-- `shadow`: opacidad, tamaño y desplazamiento de la sombra de contacto (alejándose de la luz de
-  la foto).
-- `palette`: colores de los textos sobre la escena.
-- `provisional`: colores del decorado provisional.
+- `image.wide` / `image.narrow`: fotografía horizontal y, opcionalmente, vertical (o `null`).
+- `framing.wide` / `framing.narrow`, en fracciones de la imagen: tamaño original, punto de enfoque
+  del recorte (`focusX`, `focusY`), `centerPedestal` (centrar el pedestal al recortar en
+  vertical, sin salirse de la foto), **centro de la superficie superior del pedestal**
+  (`contactX`, `contactY`), ancho del pedestal (`pedestalWidth`), tamaño del producto respecto al
+  pedestal (`productScale`), perspectiva de la superficie (`surfaceRatio`: alto ÷ ancho de su
+  elipse), inclinación del producto (`tilt`, para verlo desde la altura de la cámara de la foto) y
+  horizonte del decorado provisional.
+- `lighting`, `shadow` (opacidad, tamaño, desplazamiento lejos de la luz), `palette` (colores de
+  los textos sobre la foto) y `provisional` (decorado sin foto).
 
-**Colocación.** `coverRect` reproduce `object-fit: cover` (escala y recorte según el punto de
-enfoque); `sceneAnchor` lleva el punto de contacto y el ancho del pedestal a píxeles de pantalla
-después de escalar y recortar; `scenePose` sitúa el punto más bajo de la base exactamente en ese
-punto, compensando la ligera inclinación hacia delante (`tiltX` de la pose de cierre) que iguala la
-cámara de la foto, que mira el pedestal un poco desde arriba. El fondo (`SceneBackdrop`) se dibuja
-con el mismo rectángulo, así que producto y pedestal quedan alineados en cualquier resolución
-(testeado en las seis resoluciones de referencia). La sombra de contacto se dibuja sobre la foto y
-bajo el producto: una línea de oclusión donde la base toca la madera y una sombra suave hacia
-delante y a la izquierda (la luz viene de atrás a la derecha), ambas aplanadas con la perspectiva
-de la superficie (`surfaceRatio`). No es un resplandor. En esta escena el resplandor inferior del
-producto es 0.
+En una zona con escena, la pose de esa zona solo aporta el giro: posición, tamaño e inclinación
+salen del pedestal, sin resplandor.
 
-**Ayurveda usa ahora una fotografía provisional**
-(`public/images/scenes/ayurveda/scene-wide.webp`, 2048 × 1376): un pedestal de madera vacío de la
-referencia HIVEN, utilizado temporalmente con autorización expresa para validar la integración. Se
-sustituirá por una ambientación propia de Ayurveda. En móvil se usa la misma imagen horizontal,
-recortada alrededor del pedestal, con el producto algo menor (`productScale` 0,42) y el bloque de
-texto más compacto en pantallas bajas. Con fotografía no se dibuja ningún pedestal ni decorado
-generado por código: el pedestal es el de la imagen.
+**Colocación.** `coverRect` reproduce `object-fit: cover` (y `centerPedestal`); `sceneAnchor`
+lleva el pedestal a píxeles de pantalla y sitúa la huella del producto centrada en la superficie:
+la parte delantera de la base queda `anchor.y = surfaceY + (anchoProducto / 2) × surfaceRatio`;
+`scenePose` pone el punto más bajo de la base exactamente ahí, compensando `tilt`. Cada escena se
+dibuja en su propia capa (`SceneBackdrop`, las posteriores encima) con el mismo rectángulo, así
+que producto y pedestal quedan alineados en cualquier resolución (testeado en las seis de
+referencia). La sombra de contacto es CSS sobre la foto y bajo el producto: oclusión bajo la base
+y una sombra suave desplazada lejos de la luz, aplanadas con `surfaceRatio`. Con foto no se dibuja
+ningún pedestal ni decorado por código.
+
+**Ayurveda** usa dos fotografías **provisionales**:
+
+- Zona 3: `public/images/scenes/ayurveda/scene-wide-2.webp` (1389 × 941, aportada por el usuario),
+  pedestal a la izquierda (centro x 0,296, y 0,791, ancho 34,4 %, elipse 0,10). En vertical se
+  recorta la misma imagen centrando el pedestal; el producto es menor (`productScale` 0,42).
+- Zona 4: `public/images/scenes/ayurveda/scene-wide.webp` (2048 × 1376), el pedestal vacío de la
+  referencia HIVEN, usado temporalmente con autorización expresa (centro 0,5 / 0,742, ancho 33 %).
 
 **Sin fotografía** (`image` a `null`) no se pide ningún archivo: el fondo es un decorado en CSS y
-el pedestal un cilindro de madera en Three.js con textura procedural (`ScenePedestal`), útil para
-colecciones que aún no tengan escena. Requisitos de la fotografía: `ASSETS.md`, sección 7.
+el pedestal un cilindro de madera en Three.js (`ScenePedestal`). Requisitos: `ASSETS.md`, sección 7.
 
 ### Imágenes de los ingredientes
 
@@ -276,7 +286,7 @@ archivo falla, vuelve a ese disco. Qué imágenes preparar: `ASSETS.md`, secció
 
 1. Crear `src/data/experiences/<id>.ts` con un `RitualExperience`: color de interfaz,
    iluminación, proporción del producto, textos de cada composición, ingredientes (con su imagen o
-   `null`), propiedades, cierre, escena final (`scene`), poses `wide` y `narrow` por composición y
+   `null`), propiedades, cierre, escenas opcionales por zona (`scenes`), poses `wide` y `narrow` por composición y
    fuentes oficiales.
 2. Registrarla en `src/data/experiences/index.ts`.
 
@@ -290,16 +300,16 @@ rutas de imagen, fuentes).
 
 Estado actual de los modelos:
 
-| Colección | Modelo | Archivo | Peso |
-|---|---|---|---|
-| Sakura | GLB definitivo (Blender) | `public/models/sakura-final.glb` | 470 KB |
-| Yozakura | GLB definitivo (Blender) | `public/models/yozkura-final.glb` (así se llama el archivo) | 482 KB |
-| Ayurveda | GLB definitivo (Blender) | `public/models/ayurveda-final.glb` | 1,24 MB |
-| Mehr | GLB definitivo (Blender) | `public/models/mehr-final.glb` | 882 KB |
-| Karma | GLB definitivo (Blender) | `public/models/karma-final.glb` | 873 KB |
-| Jing | GLB definitivo (Blender) | `public/models/jing-final.glb` | 478 KB |
-| Hammam | GLB definitivo (Blender) | `public/models/hammam-final.glb` | 1,60 MB |
-| Homme | Procedural (bote de espuma) | — | — |
+| Colección | Modelo                      | Archivo                                                     | Peso    |
+| --------- | --------------------------- | ----------------------------------------------------------- | ------- |
+| Sakura    | GLB definitivo (Blender)    | `public/models/sakura-final.glb`                            | 470 KB  |
+| Yozakura  | GLB definitivo (Blender)    | `public/models/yozkura-final.glb` (así se llama el archivo) | 482 KB  |
+| Ayurveda  | GLB definitivo (Blender)    | `public/models/ayurveda-final.glb`                          | 1,24 MB |
+| Mehr      | GLB definitivo (Blender)    | `public/models/mehr-final.glb`                              | 882 KB  |
+| Karma     | GLB definitivo (Blender)    | `public/models/karma-final.glb`                             | 873 KB  |
+| Jing      | GLB definitivo (Blender)    | `public/models/jing-final.glb`                              | 478 KB  |
+| Hammam    | GLB definitivo (Blender)    | `public/models/hammam-final.glb`                            | 1,60 MB |
+| Homme     | Procedural (bote de espuma) | —                                                           | —       |
 
 Los GLB traen incrustadas la etiqueta, las texturas y los materiales PBR (color, roughness,
 metalness, normal maps, clearcoat y, en varios, un degradado del cuerpo en el segundo juego de
@@ -322,7 +332,6 @@ Al cargarlos, `GltfProduct` hace estos ajustes sin modificar el archivo:
   sus texturas incrustadas.
 
 Para añadir otro:
-
 
 1. Modela el envase con la etiqueta mirando a **+Z** (frente a cámara) y el eje vertical en Y.
 2. Agrupa todas las mallas de la tapa bajo un objeto llamado **`lid`**. El resto se trata como cuerpo.

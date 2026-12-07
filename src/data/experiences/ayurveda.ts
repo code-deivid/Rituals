@@ -24,6 +24,35 @@ import type { RitualExperience } from '@/types/experience'
  * The ingredient photographs do not exist yet (`image: null`): the interface
  * shows a marked placeholder and requests nothing. See ASSETS.md, section 6.
  */
+/** The two provisional photographs (ASSETS.md §7). */
+const sceneWide = { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 }
+const sceneWide2 = { src: '/images/scenes/ayurveda/scene-wide-2.webp', width: 1389, height: 941 }
+
+/**
+ * What both Ayurveda scenes share: the same set, a dark warm wall lit low from
+ * the upper right.
+ */
+const warmSet = {
+  lighting: {
+    exposure: 0.9,
+    key: 1.15,
+    keyTint: '#ffc287',
+    rim: 0.6,
+    rimTint: '#ff9a5c',
+    accentIntensity: 0.05,
+  },
+  // The light comes from the back right: the shadow falls forward and left.
+  shadow: { opacity: 0.78, size: 1.25, offsetX: -0.22, offsetZ: 0.62 },
+  palette: { text: '#f6eee2', muted: 'rgb(246 238 226 / 78%)', accent: '#e7c27f' },
+  provisional: {
+    wall: '#170a08',
+    wallLight: '#4a1c17',
+    table: '#3b1d13',
+    wood: '#6e4127',
+    beam: '#d48a52',
+  },
+} as const
+
 export const ayurvedaExperience: RitualExperience = {
   ritualId: 'ayurveda',
   accent: '#E7C27F',
@@ -92,71 +121,92 @@ export const ayurvedaExperience: RitualExperience = {
     quote: 'Una cálida combinación floral que calma la piel y los sentidos al mismo tiempo.',
   },
 
-  scene: {
-    // PROVISIONAL scene, used with the user's authorisation to validate the
-    // integration: an empty wooden pedestal (HIVEN reference plate). It will be
-    // replaced by a custom Ayurveda photograph (ASSETS.md §7). The same
-    // horizontal picture is used on phones until a vertical one exists.
-    image: {
-      wide: { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 },
-      narrow: { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 },
-    },
-    framing: {
-      // Measured on the picture: top of the pedestal centred at x 0.500,
-      // between y 0.719 (back rim) and 0.765 (front rim), 33 % of the width;
-      // its ellipse is 0.092 times as tall as it is wide.
-      // The contact point is the front of the jar's footprint, slightly in
-      // front of the centre of the top surface.
-      wide: {
-        width: 2048,
-        height: 1376,
-        focusX: 0.5,
-        focusY: 0.62,
-        contactX: 0.5,
-        contactY: 0.754,
-        pedestalWidth: 0.3306,
-        productScale: 0.5,
-        surfaceRatio: 0.092,
-        horizon: 0.705,
+  scenes: {
+    // Zone 3: the product stands on the pedestal on the left; the properties
+    // read on the right, over the wall.
+    properties: {
+      ...warmSet,
+      // PROVISIONAL photograph provided by the user (scene-wide-2.webp).
+      image: { wide: sceneWide2, narrow: sceneWide2 },
+      framing: {
+        // Measured on the picture: top of the pedestal centred at x 0.296,
+        // y 0.791 (back rim 0.765, front rim 0.816), 34.4 % of the width; its
+        // ellipse is 0.10 times as tall as it is wide.
+        wide: {
+          width: 1389,
+          height: 941,
+          focusX: 0.5,
+          focusY: 0.62,
+          contactX: 0.296,
+          contactY: 0.791,
+          pedestalWidth: 0.344,
+          productScale: 0.68,
+          surfaceRatio: 0.1,
+          tilt: 0.08,
+          horizon: 0.77,
+        },
+        // Portrait: same picture, cropped so the pedestal is centred.
+        narrow: {
+          width: 1389,
+          height: 941,
+          focusX: 0.2,
+          focusY: 0.6,
+          centerPedestal: true,
+          contactX: 0.296,
+          contactY: 0.791,
+          pedestalWidth: 0.344,
+          productScale: 0.42,
+          surfaceRatio: 0.1,
+          tilt: 0.08,
+          horizon: 0.77,
+        },
       },
-      // Same picture on portrait screens, cropped around the pedestal.
-      narrow: {
-        width: 2048,
-        height: 1376,
-        focusX: 0.5,
-        focusY: 0.7,
-        contactX: 0.5,
-        contactY: 0.754,
-        pedestalWidth: 0.3306,
-        productScale: 0.42,
-        surfaceRatio: 0.092,
-        horizon: 0.705,
+    },
+    // Zone 4: the product stands on the pedestal in the centre.
+    closing: {
+      ...warmSet,
+      // PROVISIONAL scene, used with the user's authorisation to validate the
+      // integration: an empty wooden pedestal (HIVEN reference plate). It will
+      // be replaced by a custom Ayurveda photograph (ASSETS.md §7).
+      image: { wide: sceneWide, narrow: sceneWide },
+      framing: {
+        // Measured on the picture: top of the pedestal centred at x 0.500,
+        // y 0.742 (back rim 0.719, front rim 0.765), 33 % of the width; its
+        // ellipse is 0.092 times as tall as it is wide.
+        wide: {
+          width: 2048,
+          height: 1376,
+          focusX: 0.5,
+          focusY: 0.62,
+          contactX: 0.5,
+          contactY: 0.742,
+          pedestalWidth: 0.3306,
+          productScale: 0.5,
+          surfaceRatio: 0.092,
+          tilt: 0.08,
+          horizon: 0.705,
+        },
+        // Same picture on portrait screens, cropped around the pedestal.
+        narrow: {
+          width: 2048,
+          height: 1376,
+          focusX: 0.5,
+          focusY: 0.7,
+          contactX: 0.5,
+          contactY: 0.742,
+          pedestalWidth: 0.3306,
+          productScale: 0.42,
+          surfaceRatio: 0.092,
+          tilt: 0.08,
+          horizon: 0.705,
+        },
       },
-    },
-    // Matches the photograph: low, warm light from the upper right.
-    lighting: {
-      exposure: 0.9,
-      key: 1.15,
-      keyTint: '#ffc287',
-      rim: 0.6,
-      rimTint: '#ff9a5c',
-      accentIntensity: 0.05,
-    },
-    // The light comes from the back right: the shadow falls forward and left.
-    shadow: { opacity: 0.78, size: 1.25, offsetX: -0.22, offsetZ: 0.62 },
-    palette: { text: '#f6eee2', muted: 'rgb(246 238 226 / 72%)', accent: '#e7c27f' },
-    provisional: {
-      wall: '#170a08',
-      wallLight: '#4a1c17',
-      table: '#3b1d13',
-      wood: '#6e4127',
-      beam: '#d48a52',
     },
   },
 
   poses: {
-    // Landscape: forward and low; large and cropped under the ingredients; to the
-    // left of the properties (turned towards them); centred for the closing.
+    // Landscape: forward and low; large and cropped under the ingredients; then
+    // on the pedestals of the two scenes.
     wide: {
       presentation: {
         x: 0.5,
@@ -178,20 +228,12 @@ export const ayurvedaExperience: RitualExperience = {
         tiltZ: 0,
         glow: 0.55,
       },
-      properties: {
-        x: 0.3,
-        y: 0.55,
-        size: 0.5,
-        depth: 0,
-        turn: 0.3,
-        tiltX: 0.03,
-        tiltZ: 0,
-        glow: 1,
-      },
-      // Position and size come from the pedestal of the final scene (scene.framing).
-      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0.08, tiltZ: 0, glow: 0 },
+      // Properties and closing stand on their scene's pedestal: position, size
+      // and tilt come from `scenes`; only the turn is used here.
+      properties: { x: 0.3, y: 0.7, size: 0.4, depth: 0, turn: 0.14, tiltX: 0, tiltZ: 0, glow: 0 },
+      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0, tiltZ: 0, glow: 0 },
     },
-    // Portrait: always centred; the text sits above or below the product.
+    // Portrait: always centred; the text sits above the product.
     narrow: {
       presentation: {
         x: 0.5,
@@ -213,17 +255,8 @@ export const ayurvedaExperience: RitualExperience = {
         tiltZ: 0,
         glow: 0.55,
       },
-      properties: {
-        x: 0.5,
-        y: 0.2,
-        size: 0.44,
-        depth: 0,
-        turn: 0.25,
-        tiltX: 0.03,
-        tiltZ: 0,
-        glow: 1,
-      },
-      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0.08, tiltZ: 0, glow: 0 },
+      properties: { x: 0.5, y: 0.7, size: 0.4, depth: 0, turn: 0.14, tiltX: 0, tiltZ: 0, glow: 0 },
+      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0, tiltZ: 0, glow: 0 },
     },
   },
 

@@ -36,11 +36,13 @@ export function useZoneNavigation(
     reducedMotion: Readonly<Ref<boolean>>
     onFrame: (frame: TrackFrame) => void
     /**
-     * Zones whose product sits below their text (it closes the layout). When
-     * such a zone is taller than the screen, the product starts lower and rises
-     * with the text as it is read, like the end of a normal page.
+     * How the product follows a zone taller than the screen while it is read:
+     * - `top` (default): it is above the text and rises with it, like a page;
+     * - `bottom`: it closes the layout, so it starts lower and rises with the
+     *   text into place, like the end of a page;
+     * - `fixed`: it stays put (it stands on a scene's pedestal).
      */
-    productBelow?: (index: number) => boolean
+    productAnchor?: (index: number) => 'top' | 'bottom' | 'fixed'
   },
 ) {
   const zone = ref(0)
@@ -64,9 +66,10 @@ export function useZoneNavigation(
     if (frozen) return
     frame.progress = state.progress
     layers.value.forEach((layer, index) => {
-      const below = options.productBelow?.(index) ?? false
+      const anchor = options.productAnchor?.(index) ?? 'top'
       const overflow = Math.max(layer.scrollHeight - layer.clientHeight, 0)
-      frame.offsets[index] = layer.scrollTop - (below ? overflow : 0)
+      frame.offsets[index] =
+        anchor === 'fixed' ? 0 : layer.scrollTop - (anchor === 'bottom' ? overflow : 0)
     })
     const current = activeZone(state.progress)
     if (current !== zone.value) zone.value = current
@@ -118,19 +121,33 @@ export function useZoneNavigation(
     // Every event feeds the detector, so one gesture (inertia included) is one
     // step, even when part of it was spent reading a tall zone.
     const direction = gestures.push(dy, performance.now())
+    // Outside the zone's own box (a band above the product, on phones), the
+    // browser does not scroll it: the wheel reads it from here.
+    const layer = layers.value[target]
+    if (layer && !isInside(layer, event.target) && scrollsInside(Math.sign(dy))) {
+      layer.scrollBy({ top: dy })
+      return
+    }
     if (direction === 0 || scrollsInside(direction, knownTop[target])) return
     if (!tween && performance.now() - lastInnerScroll < READING_MS) return
     step(direction)
   }
 
-  let touch: { y: number; x: number; inside: { down: boolean; up: boolean } } | null = null
+  let touch: {
+    y: number
+    x: number
+    outside: boolean
+    inside: { down: boolean; up: boolean }
+  } | null = null
   function handleTouchStart(event: TouchEvent) {
     const point = event.touches[0]
+    const layer = layers.value[target]
     touch =
       event.touches.length === 1 && point
         ? {
             x: point.clientX,
             y: point.clientY,
+            outside: !layer || !isInside(layer, event.target),
             inside: { down: scrollsInside(1), up: scrollsInside(-1) },
           }
         : null
@@ -144,8 +161,17 @@ export function useZoneNavigation(
     const dx = start.x - point.clientX
     if (Math.abs(dy) < SWIPE || Math.abs(dx) > Math.abs(dy)) return
     const direction = dy > 0 ? 1 : -1
-    // A swipe that was reading a tall zone does not also change zone.
-    if (direction > 0 ? start.inside.down : start.inside.up) return
+    // A swipe that was reading a tall zone does not also change zone. Outside
+    // the zone's box the browser did not scroll it: the swipe reads it here.
+    if (direction > 0 ? start.inside.down : start.inside.up) {
+      if (start.outside) {
+        layers.value[target]?.scrollBy({
+          top: dy * 1.5,
+          behavior: options.reducedMotion.value ? 'instant' : 'smooth',
+        })
+      }
+      return
+    }
     step(direction)
   }
 
@@ -177,6 +203,10 @@ export function useZoneNavigation(
       return
     }
     step(direction)
+  }
+
+  function isInside(layer: HTMLElement, target: EventTarget | null): boolean {
+    return target instanceof Node && layer.contains(target)
   }
 
   /** Stops the choreography where it is and ignores any further input or frame. */

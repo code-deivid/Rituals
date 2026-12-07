@@ -19,14 +19,22 @@ import {
   resolvePoses,
   sceneAmountAt,
   sceneAnchor,
+  sceneFraming,
+  DIM_FLOOR,
+  DIM_WINDOW,
+  REVEAL_WINDOW,
   travelEase,
   travelSeconds,
   zoneKind,
 } from '@/experience/choreography'
 
 const VH = 900
-const poses = ayurvedaExperience.poses.wide
-const { framing } = ayurvedaExperience.scene
+const { scenes } = ayurvedaExperience
+const hasScene = ['presentation', 'ingredients', 'properties', 'closing'].map((kind) =>
+  Boolean(scenes[kind as keyof typeof scenes]),
+)
+const wide = { width: 1440, height: VH }
+const resolved = resolvePoses(ayurvedaExperience.poses, scenes, wide)
 
 describe('zone steps', () => {
   it('names the four zones in order, and the nearest one', () => {
@@ -66,14 +74,18 @@ describe('zone steps', () => {
   })
 })
 
-describe('final scene', () => {
+describe('photographic scenes', () => {
+  const closing = scenes.closing
+  const properties = scenes.properties
+  if (!closing || !properties) throw new Error('Ayurveda has two scenes')
+
   it('covers the screen like object-fit: cover', () => {
-    const rect = coverRect(framing.wide, { width: 1440, height: 900 })
+    const rect = coverRect(closing.framing.wide, { width: 1440, height: 900 })
     expect(rect.width).toBeGreaterThanOrEqual(1440)
     expect(rect.height).toBeGreaterThanOrEqual(900)
     expect(rect.left).toBeLessThanOrEqual(0)
     expect(rect.left + rect.width).toBeGreaterThanOrEqual(1440)
-    const sixteenNine = { ...framing.wide, width: 1920, height: 1080 }
+    const sixteenNine = { ...closing.framing.wide, width: 1920, height: 1080 }
     expect(coverRect(sixteenNine, { width: 1280, height: 720 })).toEqual({
       left: 0,
       top: 0,
@@ -82,7 +94,22 @@ describe('final scene', () => {
     })
   })
 
-  it('stands the product on the pedestal at every resolution', () => {
+  it('keeps an off-centre pedestal centred on portrait screens, inside the picture', () => {
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 320, height: 568 },
+      { width: 768, height: 1024 },
+    ]) {
+      const framing = properties.framing.narrow
+      const rect = coverRect(framing, viewport)
+      const centre = rect.left + framing.contactX * rect.width
+      expect(rect.left).toBeLessThanOrEqual(0)
+      expect(rect.left + rect.width).toBeGreaterThanOrEqual(viewport.width - 1e-6)
+      expect(Math.abs(centre - viewport.width / 2)).toBeLessThan(viewport.width * 0.12)
+    }
+  })
+
+  it('stands the product on each pedestal at every resolution', () => {
     for (const viewport of [
       { width: 1920, height: 1080 },
       { width: 1440, height: 900 },
@@ -91,40 +118,81 @@ describe('final scene', () => {
       { width: 390, height: 844 },
       { width: 320, height: 568 },
     ]) {
-      const narrow = isNarrowViewport(viewport)
-      const sceneFraming = narrow ? framing.narrow : framing.wide
-      const anchor = sceneAnchor(sceneFraming, viewport)
-      const pose = resolvePoses(ayurvedaExperience.poses, framing, viewport).closing
-      const pixels = poseToPixels(pose, viewport, { x: 0, y: 0, height: 0 })
-      // Lowest point of the (slightly tilted) base exactly on the contact point.
-      const tilt = Math.abs(pose.tiltX)
-      const lowest =
-        pixels.y + (pixels.height / 2) * Math.cos(tilt) + (pixels.height / 2) * Math.sin(tilt)
-      expect(lowest).toBeCloseTo(anchor.y, 6)
-      expect(pixels.x).toBeCloseTo(anchor.x, 6)
-      // The contact point follows the picture after scaling and cropping.
-      const rect = coverRect(sceneFraming, viewport)
-      expect(anchor.y).toBeCloseTo(rect.top + sceneFraming.contactY * rect.height, 6)
-      // On screen, and narrower than the pedestal.
-      expect(anchor.y).toBeLessThan(viewport.height)
-      expect(pixels.height).toBeLessThan(anchor.pedestalWidth)
-      expect(pose.glow).toBe(0)
+      const poses = resolvePoses(ayurvedaExperience.poses, scenes, viewport)
+      for (const kind of ['properties', 'closing'] as const) {
+        const scene = scenes[kind]
+        if (!scene) continue
+        const framing = sceneFraming(scene, viewport)
+        const anchor = sceneAnchor(framing, viewport)
+        const pose = poses[kind]
+        const pixels = poseToPixels(pose, viewport, { x: 0, y: 0, height: 0 })
+        // Lowest point of the (slightly tilted) base exactly on the contact point.
+        const tilt = Math.abs(pose.tiltX)
+        const lowest =
+          pixels.y + (pixels.height / 2) * Math.cos(tilt) + (pixels.height / 2) * Math.sin(tilt)
+        expect(lowest).toBeCloseTo(anchor.y, 6)
+        expect(pixels.x).toBeCloseTo(anchor.x, 6)
+        // The footprint is centred on the pedestal surface measured in the
+        // picture, after scaling and cropping.
+        const rect = coverRect(framing, viewport)
+        expect(anchor.surfaceY).toBeCloseTo(rect.top + framing.contactY * rect.height, 6)
+        expect(anchor.y - anchor.surfaceY).toBeCloseTo(
+          (anchor.productWidth / 2) * framing.surfaceRatio,
+          6,
+        )
+        // On screen, narrower than the pedestal, tilted like the picture, no glow.
+        expect(anchor.y).toBeLessThan(viewport.height)
+        expect(anchor.x).toBeGreaterThan(0)
+        expect(anchor.x).toBeLessThan(viewport.width)
+        expect(pixels.height).toBeLessThan(anchor.pedestalWidth)
+        expect(pose.tiltX).toBe(framing.tilt)
+        expect(pose.glow).toBe(0)
+      }
     }
   })
 
-  it('fades the scene in during the last step only, with the shadow as it lands', () => {
-    expect(sceneAmountAt(2)).toEqual({ set: 0, contact: 0 })
-    expect(sceneAmountAt(1.5)).toEqual({ set: 0, contact: 0 })
-    const half = sceneAmountAt(2.5)
+  it('brings the first scene out of the black as the product lands on it', () => {
+    expect(sceneAmountAt(1, 2, hasScene)).toEqual({ set: 0, weight: 0, contact: 0 })
+    const half = sceneAmountAt(1.5, 2, hasScene)
     expect(half.set).toBeGreaterThan(0.2)
     expect(half.set).toBeLessThan(0.8)
     expect(half.contact).toBe(0)
-    expect(sceneAmountAt(3)).toEqual({ set: 1, contact: 1 })
+    expect(sceneAmountAt(2, 2, hasScene)).toEqual({ set: 1, weight: 1, contact: 1 })
+    // The final scene is not there yet.
+    expect(sceneAmountAt(2, 3, hasScene).set).toBe(0)
+  })
+
+  it('passes from one photograph to the other through shadow, never showing both', () => {
+    const at = (progress: number) => ({
+      first: sceneAmountAt(progress, 2, hasScene),
+      second: sceneAmountAt(progress, 3, hasScene),
+    })
+    // The first shadow goes as the product lifts off…
+    expect(at(2.15).first.contact).toBe(0)
+    for (let progress = 2; progress <= 3; progress += 0.01) {
+      const { first, second } = at(progress)
+      // What shows of the first picture through the second (drawn on top).
+      const firstSeen = first.set * (1 - second.set)
+      expect(Math.min(firstSeen, second.set)).toBeLessThan(0.22)
+      // The light passes from one scene to the other.
+      expect(first.weight + second.weight).toBeCloseTo(1, 6)
+    }
+    expect(at(2 + DIM_WINDOW.to).first.set).toBeCloseTo(DIM_FLOOR, 6)
+    expect(at(2 + REVEAL_WINDOW.from).second.set).toBe(0)
+    expect(at(2 + REVEAL_WINDOW.to).second.set).toBeCloseTo(1, 6)
+    // …and the second shadow appears only as it lands.
+    expect(at(2.6).second.contact).toBe(0)
+    expect(at(3).second).toEqual({ set: 1, weight: 1, contact: 1 })
+    expect(at(3).first.set).toBe(0)
+  })
+
+  it('is reversible: the same position gives the same scene state', () => {
+    expect(sceneAmountAt(2.45, 3, hasScene)).toEqual(sceneAmountAt(2.45, 3, hasScene))
   })
 })
 
 describe('product travel', () => {
-  const at = (progress: number, offsets = [0, 0, 0, 0]) =>
+  const at = (progress: number, offsets = [0, 0, 0, 0], poses = resolved) =>
     productPoseAt({ progress, offsets }, poses, VH, {}, createStagePose())
 
   it('rests exactly on each composition', () => {
@@ -134,32 +202,37 @@ describe('product travel', () => {
       [3, 'closing'],
     ] as const) {
       const pose = at(progress)
-      for (const [key, value] of Object.entries(poses[kind])) {
+      for (const [key, value] of Object.entries(resolved[kind])) {
         expect(pose[key as keyof typeof pose]).toBeCloseTo(value, 6)
       }
     }
   })
 
-  it('travels continuously from the ingredients to the properties', () => {
+  it('travels continuously from the ingredients onto the left pedestal', () => {
     const quarter = at(1.25)
     const half = at(1.5)
     const threeQuarters = at(1.75)
-    // Leftwards, smaller and higher, step by step.
-    expect(quarter.x).toBeLessThan(poses.ingredients.x)
+    // Leftwards and smaller, step by step; the glow goes out on the way.
+    expect(quarter.x).toBeLessThan(resolved.ingredients.x)
     expect(half.x).toBeLessThan(quarter.x)
-    expect(threeQuarters.x).toBeLessThan(half.x)
-    expect(half.size).toBeLessThan(poses.ingredients.size)
-    expect(half.size).toBeGreaterThan(poses.properties.size)
-    expect(half.y).toBeLessThan(poses.ingredients.y)
-    expect(half.y).toBeGreaterThan(poses.properties.y)
-    // It swings towards the viewer half-way, and is back at rest at both ends.
-    expect(half.depth).toBeGreaterThan(0.4)
+    expect(threeQuarters.x).toBeLessThanOrEqual(half.x)
+    expect(half.size).toBeLessThan(resolved.ingredients.size)
+    expect(half.size).toBeGreaterThan(resolved.properties.size)
+    expect(half.glow).toBeLessThan(resolved.ingredients.glow)
+    expect(resolved.properties.glow).toBe(0)
+  })
+
+  it('flies from one pedestal to the other in an arc', () => {
+    const half = at(2.5)
+    const straight = (resolved.properties.y + resolved.closing.y) / 2
+    expect(half.x).toBeGreaterThan(resolved.properties.x)
+    expect(half.x).toBeLessThan(resolved.closing.x)
+    // Above the straight line between the two pedestals: it leaves the surface.
+    expect(half.y).toBeLessThan(straight - 0.03)
+    expect(half.glow).toBe(0)
   })
 
   it('never jumps: small steps of progress give small pose steps', () => {
-    const resolved = resolvePoses(ayurvedaExperience.poses, framing, { width: 1440, height: VH })
-    const at = (progress: number) =>
-      productPoseAt({ progress, offsets: [] }, resolved, VH, {}, createStagePose())
     let previous = at(0)
     for (let progress = 0.002; progress <= 3; progress += 0.002) {
       const pose = at(progress)
@@ -171,39 +244,14 @@ describe('product travel', () => {
     }
   })
 
-  it('lands on the pedestal: centre first, then shrinking and sinking', () => {
-    const resolved = resolvePoses(ayurvedaExperience.poses, framing, { width: 1440, height: VH })
-    const at = (progress: number) =>
-      productPoseAt({ progress, offsets: [] }, resolved, VH, {}, createStagePose())
-    const quarter = at(2.25)
-    const half = at(2.5)
-    // Sideways movement is mostly done half-way…
-    expect(Math.abs(half.x - resolved.closing.x)).toBeLessThan(0.02)
-    // …while the drop is still under way, and the glow fades on the way.
-    expect(Math.abs(half.y - resolved.closing.y)).toBeGreaterThan(0.01)
-    expect(quarter.glow).toBeLessThan(poses.properties.glow)
-    expect(at(3).glow).toBeCloseTo(0)
-  })
-
-  it('on portrait screens, is in place before the next text enters', () => {
-    const narrowPoses = ayurvedaExperience.poses.narrow
-    const pose = productPoseAt(
-      { progress: 1 + LAYER_WINDOWS.enter.from + 0.2, offsets: [] },
-      narrowPoses,
-      844,
-      { narrow: true },
-    )
-    expect(pose.y).toBeCloseTo(narrowPoses.properties.y, 2)
-  })
-
   it('carries the product up with the text while a tall composition is read', () => {
-    const resting = at(2)
-    const reading = at(2, [0, 0, 180, 0])
+    const resting = at(1)
+    const reading = at(1, [0, 180, 0, 0])
     expect(resting.y - reading.y).toBeCloseTo(180 / VH)
   })
 
   it('keeps only position and scale with reduced motion', () => {
-    const pose = productPoseAt({ progress: 1.5, offsets: [] }, poses, VH, {
+    const pose = productPoseAt({ progress: 1.5, offsets: [] }, resolved, VH, {
       reducedMotion: true,
     })
     expect(pose.turn).toBe(0)

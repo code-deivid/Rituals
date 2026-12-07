@@ -11,8 +11,8 @@ import type { RitualId } from './ritual'
  * properties, closing). They are the resting points of one continuous
  * choreography: one scroll gesture plays the whole journey from one zone to the
  * next, and each zone stays until the visitor scrolls again (see
- * experience/choreography.ts). The last zone is a photographic scene with the
- * product standing on a pedestal (`ExperienceScene`).
+ * experience/choreography.ts). Any zone can be a photographic scene with the
+ * product standing on a pedestal (`ExperienceScene`, in `scenes`).
  */
 
 export const ZONES = ['presentation', 'ingredients', 'properties', 'closing'] as const
@@ -87,7 +87,7 @@ export interface ExperienceLighting {
   exposure: number
 }
 
-/** Photograph of the final scene (no product in it: the 3D product stands on its pedestal). */
+/** Photograph of a scene (no product in it: the 3D product stands on its pedestal). */
 export interface SceneImage {
   /** Path under /public, e.g. /images/scenes/ayurveda/scene-wide.webp */
   src: string
@@ -98,10 +98,10 @@ export interface SceneImage {
 }
 
 /**
- * Where things are inside the final scene's picture, in fractions of the
- * picture (0–1). The picture covers the screen like `object-fit: cover`; the
- * product is placed from the pedestal's real position after that scaling and
- * cropping, so it stands on it at every resolution.
+ * Where things are inside a scene's picture, in fractions of the picture
+ * (0–1). The picture covers the screen like `object-fit: cover`; the product is
+ * placed from the pedestal's real position after that scaling and cropping, so
+ * it stands on it at every resolution.
  */
 export interface SceneFraming {
   /** Size of the picture, in px (for the provisional set: its nominal frame). */
@@ -111,8 +111,14 @@ export interface SceneFraming {
   focusX: number
   focusY: number
   /**
-   * Where the product's base meets the pedestal on screen: the front of its
-   * footprint, a little in front of the centre of the top surface.
+   * Keep the pedestal centred horizontally when the picture is cropped at the
+   * sides (portrait screens), within the picture's edges. Overrides `focusX`.
+   */
+  centerPedestal?: boolean
+  /**
+   * Centre of the pedestal's top surface, as measured in the picture. The
+   * product's footprint is centred on it; the front of its base (what meets
+   * the surface on screen) is derived with `surfaceRatio`.
    */
   contactX: number
   contactY: number
@@ -125,6 +131,12 @@ export interface SceneFraming {
    * in the picture. The contact shadow is drawn with the same perspective.
    */
   surfaceRatio: number
+  /**
+   * Forward lean of the product (radians), so it is seen from the same height
+   * as the pedestal in the picture (slightly from above). Compensated: the base
+   * still meets the surface.
+   */
+  tilt: number
   /** Table line behind the pedestal (provisional set only). */
   horizon: number
 }
@@ -141,11 +153,17 @@ export interface SceneLighting {
   accentIntensity: number
 }
 
+/**
+ * A photographic scene for one zone: the product stands on the pedestal of the
+ * picture. Position and size come from the pedestal; light, shadow and text
+ * colours from here. The poses of that zone only give the turn.
+ */
 export interface ExperienceScene {
   /**
-   * Photographs, landscape and portrait. `null` until they exist: a
-   * provisional set (CSS backdrop and a 3D wooden pedestal) is drawn instead and
-   * nothing is requested. See ASSETS.md, section 7.
+   * Photographs, landscape and portrait (the portrait one may reuse the
+   * landscape file, cropped by `framing.narrow`). `null`: a provisional set (CSS
+   * backdrop and a 3D wooden pedestal) is drawn and nothing is requested. See
+   * ASSETS.md, section 7.
    */
   image: { wide: SceneImage | null; narrow: SceneImage | null }
   framing: { wide: SceneFraming; narrow: SceneFraming }
@@ -187,13 +205,17 @@ export interface RitualExperience {
   }
   /** Zone 4: a representative sentence and the way out, over the final scene. */
   closing: { eyebrow: string; quote: string }
-  /** The final scene: photograph, pedestal and light. */
-  scene: ExperienceScene
+  /**
+   * Optional photographic scene per zone (photograph, pedestal, light, shadow).
+   * Zones without one keep the black stage.
+   */
+  scenes: Partial<Record<ZoneKind, ExperienceScene>>
 
   /**
    * Product pose per zone. `wide` for landscape screens, `narrow` for portrait
-   * ones (phones and portrait tablets). For `closing`, only turn, tilts and glow
-   * are used: position and size come from the scene's pedestal (`scene.framing`).
+   * ones (phones and portrait tablets). In a zone with a scene, only the turn
+   * is used: position, size and tilt come from its pedestal, and there is no
+   * glow.
    */
   poses: { wide: ZonePoses; narrow: ZonePoses }
   /** Pages the texts were checked against. */

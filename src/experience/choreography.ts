@@ -1,4 +1,10 @@
-import type { SceneFraming, StagePose, ZoneKind, ZonePoses } from '@/types/experience'
+import type {
+  ExperienceScene,
+  SceneFraming,
+  StagePose,
+  ZoneKind,
+  ZonePoses,
+} from '@/types/experience'
 import { ZONES } from '@/types/experience'
 import { cubicBezier } from '@/utils/easing'
 import { clamp, lerp } from '@/utils/math'
@@ -176,24 +182,52 @@ export interface TransitionProfile {
   seconds: number
   /** How far the product swings towards the viewer half-way, in world units. */
   depth: number
+  /** How far it rises half-way, as a fraction of the screen height (an arc). */
+  lift: number
   channels: Channels
   /** Portrait screens (text above or below: the product must not cross it). */
   narrowChannels: Channels
 }
 
 /**
- * The three steps. Portrait screens stack text above and below the product,
- * so there the product rises and resizes early and is in place before the next
- * text comes in (`LAYER_WINDOWS.enter`).
- *
- * The last step lands the product on the pedestal, as in the HIVEN reference:
- * it glides to the centre quickly while it shrinks and sinks slowly onto the
- * surface, and its glow goes out on the way.
+ * Landing on a pedestal, as in the HIVEN reference: the product glides into
+ * place sideways first while it shrinks and sinks slowly onto the surface; its
+ * glow goes out on the way.
+ */
+const LANDING: Channels = {
+  ...TRAVEL_CHANNELS,
+  x: { from: 0, to: 0.6 },
+  y: { from: 0.1, to: 1, ease: dropEase },
+  size: { from: 0, to: 1 },
+  glow: { from: 0, to: 0.6 },
+}
+
+/**
+ * From one pedestal to another: one continuous flight. Sideways, size and
+ * height move together over the whole step; `lift` adds the arc, so the
+ * product leaves the first surface, crosses above the table and sets down.
+ */
+const PEDESTAL_TO_PEDESTAL: Channels = {
+  ...TRAVEL_CHANNELS,
+  x: { from: 0.04, to: 0.96 },
+  y: { from: 0.04, to: 0.96 },
+  size: { from: 0.04, to: 0.96 },
+  turn: { from: 0.04, to: 0.96 },
+  glow: { from: 0, to: 0.3 },
+}
+
+/**
+ * The three steps.
+ * 1. Presentation → ingredients: the product grows, cropped by the bottom edge.
+ *    Portrait screens stack text above it, so there it is in place early.
+ * 2. Ingredients → properties: it lands on the pedestal of the properties scene.
+ * 3. Properties → closing: it flies from that pedestal to the final one.
  */
 export const TRANSITIONS: readonly TransitionProfile[] = [
   {
     seconds: 1.5,
     depth: 0.6,
+    lift: 0,
     channels: TRAVEL_CHANNELS,
     narrowChannels: {
       ...TRAVEL_CHANNELS,
@@ -202,32 +236,18 @@ export const TRANSITIONS: readonly TransitionProfile[] = [
     },
   },
   {
-    seconds: 1.6,
-    depth: 0.6,
-    channels: TRAVEL_CHANNELS,
-    narrowChannels: {
-      ...TRAVEL_CHANNELS,
-      y: { from: 0, to: 0.62 },
-      size: { from: 0, to: 0.62 },
-    },
+    seconds: 1.9,
+    depth: 0.35,
+    lift: 0,
+    channels: LANDING,
+    narrowChannels: LANDING,
   },
   {
-    seconds: 2,
-    depth: 0.3,
-    channels: {
-      ...TRAVEL_CHANNELS,
-      x: { from: 0, to: 0.5 },
-      y: { from: 0.1, to: 1, ease: dropEase },
-      size: { from: 0, to: 1 },
-      glow: { from: 0, to: 0.6 },
-    },
-    narrowChannels: {
-      ...TRAVEL_CHANNELS,
-      x: { from: 0, to: 0.5 },
-      y: { from: 0.1, to: 1, ease: dropEase },
-      size: { from: 0, to: 1 },
-      glow: { from: 0, to: 0.6 },
-    },
+    seconds: 2.2,
+    depth: 0.25,
+    lift: 0.075,
+    channels: PEDESTAL_TO_PEDESTAL,
+    narrowChannels: PEDESTAL_TO_PEDESTAL,
   },
 ]
 
@@ -317,12 +337,13 @@ export function productPoseAt(
     out.tiltZ = 0
   } else {
     out.depth += Math.sin(Math.PI * fraction) * profile.depth
+    out.y -= Math.sin(Math.PI * fraction) * profile.lift
   }
   return out
 }
 
 // --------------------------------------------------------------------------
-// Final scene: photograph, pedestal and product
+// Photographic scenes: photograph, pedestal and product
 // --------------------------------------------------------------------------
 
 /** On-screen rectangle of a picture shown like `object-fit: cover`. */
@@ -334,47 +355,69 @@ export interface CoverRect {
 }
 
 export function coverRect(
-  framing: Pick<SceneFraming, 'width' | 'height' | 'focusX' | 'focusY'>,
+  framing: Pick<
+    SceneFraming,
+    'width' | 'height' | 'focusX' | 'focusY' | 'contactX' | 'centerPedestal'
+  >,
   viewport: ViewportSize,
 ): CoverRect {
   const scale = Math.max(viewport.width / framing.width, viewport.height / framing.height)
   const width = framing.width * scale
   const height = framing.height * scale
-  return {
-    left: (viewport.width - width) * framing.focusX,
-    top: (viewport.height - height) * framing.focusY,
-    width,
-    height,
-  }
+  const spare = viewport.width - width
+  const left = framing.centerPedestal
+    ? clamp(viewport.width / 2 - framing.contactX * width, spare, 0)
+    : spare * framing.focusX
+  return { left, top: (viewport.height - height) * framing.focusY, width, height }
 }
 
 /** Where the product stands on screen, in px. */
 export interface SceneAnchor {
-  /** Centre of the pedestal's top surface. */
+  /** Where the front of the product's base meets the surface. */
   x: number
   y: number
+  /** Centre of the pedestal's top surface (and of the product's footprint). */
+  surfaceY: number
   /** Width of the pedestal's top surface. */
   pedestalWidth: number
-  /** Height of the product standing on it. */
+  /** Size of the product standing on it. */
   productHeight: number
+  productWidth: number
+  /** Perspective of the surface (height ÷ width of its ellipse). */
+  surfaceRatio: number
 }
 
-export function sceneAnchor(framing: SceneFraming, viewport: ViewportSize): SceneAnchor {
+/**
+ * The product's place in a scene, after the picture is scaled and cropped.
+ * Its footprint is centred on the pedestal's surface; seen slightly from
+ * above, the front of its base is lower by half its width × `surfaceRatio`.
+ */
+export function sceneAnchor(
+  framing: SceneFraming,
+  viewport: ViewportSize,
+  aspect = 1,
+): SceneAnchor {
   const rect = coverRect(framing, viewport)
   const pedestalWidth = framing.pedestalWidth * rect.width
+  const productHeight = framing.productScale * pedestalWidth
+  const productWidth = productHeight * aspect
+  const surfaceY = rect.top + framing.contactY * rect.height
   return {
     x: rect.left + framing.contactX * rect.width,
-    y: rect.top + framing.contactY * rect.height,
+    y: surfaceY + (productWidth / 2) * framing.surfaceRatio,
+    surfaceY,
     pedestalWidth,
-    productHeight: framing.productScale * pedestalWidth,
+    productHeight,
+    productWidth,
+    surfaceRatio: framing.surfaceRatio,
   }
 }
 
 /**
- * Pose of the product standing on the pedestal: the lowest point of its base on
- * the contact point. Turn, tilts and glow come from `base` (the closing pose).
+ * Pose of the product standing on a pedestal: the lowest point of its base on
+ * the contact point. Only the turn comes from `base`; no glow in a scene.
  *
- * A forward tilt (`tiltX`, to match a camera that looks slightly down on the
+ * The forward tilt (`tilt`, to match a camera that looks slightly down on the
  * pedestal) turns about the product's centre and lowers the front of the base
  * by `width/2 · sin(tilt) − height/2 · (1 − cos(tilt))`: the centre is raised
  * by as much, so the base still meets the surface.
@@ -383,53 +426,118 @@ export function scenePose(
   anchor: SceneAnchor,
   viewport: ViewportSize,
   base: StagePose,
-  aspect = 1,
+  tilt: number,
 ): StagePose {
-  const height = anchor.productHeight
-  const tilt = Math.abs(base.tiltX)
-  const drop = ((height * aspect) / 2) * Math.sin(tilt) - (height / 2) * (1 - Math.cos(tilt))
+  const { productHeight: height, productWidth: width } = anchor
+  const drop = (width / 2) * Math.sin(Math.abs(tilt)) - (height / 2) * (1 - Math.cos(tilt))
   return {
     ...base,
     x: anchor.x / viewport.width,
     y: (anchor.y - height / 2 - drop) / viewport.height,
-    size: anchor.productHeight / referenceSize(viewport),
+    size: height / referenceSize(viewport),
     depth: 0,
+    tiltX: tilt,
+    tiltZ: 0,
+    glow: 0,
   }
 }
 
-/** Zone poses for a viewport, with the final one standing on the scene's pedestal. */
+export type ZoneScenes = Partial<Record<ZoneKind, ExperienceScene>>
+
+/** Framing of a scene for a viewport (portrait screens use `narrow`). */
+export function sceneFraming(scene: ExperienceScene, viewport: ViewportSize): SceneFraming {
+  return isNarrowViewport(viewport) ? scene.framing.narrow : scene.framing.wide
+}
+
+/** Zone poses for a viewport, standing on the pedestal in every zone with a scene. */
 export function resolvePoses(
   poses: { wide: ZonePoses; narrow: ZonePoses },
-  framing: { wide: SceneFraming; narrow: SceneFraming },
+  scenes: ZoneScenes,
   viewport: ViewportSize,
   aspect = 1,
 ): ZonePoses {
-  const narrow = isNarrowViewport(viewport)
-  const set = narrow ? poses.narrow : poses.wide
-  const anchor = sceneAnchor(narrow ? framing.narrow : framing.wide, viewport)
-  return { ...set, closing: scenePose(anchor, viewport, set.closing, aspect) }
+  const set: Record<ZoneKind, StagePose> = {
+    ...(isNarrowViewport(viewport) ? poses.narrow : poses.wide),
+  }
+  for (const kind of ZONES) {
+    const scene = scenes[kind]
+    if (!scene) continue
+    const framing = sceneFraming(scene, viewport)
+    set[kind] = scenePose(sceneAnchor(framing, viewport, aspect), viewport, set[kind], framing.tilt)
+  }
+  return set
 }
 
-/** How present the final scene is: the backdrop and pedestal, and the contact shadow. */
+/** How present one zone's scene is at a point of the choreography. */
 export interface SceneAmount {
-  /** Backdrop, pedestal and scene lighting (0–1). */
+  /** Opacity of its photograph (0–1). */
   set: number
-  /** Contact shadow: only as the product lands. */
+  /** Share of its lighting (0–1). Across a crossfade, the two shares add up to 1. */
+  weight: number
+  /** Its contact shadow: there only while the product stands on its pedestal. */
   contact: number
 }
 
-/** Part of the last step during which the scene replaces the black. */
+/** Part of a step during which a scene replaces the black (or the black returns). */
 export const SCENE_WINDOW = { from: 0.15, to: 0.85 } as const
+/**
+ * From one photograph to the next, through shadow. The two pedestals share
+ * part of the screen, so a plain crossfade (or a wipe) would show both. While
+ * the product lifts off, the first picture dims (`DIM_WINDOW`, down to
+ * `DIM_FLOOR`); the second comes up out of that shadow (`REVEAL_WINDOW`) while
+ * the product, still lit, is in the air, and is whole before it lands.
+ */
+export const DIM_WINDOW = { from: 0.14, to: 0.42 } as const
+export const DIM_FLOOR = 0.1
+export const REVEAL_WINDOW = { from: 0.42, to: 0.72 } as const
+/** The light passes from one scene to the other over the same span. */
+export const CROSSFADE_WINDOW = { from: DIM_WINDOW.from, to: REVEAL_WINDOW.to } as const
+/** The contact shadow appears over the end of the landing… */
+export const CONTACT_LANDING = 0.3
+/** …and goes as soon as the product leaves the surface. */
+export const CONTACT_LIFTOFF = 0.12
 
+function windowed(fraction: number, window: { from: number; to: number }): number {
+  return travelEase(clamp((fraction - window.from) / (window.to - window.from)))
+}
+
+/**
+ * Presence of the scene of zone `index`. `hasScene[i]` tells whether zone `i`
+ * has one: between two scenes the first dims and the second rises out of the
+ * shadow, drawn on top; next to a zone without one, the scene fades from or to
+ * the black stage.
+ */
 export function sceneAmountAt(
   progress: number,
-  out: SceneAmount = { set: 0, contact: 0 },
+  index: number,
+  hasScene: readonly boolean[],
+  out: SceneAmount = { set: 0, weight: 0, contact: 0 },
 ): SceneAmount {
-  const fraction = clamp(progress - (ZONES.length - 2))
-  out.set = travelEase(
-    clamp((fraction - SCENE_WINDOW.from) / (SCENE_WINDOW.to - SCENE_WINDOW.from)),
-  )
-  out.contact = travelEase(clamp((fraction - 0.7) / 0.3))
+  const position = clamp(progress, 0, ZONES.length - 1)
+  out.set = 0
+  out.weight = 0
+  out.contact = 0
+  if (position <= index) {
+    // Arriving from the zone before.
+    const fraction = position - (index - 1)
+    if (fraction <= 0) return out
+    const fromScene = hasScene[index - 1]
+    out.set = windowed(fraction, fromScene ? REVEAL_WINDOW : SCENE_WINDOW)
+    out.weight = fromScene ? windowed(fraction, CROSSFADE_WINDOW) : out.set
+    out.contact = travelEase(clamp((fraction - (1 - CONTACT_LANDING)) / CONTACT_LANDING))
+    return out
+  }
+  // Leaving for the zone after.
+  const fraction = position - index
+  if (fraction >= 1) return out
+  if (hasScene[index + 1]) {
+    out.set = 1 - (1 - DIM_FLOOR) * windowed(fraction, DIM_WINDOW)
+    out.weight = 1 - windowed(fraction, CROSSFADE_WINDOW)
+  } else {
+    out.set = 1 - windowed(fraction, SCENE_WINDOW)
+    out.weight = out.set
+  }
+  out.contact = 1 - travelEase(clamp(fraction / CONTACT_LIFTOFF))
   return out
 }
 
