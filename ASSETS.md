@@ -146,58 +146,56 @@ Puntos que solo se pueden corregir en Blender (la integración respeta el archiv
 - **Mezcla de nombres:** varios archivos llevan una textura llamada «Karma frosted satin
   roughness» aunque no sean Karma. Es solo un nombre.
 
-## 6. Experiencia de Ayurveda (fase 3)
+## 6. Experiencia de Ayurveda
 
-### 6.1 Interior del tarro: lo que hay que preparar en Blender
+La experiencia ya no abre el tarro, así que **no hace falta modelar su interior** (el GLB actual
+es un sólido cerrado y así se queda).
 
-Se ha comprobado el GLB `ayurveda-final.glb` (sin modificarlo):
+### 6.1 Fotografías de los ingredientes (necesarias)
 
-- El **cuerpo es un sólido cerrado**: su parte superior es un disco plano (y local ≈ 0,366) con
-  las normales hacia arriba. No hay pared interior, cavidad ni grosor.
-- La **tapa también es maciza**: su cara inferior es un disco plano.
+Se muestran recortadas en círculo, encima del producto, en la composición de ingredientes. Mientras no existan, la
+interfaz muestra un disco con la inicial y «Fotografía pendiente», sin pedir ningún archivo.
 
-Por eso la experiencia abre el tarro **sin mirar dentro**: la tapa se eleva y queda suspendida,
-y el producto se inclina como máximo ~6° (0,1 rad) para que no se vea el disco plano como si
-fuera el interior. Para mostrar el tarro abierto de verdad hacen falta, en el mismo GLB o en uno
-nuevo con los mismos nombres de malla (`body`, `lid`, `label`):
-
-1. **Cuerpo hueco:** pared con grosor real (~2–3 mm a escala), borde superior redondeado y
-   cavidad interior con su fondo. Material interior: el mismo plástico, algo más rugoso.
-2. **Superficie de crema:** una malla separada (por ejemplo `cream`) dentro de la cavidad, a
-   ~85 % de la altura, con el relieve de una crema batida (ondas suaves, no ruido). Material
-   claro, satinado (roughness 0,45–0,6), opcionalmente con un ligero subsurface o sheen.
-3. **Interior de la tapa:** cavidad o disco interior (liner) visible al elevarla, con la rosca o
-   el resalte que encaja en el cuello.
-4. **Cuello y rosca** del cuerpo, si se quiere un primer plano del cierre.
-5. Mantener el **origen y la escala actuales** para que la integración siga funcionando sin
-   cambios, y exportar con las mismas convenciones (Y arriba, +Z al frente, sin escalas no
-   uniformes aplicadas).
-
-Con esos cambios se podría aumentar la inclinación en el capítulo «Abre el ritual» para mirar
-dentro del tarro.
-
-### 6.2 Ingredientes: recursos definitivos
-
-Ahora mismo cada ingrediente usa una **atmósfera de partículas provisional** (generada en
-código, sin imágenes), marcada en pantalla como «Visual provisional · recurso definitivo
-pendiente». Para sustituirla, cualquiera de estas opciones:
-
-| Ingrediente | Opción A: imagen | Opción B: modelo 3D |
+| Ingrediente | Ruta | Contenido sugerido |
 |---|---|---|
-| Rosa de la India | Fotografía de producción propia o con licencia, de pétalos o flor sobre negro puro, 2400 px por el lado largo, PNG con alfa o WebP + AVIF | GLB < 1,5 MB: flor o 5–12 pétalos sueltos, texturas 1024–2048 px, materiales PBR (subsurface si es posible) |
-| Aceite de almendra dulce | Fotografía de gotas, chorro o almendras sobre negro puro, mismas medidas | GLB < 1,5 MB: almendras (2–4) y una gota o lámina de aceite con transmisión |
+| Rosa de la India | `public/images/ingredients/ayurveda/rosa-de-la-india.webp` | Flor o pétalos, encuadre cerrado |
+| Aceite de almendra dulce | `public/images/ingredients/ayurveda/aceite-de-almendra-dulce.webp` | Almendras con una gota o lámina de aceite |
 
-- Ruta prevista: `public/images/ingredients/ayurveda/` o `public/models/ingredients/ayurveda/`.
-- No usar fotografías oficiales de Rituals sin autorización ni imágenes generadas que se hagan
-  pasar por fotografía real del producto.
-- Al recibirlos hay que implementar el renderizador de los visuales `image` / `model` (ya
-  tipados en `src/types/experience.ts`) y cambiar `provisional` a `false`.
+Requisitos de cada imagen:
+
+- **Cuadrada, 800 × 800 px** (se muestra a 108–150 px; 800 px cubre pantallas 3x y la escala de
+  entrada). Opcionalmente una versión `@2x` de 1200 × 1200 px para `srcset`.
+- **WebP**, calidad 80–85, **menos de 120 KB**. AVIF opcional.
+- Motivo **centrado y ocupando ~80 % del círculo inscrito**: las esquinas se recortan.
+- **Fondo oscuro neutro** (cercano a #080808) o un fondo del propio ingrediente oscuro y sin
+  textos. Iluminación suave lateral, coherente con el producto.
+- Fotografía de producción propia o con licencia. No usar imágenes oficiales de Rituals sin
+  autorización ni imágenes generadas que se hagan pasar por fotografía real.
+
+Para activarlas, en `src/data/experiences/ayurveda.ts`:
+
+```ts
+image: {
+  src: '/images/ingredients/ayurveda/rosa-de-la-india.webp',
+  srcset: '/images/ingredients/ayurveda/rosa-de-la-india@2x.webp 2x', // opcional
+  alt: 'Pétalos de rosa de la India',
+},
+```
+
+### 6.2 Recursos opcionales
+
+- **Silueta sin WebGL:** una fotografía del bote (`fallbackImage` en `rituals.ts`, PNG o WebP con
+  transparencia, ~1200 px de alto) sustituiría a la silueta plana actual.
 
 ### 6.3 Textos y fuentes
 
-Los textos proceden de la página de la colección y de la ficha del producto en rituals.com
-(consultadas el 6 de diciembre de 2026). **Discrepancia pendiente:** la ficha oficial describe
-el producto como «crema corporal densa, 220 ml», mientras que `rituals.ts` y la etiqueta del GLB
-dicen «whipped body cream / crema corporal batida». No se ha cambiado nada; conviene confirmar
-cuál es la versión vigente.
+Todos los textos se comprobaron el 7 de diciembre de 2026 en la ficha del producto y en la
+página de la colección (enlaces en `sources`; citas exactas en el comentario de
+`ayurveda.ts`).
 
+- Propiedades verificadas: 48 horas de hidratación, textura batida, complejo Moisture-Lock (aceite
+  de cártamo fermentado, karité y aceite de baobab) y frasco de vidrio recargable, no compatible
+  con el sistema de recarga anterior.
+- **Densa o batida:** la ficha dice «crema corporal densa, 220 ml» en el título y «crema corporal
+  batida» / «Elegante textura batida» en la descripción. La experiencia usa «batida», como la
+  descripción oficial y la etiqueta del GLB.

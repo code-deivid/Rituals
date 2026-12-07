@@ -1,20 +1,28 @@
 import type { RitualExperience } from '@/types/experience'
 
-const TURN = Math.PI * 2
-
 /**
  * The Ritual of Ayurveda — first individual experience (proof of concept).
  *
- * Texts, checked on 6 December 2026:
- * - the collection page: "Encuentra el equilibrio" and "Inspirada en la
- *   sabiduría ancestral del ayurveda, esta colección te ayuda a encontrar la
- *   armonía a través de la limpieza suave y la nutrición profunda de tu piel";
- * - the product page: the hydrating "aceite de almendra dulce" and the
- *   "delicado aroma de la rosa de la India";
- * - the ingredient notes already stored in rituals.ts (verified 5 Dec 2026).
+ * Every claim was checked on 7 December 2026 against the official pages in
+ * `sources`:
+ * - product page: "crema corporal densa, 220 ml"; "Disfruta de una piel suave y
+ *   perfumada con esta crema corporal batida, con nuestro nutritivo complejo que
+ *   retiene la hidratación, el hidratante aceite de almendra dulce y el delicado
+ *   aroma de la rosa de la India"; "Elegante textura batida"; "Frasco de vidrio
+ *   recargable"; "Ofrece 48 horas de hidratación"; "Complejo Moisture-Lock que
+ *   retiene la hidratación … aceite de cártamo fermentado, karité y aceite de
+ *   baobab … ayuda a retener la hidratación, suavizar la piel y potenciar su
+ *   elasticidad"; the glass jar "no es compatible con el anterior sistema de
+ *   recarga"; "Aplícala diariamente después de la ducha …";
+ * - collection page: "Encuentra el equilibrio"; "Rosa de la India y almendra
+ *   dulce"; the rose "conocida por sus propiedades relajantes y equilibrantes",
+ *   whose "delicado aroma … fomenta el equilibrio y la positividad"; the almond
+ *   oil "aporta un extra de nutrición para que la piel esté suave, flexible y
+ *   maravillosamente perfumada"; "Una cálida combinación floral que calma la
+ *   piel y los sentidos al mismo tiempo."
  *
- * The ingredient visuals are provisional atmospheres until the final assets
- * exist (see ASSETS.md, section 6).
+ * The ingredient photographs do not exist yet (`image: null`): the interface
+ * shows a marked placeholder and requests nothing. See ASSETS.md, section 6.
  */
 export const ayurvedaExperience: RitualExperience = {
   ritualId: 'ayurveda',
@@ -27,177 +35,135 @@ export const ayurvedaExperience: RitualExperience = {
     rimTint: '#ffd9cf',
     exposure: 0.95,
   },
+  productAspect: 1,
+
+  presentation: {
+    eyebrow: 'Body Cream · 220 ml',
+    title: 'The Ritual of Ayurveda',
+    text: 'Encuentra el equilibrio',
+  },
+
+  ingredientsIntro: {
+    eyebrow: 'Ingredientes principales',
+    title: 'Rosa de la India y almendra dulce',
+  },
   ingredients: [
     {
       name: 'Rosa de la India',
-      eyebrow: 'El aroma',
-      text: 'Símbolo universal de pureza y amor, conocida por su aroma dulce y delicado. Es el perfume de la crema.',
-      visual: {
-        kind: 'atmosphere',
-        colors: ['#E3485A', '#F59AAA', '#B92F3C'],
-        density: 0.85,
-        size: 1.25,
-        drift: -0.35,
-      },
-      provisional: true,
+      text: 'Conocida por sus propiedades relajantes y equilibrantes. Su delicado aroma fomenta el equilibrio y la positividad.',
+      image: null,
+      tone: '#B93A4A',
     },
     {
       name: 'Aceite de almendra dulce',
-      eyebrow: 'La nutrición',
-      text: 'Aceite aromático rico en omegas y vitaminas, suave y nutritivo. Aporta la hidratación de la fórmula.',
-      visual: {
-        kind: 'atmosphere',
-        colors: ['#F4D7A8', '#E4B56C', '#FFF3DE'],
-        density: 0.65,
-        size: 0.85,
-        drift: 0.25,
-      },
-      provisional: true,
+      text: 'Hidratante y nutritivo, deja la piel suave, flexible y maravillosamente perfumada.',
+      image: null,
+      tone: '#C9A06A',
     },
   ],
-  chapters: [
-    {
-      kind: 'intro',
-      length: 1.05,
-      textSide: 'center',
-      eyebrow: 'The Ritual of Ayurveda',
-      title: 'Encuentra el equilibrio',
-      text: 'Inspirada en la sabiduría ancestral del ayurveda: armonía a través de la limpieza suave y la nutrición profunda de la piel.',
-    },
-    {
-      kind: 'opening',
-      length: 1.7,
-      textSide: 'left',
-      eyebrow: 'Body Cream · 220 ml',
-      title: 'Abre el ritual',
-      text: 'Una crema corporal con el delicado aroma de la rosa de la India y el aceite de almendra dulce.',
-    },
-    { kind: 'ingredient', length: 1.5, textSide: 'left', ingredient: 0 },
-    { kind: 'ingredient', length: 1.5, textSide: 'right', ingredient: 1 },
-    { kind: 'closing', length: 1.25, textSide: 'center' },
-  ],
-  choreography: {
-    // Text on the left in the opening and first ingredient, on the right in the
-    // second: the product moves to the free side.
-    wide: [
+
+  properties: {
+    eyebrow: 'Body Cream',
+    title: 'Una piel suave y perfumada',
+    text: 'Crema corporal batida con un nutritivo complejo que retiene la hidratación, aceite de almendra dulce y el delicado aroma de la rosa de la India.',
+    side: 'right',
+    items: [
       {
-        chapter: 0,
-        at: 0,
-        x: 0.5,
-        y: 0.38,
-        size: 0.4,
-        turn: 0,
-        tiltX: 0.04,
-        lidLift: 0,
-        lidTilt: 0,
-        glow: 1,
-      },
-      { chapter: 0, at: 1, y: 0.38, size: 0.41, turn: 0.18, tiltX: 0.06 },
-      { chapter: 1, at: 0.15, lidLift: 0.02 },
-      {
-        chapter: 1,
-        at: 0.75,
-        x: 0.62,
-        y: 0.54,
-        size: 0.42,
-        turn: TURN - 0.28,
-        tiltX: 0.1,
-        lidLift: 0.38,
-        lidTilt: 0.16,
-      },
-      { chapter: 1, at: 1, x: 0.63, turn: TURN - 0.24 },
-      {
-        chapter: 2,
-        at: 0.4,
-        x: 0.66,
-        y: 0.55,
-        size: 0.4,
-        turn: TURN - 0.22,
-        lidLift: 0.32,
-        lidTilt: 0.1,
-        glow: 0.8,
-      },
-      { chapter: 2, at: 1, x: 0.65, turn: TURN - 0.12 },
-      {
-        chapter: 3,
-        at: 0.45,
-        x: 0.34,
-        y: 0.55,
-        size: 0.4,
-        turn: TURN + 0.3,
-        lidLift: 0.32,
-        lidTilt: 0.12,
-      },
-      { chapter: 3, at: 1, x: 0.36, turn: TURN + 0.2 },
-      {
-        chapter: 4,
-        at: 0.5,
-        x: 0.5,
-        y: 0.37,
-        size: 0.4,
-        turn: TURN,
-        tiltX: 0.02,
-        lidLift: 0,
-        lidTilt: 0,
-        glow: 1,
-      },
-      { chapter: 4, at: 1, turn: TURN },
-    ],
-    // Portrait: the product stays centred and high, the text sits underneath.
-    narrow: [
-      {
-        chapter: 0,
-        at: 0,
-        x: 0.5,
-        y: 0.34,
-        size: 0.48,
-        turn: 0,
-        tiltX: 0.04,
-        lidLift: 0,
-        lidTilt: 0,
-        glow: 1,
-      },
-      { chapter: 0, at: 1, size: 0.5, turn: 0.18, tiltX: 0.06 },
-      { chapter: 1, at: 0.15, lidLift: 0.02 },
-      {
-        chapter: 1,
-        at: 0.75,
-        y: 0.36,
-        size: 0.44,
-        turn: TURN - 0.28,
-        tiltX: 0.1,
-        lidLift: 0.36,
-        lidTilt: 0.16,
+        title: '48 horas de hidratación',
+        text: 'Una hidratación duradera para una piel suave y perfumada.',
       },
       {
-        chapter: 2,
-        at: 0.4,
-        y: 0.33,
-        size: 0.4,
-        turn: TURN - 0.22,
-        lidLift: 0.3,
-        lidTilt: 0.1,
-        glow: 0.8,
+        title: 'Complejo Moisture-Lock',
+        text: 'Aceite de cártamo fermentado, karité y aceite de baobab: ayuda a retener la hidratación, suavizar la piel y potenciar su elasticidad.',
       },
-      { chapter: 3, at: 0.45, y: 0.33, size: 0.4, turn: TURN + 0.3, lidLift: 0.3, lidTilt: 0.12 },
       {
-        chapter: 4,
-        at: 0.5,
-        y: 0.3,
-        size: 0.44,
-        turn: TURN,
-        tiltX: 0.02,
-        lidLift: 0,
-        lidTilt: 0,
-        glow: 1,
+        title: 'Textura batida',
+        text: 'Se aplica a diario, después de la ducha, con un suave masaje por todo el cuerpo.',
       },
-      { chapter: 4, at: 1, turn: TURN },
+      {
+        title: 'Frasco de vidrio recargable',
+        text: 'El nuevo frasco de vidrio no es compatible con el anterior sistema de recarga.',
+      },
     ],
   },
+
   closing: {
-    title: 'The Ritual of Ayurveda',
-    text: 'Un ritual inspirado en la sabiduría ancestral del ayurveda para cuidar la piel con suavidad y nutrirla en profundidad.',
+    eyebrow: 'The Ritual of Ayurveda',
+    quote: 'Una cálida combinación floral que calma la piel y los sentidos al mismo tiempo.',
   },
+
+  poses: {
+    // Landscape: forward and low; large and cropped under the ingredients; to the
+    // left of the properties (turned towards them); centred for the closing.
+    wide: {
+      presentation: {
+        x: 0.5,
+        y: 0.62,
+        size: 0.47,
+        depth: 0,
+        turn: 0,
+        tiltX: 0.03,
+        tiltZ: 0,
+        glow: 1,
+      },
+      ingredients: {
+        x: 0.5,
+        y: 0.93,
+        size: 0.62,
+        depth: 0,
+        turn: 0,
+        tiltX: 0.05,
+        tiltZ: 0,
+        glow: 0.55,
+      },
+      properties: {
+        x: 0.3,
+        y: 0.55,
+        size: 0.5,
+        depth: 0,
+        turn: 0.3,
+        tiltX: 0.03,
+        tiltZ: 0,
+        glow: 1,
+      },
+      closing: { x: 0.5, y: 0.42, size: 0.42, depth: 0, turn: 0, tiltX: 0.03, tiltZ: 0, glow: 1 },
+    },
+    // Portrait: always centred; the text sits above or below the product.
+    narrow: {
+      presentation: {
+        x: 0.5,
+        y: 0.6,
+        size: 0.78,
+        depth: 0,
+        turn: 0,
+        tiltX: 0.03,
+        tiltZ: 0,
+        glow: 1,
+      },
+      ingredients: {
+        x: 0.5,
+        y: 0.88,
+        size: 0.98,
+        depth: 0,
+        turn: 0,
+        tiltX: 0.05,
+        tiltZ: 0,
+        glow: 0.55,
+      },
+      properties: {
+        x: 0.5,
+        y: 0.2,
+        size: 0.44,
+        depth: 0,
+        turn: 0.25,
+        tiltX: 0.03,
+        tiltZ: 0,
+        glow: 1,
+      },
+      closing: { x: 0.5, y: 0.36, size: 0.62, depth: 0, turn: 0, tiltX: 0.03, tiltZ: 0, glow: 1 },
+    },
+  },
+
   sources: [
     'https://www.rituals.com/es-es/collection/ayurveda',
     'https://www.rituals.com/es-es/the-ritual-of-ayurveda-body-cream-220ml-1118767.html',

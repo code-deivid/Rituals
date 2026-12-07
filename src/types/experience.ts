@@ -5,92 +5,68 @@ import type { RitualId } from './ritual'
  *
  * One experience = one `RitualExperience` object. Every collection reuses the
  * same component (RitualScene.vue), the same 3D director (RitualDirector) and
- * the same choreography engine; only this data changes.
+ * the same zone engine; only this data changes.
+ *
+ * An experience is told in four compositions (presentation, ingredients,
+ * properties, closing). They are keyframes of one continuous, scroll-driven
+ * timeline: the product travels between them as the visitor scrolls, and can be
+ * stopped anywhere along the way (see experience/choreography.ts).
  */
 
-/** Pose of the product at one point of the scroll, in viewport terms. */
+export const ZONES = ['presentation', 'ingredients', 'properties', 'closing'] as const
+export type ZoneKind = (typeof ZONES)[number]
+
+/** Pose of the product in one composition, in viewport terms. */
 export interface StagePose {
   /** Centre of the product, as a fraction of the viewport width (0.5 = middle). */
   x: number
-  /** Centre of the product, as a fraction of the viewport height. */
+  /** Centre of the product, as a fraction of the viewport height (may exceed 1: cropped). */
   y: number
-  /** Product height, as a fraction of the reference size (see `poseToPixels`). */
+  /** Product height, as a fraction of the reference size (see `referenceSize`). */
   size: number
+  /**
+   * Distance towards the camera, in world units (the camera is 10 units away).
+   * The size on screen stays `size`; depth only changes the perspective.
+   */
+  depth: number
   /** Rotation around the product's own axis, in radians (0 = label front-on). */
   turn: number
   /** Lean towards the camera (positive shows more of the top), in radians. */
   tiltX: number
   /** Sideways lean, in radians. */
   tiltZ: number
-  /** Lid lift, in product heights (0 = closed). */
-  lidLift: number
-  /** Lid lean towards the camera, in radians. */
-  lidTilt: number
   /** Light pool under the product, 0–1. */
   glow: number
 }
 
-/** A pose pinned to a moment of the scroll: chapter `at` of `chapter`. */
-export interface PoseKeyframe extends Partial<StagePose> {
-  /** Chapter index (0 = first chapter). */
-  chapter: number
-  /** Local progress through that chapter, 0–1. */
-  at: number
-}
+export type ZonePoses = Readonly<Record<ZoneKind, StagePose>>
 
-/** Visual that accompanies an ingredient. */
-export type IngredientVisual =
-  | {
-      /**
-       * Provisional atmosphere drawn by code (soft bokeh in the ingredient's
-       * colours). Labelled as provisional in the interface.
-       */
-      kind: 'atmosphere'
-      colors: readonly string[]
-      /** Relative amount of particles, 0–1. */
-      density: number
-      /** Typical particle size, relative (1 = default). */
-      size: number
-      /** Slow upward drift (petals falling are negative). */
-      drift: number
-    }
-  | {
-      /** Final still image (transparent WebP/PNG) under /public/images/ingredients. */
-      kind: 'image'
-      src: string
-      alt: string
-    }
-  | {
-      /** Final 3D model under /public/models/ingredients. */
-      kind: 'model'
-      src: string
-    }
+/** Final photograph of an ingredient. Square; the interface crops it to a circle. */
+export interface IngredientImage {
+  /** Path under /public, e.g. /images/ingredients/ayurveda/rosa-de-la-india.webp */
+  src: string
+  /** Optional `srcset` (e.g. a 2x file). */
+  srcset?: string
+  alt: string
+}
 
 export interface ExperienceIngredient {
   /** Name as Rituals publishes it. */
   name: string
-  /** Small line above the name. */
-  eyebrow: string
-  /** Editorial text; only claims backed by the official pages in `sources`. */
+  /** One or two sentences; only claims backed by the official pages in `sources`. */
   text: string
-  visual: IngredientVisual
-  /** True while the visual is a placeholder: the interface says so. */
-  provisional: boolean
+  /**
+   * `null` until the photograph exists: the interface then shows a marked
+   * placeholder and requests nothing.
+   */
+  image: IngredientImage | null
+  /** Tone of the placeholder circle. */
+  tone: string
 }
 
-export type ChapterKind = 'intro' | 'opening' | 'ingredient' | 'closing'
-
-export interface ExperienceChapter {
-  kind: ChapterKind
-  /** Scroll length of the chapter, in viewport heights. */
-  length: number
-  /** Where the text sits on wide screens; on narrow screens it goes below the product. */
-  textSide: 'left' | 'right' | 'center'
-  /** Index into `ingredients` for ingredient chapters. */
-  ingredient?: number
-  eyebrow?: string
-  title?: string
-  text?: string
+export interface ExperienceProperty {
+  title: string
+  text: string
 }
 
 /** Lighting of the experience, applied on top of the studio lighting. */
@@ -114,20 +90,30 @@ export interface RitualExperience {
   /** Accent colour of the interface (rules, eyebrows). */
   accent: string
   lighting: ExperienceLighting
+  /** Width ÷ height of the product silhouette (places text around it). */
+  productAspect: number
+
+  /** Zone 1: the product comes forward, closed and front-on. */
+  presentation: { eyebrow: string; title: string; text: string }
+  /** Zone 2: the ingredients, above the product. Any number of them. */
+  ingredientsIntro: { eyebrow: string; title: string }
   ingredients: readonly ExperienceIngredient[]
-  chapters: readonly ExperienceChapter[]
-  /**
-   * Product choreography. `wide` for landscape screens, `narrow` for portrait
-   * ones (the text sits under the product there).
-   */
-  choreography: {
-    wide: readonly PoseKeyframe[]
-    narrow: readonly PoseKeyframe[]
-  }
-  closing: {
+  /** Zone 3: properties, on the side opposite the product (`side`, wide screens). */
+  properties: {
+    eyebrow: string
     title: string
     text: string
+    side: 'left' | 'right'
+    items: readonly ExperienceProperty[]
   }
+  /** Zone 4: a representative sentence and the way out. */
+  closing: { eyebrow: string; quote: string }
+
+  /**
+   * Product pose per zone. `wide` for landscape screens, `narrow` for portrait
+   * ones (phones and portrait tablets).
+   */
+  poses: { wide: ZonePoses; narrow: ZonePoses }
   /** Pages the texts were checked against. */
   sources: readonly string[]
 }

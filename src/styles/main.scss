@@ -27,8 +27,9 @@ body {
   height: 100%;
 }
 
-// Inside a ritual experience the document scrolls natively. The scrollbar is
-// hidden (the experience shows its own progress) so the canvas never resizes.
+// Inside a ritual experience the document scrolls natively, snapping to one
+// full-screen zone per gesture. The scrollbar is hidden (the experience shows
+// its own progress) so the canvas never resizes.
 html.is-ritual {
   height: auto;
   overflow-y: auto;

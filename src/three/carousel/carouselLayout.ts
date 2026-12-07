@@ -44,9 +44,8 @@ export interface ProductPose {
   turnY: number
   presence: number
   glow: number
-  /** Lid lift (product heights) and lid lean. Always 0 in the carousel. */
+  /** Lid lift, in product heights. Always 0 in the carousel. */
   lidLift: number
-  lidTilt: number
 }
 
 const DEG = Math.PI / 180
@@ -114,7 +113,6 @@ export function createPose(): ProductPose {
     presence: 1,
     glow: 0,
     lidLift: 0,
-    lidTilt: 0,
   }
 }
 
@@ -155,7 +153,6 @@ export function computeProductPose(
   out.depth = -carouselConfig.depthPerSlot * Math.min(away, 3)
   out.tiltX = 0
   out.lidLift = 0
-  out.lidTilt = 0
   // Side products lean outwards: right ones to the right, left ones to the left.
   out.tiltZ =
     -side * (tilt.firstSlotDegrees * DEG * near + tilt.perSlotDegrees * DEG * Math.max(away - 1, 0))

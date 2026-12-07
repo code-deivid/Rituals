@@ -307,7 +307,6 @@ export class ProductCarousel {
         model.root.rotation.set(pose.tiltX, 0, pose.tiltZ)
         model.setTurn(pose.turnY + spin)
         model.setLidLift(pose.lidLift)
-        model.setLidTilt(pose.lidTilt)
         model.setPresence(presence)
         model.setBaseGlow(glow)
       }
@@ -345,10 +344,11 @@ export class ProductCarousel {
 
     const { viewport } = this.stage
     const metrics = this.metrics
-    const depth = 1.4
-    const unit = worldPerPixel(viewport.height, depth)
-    // In the experience the light follows the product wherever it travels.
+    // In the experience the light follows the product wherever it travels,
+    // including towards the viewer, so it always stays in front of it.
     const follow = activePose ? focus : 0
+    const depth = 1.4 + (activePose?.depth ?? 0) * follow
+    const unit = worldPerPixel(viewport.height, depth)
     const x = metrics.centerX + ((activePose?.x ?? metrics.centerX) - metrics.centerX) * follow
     const height =
       metrics.activeHeight + ((activePose?.height ?? 0) - metrics.activeHeight) * follow
