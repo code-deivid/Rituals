@@ -24,7 +24,8 @@ const { supported } = provideThreeScene(canvas)
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  background: var(--color-night);
+  // Transparent: the page behind is already night-black, and the final scene of
+  // a ritual experience is drawn behind the canvas.
 }
 
 .experience-stage__canvas {

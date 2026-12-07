@@ -199,3 +199,67 @@ página de la colección (enlaces en `sources`; citas exactas en el comentario d
 - **Densa o batida:** la ficha dice «crema corporal densa, 220 ml» en el título y «crema corporal
   batida» / «Elegante textura batida» en la descripción. La experiencia usa «batida», como la
   descripción oficial y la etiqueta del GLB.
+
+## 7. Escena final con pedestal
+
+La cuarta zona de cada experiencia es una fotografía a pantalla completa con un **pedestal vacío**;
+el producto 3D real (el mismo GLB) se coloca encima desde el código.
+
+**Estado actual de Ayurveda:** usa provisionalmente `scene-wide.webp` (2048 × 1376, 88 KB), un
+pedestal de madera vacío de la referencia HIVEN, con autorización expresa y solo para validar la
+integración. **Debe sustituirse** por una ambientación propia (abajo). Medidas actuales en la foto:
+centro del pedestal en x 0,500; superficie entre y 0,719 y 0,765; ancho 33 %; elipse 0,092;
+contacto en y 0,754. En móvil se usa la misma imagen.
+
+### 7.1 Archivos de Ayurveda
+
+| Variante | Ruta | Resolución | Uso |
+|---|---|---|---|
+| Horizontal | `public/images/scenes/ayurveda/scene-wide.webp` | **2400 × 1350 px** (16:9) | Escritorio y tableta horizontal |
+| Vertical | `public/images/scenes/ayurveda/scene-narrow.webp` | **1080 × 1920 px** (9:16) | Móvil y tableta vertical (**obligatoria**) |
+
+- **WebP**, calidad 78–82. Máximo **450 KB** la horizontal y **300 KB** la vertical. AVIF
+  opcional. Opcionalmente, versiones de 3200 px / 1440 px para `srcset`.
+- La variante vertical es necesaria: recortar la horizontal en un móvil dejaría el pedestal
+  demasiado pequeño o fuera de cuadro.
+
+### 7.2 Composición
+
+- **Pedestal de madera, completamente vacío**, centrado en horizontal, en la parte inferior.
+- **Posición ideal** (en fracciones de la imagen, es lo que hay que medir en la foto final):
+
+  | | Horizontal | Vertical |
+  |---|---|---|
+  | Centro de la superficie superior del pedestal (`contactX`, `contactY`) | 0,50 / 0,79 | 0,50 / 0,82 |
+  | Ancho del pedestal (`pedestalWidth`) | 30 % del ancho | 62 % del ancho |
+  | Punto de enfoque del recorte (`focusX`, `focusY`) | 0,50 / 0,60 | 0,50 / 0,70 |
+
+- **Espacio negativo arriba** (el tercio superior, sin objetos ni brillos fuertes): ahí van la
+  cita y los botones, en claro (`#f6eee2`).
+- Ambiente **oscuro y cálido, granate y marrón**, luz cinematográfica lateral o cenital suave,
+  que justifique la luz cálida del producto (`scene.lighting`). Elementos discretos de rosas de la
+  India y almendras, fuera del pedestal y sin competir con el producto.
+- La superficie del pedestal, **vista ligeramente desde arriba** (la cámara 3D está a la altura
+  del producto: un ángulo de 5–10° encaja con la perspectiva de la sombra de contacto).
+- **Sin el producto en la foto** ni ningún otro envase, sin textos ni logotipos. Fotografía de
+  producción propia o con licencia; no usar recursos de HIVEN ni imágenes oficiales sin
+  autorización, ni imágenes generadas presentadas como fotografía real.
+
+### 7.3 Activarla
+
+En `src/data/experiences/ayurveda.ts`, dentro de `scene`:
+
+```ts
+image: {
+  wide: { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2400, height: 1350 },
+  narrow: { src: '/images/scenes/ayurveda/scene-narrow.webp', width: 1080, height: 1920 },
+},
+```
+
+y ajustar `framing.wide` / `framing.narrow` con las medidas reales de la foto (`width`, `height`,
+`contactX`, `contactY`, `pedestalWidth`, `surfaceRatio`). `contactY` es la parte delantera de la
+huella del producto: el centro de la superficie más la mitad del ancho del producto ×
+`surfaceRatio`. Con la foto activa, el pedestal 3D provisional deja de
+dibujarse y solo queda la sombra de contacto (`scene.shadow`). `productScale` fija el tamaño final
+del producto respecto al ancho del pedestal.
+

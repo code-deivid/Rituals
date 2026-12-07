@@ -98,9 +98,9 @@ onBeforeUnmount(() => {
         @next="carousel.next"
         @discover="discover"
       />
-      <p class="collections__position" aria-hidden="true">
-        {{ String(carousel.activeIndex.value + 1).padStart(2, '0') }}
-        <span>/ {{ String(rituals.length).padStart(2, '0') }}</span>
+      <!-- Position for assistive tech only: no visible counter. -->
+      <p class="visually-hidden">
+        Colección {{ carousel.activeIndex.value + 1 }} de {{ rituals.length }}
       </p>
     </div>
 
@@ -220,23 +220,5 @@ onBeforeUnmount(() => {
   display: grid;
   justify-items: center;
   gap: max(18px, calc(26 * var(--u)));
-}
-
-.collections__position {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.18em;
-  color: var(--color-ivory);
-
-  span {
-    color: var(--color-ivory-faint);
-  }
-}
-
-@media (max-height: 620px) and (min-width: 640px) {
-  .collections__position {
-    display: none;
-  }
 }
 </style>

@@ -3,17 +3,19 @@ import { gsap } from 'gsap'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import ProductFallback from '@/components/carousel/ProductFallback.vue'
 import IngredientPortrait from '@/components/experience/IngredientPortrait.vue'
+import SceneBackdrop from '@/components/experience/SceneBackdrop.vue'
 import PillButton from '@/components/ui/PillButton.vue'
 import PillLink from '@/components/ui/PillLink.vue'
 import { useCarouselBridge } from '@/composables/useCarouselBridge'
 import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useReducedMotion } from '@/composables/useReducedMotion'
-import { useRitualTimeline } from '@/composables/useRitualTimeline'
 import { useThreeScene } from '@/composables/useThreeScene'
+import { useZoneNavigation } from '@/composables/useZoneNavigation'
 import {
-  createStagePose,
   LAYER_WINDOWS,
   LAYER_WINDOWS_NARROW,
+  coverRect,
+  createStagePose,
   ingredientArc,
   isNarrowViewport,
   layerVisibility,
@@ -21,8 +23,11 @@ import {
   productBounds,
   productPoseAt,
   referenceSize,
-  zonePoses,
+  resolvePoses,
+  sceneAmountAt,
+  sceneAnchor,
   type LayerVisibility,
+  type SceneAmount,
   type TrackFrame,
 } from '@/experience/choreography'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
@@ -30,16 +35,15 @@ import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
 import type { Ritual } from '@/types/ritual'
 
 /**
- * One reusable, data-driven ritual experience: four compositions
- * (presentation, ingredients, properties, closing) that are keyframes of one
- * continuous, scroll-driven timeline.
+ * One reusable, data-driven ritual experience in four full-screen zones:
+ * presentation, ingredients, properties and a final photographic scene with
+ * the product standing on a pedestal.
  *
- * The document scrolls natively over a spacer as long as the track. The
- * compositions are fixed layers over the single WebGL canvas; on every frame
- * the timeline (useRitualTimeline) gives the position on the track, and from
- * it this component paints the product pose (through RitualDirector, or the
- * fallback silhouette) and the visibility of each layer. Scrolling slowly,
- * stopping half-way or scrolling back shows every in-between state.
+ * The zones are the resting points of one continuous choreography. One scroll
+ * gesture plays the whole step to the next zone (useZoneNavigation); on every
+ * frame this component paints, from the same `progress`, the product pose
+ * (through RitualDirector, or the fallback silhouette), the visibility of each
+ * text layer and the presence of the final scene.
  */
 const props = defineProps<{ experience: RitualExperience; ritual: Ritual; index: number }>()
 
@@ -49,33 +53,41 @@ const { world, supported } = useThreeScene()
 const carousel = useCarouselBridge()
 
 const root = useTemplateRef<HTMLElement>('root')
+const backdrop = useTemplateRef<HTMLElement>('backdrop')
 const fallbackProduct = useTemplateRef<HTMLElement>('fallbackProduct')
 const sections = ref<HTMLElement[]>([])
-/** The four compositions are separate elements (not a v-for): each registers its slot. */
+/** The four zones are separate elements (not a v-for): each registers its slot. */
 const sectionRef = (index: number) => (element: unknown) => {
   if (element instanceof HTMLElement) sections.value[index] = element
 }
 
-/** The interface waits for the product to arrive, and leaves before it. */
+/** The interface waits for the product to arrive, and leaves with it. */
 const stage = ref<'arriving' | 'shown' | 'leaving'>('arriving')
 let director: RitualDirector | null = null
 let leaving = false
 /** Read through a function: it changes while `arrive` awaits. */
 const isLeaving = () => leaving
 
-// The page must be scrollable before the timeline measures it.
-onMounted(() => {
-  history.scrollRestoration = 'manual'
-  document.documentElement.classList.add('is-ritual')
-  window.scrollTo(0, 0)
-  window.addEventListener('resize', handleResize)
-})
-
-// --- Layout: text is placed around where the product rests in each composition. ---
+// --- Layout: text and product are placed from the same poses. ---
 
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight })
 const narrow = computed(() => isNarrowViewport(viewport.value))
-const poses = computed(() => zonePoses(props.experience.poses, viewport.value))
+const sceneFraming = computed(() =>
+  narrow.value ? props.experience.scene.framing.narrow : props.experience.scene.framing.wide,
+)
+const sceneImage = computed(() =>
+  narrow.value ? props.experience.scene.image.narrow : props.experience.scene.image.wide,
+)
+const sceneRect = computed(() => coverRect(sceneFraming.value, viewport.value))
+const anchor = computed(() => sceneAnchor(sceneFraming.value, viewport.value))
+const poses = computed(() =>
+  resolvePoses(
+    props.experience.poses,
+    props.experience.scene.framing,
+    viewport.value,
+    props.experience.productAspect,
+  ),
+)
 
 function zoneStyle(kind: ZoneKind) {
   const pose = poses.value[kind]
@@ -91,6 +103,16 @@ function zoneStyle(kind: ZoneKind) {
   }
 }
 
+const sceneStyle = computed(() => {
+  const { palette } = props.experience.scene
+  return {
+    ...zoneStyle('closing'),
+    '--scene-text': palette.text,
+    '--scene-muted': palette.muted,
+    '--scene-accent': palette.accent,
+  }
+})
+
 const arc = computed(() => ingredientArc(props.experience.ingredients.length))
 /** How far the highest ingredient drops (the heading sits just above it). */
 const minDrop = computed(() => Math.min(...arc.value.map((point) => point.drop), 1))
@@ -104,28 +126,27 @@ function handleResize() {
   viewport.value = { width: window.innerWidth, height: window.innerHeight }
 }
 
-// --- The timeline: one frame paints the product and every layer. ---
+// --- One frame paints the product, every layer and the final scene. ---
 
-/** Entrance of the first composition when the ritual opens (time-based, once). */
+/** Entrance of the first zone when the ritual opens (time-based, once). */
 const arrival = { amount: 0 }
 const pose = createStagePose()
 const visibility: LayerVisibility = { enter: 0, leave: 0 }
+const scene: SceneAmount = { set: 0, contact: 0 }
 const fallbackBase = computed(() => referenceSize(viewport.value) * 0.5)
 
 function paintFrame(frame: TrackFrame) {
+  const windows = narrow.value ? LAYER_WINDOWS_NARROW : LAYER_WINDOWS
   sections.value.forEach((element, index) => {
-    layerVisibility(
-      frame.progress,
-      index,
-      ZONES.length,
-      visibility,
-      narrow.value ? LAYER_WINDOWS_NARROW : LAYER_WINDOWS,
-    )
+    layerVisibility(frame.progress, index, ZONES.length, visibility, windows)
     const enter = index === 0 ? arrival.amount : visibility.enter
     element.style.setProperty('--in', enter.toFixed(4))
     element.style.setProperty('--out', visibility.leave.toFixed(4))
-    element.style.setProperty('--scroll', `${(-(frame.offsets[index] ?? 0)).toFixed(1)}px`)
   })
+
+  sceneAmountAt(frame.progress, scene)
+  backdrop.value?.style.setProperty('--scene', scene.set.toFixed(4))
+  backdrop.value?.style.setProperty('--contact', scene.contact.toFixed(4))
 
   productPoseAt(
     frame,
@@ -135,26 +156,34 @@ function paintFrame(frame: TrackFrame) {
     pose,
   )
   director?.setPose(pose)
+  director?.setScene(anchor.value, scene, sceneImage.value === null)
 
   // Without WebGL, the silhouette follows exactly the same path.
   const product = fallbackProduct.value
   if (product) {
     const pixels = poseToPixels(pose, viewport.value, { x: 0, y: 0, height: 0 })
     const scale = pixels.height / fallbackBase.value
-    product.style.transform = `translate(${pixels.x.toFixed(1)}px, ${pixels.y.toFixed(1)}px) translate(-50%, -50%) scale(${scale.toFixed(4)})`
+    // Its glow belongs to the studio: it fades as the scene comes in.
+    product.style.setProperty('--fallback-glow', (1 - scene.set).toFixed(3))
+    product.style.transform = `translate(${pixels.x.toFixed(1)}px, ${pixels.y.toFixed(1)}px) scale(${scale.toFixed(4)}) translate(-50%, -50%)`
   }
 }
 
-const { zone, trackLength, repaint } = useRitualTimeline(sections, {
+const zones = useZoneNavigation(sections, {
+  // Gestures only once the product has arrived, and never while leaving.
+  enabled: () => stage.value === 'shown',
   reducedMotion,
   onFrame: paintFrame,
+  // The ingredients stand above the product.
+  productBelow: (index) => ZONES[index] === 'ingredients',
 })
+const zone = zones.zone
 
 watch([poses, reducedMotion], () => {
-  repaint()
+  zones.repaint()
 })
 
-// --- Progress and announcements ---
+// --- Announcements (no visible counter: assistive tech only) ---
 
 const zoneLabels = computed(() => [
   props.experience.presentation.title,
@@ -162,7 +191,11 @@ const zoneLabels = computed(() => [
   props.experience.properties.title,
   props.experience.closing.eyebrow,
 ])
-const announcement = computed(() => (stage.value === 'shown' ? zoneLabels.value[zone.value] : ''))
+const announcement = computed(() =>
+  stage.value === 'shown'
+    ? `${zoneLabels.value[zone.value] ?? ''}. Sección ${zone.value + 1} de ${ZONES.length}.`
+    : '',
+)
 const pad = (value: number) => String(value).padStart(2, '0')
 
 // --- Arrival and departure ---
@@ -176,7 +209,7 @@ async function arrive() {
     duration: reducedMotion.value ? 0.3 : 1.1,
     delay: reducedMotion.value ? 0 : 0.6,
     ease: 'power1.out',
-    onUpdate: repaint,
+    onUpdate: zones.repaint,
   })
   await wait(reducedMotion.value ? 0 : 750)
   if (isLeaving()) return
@@ -188,13 +221,20 @@ async function arrive() {
   root.value?.querySelector<HTMLElement>('.zone__title')?.focus({ preventScroll: true })
 }
 
+/**
+ * Straight back to the carousel, from any zone or from the middle of a step.
+ * The zone navigation is frozen first: the product keeps the pose it really
+ * has at this instant, nothing replays the zones, and nothing can move it
+ * again except the director's exit, which blends from that pose to the
+ * carousel. Text and scene fade while it travels.
+ */
 async function leave() {
   leaving = true
+  zones.freeze()
+  gsap.killTweensOf(arrival)
   stage.value = 'leaving'
-  // Let the text fade before the product starts its way back.
-  await wait(reducedMotion.value ? 0 : 260)
   if (director) await director.exit()
-  else await wait(reducedMotion.value ? 150 : 450)
+  else await wait(reducedMotion.value ? 150 : 600)
   navigation.finishClose()
 }
 
@@ -213,6 +253,7 @@ const stopSetup = watch(
       reducedMotion: reducedMotion.value,
       pose,
     })
+    zones.repaint()
     void arrive()
   },
   { immediate: true },
@@ -227,6 +268,7 @@ watch(
 )
 
 onMounted(() => {
+  window.addEventListener('resize', handleResize)
   if (!supported.value) void arrive()
 })
 
@@ -236,12 +278,25 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
   director?.dispose()
   director = null
-  document.documentElement.classList.remove('is-ritual')
-  window.scrollTo(0, 0)
 })
 </script>
 
 <template>
+  <!-- Final scene, behind the canvas (it fades in during the last step). -->
+  <Teleport to="body">
+    <div ref="backdrop" class="ritual-backdrop" :class="`is-${stage}`" aria-hidden="true">
+      <SceneBackdrop
+        :scene="experience.scene"
+        :image="sceneImage"
+        :framing="sceneFraming"
+        :rect="sceneRect"
+        :draw-pedestal="!supported"
+        :anchor="anchor"
+        :product-width="anchor.productHeight * experience.productAspect"
+      />
+    </div>
+  </Teleport>
+
   <Teleport to="body">
     <div
       ref="root"
@@ -256,11 +311,8 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- Gives the page the length of the timeline; the page itself scrolls natively. -->
-      <div class="ritual__track" :style="{ height: `calc(${trackLength}px + 100svh)` }" />
-
       <article class="ritual__zones" :aria-label="ritual.name">
-        <!-- Four fixed layers, one per composition; their visibility follows the scroll. -->
+        <!-- Four full-screen layers, one per zone; their visibility follows the choreography. -->
         <!-- 1 · Presentation: the product comes forward, closed and front-on. -->
         <section
           :ref="sectionRef(0)"
@@ -276,10 +328,6 @@ onBeforeUnmount(() => {
             </h1>
             <p class="zone__tagline reveal" style="--d: 2">{{ experience.presentation.text }}</p>
           </header>
-          <p class="zone__cue reveal" style="--d: 4" aria-hidden="true">
-            <span class="zone__cue-line" />
-            Desliza
-          </p>
         </section>
 
         <!-- 2 · Ingredients: in an arc above the product. -->
@@ -345,13 +393,13 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <!-- 4 · Closing: the product returns to the centre. -->
+        <!-- 4 · Final scene: the product stands on the pedestal; the words sit above. -->
         <section
           :ref="sectionRef(3)"
           :inert="zone !== 3"
           class="zone zone--closing"
           :class="{ 'is-active': zone === 3 }"
-          :style="zoneStyle('closing')"
+          :style="sceneStyle"
         >
           <footer class="closing">
             <p class="zone__eyebrow reveal" style="--d: 0">{{ experience.closing.eyebrow }}</p>
@@ -374,21 +422,6 @@ onBeforeUnmount(() => {
       </article>
 
       <p class="visually-hidden" aria-live="polite">{{ announcement }}</p>
-
-      <!-- Where the visitor is: one tick per zone. -->
-      <div class="ritual__progress" aria-hidden="true">
-        <span class="ritual__progress-count">
-          {{ pad(zone + 1) }}<span> / {{ pad(ZONES.length) }}</span>
-        </span>
-        <span class="ritual__progress-ticks">
-          <span
-            v-for="(kind, i) in ZONES"
-            :key="kind"
-            class="ritual__progress-tick"
-            :class="{ 'is-current': i === zone }"
-          />
-        </span>
-      </div>
     </div>
   </Teleport>
 </template>
@@ -409,42 +442,43 @@ onBeforeUnmount(() => {
   --item-h: calc(var(--circle) + 210px);
 }
 
-// ---------- Track and layers ----------
+// ---------- Zones: full-screen layers over the canvas ----------
 
-// The spacer is the only thing in the page flow: it makes the document as long
-// as the timeline, and the browser scrolls it natively (wheel, touch, keys).
-.ritual__track {
-  pointer-events: none;
-}
-
-// The compositions are fixed layers over the canvas.
+// The document does not scroll: the zones are fixed layers. Leaving for the
+// carousel fades them while the product travels back.
 .ritual__zones {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.26s var(--ease-fade);
+  transition: opacity 0.45s var(--ease-fade);
 
   .is-leaving & {
     opacity: 0;
   }
 }
 
+// A zone taller than the screen (small phones) scrolls natively inside itself;
+// the product follows that reading scroll.
 .zone {
   position: absolute;
-  inset: 0 0 auto;
-  min-height: 100svh;
-  // Reading scroll of a composition taller than the screen (set every frame).
-  translate: 0 var(--scroll, 0px);
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   &.is-active {
     pointer-events: auto;
   }
 }
 
-// Scroll-driven entrances. Every frame the timeline sets `--in` and `--out`
+// Entrances follow the choreography. Every frame sets `--in` and `--out`
 // (0–1) on each layer. Elements enter one after another (`--d`) and leave
-// together; scrolling back plays it all in reverse.
+// together; going back plays it all in reverse.
 .reveal {
   --r: clamp(0, calc((var(--in, 0) - var(--d, 0) * 0.06) / 0.45), 1);
 
@@ -516,60 +550,6 @@ onBeforeUnmount(() => {
   width: min(760px, 90vw);
   translate: -50% -100%;
   text-align: center;
-}
-
-.zone__cue {
-  position: absolute;
-  left: 50%;
-  bottom: max(18px, 3svh);
-  translate: -50% 0;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--color-ivory-faint);
-}
-
-.zone__cue-line {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 26px;
-  overflow: hidden;
-  background: rgb(243 238 230 / 14%);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--color-ivory);
-    animation: cue 2.4s var(--ease-surface) infinite;
-  }
-}
-
-@keyframes cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
 }
 
 // ---------- 2 · Ingredients ----------
@@ -662,13 +642,15 @@ onBeforeUnmount(() => {
 // ---------- 3 · Properties ----------
 
 .zone--properties {
+  min-height: 100%;
+
   // The texts come in from the side opposite the product.
   --from-x: 56px;
   --from-y: 0px;
 
   display: grid;
   align-content: center;
-  padding-block: max(96px, 12svh) max(48px, 8svh);
+  padding-block: max(88px, 9svh) max(32px, 4svh);
 
   &[data-side='right'] .properties {
     margin-left: max(calc(var(--p-right) + 6vw), 52vw);
@@ -731,18 +713,27 @@ onBeforeUnmount(() => {
   text-wrap: pretty;
 }
 
-// ---------- 4 · Closing ----------
+// ---------- 4 · Final scene ----------
 
+// The words sit in the negative space above the pedestal; the scene's own
+// colours (`scene.palette`) keep them legible on the photograph.
 .zone--closing {
-  padding-top: calc(var(--p-bottom) + max(28px, 4.5svh));
-  padding-bottom: max(32px, 5svh);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 100%;
+  padding: max(96px, 13svh) 6vw max(32px, 5svh);
+  color: var(--scene-text);
+
+  .zone__eyebrow {
+    color: var(--scene-accent);
+  }
 }
 
 .closing {
   display: grid;
   justify-items: center;
   width: min(680px, 88vw);
-  margin-inline: auto;
   text-align: center;
 }
 
@@ -750,9 +741,10 @@ onBeforeUnmount(() => {
   margin-top: max(12px, calc(16 * var(--u)));
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: max(24px, calc(36 * var(--u)));
-  line-height: 1.22;
+  font-size: max(24px, calc(38 * var(--u)));
+  line-height: 1.2;
   text-wrap: balance;
+  text-shadow: 0 1px 24px rgb(0 0 0 / 45%);
 }
 
 .closing__actions {
@@ -760,7 +752,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px 16px;
-  margin-top: max(24px, calc(34 * var(--u)));
+  margin-top: max(22px, calc(32 * var(--u)));
 
   a,
   button {
@@ -768,53 +760,23 @@ onBeforeUnmount(() => {
   }
 }
 
-// ---------- Progress ----------
+// ---------- Final scene backdrop (behind the canvas) ----------
 
-.ritual__progress {
+.ritual-backdrop {
   position: fixed;
-  right: max(16px, calc(40 * var(--u)));
-  top: 50%;
-  translate: 0 -50%;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  font-variant-numeric: tabular-nums;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.8s var(--ease-fade) 0.6s;
+  // Set every frame: the black gives way to the scene during the last step,
+  // with a slight settle of the picture (HIVEN: the plate zooms as it fades).
+  opacity: var(--scene, 0);
+  transform: scale(calc(1.03 - 0.03 * var(--scene, 0)));
+  transform-origin: 50% 70%;
 
-  span span {
-    color: var(--color-ivory-faint);
-  }
-
-  .is-arriving &,
-  .is-leaving & {
+  &.is-leaving {
     opacity: 0;
-    transition-duration: 0.3s;
-    transition-delay: 0s;
-  }
-}
-
-.ritual__progress-count {
-  writing-mode: vertical-rl;
-}
-
-.ritual__progress-ticks {
-  display: grid;
-  gap: 8px;
-}
-
-.ritual__progress-tick {
-  display: block;
-  width: 1px;
-  height: 18px;
-  background: rgb(243 238 230 / 22%);
-  transition: background-color 0.5s var(--ease-fade);
-
-  &.is-current {
-    background: var(--color-ivory);
+    transition: opacity 1.1s var(--ease-fade);
   }
 }
 
@@ -837,6 +799,10 @@ onBeforeUnmount(() => {
   left: 0;
   top: 0;
   transform-origin: 0 0;
+
+  :deep(.product-fallback::before) {
+    opacity: calc(0.55 * var(--fallback-glow, 1));
+  }
 }
 
 // ---------- Portrait: phones and portrait tablets ----------
@@ -890,31 +856,25 @@ onBeforeUnmount(() => {
       margin-inline: auto !important;
     }
   }
-
-  .ritual__progress {
-    right: auto;
-    left: 50%;
-    top: max(30px, calc(26 * var(--u) + 16px));
-    translate: -50% 0;
-  }
-
-  .ritual__progress-count {
-    display: none;
-  }
-
-  .ritual__progress-ticks {
-    grid-auto-flow: column;
-  }
-
-  .ritual__progress-tick {
-    width: 16px;
-    height: 1px;
-  }
 }
 
 // Short phones: a more compact ingredient zone.
 @media (max-height: 720px) {
   .ritual.is-narrow {
+    // The pedestal is fixed in the picture: the words above it are tighter.
+    .zone--closing {
+      padding-top: max(68px, 11svh);
+    }
+
+    .closing__quote {
+      font-size: 20px;
+    }
+
+    .closing__actions {
+      gap: 8px;
+      margin-top: 16px;
+    }
+
     --circle: min(19vw, 84px);
 
     .zone__intro {
@@ -933,23 +893,12 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-height: 560px) {
-  .zone__cue {
-    display: none;
-  }
-}
-
-// Reduced motion: texts and photographs only fade; the product still follows
-// the scroll (position and scale only, see productPoseAt).
+// Reduced motion: short steps; texts and photographs only fade; the product
+// changes position and scale only (see productPoseAt).
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .ingredient .ingredient__photo {
     transform: none;
-  }
-
-  .zone__cue-line::after {
-    animation: none;
-    transform: scaleY(1);
   }
 }
 </style>

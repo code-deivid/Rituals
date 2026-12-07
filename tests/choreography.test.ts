@@ -3,81 +3,33 @@ import { ayurvedaExperience } from '@/data/experiences/ayurveda'
 import {
   LAYER_WINDOWS,
   REST_POSE,
-  TRACK,
+  TRANSITIONS,
   activeZone,
   blendPose,
-  buildTrack,
+  coverRect,
   createStagePose,
   ingredientArc,
   isNarrowViewport,
   layerVisibility,
+  nextZone,
   poseToPixels,
   productBounds,
   productPoseAt,
   referenceSize,
-  trackAt,
+  resolvePoses,
+  sceneAmountAt,
+  sceneAnchor,
   travelEase,
+  travelSeconds,
   zoneKind,
 } from '@/experience/choreography'
 
 const VH = 900
 const poses = ayurvedaExperience.poses.wide
+const { framing } = ayurvedaExperience.scene
 
-describe('scroll track', () => {
-  it('alternates still stretches at each composition with long travels', () => {
-    const track = buildTrack([0, 0, 0, 0], VH)
-    const hold = TRACK.hold * VH
-    const travel = TRACK.travel * VH
-    expect(track.zones.map((zone) => zone.start)).toEqual([
-      0,
-      hold / 2 + travel,
-      hold / 2 + travel + hold + travel,
-      hold / 2 + travel + 2 * (hold + travel),
-    ])
-    expect(track.length).toBe(track.zones[3]?.end)
-    // The travel is long enough to watch: more than a full screen of scroll.
-    expect(travel).toBeGreaterThan(VH)
-  })
-
-  it('adds reading scroll to compositions taller than the screen', () => {
-    const flat = buildTrack([0, 0, 0, 0], VH)
-    const tall = buildTrack([0, 0, 300, 0], VH)
-    expect(tall.length).toBe(flat.length + 300)
-    expect(tall.zones[2]?.overflow).toBe(300)
-    expect(buildTrack([-40, 0, 0, 0], VH).zones[0]?.overflow).toBe(0)
-  })
-
-  it('maps scroll to a continuous position, in both directions', () => {
-    const track = buildTrack([0, 0, 0, 0], VH)
-    const [first, second] = track.zones
-    if (!first || !second) throw new Error('track')
-    expect(trackAt(0, track).progress).toBe(0)
-    expect(trackAt(first.end, track).progress).toBe(0)
-    const middle = (first.end + second.start) / 2
-    expect(trackAt(middle, track).progress).toBeCloseTo(0.5)
-    expect(trackAt(second.start, track).progress).toBe(1)
-    expect(trackAt(track.length, track).progress).toBe(3)
-    expect(trackAt(track.length + 500, track).progress).toBe(3)
-    // Never goes backwards as the scroll grows.
-    let previous = -1
-    for (let scroll = 0; scroll <= track.length; scroll += 7) {
-      const { progress } = trackAt(scroll, track)
-      expect(progress).toBeGreaterThanOrEqual(previous)
-      previous = progress
-    }
-  })
-
-  it('reads a tall composition before travelling on', () => {
-    const track = buildTrack([0, 0, 300, 0], VH)
-    const zone = track.zones[2]
-    if (!zone) throw new Error('track')
-    expect(trackAt(zone.readFrom - 10, track).offsets[2]).toBe(0)
-    expect(trackAt(zone.readFrom + 120, track).offsets[2]).toBe(120)
-    expect(trackAt(zone.readFrom + 120, track).progress).toBe(2)
-    expect(trackAt(zone.end, track).offsets[2]).toBe(300)
-  })
-
-  it('names the four compositions in order, and the nearest one', () => {
+describe('zone steps', () => {
+  it('names the four zones in order, and the nearest one', () => {
     expect([0, 1, 2, 3].map(zoneKind)).toEqual([
       'presentation',
       'ingredients',
@@ -88,6 +40,86 @@ describe('scroll track', () => {
     expect(activeZone(1.49)).toBe(1)
     expect(activeZone(1.51)).toBe(2)
     expect(activeZone(7)).toBe(3)
+  })
+
+  it('takes one full step per gesture, never skipping a zone', () => {
+    expect(nextZone(0, 0, 1, false)).toBe(1)
+    expect(nextZone(1, 1, -1, false)).toBe(0)
+    expect(nextZone(3, 3, 1, false)).toBe(3)
+    expect(nextZone(0, 0, -1, false)).toBe(0)
+    // Inertia: same direction while moving keeps the same destination.
+    expect(nextZone(1.4, 2, 1, true)).toBe(2)
+    // Turning back half-way returns to the zone just left.
+    expect(nextZone(1.4, 2, -1, true)).toBe(1)
+    expect(nextZone(1.6, 1, 1, true)).toBe(2)
+  })
+
+  it('times each step, and partial steps in proportion', () => {
+    expect(travelSeconds(1, 2)).toBeCloseTo(TRANSITIONS[1]?.seconds ?? 0)
+    expect(travelSeconds(2, 1)).toBeCloseTo(TRANSITIONS[1]?.seconds ?? 0)
+    expect(travelSeconds(1.5, 2)).toBeCloseTo((TRANSITIONS[1]?.seconds ?? 0) / 2)
+    const all = TRANSITIONS.reduce((sum, step) => sum + step.seconds, 0)
+    expect(travelSeconds(0, 3)).toBeCloseTo(all)
+    expect(travelSeconds(0, 1, true)).toBeLessThan(0.5)
+    // Every step is long enough to be seen.
+    for (const step of TRANSITIONS) expect(step.seconds).toBeGreaterThanOrEqual(1.4)
+  })
+})
+
+describe('final scene', () => {
+  it('covers the screen like object-fit: cover', () => {
+    const rect = coverRect(framing.wide, { width: 1440, height: 900 })
+    expect(rect.width).toBeGreaterThanOrEqual(1440)
+    expect(rect.height).toBeGreaterThanOrEqual(900)
+    expect(rect.left).toBeLessThanOrEqual(0)
+    expect(rect.left + rect.width).toBeGreaterThanOrEqual(1440)
+    const sixteenNine = { ...framing.wide, width: 1920, height: 1080 }
+    expect(coverRect(sixteenNine, { width: 1280, height: 720 })).toEqual({
+      left: 0,
+      top: 0,
+      width: 1280,
+      height: 720,
+    })
+  })
+
+  it('stands the product on the pedestal at every resolution', () => {
+    for (const viewport of [
+      { width: 1920, height: 1080 },
+      { width: 1440, height: 900 },
+      { width: 1280, height: 720 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+      { width: 320, height: 568 },
+    ]) {
+      const narrow = isNarrowViewport(viewport)
+      const sceneFraming = narrow ? framing.narrow : framing.wide
+      const anchor = sceneAnchor(sceneFraming, viewport)
+      const pose = resolvePoses(ayurvedaExperience.poses, framing, viewport).closing
+      const pixels = poseToPixels(pose, viewport, { x: 0, y: 0, height: 0 })
+      // Lowest point of the (slightly tilted) base exactly on the contact point.
+      const tilt = Math.abs(pose.tiltX)
+      const lowest =
+        pixels.y + (pixels.height / 2) * Math.cos(tilt) + (pixels.height / 2) * Math.sin(tilt)
+      expect(lowest).toBeCloseTo(anchor.y, 6)
+      expect(pixels.x).toBeCloseTo(anchor.x, 6)
+      // The contact point follows the picture after scaling and cropping.
+      const rect = coverRect(sceneFraming, viewport)
+      expect(anchor.y).toBeCloseTo(rect.top + sceneFraming.contactY * rect.height, 6)
+      // On screen, and narrower than the pedestal.
+      expect(anchor.y).toBeLessThan(viewport.height)
+      expect(pixels.height).toBeLessThan(anchor.pedestalWidth)
+      expect(pose.glow).toBe(0)
+    }
+  })
+
+  it('fades the scene in during the last step only, with the shadow as it lands', () => {
+    expect(sceneAmountAt(2)).toEqual({ set: 0, contact: 0 })
+    expect(sceneAmountAt(1.5)).toEqual({ set: 0, contact: 0 })
+    const half = sceneAmountAt(2.5)
+    expect(half.set).toBeGreaterThan(0.2)
+    expect(half.set).toBeLessThan(0.8)
+    expect(half.contact).toBe(0)
+    expect(sceneAmountAt(3)).toEqual({ set: 1, contact: 1 })
   })
 })
 
@@ -124,16 +156,33 @@ describe('product travel', () => {
     expect(half.depth).toBeGreaterThan(0.4)
   })
 
-  it('never jumps: small scroll steps give small pose steps', () => {
-    const track = buildTrack([0, 0, 0, 0], VH)
-    let previous = productPoseAt(trackAt(0, track), poses, VH)
-    for (let scroll = 4; scroll <= track.length; scroll += 4) {
-      const pose = productPoseAt(trackAt(scroll, track), poses, VH)
+  it('never jumps: small steps of progress give small pose steps', () => {
+    const resolved = resolvePoses(ayurvedaExperience.poses, framing, { width: 1440, height: VH })
+    const at = (progress: number) =>
+      productPoseAt({ progress, offsets: [] }, resolved, VH, {}, createStagePose())
+    let previous = at(0)
+    for (let progress = 0.002; progress <= 3; progress += 0.002) {
+      const pose = at(progress)
       expect(Math.abs(pose.x - previous.x)).toBeLessThan(0.01)
       expect(Math.abs(pose.y - previous.y)).toBeLessThan(0.01)
       expect(Math.abs(pose.size - previous.size)).toBeLessThan(0.01)
+      expect(Math.abs(pose.depth - previous.depth)).toBeLessThan(0.01)
       previous = pose
     }
+  })
+
+  it('lands on the pedestal: centre first, then shrinking and sinking', () => {
+    const resolved = resolvePoses(ayurvedaExperience.poses, framing, { width: 1440, height: VH })
+    const at = (progress: number) =>
+      productPoseAt({ progress, offsets: [] }, resolved, VH, {}, createStagePose())
+    const quarter = at(2.25)
+    const half = at(2.5)
+    // Sideways movement is mostly done half-way…
+    expect(Math.abs(half.x - resolved.closing.x)).toBeLessThan(0.02)
+    // …while the drop is still under way, and the glow fades on the way.
+    expect(Math.abs(half.y - resolved.closing.y)).toBeGreaterThan(0.01)
+    expect(quarter.glow).toBeLessThan(poses.properties.glow)
+    expect(at(3).glow).toBeCloseTo(0)
   })
 
   it('on portrait screens, is in place before the next text enters', () => {
@@ -154,7 +203,9 @@ describe('product travel', () => {
   })
 
   it('keeps only position and scale with reduced motion', () => {
-    const pose = productPoseAt({ progress: 1.5, offsets: [] }, poses, VH, { reducedMotion: true })
+    const pose = productPoseAt({ progress: 1.5, offsets: [] }, poses, VH, {
+      reducedMotion: true,
+    })
     expect(pose.turn).toBe(0)
     expect(pose.tiltX).toBe(0)
     expect(pose.depth).toBe(0)

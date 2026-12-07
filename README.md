@@ -28,7 +28,8 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 | 2.7 | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento | Hecha |
 | 3 | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto | Hecha (solo Ayurveda) |
 | 3.1 | Experiencia replanteada en cuatro zonas a pantalla completa (scroll por secciones, referencia HIVEN) | Sustituida por 3.2 |
-| 3.2 | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap | Hecha (solo Ayurveda) |
+| 3.2 | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap | Sustituida por 3.3 |
+| 3.3 | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escena final con pedestal | Hecha (solo Ayurveda, fotografía provisional) |
 | 4 | Experiencias de las demás colecciones, Homme, recursos definitivos de ingredientes | Pendiente |
 | 5 | Validación visual Playwright + revisión Impeccable finales | Pendiente |
 
@@ -142,89 +143,127 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 - En el carrusel, la rueda (vertical u horizontal), ← → y deslizar cambian de colección, con
   navegación circular. `utils/wheelGesture.ts` convierte la rueda en gestos discretos: un golpe
   de trackpad con toda su inercia produce exactamente un paso (testeado).
-- Dentro de una experiencia el documento se desplaza de forma nativa y continua (ver
-  «Experiencias de ritual»). Escape, «Colecciones», la marca y «Volver a las colecciones»
-  regresan al carrusel con la misma colección seleccionada.
-- Dentro de una experiencia no se intercepta la rueda ni el táctil: no hay `preventDefault`,
-  bloqueos ni desplazamientos automáticos. El carrusel es `inert` mientras hay una experiencia
-  abierta, el foco pasa al título de la experiencia al entrar y vuelve a «Descubrir ritual» al
-  salir. Los cambios de vista y de composición se anuncian en regiones `aria-live`.
+- Dentro de una experiencia, cada gesto (rueda, trackpad con toda su inercia, deslizar, teclado)
+  lleva a la zona siguiente o anterior (ver «Experiencias de ritual»). El documento no se
+  desplaza; los escuchadores son pasivos, sin `preventDefault` sobre la rueda ni el táctil.
+- **Regreso directo.** Escape, «Colecciones», la marca, «Volver a las colecciones» y el botón
+  Atrás del navegador vuelven al carrusel **desde cualquier zona o a mitad de una transición**,
+  sin reproducir el recorrido inverso: primero se congela la navegación por zonas
+  (`useZoneNavigation.freeze()`: se detiene el tween y no se pinta ningún fotograma más), de modo
+  que la última pose aplicada es la pose real del producto; después `RitualDirector.exit()`
+  mezcla esa pose con la del carrusel en un solo movimiento de 1,8 s
+  (`cubic-bezier(.6, 0, .3, 1)`), mientras los textos (0,45 s) y la escena (1,1 s) se desvanecen,
+  la luz vuelve a la del estudio y los productos secundarios regresan. Como no hay scroll de
+  documento, no hay nada que restablecer y no puede haber fotogramas intermedios erróneos. Se
+  conserva la colección seleccionada.
+- No hay indicadores visibles de posición (ni «01 / 04», ni «Desliza», ni «03 / 08» en el
+  carrusel). La posición se sigue anunciando en regiones `aria-live` y en texto solo para lectores
+  de pantalla («Colección 3 de 8», «Sección 2 de 4»).
+- El carrusel es `inert` mientras hay una experiencia abierta; el foco pasa al título de la
+  experiencia al entrar y vuelve a «Descubrir ritual» al salir.
 
 ## Experiencias de ritual
 
 Cada colección puede tener una experiencia individual. **Solo Ayurveda la tiene por ahora**; las
 demás conservan el enlace «Ver colección» a rituals.com en el carrusel.
 
-### Cuatro composiciones en un solo recorrido
+### Cuatro zonas, una coreografía continua
 
-La experiencia es **una línea de tiempo continua controlada por el scroll nativo**. Las cuatro
-composiciones son sus fotogramas clave; entre ellas el producto viaja de forma continua y el
-visitante puede detenerse en cualquier punto intermedio o volver atrás:
+La experiencia son **cuatro zonas a pantalla completa**, que son los puntos de reposo de una sola
+coreografía continua (`experience/choreography.ts`). Un valor, `progress` (0 → 3), describe todo:
+la pose del producto, la visibilidad de cada capa de texto y la presencia de la escena final.
 
-1. **Presentación.** Al pulsar «Descubrir ritual», los secundarios se apartan y se apagan, los
-   textos del carrusel se desvanecen y el bote seleccionado se acerca, crece y baja al centro
-   inferior, cerrado y de frente (este acercamiento sí es automático, 1,6 s). Aparece el nombre
-   de la colección. A partir de aquí todo lo controla el scroll.
-2. **Ingredientes.** El producto crece, recortado por el borde inferior. Los ingredientes
-   aparecen encima, en arco (los exteriores más bajos), con una fotografía circular, su nombre y
-   una frase. La composición se adapta al número de ingredientes (`ingredientArc`).
-3. **Propiedades.** Mientras los ingredientes se desvanecen, el producto se desplaza hacia la
-   izquierda, se reduce y se eleva, y las propiedades entran escalonadas desde la derecha.
-4. **Cierre.** El producto vuelve al centro, con una frase del ritual, «Ver la colección» y
-   «Volver a las colecciones».
+1. **Presentación.** Al pulsar «Descubrir ritual», los secundarios se apartan, los textos del
+   carrusel se desvanecen y el bote se acerca y baja al centro, cerrado y de frente (1,6 s).
+2. **Ingredientes.** El producto crece, recortado por el borde inferior; los ingredientes aparecen
+   encima, en arco (`ingredientArc`).
+3. **Propiedades.** El producto se desplaza a la izquierda, se reduce y sube; las propiedades
+   entran escalonadas desde la derecha.
+4. **Escena final.** Los textos se desvanecen; el producto va al centro, se reduce y desciende
+   hasta apoyarse en un pedestal. El negro da paso a la escena fotográfica, el resplandor inferior
+   se apaga y aparece una sombra de contacto. Arriba, una cita, «Ver la colección» y «Volver a las
+   colecciones». La tapa no se abre en ningún momento.
 
-La tapa no se abre en ningún momento.
+### Navegación por zonas
 
-### Cómo funciona el scroll
-
-- **Nativo y libre.** Sin `scroll-snap`, sin interceptar la rueda, sin bloqueos y sin avances
-  automáticos. Un espaciador (`.ritual__track`) da al documento la longitud de la pista; rueda,
-  trackpad, táctil, teclado y barra de desplazamiento funcionan como en cualquier página.
-- **La pista** (`buildTrack`, en altos de pantalla): en cada composición, un tramo quieto de
-  0,5 (`TRACK.hold`); entre dos composiciones, un tramo de viaje de 1,25 (`TRACK.travel`), más
-  de una pantalla de scroll para apreciar el recorrido. Total en 1440×900: unos 4950 px.
-- **Una sola fuente de movimiento.** `useRitualTimeline` crea un único ScrollTrigger con
-  `scrub: 0.8` (`SCRUB_SECONDS`) que interpola un solo valor: el scroll suavizado. En cada
-  fotograma ese valor pasa por funciones puras (`trackAt` → `productPoseAt` y
-  `layerVisibility`) y `RitualScene` pinta el producto y las capas. No hay tweens que compitan
-  por las mismas propiedades, y la misma posición de scroll da siempre el mismo estado (por eso
-  el scroll inverso reproduce la animación al revés).
-- **Composiciones más altas que la pantalla** (las propiedades en un móvil): su tramo quieto
-  incluye la altura que sobra y, mientras se recorre, el texto y el producto suben juntos, como
-  una página normal, antes de que empiece el siguiente viaje.
+- **Un gesto, una zona.** `useZoneNavigation` anima `progress` con un único tween de GSAP hasta la
+  zona siguiente (1,5 s, 1,6 s y 2 s según el tramo, `TRANSITIONS`). La transición se reproduce
+  siempre completa; el visitante puede quedarse en una zona indefinidamente.
+- **Inercia.** `WheelGestureDetector` agrupa un golpe de trackpad con toda su inercia en un solo
+  paso. Mientras una transición avanza, más gestos en la misma dirección no la alargan
+  (`nextZone`); un gesto en sentido contrario la invierte desde donde está, con una curva suave.
+- **Sin teletransportes.** El tween parte siempre del `progress` real, y la pose se calcula a
+  partir de él en cada fotograma: no hay una «pose de origen» que pueda calcularse mal (el error
+  de la fase 3.1 era actualizar la zona antes de calcular la pose de partida).
+- **Hacia arriba** se recorre el mismo camino al revés.
+- **Teclado:** ↓, AvPág y Espacio avanzan; ↑, RePág y Mayús+Espacio retroceden; Inicio y Fin van
+  a la primera y la última zona. Espacio sobre un botón o enlace lo activa, como siempre.
+- **Zonas más altas que la pantalla** (las propiedades en un móvil pequeño): la capa se desplaza de
+  forma nativa por dentro (`overflow-y: auto`, `overscroll-behavior: contain`); la rueda, el
+  táctil y el teclado la leen hasta el final antes de pasar de zona, y el producto acompaña ese
+  desplazamiento.
 
 ### Cómo se anima
 
-- **Producto.** `RitualDirector` toma prestado el modelo activo del carrusel (el mismo objeto,
-  sin recargas) con `ProductCarousel.setActivePoseHook`, y aplica la pose que le da la línea de
-  tiempo (`setPose`). No anima nada por su cuenta. El acento de luz y el resplandor siguen al
-  producto, también en profundidad.
-- **Canales.** Se interpolan X, Y, profundidad Z, escala uniforme, giro, inclinaciones y
-  resplandor. Cada canal se mueve en su propia parte del viaje (`TRAVEL_CHANNELS`): el
-  desplazamiento lateral arranca un poco antes que la subida y la escala se asienta al final, de
-  modo que el producto describe una curva y no una recta (idea tomada de los canales por eje de
-  HIVEN). Curva de cada canal: `cubic-bezier(.45, 0, .2, 1)`. A mitad del viaje el producto se
-  acerca 0,6 unidades a la cámara (`TRAVEL_DEPTH`) y vuelve: su tamaño en pantalla no cambia por
-  ello, solo la perspectiva.
-- **En vertical** (`TRAVEL_CHANNELS_NARROW`) la subida y la escala terminan al 62 % del viaje,
-  para que el producto esté en su sitio antes de que entre el texto siguiente, y los textos salen
-  antes (`LAYER_WINDOWS_NARROW`).
-- **Textos e imágenes.** Las composiciones son capas fijas sobre el canvas. Cada fotograma fija
-  en cada capa `--in` y `--out` (0–1): los textos salen en el primer 36 % del viaje y los nuevos
-  entran desde el 42 %, mientras el producto se asienta (`LAYER_WINDOWS`). En CSS, cada elemento
-  entra con un pequeño retraso según su orden (`--d`); las propiedades entran desde el lado
-  contrario al producto y las fotografías de los ingredientes con escala (0,7 → 1) y opacidad.
-- **Entrada y salida del carrusel.** Son los únicos movimientos por tiempo: `transition` (1,6 s
-  de entrada, 1,3 s de salida, `cubic-bezier(.3, 0, .05, 1)`) mezcla la pose del carrusel con la
-  de la línea de tiempo y cambia la luz a la del ritual.
-- **Poses.** Cada experiencia define una pose por composición (posición en fracciones de la
-  ventana, tamaño, profundidad, giro, inclinación, resplandor), en versión `wide` y `narrow`.
-  Los textos se colocan a partir de esas mismas poses (`productBounds`).
+- **Producto.** `RitualDirector` toma prestado el modelo activo del carrusel (el mismo objeto, sin
+  recargas) con `ProductCarousel.setActivePoseHook`, y aplica la pose que recibe (`setPose`). No
+  anima nada por su cuenta.
+- **Canales por tramo.** X, Y, profundidad, escala, giro, inclinaciones y resplandor se mueven
+  cada uno en su parte del tramo (`TRANSITIONS[i].channels`), con
+  `cubic-bezier(.45, 0, .2, 1)`. En el tramo hacia el pedestal el desplazamiento lateral termina a
+  mitad de camino y la bajada usa una curva propia (`dropEase`), de modo que el producto llega al
+  centro y después se posa. En vertical, la subida y la escala terminan antes (62 %) para no
+  cruzarse con el texto siguiente.
+- **Textos.** Cada fotograma fija `--in` y `--out` (0–1) en cada capa; los elementos entran
+  escalonados (`--d`) y salen juntos (`LAYER_WINDOWS`).
+- **Escena.** `sceneAmountAt` da la presencia del fondo (`set`, del 15 % al 85 % del último
+  tramo) y de la sombra de contacto (`contact`, en el último 30 %, cuando el producto se posa). La
+  luz pasa a la de la escena (`scene.lighting`).
 - **La cámara no se mueve**: la colocación en píxeles depende de un FOV fijo.
 
-Con `prefers-reduced-motion` el scroll no se suaviza (`scrub: true`), el producto solo cambia
-de posición y escala (sin giros, inclinaciones ni acercamiento) y los textos solo cambian de
-opacidad. Sin WebGL, la silueta del envase sigue exactamente el mismo recorrido.
+Con `prefers-reduced-motion` cada tramo dura 0,35 s, el producto solo cambia de posición y escala
+y los textos solo cambian de opacidad. Sin WebGL, la silueta del envase sigue el mismo recorrido.
+
+### Escena final y pedestal
+
+Cada experiencia describe su escena en `scene` (`types/experience.ts`, `ExperienceScene`):
+
+- `image.wide` / `image.narrow`: fotografía horizontal y vertical (o `null`).
+- `framing.wide` / `framing.narrow`: tamaño original de la imagen, punto de enfoque del recorte
+  (`focusX`, `focusY`), **punto de contacto** del producto en la imagen (`contactX`, `contactY`:
+  donde la base toca la superficie, un poco por delante del centro del pedestal, en fracciones de
+  la imagen), ancho del pedestal (`pedestalWidth`), tamaño final del producto respecto al pedestal
+  (`productScale`), perspectiva de la superficie (`surfaceRatio`: alto ÷ ancho de su elipse en la
+  foto) y línea del horizonte del decorado provisional.
+- `lighting`: exposición, luz principal y su tono, contraluces y su tono, acento.
+- `shadow`: opacidad, tamaño y desplazamiento de la sombra de contacto (alejándose de la luz de
+  la foto).
+- `palette`: colores de los textos sobre la escena.
+- `provisional`: colores del decorado provisional.
+
+**Colocación.** `coverRect` reproduce `object-fit: cover` (escala y recorte según el punto de
+enfoque); `sceneAnchor` lleva el punto de contacto y el ancho del pedestal a píxeles de pantalla
+después de escalar y recortar; `scenePose` sitúa el punto más bajo de la base exactamente en ese
+punto, compensando la ligera inclinación hacia delante (`tiltX` de la pose de cierre) que iguala la
+cámara de la foto, que mira el pedestal un poco desde arriba. El fondo (`SceneBackdrop`) se dibuja
+con el mismo rectángulo, así que producto y pedestal quedan alineados en cualquier resolución
+(testeado en las seis resoluciones de referencia). La sombra de contacto se dibuja sobre la foto y
+bajo el producto: una línea de oclusión donde la base toca la madera y una sombra suave hacia
+delante y a la izquierda (la luz viene de atrás a la derecha), ambas aplanadas con la perspectiva
+de la superficie (`surfaceRatio`). No es un resplandor. En esta escena el resplandor inferior del
+producto es 0.
+
+**Ayurveda usa ahora una fotografía provisional**
+(`public/images/scenes/ayurveda/scene-wide.webp`, 2048 × 1376): un pedestal de madera vacío de la
+referencia HIVEN, utilizado temporalmente con autorización expresa para validar la integración. Se
+sustituirá por una ambientación propia de Ayurveda. En móvil se usa la misma imagen horizontal,
+recortada alrededor del pedestal, con el producto algo menor (`productScale` 0,42) y el bloque de
+texto más compacto en pantallas bajas. Con fotografía no se dibuja ningún pedestal ni decorado
+generado por código: el pedestal es el de la imagen.
+
+**Sin fotografía** (`image` a `null`) no se pide ningún archivo: el fondo es un decorado en CSS y
+el pedestal un cilindro de madera en Three.js con textura procedural (`ScenePedestal`), útil para
+colecciones que aún no tengan escena. Requisitos de la fotografía: `ASSETS.md`, sección 7.
 
 ### Imágenes de los ingredientes
 
@@ -237,7 +276,8 @@ archivo falla, vuelve a ese disco. Qué imágenes preparar: `ASSETS.md`, secció
 
 1. Crear `src/data/experiences/<id>.ts` con un `RitualExperience`: color de interfaz,
    iluminación, proporción del producto, textos de cada composición, ingredientes (con su imagen o
-   `null`), propiedades, cierre, poses `wide` y `narrow` por composición y fuentes oficiales.
+   `null`), propiedades, cierre, escena final (`scene`), poses `wide` y `narrow` por composición y
+   fuentes oficiales.
 2. Registrarla en `src/data/experiences/index.ts`.
 
 No hace falta tocar componentes ni código 3D: el carrusel mostrará «Descubrir ritual» para esa

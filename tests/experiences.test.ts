@@ -56,6 +56,36 @@ describe('ritual experiences', () => {
         expect(experience.poses.narrow.presentation.turn).toBe(0)
       })
 
+      it('describes a final scene with valid framing, lighting and images or none yet', () => {
+        const { scene } = experience
+        for (const key of ['wide', 'narrow'] as const) {
+          const framing = scene.framing[key]
+          for (const value of [framing.focusX, framing.focusY, framing.contactX, framing.contactY])
+            expect(value).toBeGreaterThanOrEqual(0)
+          for (const value of [framing.focusX, framing.focusY, framing.contactX, framing.contactY])
+            expect(value).toBeLessThanOrEqual(1)
+          expect(framing.pedestalWidth).toBeGreaterThan(0.1)
+          expect(framing.productScale).toBeGreaterThan(0.2)
+          expect(framing.productScale).toBeLessThan(1)
+          // Room for the words above the pedestal.
+          expect(framing.contactY).toBeGreaterThan(0.6)
+          const image = scene.image[key]
+          if (image) {
+            expect(image.src).toMatch(/^\/images\/scenes\//)
+            expect(image.width).toBe(framing.width)
+            expect(image.height).toBe(framing.height)
+          }
+        }
+        // A dedicated portrait picture must be vertical.
+        const { wide, narrow } = scene.image
+        if (narrow && narrow.src !== wide?.src) {
+          expect(scene.framing.narrow.height).toBeGreaterThan(scene.framing.narrow.width)
+        }
+        expect(scene.shadow.opacity).toBeGreaterThan(0)
+        expect(scene.shadow.opacity).toBeLessThanOrEqual(1)
+        expect(scene.lighting.exposure).toBeGreaterThan(0)
+      })
+
       it('cites official sources', () => {
         expect(experience.sources.length).toBeGreaterThan(0)
         for (const source of experience.sources) {

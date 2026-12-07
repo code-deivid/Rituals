@@ -92,6 +92,68 @@ export const ayurvedaExperience: RitualExperience = {
     quote: 'Una cálida combinación floral que calma la piel y los sentidos al mismo tiempo.',
   },
 
+  scene: {
+    // PROVISIONAL scene, used with the user's authorisation to validate the
+    // integration: an empty wooden pedestal (HIVEN reference plate). It will be
+    // replaced by a custom Ayurveda photograph (ASSETS.md §7). The same
+    // horizontal picture is used on phones until a vertical one exists.
+    image: {
+      wide: { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 },
+      narrow: { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 },
+    },
+    framing: {
+      // Measured on the picture: top of the pedestal centred at x 0.500,
+      // between y 0.719 (back rim) and 0.765 (front rim), 33 % of the width;
+      // its ellipse is 0.092 times as tall as it is wide.
+      // The contact point is the front of the jar's footprint, slightly in
+      // front of the centre of the top surface.
+      wide: {
+        width: 2048,
+        height: 1376,
+        focusX: 0.5,
+        focusY: 0.62,
+        contactX: 0.5,
+        contactY: 0.754,
+        pedestalWidth: 0.3306,
+        productScale: 0.5,
+        surfaceRatio: 0.092,
+        horizon: 0.705,
+      },
+      // Same picture on portrait screens, cropped around the pedestal.
+      narrow: {
+        width: 2048,
+        height: 1376,
+        focusX: 0.5,
+        focusY: 0.7,
+        contactX: 0.5,
+        contactY: 0.754,
+        pedestalWidth: 0.3306,
+        productScale: 0.42,
+        surfaceRatio: 0.092,
+        horizon: 0.705,
+      },
+    },
+    // Matches the photograph: low, warm light from the upper right.
+    lighting: {
+      exposure: 0.9,
+      key: 1.15,
+      keyTint: '#ffc287',
+      rim: 0.6,
+      rimTint: '#ff9a5c',
+      accentIntensity: 0.05,
+    },
+    // The light comes from the back right: the shadow falls forward and left.
+    shadow: { opacity: 0.78, size: 1.25, offsetX: -0.22, offsetZ: 0.62 },
+    palette: { text: '#f6eee2', muted: 'rgb(246 238 226 / 72%)', accent: '#e7c27f' },
+    provisional: {
+      wall: '#170a08',
+      wallLight: '#4a1c17',
+      table: '#3b1d13',
+      wood: '#6e4127',
+      beam: '#d48a52',
+    },
+  },
+
   poses: {
     // Landscape: forward and low; large and cropped under the ingredients; to the
     // left of the properties (turned towards them); centred for the closing.
@@ -126,7 +188,8 @@ export const ayurvedaExperience: RitualExperience = {
         tiltZ: 0,
         glow: 1,
       },
-      closing: { x: 0.5, y: 0.42, size: 0.42, depth: 0, turn: 0, tiltX: 0.03, tiltZ: 0, glow: 1 },
+      // Position and size come from the pedestal of the final scene (scene.framing).
+      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0.08, tiltZ: 0, glow: 0 },
     },
     // Portrait: always centred; the text sits above or below the product.
     narrow: {
@@ -160,7 +223,7 @@ export const ayurvedaExperience: RitualExperience = {
         tiltZ: 0,
         glow: 1,
       },
-      closing: { x: 0.5, y: 0.36, size: 0.62, depth: 0, turn: 0, tiltX: 0.03, tiltZ: 0, glow: 1 },
+      closing: { x: 0.5, y: 0.7, size: 0.3, depth: 0, turn: 0, tiltX: 0.08, tiltZ: 0, glow: 0 },
     },
   },
 

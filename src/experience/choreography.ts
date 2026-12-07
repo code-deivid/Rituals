@@ -1,4 +1,4 @@
-import type { StagePose, ZoneKind, ZonePoses } from '@/types/experience'
+import type { SceneFraming, StagePose, ZoneKind, ZonePoses } from '@/types/experience'
 import { ZONES } from '@/types/experience'
 import { cubicBezier } from '@/utils/easing'
 import { clamp, lerp } from '@/utils/math'
@@ -8,15 +8,16 @@ import { clamp, lerp } from '@/utils/math'
  * of the DOM: the same functions place the 3D product and the HTML layers, and
  * are unit-tested.
  *
- * The experience is one continuous timeline driven by the native scroll:
+ * The experience is one continuous choreography, measured by `progress`:
  *
- *   scrollY ──► track position (`trackAt`) ──► product pose (`productPoseAt`)
- *                                          └─► layer visibility (`layerVisibility`)
+ *   progress ──► product pose (`productPoseAt`)
+ *            ├─► layer visibility (`layerVisibility`)
+ *            └─► final scene presence (`sceneAmountAt`)
  *
- * The four compositions are keyframes on that track. Between two of them lies a
- * long stretch of scroll in which the product travels continuously; at each of
- * them a shorter still stretch lets the composition rest (and, when its text is
- * taller than the screen, lets it be read by scrolling).
+ * The four zones are its resting points (0, 1, 2, 3). A scroll gesture animates
+ * `progress` from one to the next (useZoneNavigation), so the product always
+ * travels the whole path between two compositions, starting from wherever it
+ * really is, and every in-between state is the same function of `progress`.
  */
 
 // --------------------------------------------------------------------------
@@ -118,111 +119,39 @@ export function zoneKind(index: number): ZoneKind {
 }
 
 // --------------------------------------------------------------------------
-// Track: scroll lengths
+// Zones and steps
 // --------------------------------------------------------------------------
 
-/** Lengths of the scroll track, in viewport heights. */
-export const TRACK = {
-  /** Still scroll at each composition (half before any reading scroll, half after). */
-  hold: 0.5,
-  /** Scroll from one composition to the next: room to watch the product travel. */
-  travel: 1.25,
-} as const
-
-/**
- * ScrollTrigger `scrub`: seconds the animation takes to catch up with the
- * scroll. A light smoothing that keeps the motion attached to the hand.
- */
-export const SCRUB_SECONDS = 0.8
-
-export interface TrackZone {
-  /** Scroll offset at which the composition is reached. */
-  start: number
-  /** Where reading scroll starts inside a composition taller than the screen. */
-  readFrom: number
-  /** How much taller than the screen the composition is, in px. */
-  overflow: number
-  /** Scroll offset at which the travel to the next composition begins. */
-  end: number
-}
-
-export interface Track {
-  zones: TrackZone[]
-  /** Total scroll length, in px (the maximum scrollY). */
-  length: number
-}
-
-/**
- * Lays out the track for compositions whose content is `overflows[i]` px taller
- * than the screen (0 when it fits).
- */
-export function buildTrack(
-  overflows: readonly number[],
-  viewportHeight: number,
-  lengths: { hold: number; travel: number } = TRACK,
-): Track {
-  const halfHold = (lengths.hold * viewportHeight) / 2
-  const travel = lengths.travel * viewportHeight
-  const zones: TrackZone[] = []
-  let cursor = 0
-  overflows.forEach((raw, index) => {
-    const overflow = Math.max(0, Math.round(raw))
-    const start = cursor
-    // The first composition is where the page opens: no still scroll before it.
-    const readFrom = start + (index === 0 ? 0 : halfHold)
-    const end = readFrom + overflow + halfHold
-    zones.push({ start, readFrom, overflow, end })
-    cursor = end + travel
-  })
-  const last = zones[zones.length - 1]
-  return { zones, length: last ? Math.round(last.end) : 0 }
-}
-
-/** Where the visitor is on the track. */
+/** Where the visitor is in the choreography. */
 export interface TrackFrame {
   /**
-   * Continuous position across the compositions: 0 = presentation, 1 =
-   * ingredients… 2.5 = half-way from properties to closing.
+   * Continuous position across the zones: 0 = presentation, 1 = ingredients…
+   * 2.5 = half-way from properties to the final scene. It rests on whole
+   * numbers and is animated between them, one step per gesture.
    */
   progress: number
-  /** Reading scroll inside each composition, in px (0 … its overflow). */
+  /** Reading scroll inside each zone taller than the screen, in px. */
   offsets: number[]
 }
 
-export function trackAt(scroll: number, track: Track, out?: TrackFrame): TrackFrame {
-  const frame = out ?? { progress: 0, offsets: [] }
-  const { zones } = track
-  frame.progress = 0
-  frame.offsets.length = zones.length
-  zones.forEach((zone, index) => {
-    frame.offsets[index] = clamp(scroll - zone.readFrom, 0, zone.overflow)
-    if (scroll < zone.start) return
-    frame.progress = index
-    const next = zones[index + 1]
-    if (next && scroll > zone.end) {
-      frame.progress = index + clamp((scroll - zone.end) / (next.start - zone.end))
-    }
-  })
-  return frame
-}
-
-/** Composition the visitor is closest to (for announcements and focus). */
+/** Zone the visitor is closest to (for focus, `inert` and announcements). */
 export function activeZone(progress: number, count: number = ZONES.length): number {
   return clamp(Math.round(progress), 0, count - 1)
 }
 
-// --------------------------------------------------------------------------
-// Product travel
-// --------------------------------------------------------------------------
-
-/** Ease of every travel channel: a soft start and a long, soft settle. */
+/** Ease of the travel channels: a soft start and a long, soft settle. */
 export const travelEase = cubicBezier(0.45, 0, 0.2, 1)
+/** A drop that holds back, then sinks and settles (HIVEN "EY"): the landing on the pedestal. */
+export const dropEase = cubicBezier(0.5, 0, 0.1, 1)
 
 interface ChannelTiming {
   /** Fraction of the travel at which the channel starts and finishes moving. */
   from: number
   to: number
+  ease?: (t: number) => number
 }
+
+type Channels = Readonly<Record<keyof StagePose, ChannelTiming>>
 
 /**
  * Each channel moves over its own part of the travel, as in the HIVEN
@@ -230,7 +159,7 @@ interface ChannelTiming {
  * the path"): the product sets off sideways a little before it rises, and
  * settles its size last, so it follows a curve instead of a straight line.
  */
-export const TRAVEL_CHANNELS: Readonly<Record<keyof StagePose, ChannelTiming>> = {
+export const TRAVEL_CHANNELS: Channels = {
   x: { from: 0, to: 0.9 },
   y: { from: 0.06, to: 1 },
   size: { from: 0, to: 0.92 },
@@ -241,35 +170,122 @@ export const TRAVEL_CHANNELS: Readonly<Record<keyof StagePose, ChannelTiming>> =
   glow: { from: 0, to: 1 },
 }
 
-/**
- * Portrait screens stack text above and below the product, so its travels are
- * mostly vertical and would cross the text that is entering. There it rises
- * and resizes early, and is in place before the next composition's text comes
- * in (`LAYER_WINDOWS.enter`).
- */
-export const TRAVEL_CHANNELS_NARROW: Readonly<Record<keyof StagePose, ChannelTiming>> = {
-  ...TRAVEL_CHANNELS,
-  y: { from: 0, to: 0.62 },
-  size: { from: 0, to: 0.62 },
+/** One step between two zones. */
+export interface TransitionProfile {
+  /** Duration of the whole step. */
+  seconds: number
+  /** How far the product swings towards the viewer half-way, in world units. */
+  depth: number
+  channels: Channels
+  /** Portrait screens (text above or below: the product must not cross it). */
+  narrowChannels: Channels
 }
 
 /**
- * How far the product comes towards the viewer half-way through a travel, in
- * world units (the camera is 10 units away). Its size on screen is set by the
- * pose, so this only deepens the perspective: it swings through space rather
- * than sliding across a flat picture.
+ * The three steps. Portrait screens stack text above and below the product,
+ * so there the product rises and resizes early and is in place before the next
+ * text comes in (`LAYER_WINDOWS.enter`).
+ *
+ * The last step lands the product on the pedestal, as in the HIVEN reference:
+ * it glides to the centre quickly while it shrinks and sinks slowly onto the
+ * surface, and its glow goes out on the way.
  */
-export const TRAVEL_DEPTH = 0.6
+export const TRANSITIONS: readonly TransitionProfile[] = [
+  {
+    seconds: 1.5,
+    depth: 0.6,
+    channels: TRAVEL_CHANNELS,
+    narrowChannels: {
+      ...TRAVEL_CHANNELS,
+      y: { from: 0, to: 0.62 },
+      size: { from: 0, to: 0.62 },
+    },
+  },
+  {
+    seconds: 1.6,
+    depth: 0.6,
+    channels: TRAVEL_CHANNELS,
+    narrowChannels: {
+      ...TRAVEL_CHANNELS,
+      y: { from: 0, to: 0.62 },
+      size: { from: 0, to: 0.62 },
+    },
+  },
+  {
+    seconds: 2,
+    depth: 0.3,
+    channels: {
+      ...TRAVEL_CHANNELS,
+      x: { from: 0, to: 0.5 },
+      y: { from: 0.1, to: 1, ease: dropEase },
+      size: { from: 0, to: 1 },
+      glow: { from: 0, to: 0.6 },
+    },
+    narrowChannels: {
+      ...TRAVEL_CHANNELS,
+      x: { from: 0, to: 0.5 },
+      y: { from: 0.1, to: 1, ease: dropEase },
+      size: { from: 0, to: 1 },
+      glow: { from: 0, to: 0.6 },
+    },
+  },
+]
+
+/** With reduced motion every step is short and plain. */
+export const REDUCED_STEP_SECONDS = 0.35
+
+function transitionAt(index: number): TransitionProfile {
+  const profile = TRANSITIONS[clamp(index, 0, TRANSITIONS.length - 1)]
+  if (!profile) throw new Error('No transitions defined')
+  return profile
+}
+
+/**
+ * Time to travel from one position to another: each part of the journey takes
+ * its share of that step's duration, so reversing half-way takes half a step.
+ */
+export function travelSeconds(from: number, to: number, reducedMotion = false): number {
+  const low = Math.min(from, to)
+  const high = Math.max(from, to)
+  if (reducedMotion) return (high - low) * REDUCED_STEP_SECONDS
+  let total = 0
+  for (let index = Math.floor(low); index < Math.ceil(high); index++) {
+    const covered = Math.min(high, index + 1) - Math.max(low, index)
+    if (covered > 0) total += covered * transitionAt(index).seconds
+  }
+  return total
+}
+
+/**
+ * The zone a gesture leads to. While a step is playing, a gesture in the same
+ * direction is ignored (trackpad inertia never skips a zone); one in the other
+ * direction turns back to the zone the product just left.
+ */
+export function nextZone(
+  progress: number,
+  target: number,
+  direction: 1 | -1,
+  moving: boolean,
+  count: number = ZONES.length,
+): number {
+  if (moving) {
+    const heading = Math.sign(target - progress)
+    if (heading === direction) return target
+    return direction > 0 ? Math.ceil(progress) : Math.floor(progress)
+  }
+  return clamp(target + direction, 0, count - 1)
+}
 
 function channelAt(fraction: number, timing: ChannelTiming): number {
-  return travelEase(clamp((fraction - timing.from) / (timing.to - timing.from)))
+  const ease = timing.ease ?? travelEase
+  return ease(clamp((fraction - timing.from) / (timing.to - timing.from)))
 }
 
 /**
- * Product pose at a point of the track. Continuous in `frame.progress`: equal
- * to each composition's pose at whole numbers, and in between a blend whose
- * channels follow `TRAVEL_CHANNELS`. The reading scroll of tall compositions
- * carries the product up with the text, like a page.
+ * Product pose at a point of the choreography. Continuous in `progress`: equal
+ * to each zone's pose at whole numbers, and in between a blend whose channels
+ * follow that step's profile. The reading scroll of tall zones carries the
+ * product up with the text, like a page.
  */
 export function productPoseAt(
   frame: TrackFrame,
@@ -283,7 +299,8 @@ export function productPoseAt(
   const fraction = clamp(frame.progress - index)
   const from = poses[zoneKind(index)]
   const to = poses[zoneKind(index + 1)]
-  const channels = options.narrow ? TRAVEL_CHANNELS_NARROW : TRAVEL_CHANNELS
+  const profile = transitionAt(index)
+  const channels = options.narrow ? profile.narrowChannels : profile.channels
 
   for (const key of POSE_KEYS) {
     out[key] = lerp(from[key], to[key], channelAt(fraction, channels[key]))
@@ -299,8 +316,120 @@ export function productPoseAt(
     out.tiltX = 0
     out.tiltZ = 0
   } else {
-    out.depth += Math.sin(Math.PI * fraction) * TRAVEL_DEPTH
+    out.depth += Math.sin(Math.PI * fraction) * profile.depth
   }
+  return out
+}
+
+// --------------------------------------------------------------------------
+// Final scene: photograph, pedestal and product
+// --------------------------------------------------------------------------
+
+/** On-screen rectangle of a picture shown like `object-fit: cover`. */
+export interface CoverRect {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+export function coverRect(
+  framing: Pick<SceneFraming, 'width' | 'height' | 'focusX' | 'focusY'>,
+  viewport: ViewportSize,
+): CoverRect {
+  const scale = Math.max(viewport.width / framing.width, viewport.height / framing.height)
+  const width = framing.width * scale
+  const height = framing.height * scale
+  return {
+    left: (viewport.width - width) * framing.focusX,
+    top: (viewport.height - height) * framing.focusY,
+    width,
+    height,
+  }
+}
+
+/** Where the product stands on screen, in px. */
+export interface SceneAnchor {
+  /** Centre of the pedestal's top surface. */
+  x: number
+  y: number
+  /** Width of the pedestal's top surface. */
+  pedestalWidth: number
+  /** Height of the product standing on it. */
+  productHeight: number
+}
+
+export function sceneAnchor(framing: SceneFraming, viewport: ViewportSize): SceneAnchor {
+  const rect = coverRect(framing, viewport)
+  const pedestalWidth = framing.pedestalWidth * rect.width
+  return {
+    x: rect.left + framing.contactX * rect.width,
+    y: rect.top + framing.contactY * rect.height,
+    pedestalWidth,
+    productHeight: framing.productScale * pedestalWidth,
+  }
+}
+
+/**
+ * Pose of the product standing on the pedestal: the lowest point of its base on
+ * the contact point. Turn, tilts and glow come from `base` (the closing pose).
+ *
+ * A forward tilt (`tiltX`, to match a camera that looks slightly down on the
+ * pedestal) turns about the product's centre and lowers the front of the base
+ * by `width/2 · sin(tilt) − height/2 · (1 − cos(tilt))`: the centre is raised
+ * by as much, so the base still meets the surface.
+ */
+export function scenePose(
+  anchor: SceneAnchor,
+  viewport: ViewportSize,
+  base: StagePose,
+  aspect = 1,
+): StagePose {
+  const height = anchor.productHeight
+  const tilt = Math.abs(base.tiltX)
+  const drop = ((height * aspect) / 2) * Math.sin(tilt) - (height / 2) * (1 - Math.cos(tilt))
+  return {
+    ...base,
+    x: anchor.x / viewport.width,
+    y: (anchor.y - height / 2 - drop) / viewport.height,
+    size: anchor.productHeight / referenceSize(viewport),
+    depth: 0,
+  }
+}
+
+/** Zone poses for a viewport, with the final one standing on the scene's pedestal. */
+export function resolvePoses(
+  poses: { wide: ZonePoses; narrow: ZonePoses },
+  framing: { wide: SceneFraming; narrow: SceneFraming },
+  viewport: ViewportSize,
+  aspect = 1,
+): ZonePoses {
+  const narrow = isNarrowViewport(viewport)
+  const set = narrow ? poses.narrow : poses.wide
+  const anchor = sceneAnchor(narrow ? framing.narrow : framing.wide, viewport)
+  return { ...set, closing: scenePose(anchor, viewport, set.closing, aspect) }
+}
+
+/** How present the final scene is: the backdrop and pedestal, and the contact shadow. */
+export interface SceneAmount {
+  /** Backdrop, pedestal and scene lighting (0–1). */
+  set: number
+  /** Contact shadow: only as the product lands. */
+  contact: number
+}
+
+/** Part of the last step during which the scene replaces the black. */
+export const SCENE_WINDOW = { from: 0.15, to: 0.85 } as const
+
+export function sceneAmountAt(
+  progress: number,
+  out: SceneAmount = { set: 0, contact: 0 },
+): SceneAmount {
+  const fraction = clamp(progress - (ZONES.length - 2))
+  out.set = travelEase(
+    clamp((fraction - SCENE_WINDOW.from) / (SCENE_WINDOW.to - SCENE_WINDOW.from)),
+  )
+  out.contact = travelEase(clamp((fraction - 0.7) / 0.3))
   return out
 }
 
