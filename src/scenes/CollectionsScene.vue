@@ -99,10 +99,41 @@ const layoutStyle = computed(() => {
   }
 })
 
-const removeStep = navigation.onCarouselStep((direction) => {
+const backdrop = useTemplateRef<InstanceType<typeof CarouselBackdrop>>('backdrop')
+/** A move held until its destination is ready, and the latest direction asked. */
+let held: Promise<void> | null = null
+let heldDirection: 1 | -1 = 1
+
+/**
+ * One step of the carousel. If the destination's photograph or model is not
+ * ready yet (slow network), the current composition stays as it is until they
+ * are (at most 1.5 s), then the usual transition plays: never a late
+ * photograph, an empty pedestal or a black frame in between.
+ */
+function step(direction: 1 | -1) {
+  const target = carousel.activeIndex.value + direction
+  const ready = (backdrop.value?.isReady(target) ?? true) && carousel.isModelReady(target)
+  heldDirection = direction
+  if (ready && !held) {
+    move(direction)
+    return
+  }
+  if (held) return
+  held = Promise.all([
+    backdrop.value?.whenReady(target) ?? Promise.resolve(),
+    carousel.whenModelReady(target),
+  ]).then(() => {
+    held = null
+    if (!props.focused) move(heldDirection)
+  })
+}
+
+function move(direction: 1 | -1) {
   if (direction > 0) carousel.next()
   else carousel.previous()
-})
+}
+
+const removeStep = navigation.onCarouselStep(step)
 
 function discover() {
   navigation.openRitual(ritual.value.id)
@@ -128,6 +159,7 @@ onBeforeUnmount(() => {
 
 <template>
   <CarouselBackdrop
+    ref="backdrop"
     :rituals="rituals"
     :active-index="carousel.activeIndex.value"
     :metrics="carousel.metrics.value"
@@ -164,8 +196,8 @@ onBeforeUnmount(() => {
         :ritual="ritual"
         :previous-ritual="previousRitual"
         :next-ritual="nextRitual"
-        @previous="carousel.previous"
-        @next="carousel.next"
+        @previous="step(-1)"
+        @next="step(1)"
         @discover="discover"
       />
       <!-- Position for assistive tech only: no visible counter. -->

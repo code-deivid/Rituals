@@ -4,6 +4,10 @@ Fecha: 8 de diciembre de 2026. Build de producción servido con `vite preview` (
 actual del repositorio sin commits nuevos. **No se ha modificado ningún archivo de producción**: solo
 se han añadido herramientas de diagnóstico en `tools/perf/` (fuera del bundle) y este informe.
 
+> **Fase 4.1 (8 de diciembre de 2026).** Las secciones 1–11 son la referencia inicial y no se han
+> reescrito. Los cambios de la fase 4.1 y la nueva medición de Lighthouse están en la
+> [sección 12](#12-fase-41-carga-progresiva-y-carrusel-móvil-de-tres-productos).
+
 > **Cómo leer este documento.** Cada dato lleva una etiqueta:
 >
 > - **[Medido]** — obtenido en esta auditoría, con la herramienta y el perfil indicados.
@@ -453,3 +457,80 @@ Para repetir la referencia:
 1. `npm run build`
 2. `npx vite preview --port 4173`
 3. Ejecutar los mismos scripts.
+
+---
+
+## 12. Fase 4.1: carga progresiva y carrusel móvil de tres productos
+
+### Qué cambió en el código
+
+- **Móvil: tres productos.** `carouselConfig.layouts[*].neighbours` fija los vecinos visibles por
+  perfil: compacto 1 (teléfonos y tablet vertical), medio 2 (tablet horizontal) y ancho 3
+  (escritorio, sin cambios). Los demás esperan fuera de pantalla y entran deslizándose desde su
+  lado. No se dibujan (`drawnDistance`).
+- **Carga progresiva** (`ProductCarousel.load`, `preloadOrder`):
+  - solo se construyen los modelos que pueden entrar en pantalla: el activo, sus vecinos y uno
+    más por lado, alrededor del destino y de la posición actual;
+  - cada cambio de destino amplía ese conjunto; en móvil, los otros 3 GLB no se piden hasta que
+    la navegación se acerca a ellos;
+  - un modelo cada vez, en tiempo ocioso: shaders con `compileAsync` y texturas con `initTexture`,
+    una por franja;
+  - si un modelo llega cuando ya está a la vista, aparece con un fundido de 0,45 s.
+- **Fotos:**
+  - variantes generadas (`npm run optimize:images`): escritorio de 1920 × 1080 y móvil de
+    1080 × 1620, recortada alrededor del pedestal;
+  - se piden la activa y sus dos vecinas, no las ocho;
+  - si una variante falla, se usa el original con la misma alineación.
+- **Pasos del carrusel:**
+  - si la foto o el modelo del destino no están listos, se mantiene la composición actual, como
+    máximo 1,5 s;
+  - después se reproduce la transición normal, sin fotos tardías ni pedestales vacíos.
+- No se ha aplicado nada de lo excluido: KTX2, Draco, Meshopt, resolución WebGL, antialiasing
+  global ni parallax.
+
+### Lighthouse (mismo equipo, mismo Chromium 1255, mismos presets, mediana de 3) [Medido]
+
+Informes en `tools/perf/lighthouse-4.1/` (HTML, JSON y `summary.json`).
+
+| Métrica                    | Móvil inicial | **Móvil 4.1**      | Escritorio inicial | **Escritorio 4.1** |
+| -------------------------- | ------------- | ------------------ | ------------------ | ------------------ |
+| Performance                | 71            | **73** (72·73·74)  | 75                 | **82** (82×3)      |
+| First Contentful Paint     | 0,75 s        | 0,75 s             | 0,20 s             | 0,20 s             |
+| Largest Contentful Paint   | 0,75 s        | 0,75 s             | 0,20 s             | 0,20 s             |
+| Speed Index                | 2,61 s        | 2,46 s             | 0,84 s             | 0,84 s             |
+| **Total Blocking Time**    | 2,72 s        | **1,62 s** (−40 %) | 667 ms             | **414 ms** (−38 %) |
+| Cumulative Layout Shift    | 0,008         | 0,008              | 0,005              | 0,005              |
+| **Transferencia total**    | 8,9 MB        | **4,6 MB** (−49 %) | 9,1 MB             | 9,4 MB             |
+| GLB descargados            | 8 (8,4 MB)    | **5 (3,9 MB)**     | 8 (8,4 MB)         | 8 (8,4 MB)         |
+| Fotos del carrusel         | 2 (76 KB)     | 3 (90 KB)          | 2 (288 KB)         | 3 (324 KB)         |
+| Ejecución de JavaScript    | 3,88 s        | 2,71 s             | 0,98 s             | 0,77 s             |
+| Trabajo del hilo principal | 4,53 s        | 3,26 s             | 1,15 s             | 0,97 s             |
+| Tres long tasks mayores    | 1444/804/625  | 789/602/375 ms     | 320/283/187        | 274/187/94 ms      |
+
+### Qué afecta a la comparación
+
+- **Más contenido que en la referencia.** Antes solo Ayurveda y Yozakura tenían foto; ahora las
+  ocho colecciones la tienen. La carga inicial pide tres fotos en lugar de dos, aun así con poco
+  peso: 90 KB en móvil y 324 KB en escritorio.
+- **Escritorio descarga los mismos 8 GLB.** Con tres vecinos más uno de anticipación por lado, el
+  anillo completo entra en el conjunto. La mejora de escritorio (TBT y nota) viene de repartir la
+  preparación en franjas ociosas, no de descargar menos. El aumento de 0,3 MB se debe a la tercera
+  foto.
+- **La carga progresiva se adapta a la forma de medir de Lighthouse.** Lighthouse mide los long
+  tasks hasta que la red queda en reposo. Al repartir el trabajo en franjas ociosas, una parte
+  puede caer después de ese punto. Es el efecto buscado (no bloquear la interacción), pero conviene
+  tenerlo presente: el trabajo total no desaparece, se reparte.
+- **En móvil los 3 GLB restantes se piden al navegar**, uno por paso como mucho. Ese coste no
+  aparece en Lighthouse, pero sí en una sesión real.
+- **La experiencia ya no tiene zona de presentación.** Esto no afecta a la carga inicial, porque
+  los recursos de Ayurveda se piden al entrar, igual que antes.
+- **La GPU sigue siendo la de escritorio.** Las limitaciones de la sección 2 se mantienen: no se ha
+  medido en un teléfono físico.
+
+### Herramientas añadidas
+
+| Archivo                             | Uso                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| `tools/optimize-images.mjs`         | `npm run optimize:images [-- --force]`: variantes de las fotos del carrusel y su manifiesto |
+| `tools/perf/capture-collections.js` | Capturas de las 8 colecciones, escritorio y móvil, para Playwright MCP                      |
+| `tools/perf/lighthouse-4.1/`        | Informes de Lighthouse de la fase 4.1                                                       |

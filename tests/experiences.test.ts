@@ -51,9 +51,10 @@ describe('ritual experiences', () => {
         }
       })
 
-      it('keeps the product closed and front-on in the presentation zone', () => {
-        expect(experience.poses.wide.presentation.turn).toBe(0)
-        expect(experience.poses.narrow.presentation.turn).toBe(0)
+      it('has no presentation zone: the carousel presents the product', () => {
+        expect(Object.keys(experience.poses.wide).sort()).toEqual([...ZONES].sort())
+        expect(Object.keys(experience.poses.narrow).sort()).toEqual([...ZONES].sort())
+        expect('presentation' in experience).toBe(false)
       })
 
       it('describes its scenes with valid framing, lighting and images or none yet', () => {

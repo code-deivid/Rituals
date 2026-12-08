@@ -71,12 +71,6 @@ export const ayurvedaExperience: RitualExperience = {
   },
   productAspect: 1,
 
-  presentation: {
-    eyebrow: 'Body Cream · 220 ml',
-    title: 'The Ritual of Ayurveda',
-    text: 'Encuentra el equilibrio',
-  },
-
   ingredientsIntro: {
     eyebrow: 'Ingredientes principales',
     title: 'Rosa de la India y almendra dulce',
@@ -133,7 +127,7 @@ export const ayurvedaExperience: RitualExperience = {
   },
 
   scenes: {
-    // Zone 3: the product stands on the pedestal on the left; the properties
+    // Zone 2: the product stands on the pedestal on the left; the properties
     // read on the right, over the wall.
     properties: {
       ...warmSet,
@@ -173,7 +167,7 @@ export const ayurvedaExperience: RitualExperience = {
         },
       },
     },
-    // Zone 4: the product stands on the pedestal in the centre.
+    // Zone 3: the product stands on the pedestal in the centre.
     closing: {
       ...warmSet,
       image: { wide: sceneWide, narrow: sceneWide },
@@ -213,19 +207,9 @@ export const ayurvedaExperience: RitualExperience = {
   },
 
   poses: {
-    // Landscape: forward and low; large and cropped under the ingredients; then
-    // on the pedestals of the two scenes.
+    // Landscape: straight from the carousel, large and cropped under the
+    // ingredients; then on the pedestals of the two scenes.
     wide: {
-      presentation: {
-        x: 0.5,
-        y: 0.62,
-        size: 0.47,
-        depth: 0,
-        turn: 0,
-        tiltX: 0.03,
-        tiltZ: 0,
-        glow: 1,
-      },
       ingredients: {
         x: 0.5,
         y: 0.93,
@@ -243,16 +227,6 @@ export const ayurvedaExperience: RitualExperience = {
     },
     // Portrait: always centred; the text sits above the product.
     narrow: {
-      presentation: {
-        x: 0.5,
-        y: 0.6,
-        size: 0.78,
-        depth: 0,
-        turn: 0,
-        tiltX: 0.03,
-        tiltZ: 0,
-        glow: 1,
-      },
       ingredients: {
         x: 0.5,
         y: 0.88,

@@ -25,15 +25,22 @@ const READABLE_VERSIONS: readonly number[] = [1, 2]
 export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'] as const
 export type Breakpoint = (typeof BREAKPOINTS)[number]
 
-/** The four zones of an experience (same names as `ZONES`) and the home carousel. */
-export const COMPOSITION_ZONES = [
-  'presentation',
-  'ingredients',
-  'properties',
-  'closing',
-  'carousel',
-] as const
+/** The three zones of an experience (same names as `ZONES`) and the home carousel. */
+export const COMPOSITION_ZONES = ['ingredients', 'properties', 'closing', 'carousel'] as const
 export type CompositionZone = (typeof COMPOSITION_ZONES)[number]
+
+/**
+ * Zones that no longer exist. Data is keyed by zone name, so retiring one
+ * changes no saved file: a leftover file or editor draft of a retired zone is
+ * skipped when the compositions are read (never an error, never rewritten),
+ * and the other zones keep every value. `presentation`: the first zone of the
+ * experiences until phase 4.1 (the carousel now presents the product).
+ */
+export const RETIRED_ZONES: readonly string[] = ['presentation']
+
+export function isRetiredZone(zone: unknown): boolean {
+  return typeof zone === 'string' && RETIRED_ZONES.includes(zone)
+}
 
 /** Slow ambient loop of a floating element. */
 export interface DecorDrift {
@@ -319,7 +326,8 @@ export function validateComposition(input: unknown): ValidationResult {
     fail('collection', 'identificador no válido')
   }
   const zone = input.zone
-  if (!COMPOSITION_ZONES.includes(zone as CompositionZone)) fail('zone', 'zona desconocida')
+  if (isRetiredZone(zone)) fail('zone', `la zona «${String(zone)}» se ha retirado`)
+  else if (!COMPOSITION_ZONES.includes(zone as CompositionZone)) fail('zone', 'zona desconocida')
   const breakpoints = input.breakpoints
   if (!isObject(breakpoints)) {
     fail('breakpoints', 'falta el objeto con desktop, tablet y mobile')

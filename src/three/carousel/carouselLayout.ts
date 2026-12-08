@@ -28,6 +28,8 @@ export interface CarouselMetrics {
   sideLift: number
   /** Bottom edge of the active product, in px from the top of the viewport. */
   activeBottom: number
+  /** Products shown on each side at rest (see `LayoutPreset.neighbours`). */
+  neighbours: number
 }
 
 export interface ProductPose {
@@ -49,6 +51,39 @@ export interface ProductPose {
 }
 
 const DEG = Math.PI / 180
+
+/**
+ * Ring distance below which a product is drawn: the visible neighbours and
+ * the ones sliding in or out between them and the off-screen slot. Never
+ * more than half the ring, where products wrap round.
+ */
+export function drawnDistance(metrics: Pick<CarouselMetrics, 'neighbours'>, count: number): number {
+  return Math.min(metrics.neighbours + 1, count / 2 - 0.25)
+}
+
+/**
+ * Indices to have ready, nearest first: `neighbours + 1` on each side of the
+ * navigation target (one step ahead of what can come into view) and of where
+ * the carousel is now.
+ */
+export function preloadOrder(
+  centres: readonly number[],
+  neighbours: number,
+  count: number,
+): number[] {
+  const radius = Math.min(neighbours + 1, Math.floor(count / 2))
+  const priority = new Map<number, number>()
+  // The first centre (the target) wins ties; then the side ahead.
+  centres.forEach((centre, order) => {
+    const base = Math.round(centre)
+    for (let d = -radius; d <= radius; d++) {
+      const index = (((base + d) % count) + count) % count
+      const rank = Math.abs(d) + (d > 0 ? 0 : 0.5) + order * 0.25
+      priority.set(index, Math.min(priority.get(index) ?? Infinity, rank))
+    }
+  })
+  return [...priority].sort((a, b) => a[1] - b[1]).map(([index]) => index)
+}
 
 export function getLayoutMode({ width, height }: Viewport): CarouselLayoutMode {
   if (width < 640 || (width < 900 && height > width)) return 'compact'
@@ -77,12 +112,16 @@ export function computeCarouselMetrics(viewport: Viewport): CarouselMetrics {
 
   const slotOffsets = [0, ...preset.slotOffsets].map((factor) => factor * activeHeight)
   const slotScales = [1, ...preset.slotScales]
-  // The outermost slot is where products wrap around the ring: keep it fully
-  // off-screen so the jump from one side to the other is never visible.
-  const lastScale = slotScales[slotScales.length - 1] ?? 0.4
-  const offscreen = viewport.width / 2 + activeHeight * lastScale * 0.8 + 24
+  // Slots beyond the visible neighbours wait fully off-screen: a product comes
+  // in from its side and leaves the same way. The outermost slot is where
+  // products wrap around the ring, so it is always off-screen too, and the
+  // jump from one side to the other is never visible.
   const lastIndex = slotOffsets.length - 1
-  slotOffsets[lastIndex] = Math.max(slotOffsets[lastIndex] ?? 0, offscreen)
+  const neighbours = Math.min(Math.max(preset.neighbours, 1), lastIndex - 1)
+  for (let i = neighbours + 1; i <= lastIndex; i++) {
+    const offscreen = viewport.width / 2 + activeHeight * (slotScales[i] ?? 0.4) * 0.8 + 24
+    slotOffsets[i] = Math.max(slotOffsets[i] ?? 0, offscreen, slotOffsets[i - 1] ?? 0)
+  }
   for (let i = lastIndex - 1; i > 0; i--) {
     slotOffsets[i] = Math.min(slotOffsets[i] ?? 0, slotOffsets[i + 1] ?? 0)
   }
@@ -97,6 +136,7 @@ export function computeCarouselMetrics(viewport: Viewport): CarouselMetrics {
     slotScales,
     sideLift: activeHeight * carouselConfig.sideLift,
     activeBottom: centerY + activeHeight / 2,
+    neighbours,
   }
 }
 

@@ -7,15 +7,22 @@ import type { RitualId } from './ritual'
  * same component (RitualScene.vue), the same 3D director (RitualDirector) and
  * the same zone engine; only this data changes.
  *
- * An experience is told in four full-screen zones (presentation, ingredients,
- * properties, closing). They are the resting points of one continuous
- * choreography: one scroll gesture plays the whole journey from one zone to the
- * next, and each zone stays until the visitor scrolls again (see
- * experience/choreography.ts). Any zone can be a photographic scene with the
- * product standing on a pedestal (`ExperienceScene`, in `scenes`).
+ * An experience is told in three full-screen zones: ingredients, properties
+ * and closing. The product is presented on the home carousel, so «Descubrir
+ * ritual» brings it straight into the first zone. The zones are the resting
+ * points of one continuous choreography: one scroll gesture plays the whole
+ * journey from one zone to the next, and each zone stays until the visitor
+ * scrolls again (see experience/choreography.ts). Any zone can be a
+ * photographic scene with the product standing on a pedestal
+ * (`ExperienceScene`, in `scenes`).
+ *
+ * The zones are identified by name everywhere data is stored (compositions,
+ * staging, drafts), never by index: the zone `presentation` of the first
+ * version was retired without touching any saved data (see
+ * `RETIRED_ZONES` in experience/compositionSchema.ts).
  */
 
-export const ZONES = ['presentation', 'ingredients', 'properties', 'closing'] as const
+export const ZONES = ['ingredients', 'properties', 'closing'] as const
 export type ZoneKind = (typeof ZONES)[number]
 
 /** Pose of the product in one composition, in viewport terms. */
@@ -200,12 +207,10 @@ export interface RitualExperience {
   /** Width ÷ height of the product silhouette (places text around it). */
   productAspect: number
 
-  /** Zone 1: the product comes forward, closed and front-on. */
-  presentation: { eyebrow: string; title: string; text: string }
-  /** Zone 2: the ingredients, above the product. Any number of them. */
+  /** Zone 1: the ingredients, above the product. Any number of them. */
   ingredientsIntro: { eyebrow: string; title: string }
   ingredients: readonly ExperienceIngredient[]
-  /** Zone 3: properties, on the side opposite the product (`side`, wide screens). */
+  /** Zone 2: properties, on the side opposite the product (`side`, wide screens). */
   properties: {
     eyebrow: string
     title: string
@@ -213,7 +218,7 @@ export interface RitualExperience {
     side: 'left' | 'right'
     items: readonly ExperienceProperty[]
   }
-  /** Zone 4: a representative sentence and the way out, over the final scene. */
+  /** Zone 3: a representative sentence and the way out, over the final scene. */
   closing: { eyebrow: string; quote: string }
   /**
    * Optional photographic scene per zone (photograph, pedestal, light, shadow).

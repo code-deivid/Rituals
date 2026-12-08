@@ -1,138 +1,134 @@
-import type { CarouselFraming, CarouselImage, CarouselScene } from '@/types/carousel'
+import type {
+  CarouselFraming,
+  CarouselLighting,
+  CarouselPhoto,
+  CarouselPhotoVariant,
+  CarouselScene,
+} from '@/types/carousel'
+import type { ShadowLook } from '@/experience/contactShadow'
 import type { RitualId } from '@/types/ritual'
+import calibrationFile from './carouselCalibration.json'
+import imagesFile from './carouselImages.json'
 
 /**
- * Photographic settings of the home carousel, by collection. Only the
- * collections whose photograph exists are listed; the others keep the
- * night-black studio (see ASSETS.md, section 8).
+ * Photographic settings of the home carousel, one per collection (ASSETS.md,
+ * section 8).
  *
- * The originals (3840 × 2160) are kept in /public/images/carousel/<id>.webp
- * and never requested: the page uses the 1280, 1920 and 2560 px variants, and
- * on portrait screens a crop around the pedestal (720, 1080 and 1440 px).
- * Pedestal positions were measured on each photograph (they are not the
- * interior scenes' values).
+ * - The photographs are the user's sources in /public/images/carousel/<id>.webp,
+ *   never modified. `npm run optimize:images` writes their optimised variants
+ *   (generated/<id>/desktop.webp and mobile.webp) and the manifest
+ *   carouselImages.json read here; a variant that is not in it is never
+ *   requested (the source is used).
+ * - The pedestal, light, shadow and text colours of each photograph are
+ *   measured on it, in carouselCalibration.json (never copied from another
+ *   collection). Per-screen fine-tuning is the Scene Editor's (zone
+ *   «Inicio · Carrusel»), saved in src/data/scenes/<id>/carousel.json.
  */
 
-const WIDE = [1280, 1920, 2560] as const
-const PORTRAIT = [720, 1080, 1440] as const
+interface Calibration {
+  pedestal: { x: number; y: number; width: number; surfaceRatio: number }
+  tilt: number
+  productScale: number
+  framing: {
+    wide: { focusX?: number; focusY?: number; zoom?: number }
+    narrow: { focusX?: number; focusY?: number; zoom?: number }
+  }
+  lighting: CarouselLighting
+  shadow: ShadowLook
+  palette: CarouselScene['palette']
+  /** Width ÷ height of the product silhouette (places its shadow). Default 1.16. */
+  productAspect?: number
+}
 
-function image(id: RitualId): CarouselImage {
-  const file = (width: number) => `/images/carousel/${id}-${width}.webp`
+interface ImageEntry {
+  source: { src: string; width: number; height: number }
+  desktop?: CarouselPhotoVariant
+  mobile?: CarouselPhotoVariant
+}
+
+const calibrations = calibrationFile as unknown as Partial<Record<string, Calibration>>
+const images = (imagesFile as { collections: Partial<Record<string, ImageEntry>> }).collections
+
+/** The photograph and its variants, from the manifest (sizes only: no request here). */
+export function carouselPhoto(entry: ImageEntry): CarouselPhoto {
+  const variant = (value: CarouselPhotoVariant | undefined) =>
+    value
+      ? { src: value.src, width: value.width, height: value.height, crop: { ...value.crop } }
+      : null
   return {
-    src: file(1920),
-    srcset: WIDE.map((width) => `${file(width)} ${width}w`).join(', '),
-    width: 3840,
-    height: 2160,
+    source: { src: entry.source.src, width: entry.source.width, height: entry.source.height },
+    desktop: variant(entry.desktop),
+    mobile: variant(entry.mobile),
   }
 }
 
 /**
- * Portrait screens get their own file: a 1440 × 2160 crop of the original,
- * centred on the pedestal (the phone never downloads the whole landscape).
+ * Framings of a photograph, in fractions of its source. Portrait screens keep
+ * the pedestal centred and enlarge the picture a little (`zoom`, anchored at
+ * the bottom), so the pedestal rises to where the carousel puts the active
+ * product: the texts never move.
  */
-function portraitImage(id: RitualId): CarouselImage {
-  const file = (width: number) => `/images/carousel/${id}-portrait-${width}.webp`
+export function carouselFramings(
+  calibration: Calibration,
+  size: { width: number; height: number },
+): CarouselScene['framing'] {
+  const wide: CarouselFraming = {
+    width: size.width,
+    height: size.height,
+    focusX: calibration.framing.wide.focusX ?? 0.5,
+    focusY: calibration.framing.wide.focusY ?? 0.5,
+    zoom: calibration.framing.wide.zoom ?? 1,
+    contactX: calibration.pedestal.x,
+    contactY: calibration.pedestal.y,
+    pedestalWidth: calibration.pedestal.width,
+    surfaceRatio: calibration.pedestal.surfaceRatio,
+    tilt: calibration.tilt,
+    productScale: calibration.productScale,
+  }
   return {
-    src: file(1080),
-    srcset: PORTRAIT.map((width) => `${file(width)} ${width}w`).join(', '),
-    width: 1440,
-    height: 2160,
+    wide,
+    narrow: {
+      ...wide,
+      focusX: calibration.framing.narrow.focusX ?? 0.5,
+      focusY: calibration.framing.narrow.focusY ?? 1,
+      zoom: calibration.framing.narrow.zoom ?? 1.1,
+      centerPedestal: true,
+    },
   }
 }
 
-/**
- * Framing of the portrait crop, which starts `left` px into the 3840 px wide
- * original. It is enlarged a little (`zoom`, anchored at the bottom) so the
- * pedestal rises to where the carousel puts the active product: the texts
- * never move.
- */
-function portraitFraming(wide: CarouselFraming, left: number): CarouselFraming {
-  const scale = wide.width / 1440
+function buildScene(id: string): CarouselScene | null {
+  const calibration = calibrations[id]
+  const entry = images[id]
+  if (!calibration || !entry) return null
+  const photo = carouselPhoto(entry)
   return {
-    ...wide,
-    width: 1440,
-    height: 2160,
-    contactX: (wide.contactX * wide.width - left) / 1440,
-    pedestalWidth: wide.pedestalWidth * scale,
-    focusX: 0.5,
-    focusY: 1,
-    zoom: 1.1,
-    centerPedestal: true,
+    photo,
+    framing: carouselFramings(calibration, photo.source),
+    lighting: { ...calibration.lighting },
+    shadow: { ...calibration.shadow },
+    productAspect: calibration.productAspect ?? 1.16,
+    palette: { ...calibration.palette },
   }
 }
 
-const ayurvedaFraming: CarouselFraming = {
-  width: 3840,
-  height: 2160,
-  focusX: 0.5,
-  focusY: 0.5,
-  contactX: 0.496,
-  contactY: 0.614,
-  pedestalWidth: 0.523,
-  surfaceRatio: 0.07,
-  tilt: 0.05,
-  productScale: 1,
-}
+const IDS: readonly RitualId[] = [
+  'sakura',
+  'yozakura',
+  'ayurveda',
+  'mehr',
+  'karma',
+  'jing',
+  'hammam',
+  'amsterdam',
+]
 
-const yozakuraFraming: CarouselFraming = {
-  width: 3840,
-  height: 2160,
-  focusX: 0.5,
-  focusY: 0.5,
-  contactX: 0.5,
-  contactY: 0.594,
-  pedestalWidth: 0.508,
-  surfaceRatio: 0.057,
-  tilt: 0.04,
-  productScale: 1,
-}
-
-export const carouselScenes: Partial<Record<RitualId, CarouselScene>> = {
-  // Warm afternoon light through a window: soft, golden, from the upper left.
-  ayurveda: {
-    image: { wide: image('ayurveda'), narrow: portraitImage('ayurveda') },
-    framing: { wide: ayurvedaFraming, narrow: portraitFraming(ayurvedaFraming, 1185) },
-    lighting: {
-      exposure: 1.02,
-      key: 1.05,
-      keyTint: '#ffdcb8',
-      rim: 0.7,
-      rimTint: '#ffd8b4',
-      accent: 0.22,
-      glow: 0.05,
-    },
-    shadow: { opacity: 0.68, size: 1.4, offsetX: 0.1, offsetZ: 0.55 },
-    productAspect: 1.16,
-    palette: {
-      text: '#fffaf3',
-      muted: 'rgb(255 248 238 / 92%)',
-      control: 'rgb(58 34 22 / 26%)',
-      scrim: 0.32,
-    },
-  },
-  // Night under the cherry blossom: moonlight and a warm lantern.
-  yozakura: {
-    image: { wide: image('yozakura'), narrow: portraitImage('yozakura') },
-    framing: { wide: yozakuraFraming, narrow: portraitFraming(yozakuraFraming, 1200) },
-    lighting: {
-      exposure: 0.98,
-      key: 0.95,
-      keyTint: '#ffd2df',
-      rim: 0.85,
-      rimTint: '#e6c9ff',
-      accent: 0.28,
-      glow: 0.06,
-    },
-    shadow: { opacity: 0.72, size: 1.4, offsetX: 0.08, offsetZ: 0.55 },
-    productAspect: 1.16,
-    palette: {
-      text: '#fff7fa',
-      muted: 'rgb(255 244 248 / 92%)',
-      control: 'rgb(46 20 34 / 30%)',
-      scrim: 0.3,
-    },
-  },
-}
+export const carouselScenes: Partial<Record<RitualId, CarouselScene>> = Object.fromEntries(
+  IDS.flatMap((id) => {
+    const scene = buildScene(id)
+    return scene ? [[id, scene]] : []
+  }),
+)
 
 export function getCarouselScene(id: RitualId): CarouselScene | null {
   return carouselScenes[id] ?? null

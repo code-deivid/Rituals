@@ -94,7 +94,18 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
     if (bridge) bridge.value = null
   })
 
+  /** The model of a collection is built (always true without WebGL). */
+  function isModelReady(index: number): boolean {
+    return carousel ? carousel.isModelReady(index) : true
+  }
+
+  function whenModelReady(index: number, timeout?: number): Promise<void> {
+    return carousel ? carousel.whenModelReady(index, timeout) : Promise.resolve()
+  }
+
   return {
+    isModelReady,
+    whenModelReady,
     activeIndex,
     direction,
     metrics,

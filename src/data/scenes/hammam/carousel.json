@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "collection": "hammam",
+  "zone": "carousel",
+  "breakpoints": {
+    "desktop": [],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  }
+}

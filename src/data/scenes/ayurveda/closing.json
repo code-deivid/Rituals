@@ -2285,8 +2285,8 @@
           "width": 200,
           "height": 121
         },
-        "x": 0.4,
-        "y": 0.95,
+        "x": 0.3827,
+        "y": 0.913,
         "size": 0.022,
         "rotate": 28,
         "flip": false,
@@ -2626,8 +2626,8 @@
           "width": 200,
           "height": 147
         },
-        "x": 0.375,
-        "y": 0.6,
+        "x": 0.3616,
+        "y": 0.5874,
         "size": 0.0289,
         "rotate": 23,
         "flip": false,
@@ -2690,6 +2690,156 @@
           "rotate": 13.7,
           "seconds": 15.7,
           "phase": 0.56
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "06-petalos-rosa",
+        "name": "06-petalos-rosa",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/06-petalos-rosa.webp",
+          "width": 1756,
+          "height": 846
+        },
+        "x": 0.3687,
+        "y": 0.9915,
+        "size": 0.1141,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "06-petalos-rosa-2",
+        "name": "06-petalos-rosa (copia)",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/06-petalos-rosa.webp",
+          "width": 1756,
+          "height": 846
+        },
+        "x": 0.5712,
+        "y": 1.003,
+        "size": 0.158,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-6",
+        "name": "petalo-6",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.6395,
+        "y": 0.139,
+        "size": 0.022,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 30,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 34,
+          "phase": 1
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-2",
+        "name": "petalo-2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.3444,
+        "y": 0.1893,
+        "size": 0.0229,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
         },
         "visible": true,
         "locked": false

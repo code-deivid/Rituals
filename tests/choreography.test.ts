@@ -29,30 +29,31 @@ import {
 
 const VH = 900
 const { scenes } = ayurvedaExperience
-const hasScene = ['presentation', 'ingredients', 'properties', 'closing'].map((kind) =>
+const hasScene = ['ingredients', 'properties', 'closing'].map((kind) =>
   Boolean(scenes[kind as keyof typeof scenes]),
 )
 const wide = { width: 1440, height: VH }
 const resolved = resolvePoses(ayurvedaExperience.poses, scenes, wide)
 
 describe('zone steps', () => {
-  it('names the four zones in order, and the nearest one', () => {
-    expect([0, 1, 2, 3].map(zoneKind)).toEqual([
-      'presentation',
-      'ingredients',
-      'properties',
-      'closing',
-    ])
+  it('names the three zones in order, and the nearest one', () => {
+    expect([0, 1, 2].map(zoneKind)).toEqual(['ingredients', 'properties', 'closing'])
     expect(zoneKind(9)).toBe('closing')
-    expect(activeZone(1.49)).toBe(1)
-    expect(activeZone(1.51)).toBe(2)
-    expect(activeZone(7)).toBe(3)
+    expect(zoneKind(-1)).toBe('ingredients')
+    expect(activeZone(0.49)).toBe(0)
+    expect(activeZone(0.51)).toBe(1)
+    expect(activeZone(7)).toBe(2)
+  })
+
+  it('starts on the ingredients: the carousel presented the product', () => {
+    expect(zoneKind(0)).toBe('ingredients')
+    expect(TRANSITIONS).toHaveLength(2)
   })
 
   it('takes one full step per gesture, never skipping a zone', () => {
     expect(nextZone(0, 0, 1, false)).toBe(1)
     expect(nextZone(1, 1, -1, false)).toBe(0)
-    expect(nextZone(3, 3, 1, false)).toBe(3)
+    expect(nextZone(2, 2, 1, false)).toBe(2)
     expect(nextZone(0, 0, -1, false)).toBe(0)
     // Inertia: same direction while moving keeps the same destination.
     expect(nextZone(1.4, 2, 1, true)).toBe(2)
@@ -66,7 +67,7 @@ describe('zone steps', () => {
     expect(travelSeconds(2, 1)).toBeCloseTo(TRANSITIONS[1]?.seconds ?? 0)
     expect(travelSeconds(1.5, 2)).toBeCloseTo((TRANSITIONS[1]?.seconds ?? 0) / 2)
     const all = TRANSITIONS.reduce((sum, step) => sum + step.seconds, 0)
-    expect(travelSeconds(0, 3)).toBeCloseTo(all)
+    expect(travelSeconds(0, 2)).toBeCloseTo(all)
     expect(travelSeconds(0, 1, true)).toBeLessThan(0.5)
     // Every step is long enough to be seen.
     for (const step of TRANSITIONS) expect(step.seconds).toBeGreaterThanOrEqual(1.4)
@@ -151,25 +152,25 @@ describe('photographic scenes', () => {
   })
 
   it('brings the first scene out of the black as the product lands on it', () => {
-    expect(sceneAmountAt(1, 2, hasScene)).toEqual({ set: 0, shift: 0, weight: 0, contact: 0 })
-    const half = sceneAmountAt(1.5, 2, hasScene)
+    expect(sceneAmountAt(0, 1, hasScene)).toEqual({ set: 0, shift: 0, weight: 0, contact: 0 })
+    const half = sceneAmountAt(0.5, 1, hasScene)
     expect(half.set).toBeGreaterThan(0.2)
     expect(half.set).toBeLessThan(0.8)
     expect(half.contact).toBe(0)
-    expect(sceneAmountAt(2, 2, hasScene)).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
+    expect(sceneAmountAt(1, 1, hasScene)).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
     // The final scene is not there yet.
-    expect(sceneAmountAt(2, 3, hasScene).set).toBe(0)
+    expect(sceneAmountAt(1, 2, hasScene).set).toBe(0)
   })
 
   it('slides from one photograph to the other like two sections of a page', () => {
     const at = (progress: number) => ({
-      first: sceneAmountAt(progress, 2, hasScene),
-      second: sceneAmountAt(progress, 3, hasScene),
+      first: sceneAmountAt(progress, 1, hasScene),
+      second: sceneAmountAt(progress, 2, hasScene),
     })
     // The first shadow goes as the product lifts off…
-    expect(at(2.15).first.contact).toBe(0)
-    let previous = at(2)
-    for (let progress = 2.01; progress < 3; progress += 0.01) {
+    expect(at(1.15).first.contact).toBe(0)
+    let previous = at(1)
+    for (let progress = 1.01; progress < 2; progress += 0.01) {
       const { first, second } = at(progress)
       // Both fully opaque, edge to edge (no gap, no overlap), moving upwards.
       expect(first.set).toBe(1)
@@ -180,22 +181,22 @@ describe('photographic scenes', () => {
       expect(first.weight + second.weight).toBeCloseTo(1, 6)
       previous = { first, second }
     }
-    expect(at(2).first.shift).toBe(0)
-    expect(at(2).second.set).toBe(0)
-    expect(at(2 + SLIDE_WINDOW.to).second.shift).toBeCloseTo(0, 6)
+    expect(at(1).first.shift).toBe(0)
+    expect(at(1).second.set).toBe(0)
+    expect(at(1 + SLIDE_WINDOW.to).second.shift).toBeCloseTo(0, 6)
     // …and the second shadow appears only as it lands, on a still pedestal.
-    expect(at(2.6).second.contact).toBe(0)
-    expect(at(3).second).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
-    expect(at(3).first.set).toBe(0)
+    expect(at(1.6).second.contact).toBe(0)
+    expect(at(2).second).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
+    expect(at(2).first.set).toBe(0)
     // Out of sight at either end: above once passed, below before its turn.
-    expect(at(3).first.shift).toBe(-1)
-    expect(at(2).second.shift).toBe(1)
-    expect(zoneLayerAt(3, 2, hasScene, { enter: 0, leave: 0 }, LAYER_WINDOWS).leave).toBe(1)
+    expect(at(2).first.shift).toBe(-1)
+    expect(at(1).second.shift).toBe(1)
+    expect(zoneLayerAt(2, 1, hasScene, { enter: 0, leave: 0 }, LAYER_WINDOWS).leave).toBe(1)
   })
 
   it('does not slide with reduced motion: the next scene fades in, in place', () => {
-    const first = sceneAmountAt(2.5, 2, hasScene, undefined, { reducedMotion: true })
-    const second = sceneAmountAt(2.5, 3, hasScene, undefined, { reducedMotion: true })
+    const first = sceneAmountAt(1.5, 1, hasScene, undefined, { reducedMotion: true })
+    const second = sceneAmountAt(1.5, 2, hasScene, undefined, { reducedMotion: true })
     expect(first.shift).toBe(0)
     expect(second.shift).toBe(0)
     expect(first.set).toBe(1)
@@ -206,29 +207,29 @@ describe('photographic scenes', () => {
   it('keeps the texts of a sliding scene on it, and brings the next ones late', () => {
     const out = { enter: 0, leave: 0 }
     // The properties stay and leave with their photograph.
-    expect(zoneLayerAt(2.5, 2, hasScene, out, LAYER_WINDOWS).leave).toBe(0)
+    expect(zoneLayerAt(1.5, 1, hasScene, out, LAYER_WINDOWS).leave).toBe(0)
     // The closing words arrive with theirs, and come forward once it is in place.
-    expect(zoneLayerAt(2.4, 3, hasScene, out, LAYER_WINDOWS).enter).toBe(0)
-    expect(zoneLayerAt(3, 3, hasScene, out, LAYER_WINDOWS).enter).toBe(1)
+    expect(zoneLayerAt(1.4, 2, hasScene, out, LAYER_WINDOWS).enter).toBe(0)
+    expect(zoneLayerAt(2, 2, hasScene, out, LAYER_WINDOWS).enter).toBe(1)
     // Elsewhere, and with reduced motion, the usual fades.
-    expect(zoneLayerAt(1.3, 1, hasScene, out, LAYER_WINDOWS).leave).toBeGreaterThan(0.5)
-    expect(zoneLayerAt(2.5, 2, hasScene, out, LAYER_WINDOWS, true).leave).toBe(1)
+    expect(zoneLayerAt(0.3, 0, hasScene, out, LAYER_WINDOWS).leave).toBeGreaterThan(0.5)
+    expect(zoneLayerAt(1.5, 1, hasScene, out, LAYER_WINDOWS, true).leave).toBe(1)
   })
 
   it('is reversible: the same position gives the same scene state', () => {
-    expect(sceneAmountAt(2.45, 3, hasScene)).toEqual(sceneAmountAt(2.45, 3, hasScene))
+    expect(sceneAmountAt(1.45, 2, hasScene)).toEqual(sceneAmountAt(1.45, 2, hasScene))
   })
 })
 
 describe('product travel', () => {
-  const at = (progress: number, offsets = [0, 0, 0, 0], poses = resolved) =>
+  const at = (progress: number, offsets = [0, 0, 0], poses = resolved) =>
     productPoseAt({ progress, offsets }, poses, VH, {}, createStagePose())
 
   it('rests exactly on each composition', () => {
     for (const [progress, kind] of [
-      [1, 'ingredients'],
-      [2, 'properties'],
-      [3, 'closing'],
+      [0, 'ingredients'],
+      [1, 'properties'],
+      [2, 'closing'],
     ] as const) {
       const pose = at(progress)
       for (const [key, value] of Object.entries(resolved[kind])) {
@@ -238,9 +239,9 @@ describe('product travel', () => {
   })
 
   it('travels continuously from the ingredients onto the left pedestal', () => {
-    const quarter = at(1.25)
-    const half = at(1.5)
-    const threeQuarters = at(1.75)
+    const quarter = at(0.25)
+    const half = at(0.5)
+    const threeQuarters = at(0.75)
     // Leftwards and smaller, step by step; the glow goes out on the way.
     expect(quarter.x).toBeLessThan(resolved.ingredients.x)
     expect(half.x).toBeLessThan(quarter.x)
@@ -252,7 +253,7 @@ describe('product travel', () => {
   })
 
   it('flies from one pedestal to the other in an arc', () => {
-    const half = at(2.5)
+    const half = at(1.5)
     const straight = (resolved.properties.y + resolved.closing.y) / 2
     expect(half.x).toBeGreaterThan(resolved.properties.x)
     expect(half.x).toBeLessThan(resolved.closing.x)
@@ -263,7 +264,7 @@ describe('product travel', () => {
 
   it('never jumps: small steps of progress give small pose steps', () => {
     let previous = at(0)
-    for (let progress = 0.002; progress <= 3; progress += 0.002) {
+    for (let progress = 0.002; progress <= 2; progress += 0.002) {
       const pose = at(progress)
       expect(Math.abs(pose.x - previous.x)).toBeLessThan(0.01)
       expect(Math.abs(pose.y - previous.y)).toBeLessThan(0.01)
@@ -274,13 +275,13 @@ describe('product travel', () => {
   })
 
   it('carries the product up with the text while a tall composition is read', () => {
-    const resting = at(1)
-    const reading = at(1, [0, 180, 0, 0])
+    const resting = at(0)
+    const reading = at(0, [180, 0, 0])
     expect(resting.y - reading.y).toBeCloseTo(180 / VH)
   })
 
   it('keeps only position and scale with reduced motion', () => {
-    const pose = productPoseAt({ progress: 1.5, offsets: [] }, resolved, VH, {
+    const pose = productPoseAt({ progress: 0.5, offsets: [] }, resolved, VH, {
       reducedMotion: true,
     })
     expect(pose.turn).toBe(0)
@@ -298,22 +299,22 @@ describe('product travel', () => {
 
 describe('layers', () => {
   it('fades a composition out as the product leaves and the next one in as it lands', () => {
-    expect(layerVisibility(1, 1)).toEqual({ enter: 1, leave: 0 })
+    expect(layerVisibility(0, 0)).toEqual({ enter: 1, leave: 0 })
     // Ingredients leave during the first part of the travel…
-    expect(layerVisibility(1.2, 1).leave).toBeGreaterThan(0.4)
-    expect(layerVisibility(1 + LAYER_WINDOWS.leave.to, 1).leave).toBeCloseTo(1, 6)
+    expect(layerVisibility(0.2, 0).leave).toBeGreaterThan(0.4)
+    expect(layerVisibility(LAYER_WINDOWS.leave.to, 0).leave).toBeCloseTo(1, 6)
     // …and the properties are not there yet, then arrive.
-    expect(layerVisibility(1.2, 2).enter).toBe(0)
-    expect(layerVisibility(1.7, 2).enter).toBeGreaterThan(0.4)
-    expect(layerVisibility(2, 2)).toEqual({ enter: 1, leave: 0 })
+    expect(layerVisibility(0.2, 1).enter).toBe(0)
+    expect(layerVisibility(0.7, 1).enter).toBeGreaterThan(0.4)
+    expect(layerVisibility(1, 1)).toEqual({ enter: 1, leave: 0 })
     // The last composition never leaves; the first is always entered.
-    expect(layerVisibility(3, 3).leave).toBe(0)
+    expect(layerVisibility(2, 2).leave).toBe(0)
     expect(layerVisibility(0, 0).enter).toBe(1)
   })
 
   it('is fully reversible: the same position gives the same state', () => {
-    expect(layerVisibility(1.6, 2)).toEqual(layerVisibility(1.6, 2))
-    expect(layerVisibility(1.3, 1).leave).toBeCloseTo(layerVisibility(1.3, 1).leave)
+    expect(layerVisibility(0.6, 1)).toEqual(layerVisibility(0.6, 1))
+    expect(layerVisibility(0.3, 0).leave).toBeCloseTo(layerVisibility(0.3, 0).leave)
   })
 })
 

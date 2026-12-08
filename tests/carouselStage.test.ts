@@ -14,18 +14,48 @@ import {
 } from '@/three/carousel/carouselStage'
 
 const ayurveda = getCarouselScene('ayurveda')
-const yozakura = getCarouselScene('yozakura')
 const look = { opacity: 0.6, size: 1.4, offsetX: 0.1, offsetZ: 0.5 }
 
 describe('carousel settings', () => {
-  it('exist only for the collections with a photograph', () => {
-    const staged = rituals.filter((ritual) => ritual.carouselScene).map((ritual) => ritual.id)
-    expect(staged.sort()).toEqual(['ayurveda', 'yozakura'])
+  it('exist for every collection, each with its own photograph and pedestal', () => {
+    const staged = rituals.filter((ritual) => ritual.carouselScene)
+    expect(staged).toHaveLength(rituals.length)
+    const sources = new Set(staged.map((ritual) => ritual.carouselScene?.photo.source.src))
+    expect(sources.size).toBe(rituals.length)
+    for (const ritual of staged) {
+      expect(ritual.carouselScene?.photo.source.src).toBe(`/images/carousel/${ritual.id}.webp`)
+    }
+    // Measured on each photograph, never copied from another one.
+    const pedestals = new Set(
+      staged.map((ritual) => {
+        const framing = ritual.carouselScene?.framing.wide
+        return `${String(framing?.contactX)}/${String(framing?.contactY)}/${String(framing?.pedestalWidth)}`
+      }),
+    )
+    expect(pedestals.size).toBe(rituals.length)
+  })
+
+  it('describe each optimised variant as a crop of its source, inside it', () => {
+    for (const ritual of rituals) {
+      const photo = ritual.carouselScene?.photo
+      if (!photo) throw new Error(`${ritual.id}: missing photograph`)
+      for (const variant of [photo.desktop, photo.mobile]) {
+        if (!variant) continue
+        expect(variant.src).toMatch(new RegExp(`^/images/carousel/generated/${ritual.id}/`))
+        expect(variant.crop.left).toBeGreaterThanOrEqual(0)
+        expect(variant.crop.top).toBeGreaterThanOrEqual(0)
+        expect(variant.crop.left + variant.crop.width).toBeLessThanOrEqual(1.0001)
+        expect(variant.crop.top + variant.crop.height).toBeLessThanOrEqual(1.0001)
+        // Never upscaled.
+        expect(variant.width).toBeLessThanOrEqual(photo.source.width * variant.crop.width + 1)
+      }
+    }
   })
 
   it('put the active product on the measured pedestal at every size', () => {
-    for (const scene of [ayurveda, yozakura]) {
-      if (!scene) throw new Error('missing setting')
+    for (const ritual of rituals) {
+      const scene = ritual.carouselScene
+      if (!scene) throw new Error(`${ritual.id}: missing setting`)
       for (const viewport of [
         { width: 1920, height: 1080 },
         { width: 1440, height: 900 },

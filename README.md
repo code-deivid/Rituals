@@ -33,7 +33,9 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 | 3.4  | Homme sustituida por Amsterdam Collection (GLB definitivo, luz blanca neutra); retirado el bote de espuma procedural                                                                    | Hecha                 |
 | 3.5  | Decoración en JSON por colección y zona, 23 pétalos por zona en cuatro planos de profundidad, Scene Editor integrado (solo desarrollo)                                                  | Hecha (solo Ayurveda) |
 | 3.6  | Carrusel con escenas fotográficas por colección (Ayurveda y Yozakura), Scene Editor v2 (viewport escalado, paneles, producto 3D editable por zona)                                      | Hecha (2 de 8 fondos) |
-| 4    | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
+| 4    | Auditoría de rendimiento (`PERFORMANCE-AUDIT.md`), sin optimizaciones                                                                                                                   | Hecha                 |
+| 4.1  | Fotos en las 8 colecciones con calibración propia y variantes optimizadas, 3 productos en móvil, carga progresiva, experiencia sin zona de presentación (3 zonas)                       | Hecha                 |
+| 4.2  | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
 | 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                                              | Pendiente             |
 
 Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
@@ -178,20 +180,23 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 Cada colección puede tener una experiencia individual. **Solo Ayurveda la tiene por ahora**; las
 demás conservan el enlace «Ver colección» a rituals.com en el carrusel.
 
-### Cuatro zonas, una coreografía continua
+### Tres zonas, una coreografía continua
 
-La experiencia son **cuatro zonas a pantalla completa**, que son los puntos de reposo de una sola
-coreografía continua (`experience/choreography.ts`). Un valor, `progress` (0 → 3), describe todo:
-la pose del producto, la visibilidad de cada capa de texto y la presencia de cada escena.
+La experiencia son **tres zonas a pantalla completa**, que son los puntos de reposo de una sola
+coreografía continua (`experience/choreography.ts`). Un valor, `progress` (0 → 2), describe todo:
+la pose del producto, la visibilidad de cada capa de texto y la presencia de cada escena. El
+carrusel ya presenta el producto, así que no hay zona de presentación (se retiró en la fase 4.1).
 
-1. **Presentación.** Al pulsar «Descubrir ritual», los secundarios se apartan, los textos del
-   carrusel se desvanecen y el bote se acerca y baja al centro, cerrado y de frente (1,6 s).
-2. **Ingredientes.** El producto crece, recortado por el borde inferior; los ingredientes aparecen
-   encima, en arco (`ingredientArc`).
-3. **Propiedades.** Los ingredientes se desvanecen; el producto viaja a la izquierda, se reduce y
+1. **Ingredientes.** Al pulsar «Descubrir ritual», los productos laterales se apartan, la foto del
+   carrusel se desvanece, desaparecen sus textos y controles, y el producto avanza directamente a
+   su pose de ingredientes, grande y recortado por el borde inferior (`RitualDirector.enter`,
+   sin pose intermedia). Después aparecen el título, las fotos y los textos de los ingredientes,
+   en arco (`ingredientArc`). El nombre de la colección queda en un `h1` solo para lectores de
+   pantalla, y el foco pasa al título de los ingredientes.
+2. **Propiedades.** Los ingredientes se desvanecen; el producto viaja a la izquierda, se reduce y
    se posa en el pedestal de una escena fotográfica que sale del negro. El resplandor inferior se
    apaga, aparece la sombra de contacto y las propiedades entran escalonadas a la derecha.
-4. **Escena final.** Como si se bajara por la página: las dos escenas son secciones consecutivas
+3. **Escena final.** Como si se bajara por la página: las dos escenas son secciones consecutivas
    a pantalla completa. La foto de las propiedades sube y sale por arriba, con sus textos, mientras
    la final entra desde abajo, pegada a ella, las dos siempre opacas. El producto, siempre
    visible, deja el pedestal izquierdo en un arco suave (su sombra se va al despegar), va al centro
@@ -202,7 +207,7 @@ la pose del producto, la visibilidad de cada capa de texto y la presencia de cad
 ### Navegación por zonas
 
 - **Un gesto, una zona.** `useZoneNavigation` anima `progress` con un único tween de GSAP hasta la
-  zona siguiente (1,5 s, 1,9 s y 2,2 s según el tramo, `TRANSITIONS`). La transición se reproduce
+  zona siguiente (1,9 s y 2,2 s según el tramo, `TRANSITIONS`). La transición se reproduce
   siempre completa; el visitante puede quedarse en una zona indefinidamente.
 - **Inercia.** `WheelGestureDetector` agrupa un golpe de trackpad con toda su inercia en un solo
   paso. Mientras una transición avanza, más gestos en la misma dirección no la alargan
@@ -257,21 +262,32 @@ y los textos solo cambian de opacidad. Sin WebGL, la silueta del envase sigue el
 
 ### Carrusel con escenas fotográficas
 
-En las colecciones que tienen fotografía (por ahora Ayurveda y Yozakura), el carrusel de inicio
-deja el estudio negro y se compone sobre una sala fotografiada. El producto activo se apoya en el
-pedestal central de la foto y los laterales siguen flotando, con sus inclinaciones y escalas. Las
-otras seis colecciones conservan el fondo negro y su resplandor original.
+Las **ocho colecciones** tienen fotografía: el carrusel de inicio se compone sobre una sala
+fotografiada. El producto activo se apoya en el pedestal central de la foto y los laterales siguen
+flotando, con sus inclinaciones y escalas. El estudio negro queda solo como respaldo, si no se
+puede cargar ninguna versión de la foto.
 
-- **Datos:** `src/data/carouselScenes.ts` (tipos en `src/types/carousel.ts`). Por colección:
-  - imágenes horizontal y vertical, con sus variantes;
-  - encuadre: foco, zoom, punto de apoyo medido en la foto, ancho del pedestal y perspectiva de
-    la superficie;
-  - escala del producto activo;
-  - luz: exposición, luz principal, contraluces, acento y resplandor;
-  - sombra;
-  - paleta de textos y controles.
-    Las coordenadas se midieron sobre cada original de 3840 × 2160; no reutilizan las de las escenas
-    interiores. El editor puede ajustarlas por pantalla (zona «Inicio · Carrusel»).
+- **Datos:**
+  - `src/data/carouselCalibration.json` guarda las medidas de cada foto, tomadas sobre esa foto
+    (no se copian valores de una colección a otra):
+    - pedestal: centro, ancho y perspectiva de la superficie;
+    - inclinación y escala del producto;
+    - encuadre horizontal y vertical;
+    - luz: exposición, luz principal, contraluces, acento y resplandor;
+    - sombra;
+    - paleta de textos y controles.
+  - `src/data/carouselImages.json` es el manifiesto de las variantes que genera
+    `npm run optimize:images`.
+  - `src/data/carouselScenes.ts` combina los dos (tipos en `src/types/carousel.ts`).
+  - El Scene Editor ajusta cada colección por pantalla (zona «Inicio · Carrusel») y lo guarda en
+    `src/data/scenes/<id>/carousel.json`.
+- **Productos visibles** (`carouselConfig.layouts[*].neighbours`):
+  - escritorio: 3 a cada lado, como antes;
+  - tablet horizontal: 2;
+  - teléfono y tablet vertical: 1 (tres productos en total).
+  - Los demás esperan fuera de pantalla y entran deslizándose desde su lado. No se dibujan y no se
+    preparan en la GPU hasta que la navegación se acerca: se cargan el activo, sus vecinos y uno
+    más por lado, en tiempo ocioso (ver `PERFORMANCE-AUDIT.md`, sección 12).
 - **Cálculo:** `src/three/carousel/carouselStage.ts` es puro y compartido.
   - El carrusel 3D lleva al pedestal el producto que ocupa el centro, con un peso que se desvanece
     con la distancia en el anillo.
@@ -293,8 +309,13 @@ otras seis colecciones conservan el fondo negro y su resplandor original.
   - Solo la colección activa y sus vecinas tienen `<img>`.
   - La foto inicial se pide sola y con prioridad alta; las vecinas, cuando ha llegado.
   - Una foto entra a un paso de distancia y sale a dos, así que ir y volver no la pide otra vez.
-  - `srcset` y `sizes` eligen 1280, 1920 o 2560 px; en pantallas verticales, un recorte vertical
-    de 720, 1080 o 1440 px.
+  - En pantallas verticales se usa la variante móvil (1080 × 1620, recortada alrededor del
+    pedestal) si su recorte cubre lo visible. Si no, la de escritorio (1920 × 1080), con el
+    original en `srcset` para pantallas grandes.
+  - Si una variante falla, se usa el original, con la misma alineación: las posiciones se miden
+    sobre el original y cada variante declara su recorte.
+  - Si la foto o el modelo del destino aún no han llegado, el paso espera, como máximo 1,5 s,
+    manteniendo la composición actual. Luego se reproduce la transición normal.
 - **Accesibilidad:**
   - Con `prefers-reduced-motion`, o sin WebGL (la silueta también se apoya en el pedestal), la foto
     cambia con un fundido CSS corto.
@@ -333,9 +354,9 @@ ningún pedestal ni decorado por código.
 
 **Ayurveda** usa dos fondos limpios (pared, luz, mesa y pedestal), medidos de nuevo:
 
-- Zona 3: `scene-wide-2.webp` (1672 × 941), pedestal a la izquierda (centro 0,2554 / 0,780,
+- Zona 2 (propiedades): `scene-wide-2.webp` (1672 × 941), pedestal a la izquierda (centro 0,2554 / 0,780,
   ancho 37,4 %, elipse 0,109, inclinación 0,1). En vertical se recorta centrando el pedestal.
-- Zona 4: `scene-wide.webp` (1672 × 941), pedestal centrado (0,4994 / 0,791, ancho 38,9 %,
+- Zona 3 (cierre): `scene-wide.webp` (1672 × 941), pedestal centrado (0,4994 / 0,791, ancho 38,9 %,
   elipse 0,107).
 
 ### Capas decorativas y parallax
@@ -367,7 +388,7 @@ Cada elemento (`DecorItem`) tiene su propio `id`, aunque varios compartan imagen
   listas propias o `null` (heredan: móvil → tablet → escritorio). Móvil es < 640 px; tablet,
   < 1024 px o vertical.
 
-**Pétalos de Ayurveda (zonas 3 y 4, escritorio):**
+**Pétalos de Ayurveda (zonas 2 y 3: propiedades y cierre, escritorio):**
 
 | Plano        | Pétalos                    | Tamaño                        | Recorrido por eje |
 | ------------ | -------------------------- | ----------------------------- | ----------------- |

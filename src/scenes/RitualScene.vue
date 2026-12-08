@@ -39,9 +39,10 @@ import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
 import type { Ritual } from '@/types/ritual'
 
 /**
- * One reusable, data-driven ritual experience in four full-screen zones:
- * presentation, ingredients, properties and a final photographic scene with
- * the product standing on a pedestal.
+ * One reusable, data-driven ritual experience in three full-screen zones:
+ * ingredients, properties and a final photographic scene with the product
+ * standing on a pedestal. The product was presented on the carousel: it
+ * comes from there straight into the ingredients' pose (RitualDirector.enter).
  *
  * The zones are the resting points of one continuous choreography. One scroll
  * gesture plays the whole step to the next zone (useZoneNavigation); on every
@@ -59,7 +60,7 @@ const carousel = useCarouselBridge()
 const root = useTemplateRef<HTMLElement>('root')
 const fallbackProduct = useTemplateRef<HTMLElement>('fallbackProduct')
 const sections = ref<HTMLElement[]>([])
-/** The four zones are separate elements (not a v-for): each registers its slot. */
+/** The zones are separate elements (not a v-for): each registers its slot (ZONES order). */
 const sectionRef = (index: number) => (element: unknown) => {
   if (element instanceof HTMLElement) sections.value[index] = element
 }
@@ -316,7 +317,6 @@ if (import.meta.env.DEV && devScene) {
 // --- Announcements (no visible counter: assistive tech only) ---
 
 const zoneLabels = computed(() => [
-  props.experience.presentation.title,
   props.experience.ingredientsIntro.title,
   props.experience.properties.title,
   props.experience.closing.eyebrow,
@@ -348,7 +348,7 @@ async function arrive() {
   if (isLeaving()) return
   navigation.finishOpen()
   await nextTick()
-  root.value?.querySelector<HTMLElement>('.zone__title')?.focus({ preventScroll: true })
+  root.value?.querySelector<HTMLElement>('[data-first-heading]')?.focus({ preventScroll: true })
 }
 
 /**
@@ -488,37 +488,22 @@ onBeforeUnmount(() => {
       </div>
 
       <article class="ritual__zones" :aria-label="ritual.name">
-        <!-- Four full-screen layers, one per zone; their visibility follows the choreography. -->
-        <!-- 1 · Presentation: the product comes forward, closed and front-on. -->
+        <!-- The collection's name, for assistive tech: the carousel presented it. -->
+        <h1 class="visually-hidden">{{ ritual.name }}</h1>
+        <!-- Three full-screen layers, one per zone; their visibility follows the choreography. -->
+        <!-- 1 · Ingredients: in an arc above the product, straight from the carousel. -->
         <section
           :ref="sectionRef(0)"
           :inert="zone !== 0"
-          class="zone zone--presentation"
-          :class="{ 'is-active': zone === 0, 'has-scene': hasScene[0] }"
-          :style="zoneStyle('presentation')"
-        >
-          <header class="zone__presentation">
-            <p class="zone__eyebrow reveal" style="--d: 0">{{ experience.presentation.eyebrow }}</p>
-            <h1 class="zone__title reveal" style="--d: 1" tabindex="-1">
-              {{ experience.presentation.title }}
-            </h1>
-            <p class="zone__tagline reveal" style="--d: 2">{{ experience.presentation.text }}</p>
-          </header>
-        </section>
-
-        <!-- 2 · Ingredients: in an arc above the product. -->
-        <section
-          :ref="sectionRef(1)"
-          :inert="zone !== 1"
           class="zone zone--ingredients"
-          :class="{ 'is-active': zone === 1, 'has-scene': hasScene[1] }"
+          :class="{ 'is-active': zone === 0, 'has-scene': hasScene[0] }"
           :style="{ ...zoneStyle('ingredients'), '--min-drop': minDrop }"
         >
           <header class="zone__intro">
             <p class="zone__eyebrow reveal" style="--d: 0">
               {{ experience.ingredientsIntro.eyebrow }}
             </p>
-            <h2 class="zone__heading reveal" style="--d: 1">
+            <h2 class="zone__heading reveal" style="--d: 1" tabindex="-1" data-first-heading>
               {{ experience.ingredientsIntro.title }}
             </h2>
           </header>
@@ -541,12 +526,12 @@ onBeforeUnmount(() => {
           </ul>
         </section>
 
-        <!-- 3 · Properties: beside the product, on the opposite side. -->
+        <!-- 2 · Properties: beside the product, on the opposite side. -->
         <section
-          :ref="sectionRef(2)"
-          :inert="zone !== 2"
+          :ref="sectionRef(1)"
+          :inert="zone !== 1"
           class="zone zone--properties"
-          :class="{ 'is-active': zone === 2, 'has-scene': hasScene[2] }"
+          :class="{ 'is-active': zone === 1, 'has-scene': hasScene[1] }"
           :data-side="experience.properties.side"
           :style="zoneStyle('properties')"
         >
@@ -569,12 +554,12 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <!-- 4 · Final scene: the product stands on the pedestal; the words sit above. -->
+        <!-- 3 · Final scene: the product stands on the pedestal; the words sit above. -->
         <section
-          :ref="sectionRef(3)"
-          :inert="zone !== 3"
+          :ref="sectionRef(2)"
+          :inert="zone !== 2"
           class="zone zone--closing"
-          :class="{ 'is-active': zone === 3, 'has-scene': hasScene[3] }"
+          :class="{ 'is-active': zone === 2, 'has-scene': hasScene[2] }"
           :style="zoneStyle('closing')"
         >
           <footer class="closing">
@@ -675,29 +660,6 @@ onBeforeUnmount(() => {
   color: var(--accent);
 }
 
-.zone__title {
-  margin-top: max(12px, calc(16 * var(--u)));
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: max(42px, calc(76 * var(--u)));
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-
-  &:focus {
-    outline: none;
-  }
-}
-
-.zone__tagline {
-  @include mixins.spaced-title(0.24em);
-
-  margin-top: max(14px, calc(20 * var(--u)));
-  font-size: max(13px, calc(16 * var(--u)));
-  color: var(--color-ivory-muted);
-}
-
 .zone__heading {
   margin-top: max(10px, calc(14 * var(--u)));
   font-family: var(--font-serif);
@@ -705,6 +667,10 @@ onBeforeUnmount(() => {
   font-size: max(30px, calc(48 * var(--u)));
   line-height: 1.06;
   text-wrap: balance;
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .zone__text {
@@ -717,18 +683,7 @@ onBeforeUnmount(() => {
   text-wrap: pretty;
 }
 
-// ---------- 1 · Presentation ----------
-
-.zone__presentation {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--p-top) - max(28px, 4svh));
-  width: min(760px, 90vw);
-  translate: -50% -100%;
-  text-align: center;
-}
-
-// ---------- 2 · Ingredients ----------
+// ---------- 1 · Ingredients ----------
 
 .zone__intro {
   position: absolute;
@@ -815,7 +770,7 @@ onBeforeUnmount(() => {
   color: var(--color-ivory-faint);
 }
 
-// ---------- 3 · Properties ----------
+// ---------- 2 · Properties ----------
 
 // Over a photograph, the words take the scene's colours and a soft shadow.
 .zone.has-scene {
@@ -898,7 +853,7 @@ onBeforeUnmount(() => {
   text-wrap: pretty;
 }
 
-// ---------- 4 · Final scene ----------
+// ---------- 3 · Final scene ----------
 
 // The words sit in the negative space above the pedestal; the scene's own
 // colours (`scene.palette`) keep them legible on the photograph.

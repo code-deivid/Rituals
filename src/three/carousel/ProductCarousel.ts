@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import { Color, Group } from 'three'
+import { Color, Group, Mesh, Texture, type Material } from 'three'
 import type { CarouselScene } from '@/types/carousel'
 import type { Ritual } from '@/types/ritual'
 import { carouselConfig, lightingConfig } from '@/config/experience'
@@ -18,7 +18,9 @@ import {
   computeCarouselMetrics,
   computeProductPose,
   createPose,
+  drawnDistance,
   glideRotation,
+  preloadOrder,
   type CarouselMetrics,
   type ProductPose,
 } from './carouselLayout'
@@ -47,6 +49,8 @@ interface Slot {
   stage: CarouselStage | null
   keyTint: Color | null
   rimTint: Color | null
+  /** 0 → 1 when a model arrives while it is already in view (a short fade, never a pop). */
+  appear: { value: number }
 }
 
 /** Called after every rendered frame with the carousel's continuous position. */
@@ -99,6 +103,10 @@ export class ProductCarousel {
     rimTint: new Color(),
   }
   private readonly scratch = new Color()
+  /** Progressive loading: started, running, and who waits for which model. */
+  private loadingStarted = false
+  private loading = false
+  private readonly modelWaiters = new Map<number, (() => void)[]>()
   private readonly removeFrame: () => void
   private readonly removeResize: () => void
   private readonly stage: Stage
@@ -132,6 +140,7 @@ export class ProductCarousel {
         stage: null,
         keyTint: scene ? new Color(scene.lighting.keyTint) : null,
         rimTint: scene ? new Color(scene.lighting.rimTint) : null,
+        appear: { value: 1 },
       }
     })
     this.studio = {
@@ -164,33 +173,130 @@ export class ProductCarousel {
   }
 
   /**
-   * Builds the models nearest to the active product first, one per frame, so the
-   * active product appears almost immediately and the main thread never stalls.
+   * Progressive loading. Only the models that can come into view are built:
+   * the active product first, then its neighbours, then one more on each side
+   * (`neighbours + 1`), around the navigation target and the current position.
+   * Each new target extends the set; the rest of the ring is never requested.
+   * One model at a time, in idle time, and each model's shaders and textures
+   * are prepared on the GPU in their own slices: the main thread never stalls.
    */
-  async load(): Promise<void> {
-    const order = this.slots
-      .map((slot, index) => ({ slot, index }))
-      .sort(
-        (a, b) =>
-          Math.abs(ringDelta(this.target, a.index, this.count)) -
-          Math.abs(ringDelta(this.target, b.index, this.count)),
-      )
+  load(): Promise<void> {
+    this.loadingStarted = true
+    return this.pump()
+  }
 
-    for (const { slot } of order) {
-      if (this.isDisposed()) return
-      const model = await createProductModel(slot.ritual, this.modelContext)
-      // The carousel may have been disposed while the model was being built.
-      if (this.isDisposed()) {
-        model.dispose()
-        return
+  /** True once the model of a collection is built (or has fallen back). */
+  isModelReady(index: number): boolean {
+    return Boolean(this.slots[wrap(index, this.count)]?.model)
+  }
+
+  /** Resolves once the model is built, or after `timeout` ms. */
+  whenModelReady(index: number, timeout = 1500): Promise<void> {
+    const i = wrap(index, this.count)
+    if (this.isModelReady(i)) return Promise.resolve()
+    void this.pump([i])
+    return new Promise((resolve) => {
+      const timer = window.setTimeout(resolve, timeout)
+      const list = this.modelWaiters.get(i) ?? []
+      list.push(() => {
+        window.clearTimeout(timer)
+        resolve()
+      })
+      this.modelWaiters.set(i, list)
+    })
+  }
+
+  private wantedModels(extra: readonly number[] = []): number[] {
+    const order = preloadOrder(
+      [this.target, this.motion.position],
+      this.metrics.neighbours,
+      this.count,
+    )
+    return [...extra.filter((index) => !order.includes(index)), ...order]
+  }
+
+  private async pump(extra: readonly number[] = []): Promise<void> {
+    if (!this.loadingStarted || this.loading) return
+    this.loading = true
+    try {
+      for (;;) {
+        if (this.isDisposed()) return
+        const index = this.wantedModels(extra).find((i) => !this.slots[i]?.model)
+        if (index === undefined) return
+        await this.build(index)
+        await idle()
       }
-      slot.model = model
-      this.group.add(model.root)
-      // Upload this product's textures now rather than on its first visible frame.
-      this.stage.renderer.compile(model.root, this.stage.camera)
-      this.stage.requestRender()
-      await nextFrame()
+    } finally {
+      this.loading = false
     }
+  }
+
+  private async build(index: number): Promise<void> {
+    const slot = this.slots[index]
+    if (!slot || slot.model) return
+    const model = await createProductModel(slot.ritual, this.modelContext)
+    // The carousel may have been disposed while the model was being built.
+    if (this.isDisposed()) {
+      model.dispose()
+      return
+    }
+    // Arriving while in view (late network): it fades in instead of popping.
+    const inView =
+      this.visible && Math.abs(ringDelta(this.motion.position, index, this.count)) < this.drawn
+    slot.appear.value = inView && !this.options.reducedMotion ? 0 : 1
+    model.root.visible = false
+    slot.model = model
+    this.group.add(model.root)
+    await this.prepare(model)
+    if (this.isDisposed()) return
+    if (slot.appear.value < 1) {
+      gsap.to(slot.appear, {
+        value: 1,
+        duration: 0.45,
+        ease: fadeEase,
+        onUpdate: () => {
+          this.stage.requestRender()
+        },
+      })
+    }
+    for (const resolve of this.modelWaiters.get(index) ?? []) resolve()
+    this.modelWaiters.delete(index)
+    this.stage.requestRender()
+  }
+
+  /**
+   * Shaders compiled in parallel when the driver allows it, then textures
+   * uploaded one per idle slice, before the model is ever drawn.
+   */
+  private async prepare(model: ProductModel): Promise<void> {
+    const { renderer, camera, scene } = this.stage
+    model.root.visible = true
+    try {
+      await renderer.compileAsync(model.root, camera, scene)
+    } catch {
+      renderer.compile(model.root, camera, scene)
+    }
+    const textures = new Set<Texture>()
+    model.root.traverse((node) => {
+      if (!(node instanceof Mesh)) return
+      const materials = (
+        Array.isArray(node.material) ? node.material : [node.material]
+      ) as Material[]
+      for (const material of materials) {
+        for (const value of Object.values(material))
+          if (value instanceof Texture) textures.add(value)
+      }
+    })
+    for (const texture of textures) {
+      if (this.isDisposed()) return
+      renderer.initTexture(texture)
+      await idle()
+    }
+  }
+
+  /** Ring distance below which products are drawn on this layout. */
+  private get drawn(): number {
+    return drawnDistance(this.metrics, this.count)
   }
 
   private isDisposed(): boolean {
@@ -298,6 +404,8 @@ export class ProductCarousel {
   private moveTo(target: number, steps: number): void {
     this.target = target
     this.options.onActiveChange?.(this.activeIndex)
+    // The models that may come into view next are prepared as the move starts.
+    void this.pump()
 
     const distance = Math.abs(target - this.motion.position)
     const duration = this.options.reducedMotion
@@ -334,6 +442,8 @@ export class ProductCarousel {
   private handleResize(viewport: Viewport): void {
     this.metrics = computeCarouselMetrics(viewport)
     this.options.onMetricsChange?.(this.metrics)
+    // A wider layout shows more neighbours: they load now.
+    void this.pump()
   }
 
   private update(): void {
@@ -369,12 +479,12 @@ export class ProductCarousel {
       }
       const model = slot.model
       const unit = worldPerPixel(viewport.height, pose.depth)
-      const presence = pose.presence * reveal
-      const glow = pose.glow * reveal
+      const appear = slot.appear.value
+      const presence = pose.presence * reveal * appear
+      const glow = pose.glow * reveal * appear
 
-      // Products far outside the screen are skipped entirely.
-      const onScreen =
-        Math.abs(pose.distance) < this.count / 2 - 0.25 && (index === centred || focus < 0.999)
+      // Only the visible neighbours (and those sliding in or out) are drawn.
+      const onScreen = Math.abs(pose.distance) < this.drawn && (index === centred || focus < 0.999)
 
       if (model) {
         model.root.visible = onScreen
@@ -405,7 +515,10 @@ export class ProductCarousel {
       // On a photograph the coloured pool would read as neon on stone: it
       // becomes a faint warmth at the base.
       const pool = standing > 0 && slot.scene ? lerp(1, slot.scene.lighting.glow, standing) : 1
-      slot.glow.setIntensity(onScreen && model ? glow * glowConfig.intensity * pool : 0)
+      const glowing = onScreen && model ? glow * glowConfig.intensity * pool : 0
+      slot.glow.setIntensity(glowing)
+      // An unlit pool is not drawn at all.
+      slot.glow.mesh.visible = glowing > 0
     }
 
     this.endLook()
@@ -503,6 +616,9 @@ export class ProductCarousel {
   dispose(): void {
     this.disposed = true
     gsap.killTweensOf(this.motion)
+    for (const slot of this.slots) gsap.killTweensOf(slot.appear)
+    for (const waiters of this.modelWaiters.values()) for (const resolve of waiters) resolve()
+    this.modelWaiters.clear()
     this.motionListeners.clear()
     this.removeFrame()
     this.removeResize()
@@ -514,10 +630,22 @@ export class ProductCarousel {
   }
 }
 
-function nextFrame(): Promise<void> {
+/** Next idle moment of the main thread (at most ~120 ms away), after a frame. */
+function idle(): Promise<void> {
   return new Promise((resolve) =>
     requestAnimationFrame(() => {
-      resolve()
+      // Safari has no requestIdleCallback.
+      const requestIdle = (window as Partial<Window>).requestIdleCallback?.bind(window)
+      if (requestIdle) {
+        requestIdle(
+          () => {
+            resolve()
+          },
+          { timeout: 120 },
+        )
+      } else {
+        setTimeout(resolve, 16)
+      }
     }),
   )
 }

@@ -86,10 +86,9 @@ export const BREAKPOINT_LABELS: Record<Breakpoint, string> = {
 }
 export const ZONE_LABELS: Record<CompositionZone, string> = {
   carousel: 'Inicio · Carrusel',
-  presentation: 'Zona 1 · Presentación',
-  ingredients: 'Zona 2 · Ingredientes',
-  properties: 'Zona 3 · Propiedades',
-  closing: 'Zona 4 · Cierre',
+  ingredients: 'Zona 1 · Ingredientes',
+  properties: 'Zona 2 · Propiedades',
+  closing: 'Zona 3 · Cierre',
 }
 /** Order of the zone selector: the home carousel first. */
 const ZONE_ORDER: readonly CompositionZone[] = [

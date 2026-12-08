@@ -32,6 +32,14 @@ export interface LayoutPreset {
   slotOffsets: [number, number, number, number]
   /** Uniform scale of slots 1…4 (the active slot is always 1). */
   slotScales: [number, number, number, number]
+  /**
+   * Products shown on each side of the active one at rest (1–3). The others
+   * wait just off-screen, slide in from their side when the carousel moves
+   * towards them, and are neither drawn nor prepared on the GPU until they
+   * are needed (the carousel loads `neighbours + 1` on each side ahead of the
+   * navigation).
+   */
+  neighbours: 1 | 2 | 3
 }
 
 export const carouselConfig = {
@@ -86,6 +94,8 @@ export const carouselConfig = {
       centerY: 0.43,
       slotOffsets: [1.0, 1.55, 2.05, 2.5],
       slotScales: [0.55, 0.5, 0.46, 0.43],
+      // Phones and portrait tablets: the selected product and one on each side.
+      neighbours: 1,
     },
     medium: {
       heightOfWidth: 0.34,
@@ -95,6 +105,8 @@ export const carouselConfig = {
       centerY: 0.44,
       slotOffsets: [0.84, 1.26, 1.66, 2.05],
       slotScales: [0.52, 0.48, 0.45, 0.43],
+      // Landscape tablets and small laptops: two on each side.
+      neighbours: 2,
     },
     wide: {
       heightOfWidth: 1,
@@ -105,6 +117,8 @@ export const carouselConfig = {
       centerY: 0.45,
       slotOffsets: [0.8, 1.19, 1.56, 1.93],
       slotScales: [0.5, 0.47, 0.45, 0.43],
+      // Desktop: unchanged, three on each side.
+      neighbours: 3,
     },
   } satisfies Record<CarouselLayoutMode, LayoutPreset>,
 

@@ -21,7 +21,7 @@ import type { BackdropFraming, ProductTransform, Staging } from './compositionSc
  *            ├─► layer visibility (`layerVisibility`)
  *            └─► final scene presence (`sceneAmountAt`)
  *
- * The four zones are its resting points (0, 1, 2, 3). A scroll gesture animates
+ * The three zones are its resting points (0, 1, 2). A scroll gesture animates
  * `progress` from one to the next (useZoneNavigation), so the product always
  * travels the whole path between two compositions, starting from wherever it
  * really is, and every in-between state is the same function of `progress`.
@@ -122,7 +122,7 @@ export function productBounds(
 }
 
 export function zoneKind(index: number): ZoneKind {
-  return ZONES[Math.min(Math.max(index, 0), ZONES.length - 1)] ?? 'presentation'
+  return ZONES[Math.min(Math.max(index, 0), ZONES.length - 1)] ?? 'ingredients'
 }
 
 // --------------------------------------------------------------------------
@@ -132,8 +132,8 @@ export function zoneKind(index: number): ZoneKind {
 /** Where the visitor is in the choreography. */
 export interface TrackFrame {
   /**
-   * Continuous position across the zones: 0 = presentation, 1 = ingredients…
-   * 2.5 = half-way from properties to the final scene. It rests on whole
+   * Continuous position across the zones: 0 = ingredients, 1 = properties…
+   * 1.5 = half-way from properties to the final scene. It rests on whole
    * numbers and is animated between them, one step per gesture.
    */
   progress: number
@@ -218,24 +218,12 @@ const PEDESTAL_TO_PEDESTAL: Channels = {
 }
 
 /**
- * The three steps.
- * 1. Presentation → ingredients: the product grows, cropped by the bottom edge.
- *    Portrait screens stack text above it, so there it is in place early.
- * 2. Ingredients → properties: it lands on the pedestal of the properties scene.
- * 3. Properties → closing: it flies from that pedestal to the final one.
+ * The two steps (the way in, from the carousel to the ingredients, is the
+ * director's: RitualDirector.enter).
+ * 1. Ingredients → properties: it lands on the pedestal of the properties scene.
+ * 2. Properties → closing: it flies from that pedestal to the final one.
  */
 export const TRANSITIONS: readonly TransitionProfile[] = [
-  {
-    seconds: 1.5,
-    depth: 0.6,
-    lift: 0,
-    channels: TRAVEL_CHANNELS,
-    narrowChannels: {
-      ...TRAVEL_CHANNELS,
-      y: { from: 0, to: 0.62 },
-      size: { from: 0, to: 0.62 },
-    },
-  },
   {
     seconds: 1.9,
     depth: 0.35,

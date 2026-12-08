@@ -1,6 +1,6 @@
 import { shallowReactive, shallowRef } from 'vue'
 import type { ViewportSize } from './choreography'
-import type { Breakpoint, SceneComposition } from './compositionSchema'
+import { isRetiredZone, type Breakpoint, type SceneComposition } from './compositionSchema'
 
 /**
  * The saved scene compositions (src/data/scenes/<collection>/<zone>.json),
@@ -14,6 +14,8 @@ const files = import.meta.glob<SceneComposition>('../data/scenes/*/*.json', {
 
 const saved = new Map<string, SceneComposition>()
 for (const composition of Object.values(files)) {
+  // A file of a retired zone, if one is left behind, is simply not used.
+  if (isRetiredZone(composition.zone)) continue
   saved.set(compositionKey(composition.collection, composition.zone), composition)
 }
 

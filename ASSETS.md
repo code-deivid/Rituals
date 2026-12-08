@@ -211,11 +211,11 @@ página de la colección (enlaces en `sources`; citas exactas en el comentario d
   batida» / «Elegante textura batida» en la descripción. La experiencia usa «batida», como la
   descripción oficial y la etiqueta del GLB.
 
-## 7. Escenas con pedestal (zonas 3 y 4)
+## 7. Escenas con pedestal (zonas 2 y 3: propiedades y cierre)
 
 Cualquier zona puede ser una fotografía a pantalla completa con un **pedestal vacío**; el producto
 3D real (el mismo GLB) se coloca encima desde el código. En Ayurveda lo son las propiedades (zona
-3, pedestal a la izquierda) y el cierre (zona 4, pedestal centrado).
+2, pedestal a la izquierda) y el cierre (zona 3, pedestal centrado).
 
 **Estado actual de Ayurveda:** fondos limpios aportados por el usuario (pared, luz, mesa y
 pedestal, sin decoración), medidos de nuevo el 7 de diciembre de 2026:
@@ -227,7 +227,7 @@ pedestal, sin decoración), medidos de nuevo el 7 de diciembre de 2026:
 
 La decoración (rosas, almendras, aceite, pétalos) va en capas independientes con parallax (7.4).
 En móvil se usa la misma imagen horizontal, recortada centrando el pedestal (`centerPedestal`) en
-la zona 3. Una versión vertical sigue siendo opcional (7.1).
+la zona 2 (propiedades). Una versión vertical sigue siendo opcional (7.1).
 
 ### 7.1 Archivos
 
@@ -242,17 +242,17 @@ la zona 3. Una versión vertical sigue siendo opcional (7.1).
   opcional. Opcionalmente, versiones de 3200 px / 1440 px para `srcset`.
 - Las dos fotos de una experiencia deben ser **el mismo decorado y la misma luz** (misma mesa,
   pared y temperatura de color), para que el paso de una a otra sea una continuidad y no un salto.
-- **Vertical de la zona 3:** pedestal centrado en horizontal, su superficie hacia y 0,80, ancho
+- **Vertical de la zona 2 (propiedades):** pedestal centrado en horizontal, su superficie hacia y 0,80, ancho
   60–65 % de la imagen; la mitad superior, pared lisa y oscura (ahí se leen el título y las
   propiedades, en claro). Misma luz que la horizontal.
 
 ### 7.2 Composición
 
-- **Pedestal de madera, completamente vacío**, en la parte inferior: centrado en la zona 4; en
-  la zona 3, a la izquierda (centro hacia x 0,28–0,32), con la pared libre a la derecha para las
+- **Pedestal de madera, completamente vacío**, en la parte inferior: centrado en la zona 3 (cierre); en
+  la zona 2, a la izquierda (centro hacia x 0,28–0,32), con la pared libre a la derecha para las
   propiedades.
-- **Posición ideal de la zona 4** (en fracciones de la imagen, es lo que hay que medir en la foto
-  final; en la zona 3 cambia solo `contactX`):
+- **Posición ideal de la zona 3 (cierre)** (en fracciones de la imagen, es lo que hay que medir en la foto
+  final; en la zona 2 cambia solo `contactX`):
 
   |                                                                        | Horizontal     | Vertical       |
   | ---------------------------------------------------------------------- | -------------- | -------------- |
@@ -320,49 +320,68 @@ saturación 0,9, calidez 0,14) y una sombra de contacto sobre la mesa (`shadow`)
 
 ## 8. Fondos fotográficos del carrusel
 
-Una fotografía por colección, 16:9, con un pedestal central libre donde se apoya el producto
-activo. Por ahora existen **Ayurveda** y **Yozakura**; las demás colecciones mantienen el estudio
-negro hasta que haya foto (no se reutiliza la de Ayurveda).
+Una fotografía por colección, con un pedestal central libre donde se apoya el producto activo. Las
+**ocho** existen: `public/images/carousel/<id>.webp`. Son los originales del usuario y **no se
+modifican**. El fondo negro queda solo como respaldo, si no se puede cargar ninguna versión.
 
-Originales aportados por el usuario: PNG de 3840 × 2160 (`Ayurveda-fondo-4K-3840x2160.png`,
-3,72 MB; `Yozakura-fondo-4K-3840x2160.png`, 5,98 MB). No se modifican. A partir de ellos se
-generaron con ffmpeg/libwebp, en `public/images/carousel/`:
+### 8.1 Variantes (`npm run optimize:images`)
 
-| Archivo                   | Ayurveda | Yozakura | Uso                                  |
-| ------------------------- | -------- | -------- | ------------------------------------ |
-| `<id>.webp` (3840 × 2160) | 326 KB   | 418 KB   | Copia maestra en WebP, nunca se pide |
-| `<id>-1280.webp`          | 80 KB    | 100 KB   | Pantallas horizontales pequeñas      |
-| `<id>-1920.webp`          | 131 KB   | 162 KB   | Escritorio habitual (1 x)            |
-| `<id>-2560.webp`          | 163 KB   | 197 KB   | Pantallas grandes o de alta densidad |
-| `<id>-portrait-720.webp`  | 20 KB    | 26 KB    | Móvil vertical (recorte 1440 × 2160) |
-| `<id>-portrait-1080.webp` | 33 KB    | 45 KB    | Móvil/tablet vertical                |
-| `<id>-portrait-1440.webp` | 47 KB    | 66 KB    | Móvil de alta densidad               |
+`tools/optimize-images.mjs` (sharp, dependencia de desarrollo) genera, por cada original:
 
-- Las variantes horizontales usan calidad 88 (2560 px: 86). Con 82, los degradados de Yozakura
-  mostraban bloques.
-- El recorte vertical toma 1440 px de ancho centrados en el pedestal: x = 1185 en Ayurveda y
-  1200 en Yozakura.
+- `public/images/carousel/generated/<id>/desktop.webp`: la imagen completa, como máximo
+  1920 × 1080, calidad 80;
+- `public/images/carousel/generated/<id>/mobile.webp`: un recorte 2:3 centrado en el pedestal,
+  como máximo 1080 × 1620, calidad 78;
+- `src/data/carouselImages.json`: el manifiesto con tamaños, recortes (en fracciones del
+  original) y el hash del original. No se edita a mano.
 
-Medidas sobre el original (fracciones de la imagen), en `src/data/carouselScenes.ts`:
+Funcionamiento:
 
-| Colección | Apoyo X | Apoyo Y (superficie) | Ancho del pedestal | Perspectiva |
-| --------- | ------- | -------------------- | ------------------ | ----------- |
-| Ayurveda  | 0,496   | 0,614                | 0,523              | 0,070       |
-| Yozakura  | 0,500   | 0,594                | 0,508              | 0,057       |
+- Detecta las colecciones por los archivos presentes (`.webp`, `.jpg`, `.png` o `.avif`).
+- Nunca amplía una imagen.
+- Solo regenera una variante si cambian el original o el recorte (`-- --force` regenera todas).
+- Una colección sin calibración recibe un recorte centrado y un aviso.
 
-Peso en la carga inicial (Ayurveda activa):
+En la página:
 
-| Pantalla                   | Foto activa | Vecina (después) |
-| -------------------------- | ----------- | ---------------- |
-| Escritorio 1 x (1440–1920) | 131 KB      | 162 KB           |
-| Móvil 2 x                  | 47 KB       | 66 KB            |
+- Una variante que no está en el manifiesto nunca se pide.
+- Si una variante falla al cargar, se usa el original con la misma alineación.
+- Solo se piden la foto activa y sus dos vecinas, no las ocho.
 
-La vecina se pide solo cuando la foto activa ha llegado.
+### 8.2 Calibración por foto (`src/data/carouselCalibration.json`)
 
-**Para añadir otra colección:**
+Medida sobre cada original, en fracciones de la imagen. Ningún valor se copia de otra colección.
 
-1. Partir de un original de 3840 × 2160 con el pedestal centrado y libre.
-2. Generar las mismas variantes.
-3. Medir el apoyo y el ancho del pedestal.
-4. Añadir la entrada en `carouselScenes.ts` y crear `src/data/scenes/<id>/carousel.json` (versión
-   2, sin decoración), que el Scene Editor puede ajustar.
+| Colección | Original             | Escritorio | Móvil | Apoyo X | Superficie Y | Ancho del pedestal | Perspectiva |
+| --------- | -------------------- | ---------- | ----- | ------- | ------------ | ------------------ | ----------- |
+| Sakura    | 3840 × 2160 · 240 KB | 102 KB     | 31 KB | 0.4883  | 0.582        | 0.528              | 0.074       |
+| Yozakura  | 3840 × 2160 · 290 KB | 132 KB     | 43 KB | 0.4934  | 0.6075       | 0.524              | 0.07        |
+| Ayurveda  | 3840 × 2160 · 192 KB | 84 KB      | 22 KB | 0.4955  | 0.614        | 0.522              | 0.07        |
+| Mehr      | 3840 × 2160 · 250 KB | 107 KB     | 24 KB | 0.4955  | 0.6125       | 0.522              | 0.07        |
+| Karma     | 3840 × 2160 · 266 KB | 119 KB     | 40 KB | 0.4922  | 0.6045       | 0.523              | 0.069       |
+| Jing      | 3840 × 2160 · 242 KB | 109 KB     | 34 KB | 0.4922  | 0.608        | 0.519              | 0.072       |
+| Hammam    | 3840 × 2160 · 359 KB | 156 KB     | 44 KB | 0.4871  | 0.605        | 0.427              | 0.082       |
+| Amsterdam | 3840 × 2160 · 304 KB | 134 KB     | 36 KB | 0.4918  | 0.61         | 0.52               | 0.069       |
+
+Además, por colección:
+
+- inclinación y escala del producto (Hammam: pedestal más estrecho, producto al 92 %);
+- encuadre horizontal y vertical;
+- luz: exposición, luz principal, contraluces, acento y resplandor;
+- sombra de contacto;
+- paleta de textos, controles e intensidad del velo.
+
+Sakura y Amsterdam tienen la exposición y el acento más bajos, para no sobreexponer el envase
+claro sobre una foto luminosa. Amsterdam conserva su contraluz blanco neutro.
+
+Los ajustes finos por pantalla (escritorio, tablet y móvil) se hacen en el Scene Editor, zona
+«Inicio · Carrusel», y se guardan en `src/data/scenes/<id>/carousel.json`. Ese archivo existe vacío
+(versión 2) para las ocho colecciones.
+
+### 8.3 Añadir o sustituir una foto
+
+1. Dejar el original en `public/images/carousel/<id>.webp` (o `.jpg`/`.png`), con el pedestal
+   centrado y libre.
+2. Medir el pedestal y añadir o ajustar la entrada en `carouselCalibration.json`.
+3. Ejecutar `npm run optimize:images`.
+4. Afinar por pantalla en el Scene Editor.

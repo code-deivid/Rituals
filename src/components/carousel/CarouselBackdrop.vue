@@ -20,6 +20,16 @@
  * document: the photograph of the initial collection loads alone and first
  * (high priority); the neighbours' are added once it has arrived, and the
  * rest are never requested until the carousel gets close to them.
+ *
+ * Files: the optimised variant that covers what this screen shows (portrait
+ * crop on phones, the 1920 px picture elsewhere, with the source as the 2×
+ * candidate on large screens). Every position is measured on the source, so a
+ * variant is drawn over exactly the part of the source it was cut from: if it
+ * is missing or fails, the source replaces it on the same spot. If the source
+ * fails too, that collection falls back to the black studio.
+ *
+ * `isReady` / `whenReady` let the page hold a move until the destination's
+ * photograph is decoded, so it never arrives late or on black.
  */
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useCarouselBridge } from '@/composables/useCarouselBridge'
@@ -33,6 +43,7 @@ import {
   type CarouselStage,
 } from '@/three/carousel/carouselStage'
 import { isNarrowViewport } from '@/experience/choreography'
+import type { CarouselPhoto } from '@/types/carousel'
 import type { Ritual } from '@/types/ritual'
 import { wrap } from '@/utils/math'
 
@@ -60,6 +71,8 @@ const narrow = computed(() => isNarrowViewport(props.metrics.viewport))
  * and forth never requests it again.
  */
 const near = shallowRef<number[]>([])
+/** A collection asked for ahead of the motion (a move waiting for it). */
+const wanted = ref<number | null>(null)
 function updateNear(position: number) {
   const n = count.value
   const centre = Math.round(position)
@@ -68,6 +81,7 @@ function updateNear(position: number) {
   indices.add(wrap(Math.floor(position), n))
   indices.add(wrap(Math.ceil(position), n))
   indices.add(wrap(props.activeIndex, n))
+  if (wanted.value !== null) indices.add(wanted.value)
   for (const index of near.value) if (distance(index) <= 2.5) indices.add(index)
   const next = [...indices].filter((index) => props.rituals[index]?.carouselScene).sort()
   if (next.join() !== near.value.join()) near.value = next
@@ -86,6 +100,78 @@ function prime() {
   primed.value = true
 }
 
+/** Files that failed to load (the next candidate is used instead). */
+const failed = ref(new Set<string>())
+/** Collections whose photograph is decoded and can be shown. */
+const ready = ref(new Set<number>())
+/** Collections with no photograph available (every file failed): black studio. */
+const lost = ref(new Set<number>())
+
+interface PhotoFile {
+  src: string
+  srcset?: string
+  /** Where the file sits in the source's on-screen box, in % of it. */
+  box: { left: string; top: string; width: string; height: string }
+  width: number
+  height: number
+}
+
+const percent = (value: number) => `${(value * 100).toFixed(4)}%`
+
+/**
+ * The file to draw on this screen. The portrait variant only when it covers
+ * everything visible (its crop contains the visible part of the source);
+ * otherwise the landscape one, then the source.
+ */
+function photoFile(
+  photo: CarouselPhoto,
+  rect: { left: number; top: number; width: number; height: number },
+): PhotoFile | null {
+  const { width, height } = props.metrics.viewport
+  const visible = {
+    left: -rect.left / rect.width,
+    right: (width - rect.left) / rect.width,
+    top: -rect.top / rect.height,
+    bottom: (height - rect.top) / rect.height,
+  }
+  const covers = (crop: { left: number; top: number; width: number; height: number }) =>
+    crop.left <= visible.left + 0.002 &&
+    crop.left + crop.width >= visible.right - 0.002 &&
+    crop.top <= visible.top + 0.002 &&
+    crop.top + crop.height >= visible.bottom - 0.002
+  const source = photo.source
+  const whole = { left: '0%', top: '0%', width: '100%', height: '100%' }
+  const candidates: PhotoFile[] = []
+  const { mobile, desktop } = photo
+  if (narrow.value && mobile && covers(mobile.crop)) {
+    candidates.push({
+      src: mobile.src,
+      width: mobile.width,
+      height: mobile.height,
+      box: {
+        left: percent(mobile.crop.left),
+        top: percent(mobile.crop.top),
+        width: percent(mobile.crop.width),
+        height: percent(mobile.crop.height),
+      },
+    })
+  }
+  if (desktop) {
+    candidates.push({
+      src: desktop.src,
+      // Large or dense screens get the source as the sharper candidate.
+      srcset: failed.value.has(source.src)
+        ? undefined
+        : `${desktop.src} ${desktop.width}w, ${source.src} ${source.width}w`,
+      width: desktop.width,
+      height: desktop.height,
+      box: whole,
+    })
+  }
+  candidates.push({ src: source.src, width: source.width, height: source.height, box: whole })
+  return candidates.find((file) => !failed.value.has(file.src)) ?? null
+}
+
 const layers = computed(() =>
   near.value.flatMap((index) => {
     if (!primed.value && index !== initialIndex) return []
@@ -93,14 +179,15 @@ const layers = computed(() =>
     const scene = ritual?.carouselScene
     const stage = props.stages[index]
     if (!ritual || !scene || !stage) return []
-    const image = narrow.value && scene.image.narrow ? scene.image.narrow : scene.image.wide
     const { rect } = stage
+    const file = photoFile(scene.photo, rect)
+    if (!file) return []
     return [
       {
         index,
         id: ritual.id,
         scene,
-        image,
+        file,
         frame: {
           left: `${rect.left.toFixed(1)}px`,
           top: `${rect.top.toFixed(1)}px`,
@@ -114,6 +201,67 @@ const layers = computed(() =>
     ]
   }),
 )
+
+// --- Readiness: a photograph counts once decoded (or once it is known lost). ---
+
+const waiters = new Map<number, (() => void)[]>()
+
+function settle(index: number) {
+  for (const resolve of waiters.get(index) ?? []) resolve()
+  waiters.delete(index)
+}
+
+async function handleLoad(index: number, event: Event) {
+  prime()
+  const image = event.target as HTMLImageElement
+  // Decoded off the main thread before it is shown: it never appears half-drawn.
+  await image.decode().catch(() => undefined)
+  if (!ready.value.has(index)) ready.value = new Set(ready.value).add(index)
+  settle(index)
+  requestAnimationFrame(() => {
+    paint(lastPosition)
+  })
+}
+
+function handleError(index: number, src: string) {
+  prime()
+  failed.value = new Set(failed.value).add(src)
+  const scene = props.rituals[index]?.carouselScene
+  if (scene && failed.value.has(scene.photo.source.src)) {
+    // Nothing left to try: this collection shows the black studio.
+    lost.value = new Set(lost.value).add(index)
+    settle(index)
+  }
+}
+
+/** True when the collection's photograph can be shown now (or never will be). */
+function isReady(index: number): boolean {
+  const i = wrap(index, count.value)
+  return !props.rituals[i]?.carouselScene || ready.value.has(i) || lost.value.has(i)
+}
+
+/**
+ * Resolves once the collection's photograph is decoded, lost, or after
+ * `timeout` ms (a slow network never blocks the carousel for long).
+ */
+function whenReady(index: number, timeout = 1500): Promise<void> {
+  const i = wrap(index, count.value)
+  if (isReady(i)) return Promise.resolve()
+  // Make sure it is requested now, whatever the position.
+  wanted.value = i
+  updateNear(lastPosition)
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(resolve, timeout)
+    const list = waiters.get(i) ?? []
+    list.push(() => {
+      window.clearTimeout(timer)
+      resolve()
+    })
+    waiters.set(i, list)
+  })
+}
+
+defineExpose({ isReady, whenReady })
 
 const layerElements = new Map<number, HTMLElement>()
 const layerRef = (index: number) => (element: unknown) => {
@@ -136,16 +284,19 @@ function paint(position: number) {
   const t = Math.min(Math.max((mix - 0.15) / 0.7, 0), 1)
   const fade = t * t * (3 - 2 * t)
 
+  const shown = (index: number) =>
+    Boolean(props.rituals[index]?.carouselScene) && ready.value.has(index) && !lost.value.has(index)
   for (const [index, element] of layerElements) {
     let opacity = 0
     let order = 0
-    if (index === to && from !== to) {
+    if (!shown(index)) {
+      // Not decoded yet: never a half-drawn or empty layer.
+    } else if (index === to && from !== to) {
       opacity = fade
       order = 2
     } else if (index === from) {
       // Over the black studio the photograph fades out instead.
-      const toHasScene = Boolean(props.rituals[to]?.carouselScene)
-      opacity = from === to || toHasScene ? 1 : 1 - fade
+      opacity = from === to || shown(to) ? 1 : 1 - fade
       order = 1
     }
     element.style.opacity = opacity.toFixed(4)
@@ -246,18 +397,21 @@ onBeforeUnmount(() => {
       >
         <div class="carousel-backdrop__frame" :style="layer.frame">
           <img
+            :key="layer.file.src"
             class="carousel-backdrop__photo"
-            :src="layer.image.src"
-            :srcset="layer.image.srcset"
-            :sizes="layer.sizes"
-            :width="layer.image.width"
-            :height="layer.image.height"
+            :src="layer.file.src"
+            :srcset="layer.file.srcset"
+            :sizes="layer.file.srcset ? layer.sizes : undefined"
+            :width="layer.file.width"
+            :height="layer.file.height"
+            :style="layer.file.box"
             :fetchpriority="layer.priority"
+            :data-file="layer.file.src"
             decoding="async"
             draggable="false"
             alt=""
-            @load="prime"
-            @error="prime"
+            @load="handleLoad(layer.index, $event)"
+            @error="handleError(layer.index, layer.file.src)"
           />
         </div>
         <div class="carousel-backdrop__scrim" />
@@ -308,9 +462,8 @@ onBeforeUnmount(() => {
 
 .carousel-backdrop__photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  // left / top / width / height: the part of the source this file covers.
+  max-width: none;
   user-select: none;
 }
 

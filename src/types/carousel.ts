@@ -5,19 +5,37 @@ import type { ShadowLook } from '@/experience/contactShadow'
  * with its own pedestal (no product, no text in it). The active product stands
  * on that pedestal; the side products keep floating around it.
  *
- * A collection without one (`carouselScene: null`) keeps the night-black
- * studio with its coloured light pool.
+ * A collection without one (`carouselScene: null`), or whose photograph
+ * cannot be loaded, keeps the night-black studio with its coloured light pool.
  */
 
-/** One photograph and its optimised widths (never the 4K original). */
-export interface CarouselImage {
-  /** Fallback file (a mid-size variant). */
+/** Size of a picture, in px. */
+export interface PhotoSize {
   src: string
-  /** `srcset` of the width variants, e.g. `…-1280.webp 1280w, …-1920.webp 1920w`. */
-  srcset: string
-  /** Native size of the composition, in px (all variants share its proportions). */
   width: number
   height: number
+}
+
+/**
+ * An optimised file made from the source (`npm run optimize:images`): a
+ * region of the source (`crop`, in fractions of it) at a smaller size.
+ */
+export interface CarouselPhotoVariant extends PhotoSize {
+  crop: { left: number; top: number; width: number; height: number }
+}
+
+/**
+ * The photograph of a setting: the user's source, never modified, and its
+ * optimised variants. Every position (pedestal, framing) is measured on the
+ * source, so the page may draw a variant or the source itself (when a variant
+ * is missing or fails to load) and the product stands on the same spot.
+ */
+export interface CarouselPhoto {
+  source: PhotoSize
+  /** ≈ 1920 × 1080, the whole picture. */
+  desktop: CarouselPhotoVariant | null
+  /** ≈ 1080 × 1620, a portrait crop around the pedestal. */
+  mobile: CarouselPhotoVariant | null
 }
 
 /**
@@ -67,8 +85,11 @@ export interface CarouselLighting {
 }
 
 export interface CarouselScene {
-  image: { wide: CarouselImage; narrow: CarouselImage | null }
-  /** Landscape and portrait screens (portrait may crop the landscape picture). */
+  photo: CarouselPhoto
+  /**
+   * Landscape and portrait screens, in fractions of the source: portrait
+   * screens see a part of it around the pedestal.
+   */
   framing: { wide: CarouselFraming; narrow: CarouselFraming }
   lighting: CarouselLighting
   shadow: ShadowLook
