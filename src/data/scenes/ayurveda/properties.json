@@ -1959,7 +1959,7 @@
         "layer": "front",
         "order": 5,
         "opacity": 1,
-        "blur": 0.1,
+        "blur": 0,
         "light": 0.92,
         "shadow": {
           "width": 1.05,
@@ -2482,7 +2482,7 @@
         "layer": "front",
         "order": -50,
         "opacity": 1,
-        "blur": 0.1,
+        "blur": 0,
         "light": 1,
         "shadow": null,
         "drift": null,
@@ -2497,8 +2497,8 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.3897,
-        "y": 0.5329,
+        "x": 0.4022,
+        "y": 0.5443,
         "size": 0.1371,
         "rotate": 27.8,
         "flip": true,
@@ -2576,6 +2576,24 @@
       }
     },
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": 0.0045,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": -3.5,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    }
   }
 }
