@@ -43,6 +43,7 @@ import {
   type CarouselStage,
 } from '@/three/carousel/carouselStage'
 import { isNarrowViewport } from '@/experience/choreography'
+import { choosePhotoFile, type PhotoFile, type Rect } from '@/experience/photoVariants'
 import type { CarouselPhoto } from '@/types/carousel'
 import type { Ritual } from '@/types/ritual'
 import { wrap } from '@/utils/math'
@@ -107,69 +108,13 @@ const ready = ref(new Set<number>())
 /** Collections with no photograph available (every file failed): black studio. */
 const lost = ref(new Set<number>())
 
-interface PhotoFile {
-  src: string
-  srcset?: string
-  /** Where the file sits in the source's on-screen box, in % of it. */
-  box: { left: string; top: string; width: string; height: string }
-  width: number
-  height: number
-}
-
-const percent = (value: number) => `${(value * 100).toFixed(4)}%`
-
 /**
- * The file to draw on this screen. The portrait variant only when it covers
- * everything visible (its crop contains the visible part of the source);
- * otherwise the landscape one, then the source.
+ * The file to draw on this screen (experience/photoVariants.ts): the portrait
+ * variant only when it covers everything visible, otherwise the landscape
+ * one, then the source; files that failed are skipped.
  */
-function photoFile(
-  photo: CarouselPhoto,
-  rect: { left: number; top: number; width: number; height: number },
-): PhotoFile | null {
-  const { width, height } = props.metrics.viewport
-  const visible = {
-    left: -rect.left / rect.width,
-    right: (width - rect.left) / rect.width,
-    top: -rect.top / rect.height,
-    bottom: (height - rect.top) / rect.height,
-  }
-  const covers = (crop: { left: number; top: number; width: number; height: number }) =>
-    crop.left <= visible.left + 0.002 &&
-    crop.left + crop.width >= visible.right - 0.002 &&
-    crop.top <= visible.top + 0.002 &&
-    crop.top + crop.height >= visible.bottom - 0.002
-  const source = photo.source
-  const whole = { left: '0%', top: '0%', width: '100%', height: '100%' }
-  const candidates: PhotoFile[] = []
-  const { mobile, desktop } = photo
-  if (narrow.value && mobile && covers(mobile.crop)) {
-    candidates.push({
-      src: mobile.src,
-      width: mobile.width,
-      height: mobile.height,
-      box: {
-        left: percent(mobile.crop.left),
-        top: percent(mobile.crop.top),
-        width: percent(mobile.crop.width),
-        height: percent(mobile.crop.height),
-      },
-    })
-  }
-  if (desktop) {
-    candidates.push({
-      src: desktop.src,
-      // Large or dense screens get the source as the sharper candidate.
-      srcset: failed.value.has(source.src)
-        ? undefined
-        : `${desktop.src} ${desktop.width}w, ${source.src} ${source.width}w`,
-      width: desktop.width,
-      height: desktop.height,
-      box: whole,
-    })
-  }
-  candidates.push({ src: source.src, width: source.width, height: source.height, box: whole })
-  return candidates.find((file) => !failed.value.has(file.src)) ?? null
+function photoFile(photo: CarouselPhoto, rect: Rect): PhotoFile | null {
+  return choosePhotoFile(photo, rect, props.metrics.viewport, narrow.value, failed.value)
 }
 
 const layers = computed(() =>

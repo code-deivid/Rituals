@@ -7,6 +7,7 @@ import {
   assetFolder,
   compositionFile,
   isAssetPath,
+  isBackgroundPath,
   isCollectionSlug,
   serializeComposition,
   validateComposition,
@@ -17,11 +18,15 @@ import {
  * DEVELOPMENT TOOL — the Scene Editor's access to the disk (`npm run dev` only:
  * `apply: 'serve'`, so a production build never contains it).
  *
- * Two routes, and nothing else:
+ * Three routes, and nothing else:
  * - `GET  /__scene-editor/assets?collection=<id>`: the WebP cut-outs in
  *   public/images/scenes/<id>/parallax/ with their size (the asset library);
  * - `POST /__scene-editor/save`: a composition, validated with the same schema
- *   as the editor, written to src/data/scenes/<collection>/<zone>.json.
+ *   as the editor, written to src/data/scenes/<collection>/<zone>.json;
+ * - `POST /__scene-editor/backgrounds/scan?collection=<id>`: runs the image
+ *   pipeline (tools/optimize-images.mjs) for that collection's zone
+ *   backgrounds: it only reads public/images/scenes/<id>/ingredients*.* and
+ *   only writes their variants (…/<id>/generated/) and src/data/sceneImages.json.
  *
  * The browser never sends a path: the file name is built from the validated
  * collection and zone (`compositionFile`), and must resolve inside
@@ -46,6 +51,15 @@ export function sceneEditorServer(): Plugin {
       const collection = url.searchParams.get('collection')
       if (!isCollectionSlug(collection)) return send(res, 400, { error: 'Colección no válida.' })
       return send(res, 200, { assets: await listAssets(collection) })
+    }
+    if (req.method === 'POST' && url.pathname === '/backgrounds/scan') {
+      if (!sameOrigin(req)) return send(res, 403, { error: 'Origen no permitido.' })
+      const collection = url.searchParams.get('collection')
+      if (!isCollectionSlug(collection)) return send(res, 400, { error: 'Colección no válida.' })
+      const { optimizeScenes } = await import('./optimize-images.mjs')
+      const photos = await optimizeScenes({ collection, log: () => undefined })
+      const own = Object.keys(photos).filter((src) => isBackgroundPath(src, collection))
+      return send(res, 200, { photos: own.sort() })
     }
     if (req.method === 'POST' && url.pathname === '/save') {
       if (!sameOrigin(req)) return send(res, 403, { error: 'Origen no permitido.' })
@@ -90,6 +104,14 @@ export function sceneEditorServer(): Plugin {
       [...desktop, ...(tablet ?? []), ...(mobile ?? [])].map((item) => item.asset.src),
     )
     const missing: string[] = []
+    const background = composition.background?.src
+    if (
+      background &&
+      (!isBackgroundPath(background, composition.collection) ||
+        !(await exists(path.join(publicDir(), background))))
+    ) {
+      missing.push(background)
+    }
     for (const src of sources) {
       if (
         !isAssetPath(src, composition.collection) ||

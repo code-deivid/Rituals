@@ -14,6 +14,8 @@
  *   rewrites src/data/scenes/<collection>/<zone>.json.
  * - The product's transform and the photograph's framing are the composition's
  *   `staging`, per screen class, with the same inheritance as the decor.
+ * - Zone ingredients may have a photographic background without pedestal
+ *   (`background`: photograph, light, text colours), for every screen class.
  */
 import { reactive, toRaw, watch } from 'vue'
 import { getExperience } from '@/data/experiences'
@@ -37,13 +39,26 @@ import {
   type ProductTransform,
   type SceneComposition,
   type Staging,
+  type ZoneBackground,
+  isBackgroundZone,
 } from '@/experience/compositionSchema'
 import { hashUnit } from '@/experience/parallax'
-import { breakpointOf, compositionKey, savedCompositions } from '@/experience/sceneComposition'
+import {
+  breakpointOf,
+  compositionKey,
+  getComposition,
+  savedCompositions,
+} from '@/experience/sceneComposition'
+import {
+  backgroundPhotos,
+  resolveBackground,
+  standsOnPedestal,
+  zoneScenes,
+} from '@/experience/zoneBackground'
 import type { RitualId } from '@/types/ritual'
-import { PRODUCT_ID, type FrameApi, type Tool } from './protocol'
+import { BACKGROUND_ID, PRODUCT_ID, type FrameApi, type Tool } from './protocol'
 
-export { PRODUCT_ID }
+export { BACKGROUND_ID, PRODUCT_ID }
 export type { Tool }
 
 export interface LibraryAsset {
@@ -245,10 +260,113 @@ export const breakpoint = (): Breakpoint => breakpointOf(editor.viewport)
 export function capabilities(collection = editor.collection, zone = editor.zone) {
   const ritual = rituals.find((entry) => entry.id === collection)
   if (zone === 'carousel') {
-    return { decor: false, backdrop: Boolean(ritual?.carouselScene), product: true }
+    return {
+      decor: false,
+      backdrop: Boolean(ritual?.carouselScene),
+      product: true,
+      pedestal: Boolean(ritual?.carouselScene),
+      background: false,
+    }
   }
-  const experience = ritual ? getExperience(ritual.id) : undefined
-  return { decor: Boolean(experience?.scenes[zone]), backdrop: false, product: true }
+  const experience = ritual ? getExperience(ritual.id) : null
+  if (!experience) {
+    return { decor: false, backdrop: false, product: true, pedestal: false, background: false }
+  }
+  // The working copy decides: choosing a background enables decor and framing at once.
+  const scene = zoneScenes(experience, (kind) =>
+    kind === zone && collection === editor.collection && zone === editor.zone
+      ? (currentDocument()?.composition ?? null)
+      : getComposition(collection, kind),
+  )[zone]
+  const pedestal = standsOnPedestal(scene)
+  return {
+    decor: Boolean(scene),
+    // The framing of a background without pedestal is edited like the carousel's.
+    backdrop: Boolean(scene) && !pedestal,
+    product: true,
+    /** The product stands on a pedestal (realign, contact point, shadow). */
+    pedestal,
+    /** The zone may have a photographic background without pedestal. */
+    background: isBackgroundZone(zone),
+  }
+}
+
+// --- Background of a zone without pedestal ---
+
+/** The background the current zone shows (its composition's, or the default). */
+export function currentBackground(): ZoneBackground | null {
+  const experience = getExperience(editor.collection as RitualId)
+  const document = currentDocument()
+  if (!experience || !document) return null
+  return resolveBackground(experience, editor.zone, document.composition)
+}
+
+/** Photographs the current collection's backgrounds can use (found by the pipeline). */
+export function availableBackgrounds(): string[] {
+  return backgroundPhotos(editor.collection)
+}
+
+type BackgroundPatch = Partial<Omit<ZoneBackground, 'lighting' | 'palette'>> & {
+  lighting?: Partial<ZoneBackground['lighting']>
+  palette?: Partial<ZoneBackground['palette']>
+}
+
+/**
+ * Changes the background. The first change writes the whole `background` into
+ * the composition (from the default look), so the file says exactly what is
+ * shown; it applies to every screen class (the framing is per screen class).
+ */
+export function updateBackground(patch: BackgroundPatch, coalesce?: string) {
+  const document = currentDocument()
+  const base = currentBackground()
+  if (!document || !base) return
+  record(document, coalesce ?? `background:${Object.keys(patch).join()}`)
+  document.composition.background = {
+    ...base,
+    ...patch,
+    lighting: { ...base.lighting, ...patch.lighting },
+    palette: { ...base.palette, ...patch.palette },
+  }
+  void loadAssets()
+}
+
+/** Back to the zone's own photograph (if it exists) with the default look. */
+export function resetBackground() {
+  const document = currentDocument()
+  if (!document?.composition.background) return
+  record(document)
+  delete document.composition.background
+  void loadAssets()
+  notify('Fondo restablecido: fotografía propia de la zona y aspecto por defecto.')
+}
+
+/**
+ * Asks the dev server to look for new or replaced photographs of this
+ * collection and to generate their variants (`npm run optimize:images`). The
+ * manifest changes, so the page reloads with them; drafts are kept.
+ */
+export async function scanBackgrounds() {
+  try {
+    notify('Buscando fotografías y generando variantes…')
+    const response = await fetch(
+      `/__scene-editor/backgrounds/scan?collection=${encodeURIComponent(editor.collection)}`,
+      { method: 'POST', headers: { 'X-Scene-Editor': '1' } },
+    )
+    const answer = (await response.json()) as { photos?: string[]; error?: string }
+    if (!response.ok) {
+      notify(answer.error ?? `Error ${String(response.status)}`, 'error')
+      return
+    }
+    const found = answer.photos ?? []
+    notify(
+      found.length
+        ? `Fotografías disponibles: ${found.map((src) => src.split('/').pop() ?? src).join(', ')}.`
+        : 'No hay fotografías ingredients*.webp en la carpeta de la colección.',
+      'ok',
+    )
+  } catch {
+    notify('No se pudo contactar con el servidor de desarrollo (¿npm run dev?).', 'error')
+  }
 }
 
 function savedComposition(key: string): SceneComposition | null {
@@ -481,7 +599,7 @@ export function redo() {
 }
 
 function keepSelection() {
-  if (editor.selectedId === PRODUCT_ID) return
+  if (editor.selectedId === PRODUCT_ID || editor.selectedId === BACKGROUND_ID) return
   if (!currentItems().some((item) => item.id === editor.selectedId)) editor.selectedId = null
 }
 

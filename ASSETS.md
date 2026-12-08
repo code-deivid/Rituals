@@ -193,6 +193,22 @@ image: {
 },
 ```
 
+### 6.1b Fondo de la zona de ingredientes
+
+`public/images/scenes/ayurveda/ingredients.webp` (1586 × 992, aportada por el usuario): pared
+cálida con luz diagonal, sin pedestal. Sus variantes (`generated/ingredients/desktop.webp`, 16 KB,
+y `mobile.webp`, 5 KB) las genera `npm run optimize:images`.
+
+Para otra colección: `public/images/scenes/<id>/ingredients.webp`. Recomendado:
+
+- horizontal, de 1920 px o más;
+- sin pedestal ni producto;
+- con la zona central inferior tranquila (el producto se ve grande y recortado abajo);
+- la parte superior lo bastante uniforme para los textos (el editor añade un velo regulable).
+
+Las alternativas, `ingredients-<nombre>.webp`, se eligen en el Scene Editor. Ver README,
+«Fondo fotográfico de la zona de ingredientes».
+
 ### 6.2 Recursos opcionales
 
 - **Silueta sin WebGL:** una fotografía del bote (`fallbackImage` en `rituals.ts`, PNG o WebP con
@@ -377,6 +393,10 @@ claro sobre una foto luminosa. Amsterdam conserva su contraluz blanco neutro.
 Los ajustes finos por pantalla (escritorio, tablet y móvil) se hacen en el Scene Editor, zona
 «Inicio · Carrusel», y se guardan en `src/data/scenes/<id>/carousel.json`. Ese archivo existe vacío
 (versión 2) para las ocho colecciones.
+
+El mismo comando genera también las variantes de los fondos de la zona de ingredientes
+(`public/images/scenes/<id>/ingredients*.webp` → `generated/` y `src/data/sceneImages.json`; ver
+la sección 6.1b).
 
 ### 8.3 Añadir o sustituir una foto
 

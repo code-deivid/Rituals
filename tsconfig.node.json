@@ -21,6 +21,7 @@
     "vitest.config.ts",
     "eslint.config.ts",
     "tools/sceneEditorServer.ts",
+    "tools/optimize-images.d.mts",
     "src/experience/compositionSchema.ts"
   ]
 }

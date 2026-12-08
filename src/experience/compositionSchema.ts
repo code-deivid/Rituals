@@ -16,7 +16,9 @@
 
 /**
  * 2: adds `staging` and the zone `carousel`. Version 1 files are still read
- * (they get an empty staging) and are written back as version 2.
+ * (they get an empty staging) and are written back as version 2. The optional
+ * `background` (phase 4.1+) needs no new version: files without it read and
+ * write exactly as before.
  */
 export const COMPOSITION_VERSION = 2
 const READABLE_VERSIONS: readonly number[] = [1, 2]
@@ -155,6 +157,53 @@ export interface Staging {
   backdrop: BackdropFraming
 }
 
+/**
+ * Zones whose background may be a photograph without pedestal: the product
+ * keeps the zone's own pose (it does not stand on anything), and the picture
+ * only replaces the black stage.
+ */
+export const BACKGROUND_ZONES = ['ingredients'] as const
+export type BackgroundZone = (typeof BACKGROUND_ZONES)[number]
+
+export function isBackgroundZone(zone: unknown): zone is BackgroundZone {
+  return BACKGROUND_ZONES.includes(zone as BackgroundZone)
+}
+
+/** Light on the product while the background is on screen. */
+export interface BackgroundLighting {
+  /** Tone-mapping exposure. */
+  exposure: number
+  /** Multiplier of the key light, and its colour (the light of the photograph). */
+  key: number
+  keyTint: string
+  /** Multiplier of the rim lights, and their colour. */
+  rim: number
+  rimTint: string
+  /** Accent light near the base. */
+  accentIntensity: number
+}
+
+/**
+ * Photographic background of a zone without pedestal (`BACKGROUND_ZONES`).
+ * The framing (position and scale of the picture) is per screen class, in
+ * `staging[…].backdrop` (focusX, focusY, zoom), like any scene.
+ */
+export interface ZoneBackground {
+  /**
+   * The source under /images/scenes/<collection>/ (its optimised variants are
+   * in src/data/sceneImages.json). `null`: the black stage, even when the
+   * zone's own photograph exists.
+   */
+  src: string | null
+  lighting: BackgroundLighting
+  /** Colours of the texts over the picture. */
+  palette: { text: string; muted: string; accent: string }
+  /** Darkening behind the texts, at the top of the screen (0–1). */
+  scrim: number
+  /** The studio light pool under the product, over the picture (0–1). */
+  glow: number
+}
+
 export interface SceneComposition {
   version: typeof COMPOSITION_VERSION
   collection: string
@@ -169,6 +218,12 @@ export interface SceneComposition {
    * `desktop: null` = the scene's own staging (identity).
    */
   staging: { desktop: Staging | null; tablet: Staging | null; mobile: Staging | null }
+  /**
+   * Background of a zone without pedestal. Absent: the zone's own photograph
+   * (`/images/scenes/<collection>/<zone>.webp`) with the default look if it
+   * exists, the black stage otherwise.
+   */
+  background?: ZoneBackground
 }
 
 export const IDENTITY_TRANSFORM: Readonly<ProductTransform> = Object.freeze({
@@ -225,6 +280,10 @@ export const LIMITS = {
   zoom: [1, 3],
   contact: [-0.25, 1.25],
   shadowAmount: [0, 3],
+  exposure: [0.2, 2.5],
+  lightAmount: [0, 4],
+  scrim: [0, 1],
+  glow: [0, 1],
 } as const satisfies Record<string, readonly [number, number]>
 
 export const MAX_ITEMS = 200
@@ -239,6 +298,21 @@ export function isCollectionSlug(value: unknown): value is string {
 export function assetFolder(collection: string): string {
   return `/images/scenes/${collection}/parallax/`
 }
+
+/**
+ * Where the backgrounds of a collection live: directly in its scenes folder,
+ * named after the zone (`ingredients.webp`, `ingredients-night.webp`).
+ */
+export function isBackgroundPath(src: string, collection: string): boolean {
+  const folder = `/images/scenes/${collection}/`
+  if (!isCollectionSlug(collection) || !src.startsWith(folder)) return false
+  const name = src.slice(folder.length)
+  return new RegExp(
+    `^(?:${BACKGROUND_ZONES.join('|')})(?:-[a-z0-9-]+)?\\.(?:webp|jpe?g|png|avif)$`,
+  ).test(name)
+}
+
+const COLOR = /^(?:#[0-9a-f]{3,8}|rgba?\([0-9 .,%/]+\))$/i
 
 export function isAssetPath(src: string, collection: string): boolean {
   const folder = assetFolder(collection)
@@ -377,20 +451,84 @@ export function validateComposition(input: unknown): ValidationResult {
     }
   }
 
+  let background: ZoneBackground | undefined
+  if (input.background !== undefined) {
+    if (!isBackgroundZone(zone)) fail('background', 'esta zona no admite un fondo sin pedestal')
+    background = readBackground(
+      input.background,
+      typeof collection === 'string' ? collection : '',
+      fail,
+    )
+  }
+
   if (errors.length > 0) return { ok: false, errors }
-  return {
-    ok: true,
-    value: {
-      version: COMPOSITION_VERSION,
-      collection: collection as string,
-      zone: zone as CompositionZone,
-      breakpoints: {
-        desktop: lists.desktop ?? [],
-        tablet: lists.tablet ?? null,
-        mobile: lists.mobile ?? null,
-      },
-      staging,
+  const value: SceneComposition = {
+    version: COMPOSITION_VERSION,
+    collection: collection as string,
+    zone: zone as CompositionZone,
+    breakpoints: {
+      desktop: lists.desktop ?? [],
+      tablet: lists.tablet ?? null,
+      mobile: lists.mobile ?? null,
     },
+    staging,
+  }
+  // Only written when set: files without it stay exactly as they were.
+  if (background) value.background = background
+  return { ok: true, value }
+}
+
+function readBackground(raw: unknown, collection: string, fail: Fail): ZoneBackground {
+  const path = 'background'
+  if (!isObject(raw)) fail(path, 'debe ser un objeto')
+  const value = isObject(raw) ? raw : {}
+  const lighting = isObject(value.lighting) ? value.lighting : {}
+  if (!isObject(value.lighting)) fail(`${path}.lighting`, 'debe ser un objeto')
+  const palette = isObject(value.palette) ? value.palette : {}
+  if (!isObject(value.palette)) fail(`${path}.palette`, 'debe ser un objeto')
+  const num = (input: unknown, key: string, [min, max]: readonly [number, number]) => {
+    if (typeof input !== 'number' || !Number.isFinite(input)) {
+      fail(`${path}.${key}`, 'debe ser un número')
+      return min
+    }
+    if (input < min || input > max) fail(`${path}.${key}`, `fuera de rango (${min} a ${max})`)
+    return input
+  }
+  const color = (input: unknown, key: string) => {
+    if (typeof input !== 'string' || !COLOR.test(input.trim())) {
+      fail(`${path}.${key}`, 'debe ser un color (#hex o rgb())')
+      return '#ffffff'
+    }
+    return input.trim()
+  }
+  const src = value.src
+  if (src !== null && (typeof src !== 'string' || !isBackgroundPath(src, collection))) {
+    fail(
+      `${path}.src`,
+      `debe ser null o una imagen /images/scenes/${collection}/ingredients[-nombre].webp`,
+    )
+  }
+  return {
+    src: typeof src === 'string' ? src : null,
+    lighting: {
+      exposure: num(lighting.exposure, 'lighting.exposure', LIMITS.exposure),
+      key: num(lighting.key, 'lighting.key', LIMITS.lightAmount),
+      keyTint: color(lighting.keyTint, 'lighting.keyTint'),
+      rim: num(lighting.rim, 'lighting.rim', LIMITS.lightAmount),
+      rimTint: color(lighting.rimTint, 'lighting.rimTint'),
+      accentIntensity: num(
+        lighting.accentIntensity,
+        'lighting.accentIntensity',
+        LIMITS.lightAmount,
+      ),
+    },
+    palette: {
+      text: color(palette.text, 'palette.text'),
+      muted: color(palette.muted, 'palette.muted'),
+      accent: color(palette.accent, 'palette.accent'),
+    },
+    scrim: num(value.scrim, 'scrim', LIMITS.scrim),
+    glow: num(value.glow, 'glow', LIMITS.glow),
   }
 }
 

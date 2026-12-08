@@ -16,11 +16,13 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
 import { compositionWarnings } from '@/experience/compositionAdvice'
 import type { CompositionZone } from '@/experience/compositionSchema'
+import BackgroundProperties from './BackgroundProperties.vue'
 import DecorProperties from './DecorProperties.vue'
 import ProductProperties from './ProductProperties.vue'
 import type { HostApi, KeyInput } from './protocol'
 import {
   BREAKPOINT_LABELS,
+  BACKGROUND_ID,
   PRODUCT_ID,
   VIEWPORTS,
   ZONE_LABELS,
@@ -80,6 +82,9 @@ const zones = computed(
 const can = computed(() => capabilities())
 const item = computed(() => selectedItem())
 const productSelected = computed(() => editor.selectedId === PRODUCT_ID)
+const backgroundSelected = computed(
+  () => editor.selectedId === BACKGROUND_ID && can.value.background,
+)
 const items = computed(() => currentItems())
 const layers = computed(() =>
   (['front', 'back'] as const).map((layer) => ({
@@ -650,6 +655,19 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
                 >●</small
               >
             </li>
+            <li
+              v-if="can.background"
+              class="tree__row tree__row--product"
+              :class="{ 'is-selected': backgroundSelected }"
+              data-editor-item="@background"
+              @click="editor.selectedId = BACKGROUND_ID"
+            >
+              <span class="icon" aria-hidden="true">▣</span>
+              <span class="tree__name">Fondo</span>
+              <small class="tree__depth" :title="can.decor ? 'Con fotografía' : 'Fondo negro'">{{
+                can.decor ? 'foto' : 'negro'
+              }}</small>
+            </li>
           </ul>
           <template v-if="can.decor">
             <p v-if="inherits" class="panel__note">
@@ -742,7 +760,9 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
             {{
               editor.zone === 'carousel'
                 ? 'El carrusel no tiene capas decorativas: se ajustan el producto, el fondo y la sombra.'
-                : 'Esta zona no tiene fotografía: solo se edita el producto.'
+                : can.background
+                  ? 'Fondo negro: elige una fotografía en «Fondo» para añadir decoración con parallax.'
+                  : 'Esta zona no tiene fotografía: solo se edita el producto.'
             }}
           </p>
         </section>
@@ -836,6 +856,7 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
       </button>
       <div v-if="editor.right.open" class="panel__body">
         <ProductProperties v-if="productSelected" @gizmo="setGizmo" />
+        <BackgroundProperties v-else-if="backgroundSelected" />
         <DecorProperties v-else-if="item" :item="item" :notes="itemWarnings" />
         <section v-else class="panel__section">
           <h2>Propiedades</h2>

@@ -359,6 +359,34 @@ ningún pedestal ni decorado por código.
 - Zona 3 (cierre): `scene-wide.webp` (1672 × 941), pedestal centrado (0,4994 / 0,791, ancho 38,9 %,
   elipse 0,107).
 
+### Fondo fotográfico de la zona de ingredientes
+
+La zona de ingredientes puede tener una fotografía de fondo propia en cada colección. No tiene
+pedestal: el producto conserva la pose de la zona (grande, recortado por el borde inferior), y la
+foto solo sustituye al escenario negro.
+
+- **Archivo:** `public/images/scenes/<colección>/ingredients.webp` se usa automáticamente.
+  `ingredients-<nombre>.webp` son alternativas que se eligen en el Scene Editor. Si no existe
+  ninguna, la zona mantiene el fondo negro.
+- **Variantes:** `npm run optimize:images` (o «Buscar fotografías» en el editor) genera
+  `generated/<archivo>/desktop.webp` y `mobile.webp`, y el manifiesto `src/data/sceneImages.json`.
+  - Un archivo que no está en el manifiesto nunca se pide.
+  - Si una variante falla, se usa el original.
+  - La foto se pide al abrir la experiencia, nunca en la carga del carrusel.
+- **Datos** (`src/data/scenes/<colección>/ingredients.json`):
+  - `background`, opcional: fotografía (o `null`, negro), iluminación del producto, colores de
+    los textos, velo tras los textos y resplandor bajo el producto. Sin `background`, se usa la
+    foto propia con el aspecto por defecto (`experience/zoneBackground.ts`), y los archivos sin
+    ese campo quedan exactamente igual.
+  - El encuadre (posición X/Y y escala) va en `staging[…].backdrop`, por tamaño de pantalla.
+- **Coreografía:** el fondo es una escena más (`ExperienceScene` con `pedestal: false`):
+  - Al entrar desde el carrusel sustituye a la foto del carrusel mientras esta se desvanece
+    (0,9 s), y los textos aparecen después.
+  - De ingredientes a propiedades, las dos fotos se desplazan en vertical como secciones de una
+    página, igual que de propiedades al cierre. El movimiento del producto no cambia.
+  - Con movimiento reducido, fundido breve en el sitio.
+  - Admite decoración con parallax, como las demás escenas.
+
 ### Capas decorativas y parallax
 
 La decoración de cada escena es **un JSON por colección y zona**:
@@ -462,6 +490,23 @@ la derecha y, en el centro, el **viewport**.
 solo admite el producto, el encuadre de la foto y la sombra (sin capas decorativas); las zonas sin
 fotografía, solo el producto. Al cambiar de zona, el viewport viaja a ella (cierra o abre la
 experiencia y mueve el carrusel si hace falta).
+
+**Fondo (zona de ingredientes).** Segundo elemento de la jerarquía, con su propio panel:
+
+- **Fotografía:** «Automática» (`ingredients.webp`, si existe), «Fondo negro» o cualquier
+  `ingredients-*.webp` de la colección. «Buscar fotografías» genera las variantes de los archivos
+  nuevos o sustituidos, con el mismo comando que `npm run optimize:images`. Solo escribe
+  `generated/` y `src/data/sceneImages.json`. «Restablecer» vuelve a la automática con el aspecto
+  por defecto.
+- **Encuadre:** posición X/Y (la parte visible) y escala, por tamaño de pantalla, con la herencia
+  habitual.
+- **Iluminación del producto:** exposición, luz principal, contraluces, acento y sus colores, y
+  resplandor bajo el producto.
+- **Textos:** colores y velo.
+- Con fotografía, la Biblioteca permite añadir elementos con parallax; el producto se mueve, gira
+  y escala como en cualquier zona, sobre la pose de la zona.
+- Se guarda con «Guardar» en `ingredients.json`. El servidor solo acepta fotos de la carpeta de
+  la colección que existan en disco.
 
 **Producto 3D.** Primer elemento de la jerarquía; no se puede eliminar ni duplicar.
 

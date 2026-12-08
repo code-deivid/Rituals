@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { CoverRect, SceneAnchor } from '@/experience/choreography'
 import { contactShadow, type ShadowBox } from '@/experience/contactShadow'
+import { choosePhotoFile } from '@/experience/photoVariants'
 import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experience'
 
 /**
@@ -23,6 +24,12 @@ import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experien
  * shadow away from the light, both flattened with the perspective of the
  * pedestal's top (`surfaceRatio`). It appears with `--contact` (0–1), set by
  * the choreography as the product lands.
+ *
+ * A background without pedestal (`scene.pedestal === false`, zone
+ * ingredients) draws its photograph from the optimised variants
+ * (`scene.photo`: the portrait one when it covers the screen, else the
+ * landscape one, else the source if a variant fails), a scrim behind the texts
+ * and no contact shadow. The picture fades in once decoded, never pops in.
  */
 const props = defineProps<{
   scene: ExperienceScene
@@ -32,7 +39,40 @@ const props = defineProps<{
   drawPedestal?: boolean
   anchor: SceneAnchor
   productWidth: number
+  viewport: { width: number; height: number }
+  narrow: boolean
 }>()
+
+const hasPedestal = computed(() => props.scene.pedestal !== false)
+
+/** Files of the photograph that failed to load (the next candidate is used). */
+const failed = ref(new Set<string>())
+const loaded = ref(false)
+const file = computed(() =>
+  props.scene.photo
+    ? choosePhotoFile(props.scene.photo, props.rect, props.viewport, props.narrow, failed.value)
+    : null,
+)
+watch(
+  () => file.value?.src,
+  () => {
+    loaded.value = false
+  },
+)
+
+async function handleLoad(event: Event) {
+  const image = event.target as HTMLImageElement
+  try {
+    await image.decode()
+  } catch {
+    // Already decoded, or not decodable here: show it anyway.
+  }
+  loaded.value = true
+}
+
+function handleError(src: string) {
+  failed.value = new Set(failed.value).add(src)
+}
 
 const shadowStyles = computed(() => {
   const { anchor, productWidth: width } = props
@@ -79,7 +119,24 @@ const frameStyle = computed(() => ({
 <template>
   <div class="backdrop__frame" :style="frameStyle">
     <img
-      v-if="image"
+      v-if="file"
+      :key="file.src"
+      class="backdrop__photo backdrop__photo--variant"
+      :class="{ 'is-loaded': loaded }"
+      :src="file.src"
+      :srcset="file.srcset"
+      :sizes="file.srcset ? `${Math.round(rect.width)}px` : undefined"
+      :width="file.width"
+      :height="file.height"
+      :style="file.box"
+      :data-file="file.src"
+      alt=""
+      decoding="async"
+      @load="handleLoad"
+      @error="handleError(file.src)"
+    />
+    <img
+      v-else-if="image && !scene.photo"
       class="backdrop__photo"
       :src="image.src"
       :srcset="image.srcset"
@@ -88,16 +145,24 @@ const frameStyle = computed(() => ({
       alt=""
       decoding="async"
     />
-    <template v-else>
+    <template v-else-if="!scene.photo">
       <div class="backdrop__wall" />
       <div class="backdrop__beam" />
       <div class="backdrop__table" />
       <div class="backdrop__vignette" />
     </template>
-    <div v-if="drawPedestal && !image" class="backdrop__pedestal" />
+    <div v-if="drawPedestal && !image && hasPedestal" class="backdrop__pedestal" />
   </div>
-  <div class="backdrop__shadow backdrop__shadow--cast" :style="shadowStyles.cast" />
-  <div class="backdrop__shadow backdrop__shadow--occlusion" :style="shadowStyles.occlusion" />
+  <!-- Legibility of the texts over a background: darker at the top, where they sit. -->
+  <div
+    v-if="!hasPedestal && scene.scrim"
+    class="backdrop__scrim"
+    :style="{ '--scrim': scene.scrim }"
+  />
+  <template v-if="hasPedestal">
+    <div class="backdrop__shadow backdrop__shadow--cast" :style="shadowStyles.cast" />
+    <div class="backdrop__shadow backdrop__shadow--occlusion" :style="shadowStyles.occlusion" />
+  </template>
 </template>
 
 <style scoped lang="scss">
@@ -111,6 +176,30 @@ const frameStyle = computed(() => ({
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+// A variant covers its own crop of the source rectangle (`box`).
+.backdrop__photo--variant {
+  inset: auto;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-fade);
+
+  &.is-loaded {
+    opacity: 1;
+  }
+}
+
+.backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / calc(var(--scrim) * 100%)) 0%,
+    rgb(0 0 0 / calc(var(--scrim) * 70%)) 35%,
+    rgb(0 0 0 / calc(var(--scrim) * 20%)) 65%,
+    transparent 100%
+  );
 }
 
 // ---------- Contact shadow ----------

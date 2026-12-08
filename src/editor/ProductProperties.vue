@@ -34,12 +34,16 @@ const product = computed(() => staging.value.product)
 const backdrop = computed(() => staging.value.backdrop)
 const inherits = computed(() => stagingInheritance())
 const can = computed(() => capabilities())
+// On a pedestal the offsets are fractions of the photograph; otherwise (black
+// stage, or a background without pedestal) of the screen.
 const unitHint = computed(() =>
-  can.value.backdrop || can.value.decor ? 'fracción de la foto' : 'fracción de la pantalla',
+  can.value.pedestal ? 'fracción de la foto' : 'fracción de la pantalla',
 )
 
 /** The photograph's own framing on this viewport: what `null` means. */
 const defaults = computed(() => {
+  // Carousel only: a zone background is framed in its own panel («Fondo»).
+  if (editor.zone !== 'carousel') return null
   const scene = rituals.find((ritual) => ritual.id === editor.collection)?.carouselScene
   if (!scene) return null
   const framing = carouselFraming(scene, editor.viewport)
@@ -169,7 +173,7 @@ function setBackdrop(key: keyof BackdropFraming, value: number) {
 
     <p class="row row--buttons">
       <button type="button" data-editor="product-realign" @click="realignProduct()">
-        Realinear con el pedestal
+        {{ can.pedestal ? 'Realinear con el pedestal' : 'Volver a la pose de la zona' }}
       </button>
       <button type="button" data-editor="product-reset" @click="resetProduct()">Restablecer</button>
     </p>

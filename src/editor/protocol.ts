@@ -18,6 +18,8 @@ import type { CompositionZone, DecorItem, ProductTransform } from '@/experience/
 
 /** Selection id of the 3D product (decor ids never start with «@»). */
 export const PRODUCT_ID = '@product'
+/** The zone's photographic background (zone ingredients): its own panel, nothing to drag. */
+export const BACKGROUND_ID = '@background'
 
 export type Tool = 'move' | 'scale' | 'rotate'
 

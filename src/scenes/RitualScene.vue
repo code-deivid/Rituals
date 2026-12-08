@@ -34,6 +34,7 @@ import {
 import { itemsFor, stagingFor } from '@/experience/compositionSchema'
 import { resolveItems } from '@/experience/parallax'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
+import { standsOnPedestal, zoneScenes } from '@/experience/zoneBackground'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
 import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
 import type { Ritual } from '@/types/ritual'
@@ -103,10 +104,20 @@ const staging = computed(() =>
   ),
 )
 
+/**
+ * The scene of each zone: the experience's own (photographs with a pedestal)
+ * and, in zone ingredients, the background of its composition (a photograph
+ * without pedestal, see experience/zoneBackground.ts). Zones without either
+ * keep the black stage.
+ */
+const scenes = computed(() =>
+  zoneScenes(props.experience, (kind) => getComposition(props.experience.ritualId, kind)),
+)
+
 /** The zones that have a photographic scene, with their layout for this viewport. */
 const sceneZones = computed(() =>
   ZONES.flatMap((kind, index) => {
-    const scene = props.experience.scenes[kind]
+    const scene = scenes.value[kind]
     if (!scene) return []
     const { framing, rect, anchor } = stageScene(
       scene,
@@ -131,11 +142,11 @@ const sceneZones = computed(() =>
     ]
   }),
 )
-const hasScene = computed(() => ZONES.map((kind) => Boolean(props.experience.scenes[kind])))
+const hasScene = computed(() => ZONES.map((kind) => Boolean(scenes.value[kind])))
 const poses = computed(() =>
   resolvePoses(
     props.experience.poses,
-    props.experience.scenes,
+    scenes.value,
     viewport.value,
     props.experience.productAspect,
     staging.value,
@@ -159,7 +170,7 @@ function zoneStyle(kind: ZoneKind) {
 
 /** Text colours of a zone's scene, so the words stay legible on the photograph. */
 function sceneColors(kind: ZoneKind) {
-  const palette = props.experience.scenes[kind]?.palette
+  const palette = scenes.value[kind]?.palette
   if (!palette) return {}
   return {
     '--scene-text': palette.text,
@@ -183,8 +194,12 @@ function handleResize() {
 
 // --- One frame paints the product, every layer and the final scene. ---
 
-/** Entrance of the first zone when the ritual opens (time-based, once). */
-const arrival = { amount: 0 }
+/**
+ * Entrance of the first zone when the ritual opens (time-based, once): its
+ * texts (`amount`) and its background, if it has one (`backdrop`, which
+ * replaces the carousel's photograph as it fades).
+ */
+const arrival = { amount: 0, backdrop: 0 }
 const pose = createStagePose()
 const visibility: LayerVisibility = { enter: 0, leave: 0 }
 const sceneAmounts = new Map<number, SceneAmount>()
@@ -222,6 +237,11 @@ function paintFrame(frame: TrackFrame) {
     sceneAmountAt(frame.progress, entry.index, hasScene.value, amount, {
       reducedMotion: reducedMotion.value,
     })
+    // The first zone's background comes in with the arrival from the carousel.
+    if (entry.index === 0 && arrival.backdrop < 1) {
+      amount.set *= arrival.backdrop
+      amount.weight *= arrival.backdrop
+    }
     sceneWeight = Math.max(sceneWeight, amount.weight)
     // The photograph, its pedestal and shadow, and the zone's texts move as one
     // section of the page.
@@ -275,8 +295,11 @@ const zones = useZoneNavigation(sections, {
   onFrame: paintFrame,
   // The ingredients stand above the product; on a scene's pedestal the
   // product stays put while the text is read.
-  productAnchor: (index) =>
-    hasScene.value[index] ? 'fixed' : ZONES[index] === 'ingredients' ? 'bottom' : 'top',
+  productAnchor: (index) => {
+    const kind = ZONES[index]
+    if (kind && standsOnPedestal(scenes.value[kind])) return 'fixed'
+    return kind === 'ingredients' ? 'bottom' : 'top'
+  },
 })
 const zone = zones.zone
 
@@ -334,6 +357,13 @@ async function arrive() {
   stage.value = 'arriving'
   const travel = director ? director.enter() : wait(reducedMotion.value ? 150 : 600)
   // The name appears, element by element, while the product is still settling.
+  // The background replaces the carousel's photograph while it fades out.
+  gsap.to(arrival, {
+    backdrop: 1,
+    duration: reducedMotion.value ? 0.3 : 0.9,
+    ease: 'power1.inOut',
+    onUpdate: zones.repaint,
+  })
   gsap.to(arrival, {
     amount: 1,
     duration: reducedMotion.value ? 0.3 : 1.1,
@@ -437,6 +467,8 @@ onBeforeUnmount(() => {
           :draw-pedestal="!supported"
           :anchor="entry.anchor"
           :product-width="entry.anchor.productWidth"
+          :viewport="viewport"
+          :narrow="narrow"
         />
         <ParallaxScene
           v-if="entry.decorBack.length"

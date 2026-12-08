@@ -531,7 +531,8 @@ export function sceneFraming(scene: ExperienceScene, viewport: ViewportSize): Sc
 
 /**
  * Zone poses for a viewport, standing on the pedestal in every zone with a
- * scene, with each zone's staging (Scene Editor) applied. The transitions
+ * scene (a background without pedestal keeps the zone's pose), with each
+ * zone's staging (Scene Editor) applied. The transitions
  * blend between these poses, so an edited pose is both their origin and
  * their destination.
  */
@@ -550,6 +551,13 @@ export function resolvePoses(
     const zoneStaging = staging[kind]
     if (!scene) {
       set[kind] = transformPose(set[kind], zoneStaging?.product)
+      continue
+    }
+    // A background without pedestal: the product keeps the zone's own pose
+    // (screen fractions); only the studio light pool follows the picture.
+    if (scene.pedestal === false) {
+      const pose = transformPose(set[kind], zoneStaging?.product)
+      set[kind] = { ...pose, glow: pose.glow * (scene.glow ?? 0) }
       continue
     }
     const { framing, anchor } = stageScene(scene, viewport, aspect, zoneStaging)

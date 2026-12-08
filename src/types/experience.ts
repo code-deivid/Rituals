@@ -1,3 +1,4 @@
+import type { CarouselPhoto } from './carousel'
 import type { RitualId } from './ritual'
 
 /**
@@ -197,6 +198,22 @@ export interface ExperienceScene {
    * CSS filter amounts (brightness, saturation, sepia warmth).
    */
   decorTone?: { brightness: number; saturate: number; warmth: number }
+  /**
+   * `false`: a background without pedestal (zone ingredients, see
+   * experience/zoneBackground.ts). The product keeps the zone's own pose,
+   * there is no contact shadow, and `framing` only crops the picture.
+   * Absent: the product stands on the picture's pedestal.
+   */
+  pedestal?: boolean
+  /**
+   * The photograph with its optimised variants (src/data/sceneImages.json).
+   * When set, it is drawn instead of `image` (which then only gives the size).
+   */
+  photo?: CarouselPhoto
+  /** Darkening behind the texts at the top of the screen (0–1). */
+  scrim?: number
+  /** The studio light pool under the product over the picture (0–1, scenes without pedestal). */
+  glow?: number
 }
 
 export interface RitualExperience {
