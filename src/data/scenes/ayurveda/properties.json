@@ -2043,9 +2043,9 @@
           "width": 556,
           "height": 414
         },
-        "x": 0.155,
-        "y": 0.99,
-        "size": 0.09,
+        "x": 0.1627,
+        "y": 0.9489,
+        "size": 0.1445,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2057,7 +2057,7 @@
           "x": 1,
           "y": 0.15
         },
-        "layer": "back",
+        "layer": "front",
         "order": 5,
         "opacity": 1,
         "blur": 0,
@@ -2065,7 +2065,7 @@
         "shadow": {
           "width": 1.05,
           "height": 0.16,
-          "opacity": 0.6,
+          "opacity": 0.5,
           "offsetX": -0.06
         },
         "drift": null,
@@ -2307,8 +2307,8 @@
           "width": 200,
           "height": 174
         },
-        "x": 0.345,
-        "y": 0.92,
+        "x": 0.3604,
+        "y": 0.9232,
         "size": 0.0196,
         "rotate": -2,
         "flip": true,
@@ -2486,6 +2486,171 @@
           "seconds": 16.6,
           "phase": 0.02
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "07-jarron-rosas",
+        "name": "07-jarron-rosas",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/07-jarron-rosas.webp",
+          "width": 439,
+          "height": 535
+        },
+        "x": 0.4075,
+        "y": 0.8333,
+        "size": 0.1465,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 47,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "04-cuenco-almendras",
+        "name": "04-cuenco-almendras",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/04-cuenco-almendras.webp",
+          "width": 365,
+          "height": 276
+        },
+        "x": 0.3505,
+        "y": 0.917,
+        "size": 0.0894,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "front",
+        "order": -50,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "03-aceite-almendra-dulce",
+        "name": "03-aceite-almendra-dulce",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/03-aceite-almendra-dulce.webp",
+          "width": 640,
+          "height": 986
+        },
+        "x": 0.2973,
+        "y": 0.8944,
+        "size": 0.0638,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "front",
+        "order": -50,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "09-rama-almendro",
+        "name": "09-rama-almendro",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/09-rama-almendro.webp",
+          "width": 741,
+          "height": 464
+        },
+        "x": 0.3817,
+        "y": 0.5834,
+        "size": 0.1371,
+        "rotate": 27.8,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 48,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "09-rama-almendro-2",
+        "name": "09-rama-almendro (copia)",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/09-rama-almendro.webp",
+          "width": 741,
+          "height": 464
+        },
+        "x": 0.1415,
+        "y": 0.6554,
+        "size": 0.1371,
+        "rotate": -26.5,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 49,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
