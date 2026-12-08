@@ -180,6 +180,11 @@ export interface ExperienceScene {
   palette: { text: string; muted: string; accent: string }
   /** Colours of the provisional set (wall, table, pedestal wood). */
   provisional: { wall: string; wallLight: string; table: string; wood: string; beam: string }
+  /**
+   * Grading of the decor so studio cut-outs sit in the photograph's light:
+   * CSS filter amounts (brightness, saturation, sepia warmth).
+   */
+  decorTone?: { brightness: number; saturate: number; warmth: number }
 }
 
 export interface RitualExperience {

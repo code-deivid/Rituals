@@ -3,10 +3,12 @@ import { gsap } from 'gsap'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import ProductFallback from '@/components/carousel/ProductFallback.vue'
 import IngredientPortrait from '@/components/experience/IngredientPortrait.vue'
+import ParallaxScene from '@/components/experience/ParallaxScene.vue'
 import SceneBackdrop from '@/components/experience/SceneBackdrop.vue'
 import PillButton from '@/components/ui/PillButton.vue'
 import PillLink from '@/components/ui/PillLink.vue'
 import { useCarouselBridge } from '@/composables/useCarouselBridge'
+import { usePointerParallax } from '@/composables/usePointerParallax'
 import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { useThreeScene } from '@/composables/useThreeScene'
@@ -18,7 +20,7 @@ import {
   createStagePose,
   ingredientArc,
   isNarrowViewport,
-  layerVisibility,
+  zoneLayerAt,
   poseToPixels,
   productBounds,
   productPoseAt,
@@ -31,6 +33,9 @@ import {
   type SceneAmount,
   type TrackFrame,
 } from '@/experience/choreography'
+import { itemsFor } from '@/experience/compositionSchema'
+import { resolveItems } from '@/experience/parallax'
+import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
 import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
 import type { Ritual } from '@/types/ritual'
@@ -72,6 +77,19 @@ const isLeaving = () => leaving
 
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight })
 const narrow = computed(() => isNarrowViewport(viewport.value))
+/** Composition of the decor for this screen class (the editor may preview another). */
+const breakpoint = computed(() =>
+  import.meta.env.DEV && devScene?.breakpoint.value
+    ? devScene.breakpoint.value
+    : breakpointOf(viewport.value),
+)
+
+/** Visible decor of a scene, for this screen class (src/data/scenes/<collection>/<zone>.json). */
+function sceneDecor(kind: ZoneKind) {
+  const composition = getComposition(props.experience.ritualId, kind)
+  const items = composition ? itemsFor(composition, breakpoint.value) : []
+  return { back: resolveItems(items, 'back'), front: resolveItems(items, 'front') }
+}
 
 /** The zones that have a photographic scene, with their layout for this viewport. */
 const sceneZones = computed(() =>
@@ -79,6 +97,7 @@ const sceneZones = computed(() =>
     const scene = props.experience.scenes[kind]
     if (!scene) return []
     const framing = sceneFraming(scene, viewport.value)
+    const decor = sceneDecor(kind)
     return [
       {
         kind,
@@ -88,6 +107,9 @@ const sceneZones = computed(() =>
         image: narrow.value ? scene.image.narrow : scene.image.wide,
         rect: coverRect(framing, viewport.value),
         anchor: sceneAnchor(framing, viewport.value, props.experience.productAspect),
+        // Decorative layers: behind the product, and in front of it.
+        decorBack: decor.back,
+        decorFront: decor.front,
       },
     ]
   }),
@@ -153,12 +175,19 @@ const backdrops = ref<HTMLElement[]>([])
 const backdropRef = (index: number) => (element: unknown) => {
   if (element instanceof HTMLElement) backdrops.value[index] = element
 }
+/** Foreground decor of each scene (over the product), by zone index. */
+const foregrounds = ref<HTMLElement[]>([])
+const foregroundRef = (index: number) => (element: unknown) => {
+  if (element instanceof HTMLElement) foregrounds.value[index] = element
+}
+const backdropsRoot = useTemplateRef<HTMLElement>('backdropsRoot')
+const foregroundsRoot = useTemplateRef<HTMLElement>('foregroundsRoot')
 const fallbackBase = computed(() => referenceSize(viewport.value) * 0.5)
 
 function paintFrame(frame: TrackFrame) {
   const windows = narrow.value ? LAYER_WINDOWS_NARROW : LAYER_WINDOWS
   sections.value.forEach((element, index) => {
-    layerVisibility(frame.progress, index, ZONES.length, visibility, windows)
+    zoneLayerAt(frame.progress, index, hasScene.value, visibility, windows, reducedMotion.value)
     const enter = index === 0 ? arrival.amount : visibility.enter
     element.style.setProperty('--in', enter.toFixed(4))
     element.style.setProperty('--out', visibility.leave.toFixed(4))
@@ -169,14 +198,29 @@ function paintFrame(frame: TrackFrame) {
   const states = sceneZones.value.map((entry) => {
     let amount = sceneAmounts.get(entry.index)
     if (!amount) {
-      amount = { set: 0, weight: 0, contact: 0 }
+      amount = { set: 0, shift: 0, weight: 0, contact: 0 }
       sceneAmounts.set(entry.index, amount)
     }
-    sceneAmountAt(frame.progress, entry.index, hasScene.value, amount)
+    sceneAmountAt(frame.progress, entry.index, hasScene.value, amount, {
+      reducedMotion: reducedMotion.value,
+    })
     sceneWeight = Math.max(sceneWeight, amount.weight)
-    const layer = backdrops.value[entry.index]
-    layer?.style.setProperty('--scene', amount.set.toFixed(4))
-    layer?.style.setProperty('--contact', amount.contact.toFixed(4))
+    // The photograph, its pedestal and shadow, and the zone's texts move as one
+    // section of the page.
+    const offset = `0 ${(amount.shift * viewport.value.height).toFixed(2)}px`
+    // Its decor slides with it; nearer layers a little further (`--slide`).
+    // Out of sight, its ambient motion pauses.
+    const idle = amount.set <= 0 || Math.abs(amount.shift) >= 1
+    for (const layer of [backdrops.value[entry.index], foregrounds.value[entry.index]]) {
+      if (!layer) continue
+      layer.style.setProperty('--scene', amount.set.toFixed(4))
+      layer.style.setProperty('--slide', amount.shift.toFixed(4))
+      layer.style.translate = offset
+      layer.classList.toggle('is-idle', idle)
+    }
+    backdrops.value[entry.index]?.style.setProperty('--contact', amount.contact.toFixed(4))
+    const section = sections.value[entry.index]
+    if (section) section.style.translate = offset
     return {
       scene: entry.scene,
       anchor: entry.anchor,
@@ -218,9 +262,39 @@ const zones = useZoneNavigation(sections, {
 })
 const zone = zones.zone
 
+// The decor follows the cursor while a scene is on screen (never with reduced
+// motion; mouse only).
+usePointerParallax({
+  targets: () => [backdropsRoot.value, foregroundsRoot.value],
+  enabled: () =>
+    stage.value === 'shown' &&
+    !reducedMotion.value &&
+    sceneZones.value.some((entry) => Math.abs(entry.index - zone.value) <= 1),
+})
+
 watch([poses, reducedMotion], () => {
   zones.repaint()
 })
+
+// A hidden tab pauses the ambient motion of every scene.
+const tabHidden = ref(document.hidden)
+function handleVisibility() {
+  tabHidden.value = document.hidden
+}
+
+// Development only: lets the Scene Editor move between the zones it edits.
+if (import.meta.env.DEV && devScene) {
+  const bridge = devScene
+  bridge.ritual.value = {
+    collection: props.experience.ritualId,
+    ready: () => stage.value === 'shown',
+    zone: () => zone.value,
+    goTo: zones.goTo,
+  }
+  onBeforeUnmount(() => {
+    bridge.ritual.value = null
+  })
+}
 
 // --- Announcements (no visible counter: assistive tech only) ---
 
@@ -308,6 +382,7 @@ watch(
 
 onMounted(() => {
   window.addEventListener('resize', handleResize)
+  document.addEventListener('visibilitychange', handleVisibility)
   if (!supported.value) void arrive()
 })
 
@@ -315,6 +390,7 @@ onBeforeUnmount(() => {
   stopSetup()
   gsap.killTweensOf(arrival)
   window.removeEventListener('resize', handleResize)
+  document.removeEventListener('visibilitychange', handleVisibility)
   director?.dispose()
   director = null
 })
@@ -323,7 +399,12 @@ onBeforeUnmount(() => {
 <template>
   <!-- Photographic scenes, behind the canvas; later zones are drawn on top. -->
   <Teleport to="body">
-    <div class="ritual-backdrops" :class="`is-${stage}`" aria-hidden="true">
+    <div
+      ref="backdropsRoot"
+      class="ritual-backdrops"
+      :class="[`is-${stage}`, { 'is-paused': tabHidden }]"
+      aria-hidden="true"
+    >
       <div
         v-for="entry in sceneZones"
         :key="entry.kind"
@@ -340,7 +421,38 @@ onBeforeUnmount(() => {
           :anchor="entry.anchor"
           :product-width="entry.anchor.productWidth"
         />
+        <ParallaxScene
+          v-if="entry.decorBack.length"
+          :items="entry.decorBack"
+          :rect="entry.rect"
+          :tone="entry.scene.decorTone"
+        />
       </div>
+    </div>
+  </Teleport>
+
+  <!-- Foreground decor of the scenes: over the product, under the texts. -->
+  <Teleport to="body">
+    <div
+      ref="foregroundsRoot"
+      class="ritual-backdrops ritual-backdrops--front"
+      :class="[`is-${stage}`, { 'is-paused': tabHidden }]"
+      aria-hidden="true"
+    >
+      <template v-for="entry in sceneZones" :key="entry.kind">
+        <div
+          v-if="entry.decorFront.length"
+          :ref="foregroundRef(entry.index)"
+          class="ritual-backdrop"
+          :data-zone="entry.kind"
+        >
+          <ParallaxScene
+            :items="entry.decorFront"
+            :rect="entry.rect"
+            :tone="entry.scene.decorTone"
+          />
+        </div>
+      </template>
     </div>
   </Teleport>
 
@@ -822,6 +934,12 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: 0;
+
+  // Over the canvas (z-index 1), under the texts (`.ritual`, drawn later).
+  &--front {
+    z-index: 2;
+  }
+
   overflow: hidden;
   pointer-events: none;
 
@@ -831,9 +949,10 @@ onBeforeUnmount(() => {
   }
 }
 
-// One layer per scene, in zone order (a later scene covers an earlier one
-// while they cross-fade). Set every frame: the picture settles slightly as it
-// appears (HIVEN: the plate zooms as it fades in).
+// One layer per scene, in zone order. Set every frame: `--scene` fades it from
+// the black (the picture settles slightly as it appears, as in HIVEN), and
+// `translate` slides it, with the zone's texts, when two scenes follow each
+// other.
 .ritual-backdrop {
   position: absolute;
   inset: 0;
@@ -841,6 +960,12 @@ onBeforeUnmount(() => {
   opacity: var(--scene, 0);
   transform: scale(calc(1.03 - 0.03 * var(--scene, 0)));
   transform-origin: 50% 70%;
+}
+
+// A scene out of sight does no work: its petals stop drifting.
+.ritual-backdrops.is-paused :deep(.decor__body),
+.ritual-backdrop.is-idle :deep(.decor__body) {
+  animation-play-state: paused;
 }
 
 // ---------- Fallback without WebGL ----------
@@ -925,9 +1050,18 @@ onBeforeUnmount(() => {
     &.has-scene {
       bottom: calc(100% - var(--p-top) + max(10px, 1.5svh));
       min-height: 0;
-      padding-top: max(76px, 10svh);
+      --band-top: max(76px, 10svh);
+
+      padding-top: var(--band-top);
       padding-bottom: max(28px, 4svh);
-      mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+      // Faded at both edges: what has been read slips away under the header.
+      mask-image: linear-gradient(
+        to bottom,
+        transparent calc(var(--band-top) - 24px),
+        #000 calc(var(--band-top) - 4px),
+        #000 calc(100% - 36px),
+        transparent
+      );
     }
   }
 }

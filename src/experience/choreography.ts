@@ -470,9 +470,15 @@ export function resolvePoses(
 
 /** How present one zone's scene is at a point of the choreography. */
 export interface SceneAmount {
-  /** Opacity of its photograph (0–1). */
+  /** Opacity of its photograph (0–1). Only changes next to the black stage. */
   set: number
-  /** Share of its lighting (0–1). Across a crossfade, the two shares add up to 1. */
+  /**
+   * Vertical position of its photograph (and of everything on it: pedestal,
+   * contact shadow, texts), in screen heights: 0 in place, −1 just above the
+   * screen, 1 just below.
+   */
+  shift: number
+  /** Share of its lighting (0–1). Between two scenes, the two shares add up to 1. */
   weight: number
   /** Its contact shadow: there only while the product stands on its pedestal. */
   contact: number
@@ -481,17 +487,12 @@ export interface SceneAmount {
 /** Part of a step during which a scene replaces the black (or the black returns). */
 export const SCENE_WINDOW = { from: 0.15, to: 0.85 } as const
 /**
- * From one photograph to the next, through shadow. The two pedestals share
- * part of the screen, so a plain crossfade (or a wipe) would show both. While
- * the product lifts off, the first picture dims (`DIM_WINDOW`, down to
- * `DIM_FLOOR`); the second comes up out of that shadow (`REVEAL_WINDOW`) while
- * the product, still lit, is in the air, and is whole before it lands.
+ * From one scene to the next, the two photographs are consecutive full-screen
+ * sections of one page: the first rises out of the screen as the second comes
+ * up from below, both fully opaque and edge to edge. The slide is over before
+ * the product settles, so it lands on a still pedestal.
  */
-export const DIM_WINDOW = { from: 0.14, to: 0.42 } as const
-export const DIM_FLOOR = 0.1
-export const REVEAL_WINDOW = { from: 0.42, to: 0.72 } as const
-/** The light passes from one scene to the other over the same span. */
-export const CROSSFADE_WINDOW = { from: DIM_WINDOW.from, to: REVEAL_WINDOW.to } as const
+export const SLIDE_WINDOW = { from: 0.04, to: 0.82 } as const
 /** The contact shadow appears over the end of the landing… */
 export const CONTACT_LANDING = 0.3
 /** …and goes as soon as the product leaves the surface. */
@@ -501,38 +502,65 @@ function windowed(fraction: number, window: { from: number; to: number }): numbe
   return travelEase(clamp((fraction - window.from) / (window.to - window.from)))
 }
 
+/** Whether the step from zone `index` to the next slides from one scene to another. */
+export function slidesBetweenScenes(index: number, hasScene: readonly boolean[]): boolean {
+  return Boolean(hasScene[index] && hasScene[index + 1])
+}
+
 /**
  * Presence of the scene of zone `index`. `hasScene[i]` tells whether zone `i`
- * has one: between two scenes the first dims and the second rises out of the
- * shadow, drawn on top; next to a zone without one, the scene fades from or to
- * the black stage.
+ * has one. Between two scenes they slide vertically, like consecutive sections
+ * of a page; next to a zone without one, the scene fades from or to the black
+ * stage. With reduced motion there is no slide: the next scene fades in over
+ * the previous one, in place.
  */
 export function sceneAmountAt(
   progress: number,
   index: number,
   hasScene: readonly boolean[],
-  out: SceneAmount = { set: 0, weight: 0, contact: 0 },
+  out: SceneAmount = { set: 0, shift: 0, weight: 0, contact: 0 },
+  options: { reducedMotion?: boolean } = {},
 ): SceneAmount {
   const position = clamp(progress, 0, ZONES.length - 1)
   out.set = 0
+  out.shift = 0
   out.weight = 0
   out.contact = 0
   if (position <= index) {
     // Arriving from the zone before.
     const fraction = position - (index - 1)
-    if (fraction <= 0) return out
-    const fromScene = hasScene[index - 1]
-    out.set = windowed(fraction, fromScene ? REVEAL_WINDOW : SCENE_WINDOW)
-    out.weight = fromScene ? windowed(fraction, CROSSFADE_WINDOW) : out.set
+    const slides = slidesBetweenScenes(index - 1, hasScene)
+    // Waiting below the screen, out of sight.
+    if (fraction <= 0) {
+      if (slides && !options.reducedMotion) out.shift = 1
+      return out
+    }
+    if (slides) {
+      const slide = windowed(fraction, SLIDE_WINDOW)
+      out.set = options.reducedMotion ? slide : 1
+      out.shift = options.reducedMotion ? 0 : 1 - slide
+      out.weight = slide
+    } else {
+      out.set = windowed(fraction, SCENE_WINDOW)
+      out.weight = out.set
+    }
     out.contact = travelEase(clamp((fraction - (1 - CONTACT_LANDING)) / CONTACT_LANDING))
     return out
   }
   // Leaving for the zone after.
   const fraction = position - index
-  if (fraction >= 1) return out
-  if (hasScene[index + 1]) {
-    out.set = 1 - (1 - DIM_FLOOR) * windowed(fraction, DIM_WINDOW)
-    out.weight = 1 - windowed(fraction, CROSSFADE_WINDOW)
+  const slides = slidesBetweenScenes(index, hasScene)
+  // Gone above the screen.
+  if (fraction >= 1) {
+    if (slides && !options.reducedMotion) out.shift = -1
+    return out
+  }
+  if (slides) {
+    const slide = windowed(fraction, SLIDE_WINDOW)
+    // Drawn beneath the next one: with reduced motion it simply stays.
+    out.set = 1
+    out.shift = options.reducedMotion ? 0 : -slide
+    out.weight = 1 - slide
   } else {
     out.set = 1 - windowed(fraction, SCENE_WINDOW)
     out.weight = out.set
@@ -566,6 +594,37 @@ export interface LayerVisibility {
   enter: number
   /** 0 → 1 while it leaves. */
   leave: number
+}
+
+/**
+ * Texts of a scene that slides away stay visible and leave with it; those of
+ * the scene that slides in arrive with it and come forward once it is nearly
+ * in place (they would otherwise cross the product on their way up).
+ */
+export const SLIDE_LAYER_ENTER = { from: 0.68, to: 1 } as const
+
+/**
+ * `layerVisibility`, aware of the slide between two scenes (none with reduced
+ * motion: the texts then fade as usual).
+ */
+export function zoneLayerAt(
+  progress: number,
+  index: number,
+  hasScene: readonly boolean[],
+  out: LayerVisibility,
+  windows: { leave: { from: number; to: number }; enter: { from: number; to: number } },
+  reducedMotion = false,
+): LayerVisibility {
+  layerVisibility(progress, index, ZONES.length, out, windows)
+  if (reducedMotion) return out
+  if (slidesBetweenScenes(index, hasScene) && progress - index < 1) out.leave = 0
+  if (slidesBetweenScenes(index - 1, hasScene)) {
+    const arriving = progress - (index - 1)
+    out.enter = clamp(
+      (arriving - SLIDE_LAYER_ENTER.from) / (SLIDE_LAYER_ENTER.to - SLIDE_LAYER_ENTER.from),
+    )
+  }
+  return out
 }
 
 export function layerVisibility(

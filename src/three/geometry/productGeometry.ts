@@ -6,12 +6,7 @@ import {
   type BufferGeometry,
 } from 'three'
 import type { PackagingModel } from '@/types/packaging'
-import {
-  createFoamCanProfiles,
-  createJarProfiles,
-  type ProductProfiles,
-  type ProfilePoint,
-} from './profiles'
+import { createJarProfiles, type ProductProfiles, type ProfilePoint } from './profiles'
 
 const RADIAL_SEGMENTS = 128
 
@@ -95,9 +90,7 @@ function build(profiles: ProductProfiles): ProductGeometry {
 }
 
 export function createProfiles(model: PackagingModel): ProductProfiles {
-  return model.shape === 'cream-jar'
-    ? createJarProfiles(model.dimensions)
-    : createFoamCanProfiles(model.dimensions)
+  return createJarProfiles(model.dimensions)
 }
 
 const cache = new Map<string, ProductGeometry>()

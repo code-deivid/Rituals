@@ -1,0 +1,144 @@
+import { describe, expect, it } from 'vitest'
+import {
+  compositionFile,
+  inheritedFrom,
+  isAssetPath,
+  itemsFor,
+  serializeComposition,
+  validateComposition,
+  type SceneComposition,
+} from '@/experience/compositionSchema'
+import { breakpointOf, savedCompositions } from '@/experience/sceneComposition'
+
+const files = import.meta.glob<string>('../src/data/scenes/*/*.json', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
+function sample(): SceneComposition {
+  const first = savedCompositions()[0]
+  if (!first) throw new Error('no saved composition')
+  return structuredClone(first)
+}
+
+describe('saved compositions', () => {
+  it('are valid, match their file name and are written as the editor writes them', () => {
+    const entries = Object.entries(files)
+    expect(entries.length).toBeGreaterThanOrEqual(2)
+    for (const [path, text] of entries) {
+      const result = validateComposition(JSON.parse(text))
+      if (!result.ok) throw new Error(`${path}: ${result.errors.join('; ')}`)
+      const { collection, zone } = result.value
+      expect(path.endsWith(`/scenes/${collection}/${zone}.json`)).toBe(true)
+      // Saving an unchanged file from the editor changes nothing.
+      expect(serializeComposition(result.value)).toBe(text.replace(/\r\n/g, '\n'))
+    }
+  })
+
+  it('only point to images that exist in the collection folder', () => {
+    const images = Object.keys(
+      import.meta.glob('../public/images/scenes/*/parallax/**/*.webp'),
+    ).map((path) => path.replace('../public', ''))
+    for (const composition of savedCompositions()) {
+      const { desktop, tablet, mobile } = composition.breakpoints
+      for (const item of [...desktop, ...(tablet ?? []), ...(mobile ?? [])]) {
+        expect(images).toContain(item.asset.src)
+      }
+    }
+  })
+})
+
+describe('validateComposition', () => {
+  it('accepts a valid composition and drops unknown fields', () => {
+    const input = sample() as SceneComposition & { extra?: string }
+    input.extra = 'x'
+    const first = input.breakpoints.desktop[0] as unknown as Record<string, unknown>
+    first.onclick = 'alert(1)'
+    const result = validateComposition(input)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect('extra' in result.value).toBe(false)
+    expect('onclick' in (result.value.breakpoints.desktop[0] ?? {})).toBe(false)
+  })
+
+  it('rejects images outside the collection folder, path tricks and other formats', () => {
+    for (const src of [
+      '/images/scenes/ayurveda/parallax/../../../../secret.webp',
+      '/images/scenes/mehr/parallax/09-rama-almendro.webp',
+      'https://example.com/petal.webp',
+      '/images/scenes/ayurveda/parallax/petal.svg',
+    ]) {
+      const input = sample()
+      const item = input.breakpoints.desktop[0]
+      if (item) item.asset.src = src
+      expect(validateComposition(input).ok).toBe(false)
+    }
+    expect(isAssetPath('/images/scenes/ayurveda/parallax/petalos/petalo-1.webp', 'ayurveda')).toBe(
+      true,
+    )
+  })
+
+  it('reports out-of-range values, duplicated ids and wrong types', () => {
+    const input = sample()
+    const [a, b] = input.breakpoints.desktop
+    if (!a || !b) throw new Error('sample too small')
+    a.depth = 999
+    a.opacity = 2
+    b.id = a.id
+    ;(b as unknown as Record<string, unknown>).visible = 'yes'
+    const result = validateComposition(input)
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    const text = result.errors.join('\n')
+    expect(text).toMatch(/depth: fuera de rango/)
+    expect(text).toMatch(/opacity: fuera de rango/)
+    expect(text).toMatch(/está repetido/)
+    expect(text).toMatch(/visible: debe ser true o false/)
+  })
+
+  it('rejects anything that is not a composition', () => {
+    for (const input of [null, [], 'text', 42, { version: 1 }]) {
+      expect(validateComposition(input).ok).toBe(false)
+    }
+  })
+})
+
+describe('compositionFile', () => {
+  it('only names <collection>/<zone>.json, never a path from the browser', () => {
+    expect(compositionFile('ayurveda', 'closing')).toBe('ayurveda/closing.json')
+    for (const [collection, zone] of [
+      ['../ayurveda', 'closing'],
+      ['ayurveda', '../../vite.config'],
+      ['ayurveda/x', 'closing'],
+      ['Ayurveda', 'closing'],
+      ['ayurveda', 'hero'],
+      [{}, 'closing'],
+      ['', 'closing'],
+    ]) {
+      expect(compositionFile(collection, zone)).toBeNull()
+    }
+  })
+})
+
+describe('breakpoints', () => {
+  it('classifies screens as desktop, tablet or mobile', () => {
+    expect(breakpointOf({ width: 1440, height: 900 })).toBe('desktop')
+    expect(breakpointOf({ width: 1024, height: 768 })).toBe('desktop')
+    expect(breakpointOf({ width: 768, height: 1024 })).toBe('tablet')
+    expect(breakpointOf({ width: 900, height: 700 })).toBe('tablet')
+    expect(breakpointOf({ width: 390, height: 844 })).toBe('mobile')
+  })
+
+  it('inherits mobile → tablet → desktop when a list is null', () => {
+    const input = sample()
+    input.breakpoints.tablet = null
+    input.breakpoints.mobile = null
+    expect(itemsFor(input, 'mobile')).toBe(input.breakpoints.desktop)
+    expect(inheritedFrom(input, 'mobile')).toBe('desktop')
+    input.breakpoints.tablet = []
+    expect(itemsFor(input, 'mobile')).toBe(input.breakpoints.tablet)
+    expect(inheritedFrom(input, 'mobile')).toBe('tablet')
+    expect(inheritedFrom(input, 'desktop')).toBeNull()
+  })
+})

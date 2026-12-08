@@ -147,11 +147,9 @@ export const lightingConfig = {
 } as const
 
 /**
- * Visual height of each packaging relative to a cream jar. The foam can is
- * much taller in reality; it is shown at a reduced, configurable ratio so the
- * carousel stays balanced. Products stand on a common base line.
+ * Visual height of each packaging family relative to a cream jar. Products
+ * stand on a common base line.
  */
 export const packagingDisplayHeight = {
   'cream-jar': 1,
-  'foam-can': 1.16,
 } as const

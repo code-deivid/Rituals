@@ -1,0 +1,2238 @@
+{
+  "version": 1,
+  "collection": "ayurveda",
+  "zone": "properties",
+  "breakpoints": {
+    "desktop": [
+      {
+        "id": "branch",
+        "name": "Rama de almendro",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/09-rama-almendro.webp",
+          "width": 741,
+          "height": 464
+        },
+        "x": -0.015,
+        "y": 0.27,
+        "size": 0.18,
+        "rotate": -6,
+        "flip": false,
+        "anchor": {
+          "x": 0,
+          "y": 0.5
+        },
+        "depth": 5,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.9,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "vase",
+        "name": "Jarrón de rosas",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/07-jarron-rosas.webp",
+          "width": 439,
+          "height": 535
+        },
+        "x": 0.985,
+        "y": 0.86,
+        "size": 0.11,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 7,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1.02,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.6,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "oil",
+        "name": "Aceite de almendra",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/03-aceite-almendra-dulce.webp",
+          "width": 640,
+          "height": 986
+        },
+        "x": 0.937,
+        "y": 0.935,
+        "size": 0.052,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 10,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 3,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "almond-bowl",
+        "name": "Cuenco de almendras",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/04-cuenco-almendras.webp",
+          "width": 365,
+          "height": 276
+        },
+        "x": 0.868,
+        "y": 0.997,
+        "size": 0.064,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 12,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 4,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.55,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "gold-bowl",
+        "name": "Cuenco dorado",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp",
+          "width": 556,
+          "height": 414
+        },
+        "x": 0.045,
+        "y": 0.985,
+        "size": 0.15,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 11,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.6,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "almonds",
+        "name": "Almendras sueltas",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/05-almendras-sueltas.webp",
+          "width": 338,
+          "height": 217
+        },
+        "x": 0.785,
+        "y": 0.995,
+        "size": 0.036,
+        "rotate": -4,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 14,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "table-petal-a",
+        "name": "Pétalo en la mesa A",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.53,
+        "y": 0.905,
+        "size": 0.026,
+        "rotate": 14,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 12,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.2,
+          "opacity": 0.35,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "table-petal-b",
+        "name": "Pétalo en la mesa B",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.7,
+        "y": 0.975,
+        "size": 0.026,
+        "rotate": -22,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 14,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.25,
+          "opacity": 0.35,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-1",
+        "name": "Pétalo lejano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.06,
+        "y": 0.12,
+        "size": 0.0091,
+        "rotate": 22,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 7,
+        "parallax": {
+          "x": 1.0155,
+          "y": 0.9556
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": -4.6,
+          "y": -6.7,
+          "rotate": 6.5,
+          "seconds": 27.4,
+          "phase": 0.15
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-2",
+        "name": "Pétalo lejano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.3,
+        "y": 0.08,
+        "size": 0.0109,
+        "rotate": -29,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 14,
+        "parallax": {
+          "x": 0.9389,
+          "y": 1.0838
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5,
+          "y": -6,
+          "rotate": 6.2,
+          "seconds": 21.5,
+          "phase": 0.3
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-3",
+        "name": "Pétalo lejano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.44,
+        "y": 0.3,
+        "size": 0.0114,
+        "rotate": -49,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 1.0339,
+          "y": 0.91
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5.8,
+          "y": 4.5,
+          "rotate": 6.3,
+          "seconds": 23.9,
+          "phase": 0.28
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-4",
+        "name": "Pétalo lejano 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.93,
+        "y": 0.1,
+        "size": 0.0107,
+        "rotate": 19,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 8,
+        "parallax": {
+          "x": 0.9565,
+          "y": 1.0164
+        },
+        "layer": "back",
+        "order": 23,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": -5.2,
+          "y": -5.5,
+          "rotate": 6.8,
+          "seconds": 22.6,
+          "phase": 0.86
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-5",
+        "name": "Pétalo lejano 5",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-1.webp",
+          "width": 200,
+          "height": 174
+        },
+        "x": 0.47,
+        "y": 0.62,
+        "size": 0.01,
+        "rotate": 5,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 0.967,
+          "y": 0.9921
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 4.6,
+          "y": -5.4,
+          "rotate": -6.6,
+          "seconds": 22.1,
+          "phase": 0.76
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-6",
+        "name": "Pétalo lejano 6",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.92,
+        "y": 0.55,
+        "size": 0.0098,
+        "rotate": -21,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 11,
+        "parallax": {
+          "x": 1.0035,
+          "y": 0.8788
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5.2,
+          "y": 4.8,
+          "rotate": -6.9,
+          "seconds": 25.9,
+          "phase": 0.61
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-1",
+        "name": "Pétalo intermedio 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.1,
+        "y": 0.38,
+        "size": 0.0162,
+        "rotate": -33,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 16,
+        "parallax": {
+          "x": 1.119,
+          "y": 0.863
+        },
+        "layer": "back",
+        "order": 26,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -9.3,
+          "y": -7.3,
+          "rotate": -8.8,
+          "seconds": 19.8,
+          "phase": 0.42
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-2",
+        "name": "Pétalo intermedio 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.24,
+        "y": 0.2,
+        "size": 0.0181,
+        "rotate": 55,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 28,
+        "parallax": {
+          "x": 1.044,
+          "y": 1.0208
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -10,
+          "y": 10.7,
+          "rotate": -11.3,
+          "seconds": 17,
+          "phase": 0.71
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-3",
+        "name": "Pétalo intermedio 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.4,
+        "y": 0.16,
+        "size": 0.0152,
+        "rotate": -51,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 25,
+        "parallax": {
+          "x": 1.0614,
+          "y": 1.0144
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 7.5,
+          "y": 8.8,
+          "rotate": 8.5,
+          "seconds": 20.5,
+          "phase": 0.01
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-4",
+        "name": "Pétalo intermedio 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.62,
+        "y": 0.06,
+        "size": 0.0173,
+        "rotate": -75,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 32,
+        "parallax": {
+          "x": 0.9213,
+          "y": 1.0944
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -7.2,
+          "y": -10,
+          "rotate": -9.8,
+          "seconds": 18.5,
+          "phase": 0.19
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-5",
+        "name": "Pétalo intermedio 5",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.45,
+        "y": 0.82,
+        "size": 0.0165,
+        "rotate": -4,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 24,
+        "parallax": {
+          "x": 1.1096,
+          "y": 1.0852
+        },
+        "layer": "back",
+        "order": 30,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -7.6,
+          "y": 8.7,
+          "rotate": -10.1,
+          "seconds": 15.1,
+          "phase": 0.39
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-6",
+        "name": "Pétalo intermedio 6",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.945,
+        "y": 0.32,
+        "size": 0.0174,
+        "rotate": 25,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 27,
+        "parallax": {
+          "x": 0.8688,
+          "y": 0.9796
+        },
+        "layer": "back",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 7.6,
+          "rotate": 9.6,
+          "seconds": 19.8,
+          "phase": 0.38
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-7",
+        "name": "Pétalo intermedio 7",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.08,
+        "y": 0.7,
+        "size": 0.017,
+        "rotate": -21,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 22,
+        "parallax": {
+          "x": 0.8794,
+          "y": 1.0831
+        },
+        "layer": "back",
+        "order": 32,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -9.7,
+          "y": -7.3,
+          "rotate": -9.2,
+          "seconds": 17.8,
+          "phase": 0.69
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-8",
+        "name": "Pétalo intermedio 8",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.8,
+        "y": 0.05,
+        "size": 0.0168,
+        "rotate": 22,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 37,
+        "parallax": {
+          "x": 1.1324,
+          "y": 0.9303
+        },
+        "layer": "back",
+        "order": 33,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 9.9,
+          "y": 10.4,
+          "rotate": 12,
+          "seconds": 16.1,
+          "phase": 0.41
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-1",
+        "name": "Pétalo cercano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.38,
+        "y": 0.44,
+        "size": 0.0251,
+        "rotate": -20,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 60,
+        "parallax": {
+          "x": 0.9173,
+          "y": 1.0961
+        },
+        "layer": "back",
+        "order": 34,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -11.4,
+          "y": -13.4,
+          "rotate": -10.3,
+          "seconds": 13,
+          "phase": 0.58
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-2",
+        "name": "Pétalo cercano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.975,
+        "y": 0.73,
+        "size": 0.0267,
+        "rotate": 50,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 61,
+        "parallax": {
+          "x": 0.9447,
+          "y": 0.9122
+        },
+        "layer": "back",
+        "order": 35,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 12.9,
+          "y": -10.6,
+          "rotate": 10.4,
+          "seconds": 12.8,
+          "phase": 0.19
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-3",
+        "name": "Pétalo cercano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.15,
+        "y": 0.08,
+        "size": 0.0295,
+        "rotate": 13,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 46,
+        "parallax": {
+          "x": 0.9434,
+          "y": 0.8813
+        },
+        "layer": "back",
+        "order": 36,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -11.3,
+          "y": 11.9,
+          "rotate": -13.6,
+          "seconds": 14.4,
+          "phase": 0.91
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-4",
+        "name": "Pétalo cercano 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.05,
+        "y": 0.5,
+        "size": 0.0286,
+        "rotate": 78,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 45,
+        "parallax": {
+          "x": 1.0611,
+          "y": 1.0104
+        },
+        "layer": "front",
+        "order": 37,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -11.3,
+          "y": -10.4,
+          "rotate": 11.9,
+          "seconds": 14,
+          "phase": 0.59
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-5",
+        "name": "Pétalo cercano 5",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.4,
+        "y": 0.935,
+        "size": 0.0273,
+        "rotate": 35,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 57,
+        "parallax": {
+          "x": 1.0917,
+          "y": 1.0233
+        },
+        "layer": "front",
+        "order": 38,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 11.1,
+          "y": 10.5,
+          "rotate": 10.7,
+          "seconds": 15.8,
+          "phase": 0.45
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-6",
+        "name": "Pétalo cercano 6",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.7,
+        "y": 0.965,
+        "size": 0.0287,
+        "rotate": -39,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 51,
+        "parallax": {
+          "x": 1.1305,
+          "y": 0.8872
+        },
+        "layer": "front",
+        "order": 39,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -10.4,
+          "y": 12.2,
+          "rotate": -11.4,
+          "seconds": 16,
+          "phase": 0.06
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-fore-1",
+        "name": "Pétalo primer plano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.02,
+        "y": 0.88,
+        "size": 0.0567,
+        "rotate": 55,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 84,
+        "parallax": {
+          "x": 1.081,
+          "y": 1.0854
+        },
+        "layer": "front",
+        "order": 40,
+        "opacity": 1,
+        "blur": 2.1,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": -13.4,
+          "y": 15,
+          "rotate": 14.2,
+          "seconds": 16.7,
+          "phase": 0.5
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-fore-2",
+        "name": "Pétalo primer plano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.47,
+        "y": 0.05,
+        "size": 0.0571,
+        "rotate": -6,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 115,
+        "parallax": {
+          "x": 0.8858,
+          "y": 1.1308
+        },
+        "layer": "front",
+        "order": 41,
+        "opacity": 1,
+        "blur": 2,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": -13.2,
+          "y": 14.9,
+          "rotate": -14.9,
+          "seconds": 18.9,
+          "phase": 0.22
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-fore-3",
+        "name": "Pétalo primer plano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.975,
+        "y": 0.96,
+        "size": 0.0516,
+        "rotate": 36,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 101,
+        "parallax": {
+          "x": 1.0276,
+          "y": 0.972
+        },
+        "layer": "front",
+        "order": 42,
+        "opacity": 1,
+        "blur": 2.2,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": -15.2,
+          "y": -15.9,
+          "rotate": -14.6,
+          "seconds": 16.8,
+          "phase": 0.15
+        },
+        "visible": true,
+        "locked": false
+      }
+    ],
+    "tablet": [
+      {
+        "id": "gold-bowl",
+        "name": "Cuenco dorado",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp",
+          "width": 556,
+          "height": 414
+        },
+        "x": 0.155,
+        "y": 0.99,
+        "size": 0.09,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 6,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.6,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "table-petal-a",
+        "name": "Pétalo en la mesa A",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.33,
+        "y": 0.955,
+        "size": 0.024,
+        "rotate": 14,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 12,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.2,
+          "opacity": 0.35,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-1",
+        "name": "Pétalo lejano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.07,
+        "y": 0.05,
+        "size": 0.0118,
+        "rotate": 11,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 6,
+        "parallax": {
+          "x": 0.9331,
+          "y": 0.8933
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 4.3,
+          "y": 5.6,
+          "rotate": 8.3,
+          "seconds": 21.2,
+          "phase": 0.63
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-2",
+        "name": "Pétalo lejano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-1.webp",
+          "width": 200,
+          "height": 174
+        },
+        "x": 0.4,
+        "y": 0.06,
+        "size": 0.012,
+        "rotate": -26,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 10,
+        "parallax": {
+          "x": 1.1139,
+          "y": 0.9395
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": -4.1,
+          "y": -4.5,
+          "rotate": 6.7,
+          "seconds": 25.9,
+          "phase": 0.41
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-3",
+        "name": "Pétalo lejano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.44,
+        "y": 0.7,
+        "size": 0.0116,
+        "rotate": 25,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 1.0807,
+          "y": 1.0703
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5,
+          "y": -4.6,
+          "rotate": -9.8,
+          "seconds": 26.9,
+          "phase": 0.07
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-4",
+        "name": "Pétalo lejano 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.06,
+        "y": 0.62,
+        "size": 0.0113,
+        "rotate": 30,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 0.8545,
+          "y": 1.116
+        },
+        "layer": "back",
+        "order": 23,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5.2,
+          "y": -5.8,
+          "rotate": -9.6,
+          "seconds": 23.3,
+          "phase": 0.1
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-1",
+        "name": "Pétalo intermedio 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.12,
+        "y": 0.75,
+        "size": 0.0181,
+        "rotate": -1,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 18,
+        "parallax": {
+          "x": 0.8743,
+          "y": 1.1212
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 10.5,
+          "y": -8.4,
+          "rotate": -9.5,
+          "seconds": 18.3,
+          "phase": 0.96
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-2",
+        "name": "Pétalo intermedio 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.42,
+        "y": 0.88,
+        "size": 0.0159,
+        "rotate": 25,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 22,
+        "parallax": {
+          "x": 0.9407,
+          "y": 0.9381
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 10.3,
+          "y": 9.6,
+          "rotate": -8.6,
+          "seconds": 20.9,
+          "phase": 0.69
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-3",
+        "name": "Pétalo intermedio 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.05,
+        "y": 0.35,
+        "size": 0.0167,
+        "rotate": -25,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 37,
+        "parallax": {
+          "x": 1.0152,
+          "y": 0.9904
+        },
+        "layer": "back",
+        "order": 26,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -8.5,
+          "y": -9.4,
+          "rotate": 10.4,
+          "seconds": 18.1,
+          "phase": 0.4
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-4",
+        "name": "Pétalo intermedio 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.45,
+        "y": 0.4,
+        "size": 0.0192,
+        "rotate": -74,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 21,
+        "parallax": {
+          "x": 0.9667,
+          "y": 1.0271
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 10,
+          "y": 9.7,
+          "rotate": 9,
+          "seconds": 20.8,
+          "phase": 0.71
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-5",
+        "name": "Pétalo intermedio 5",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.27,
+        "y": 0.96,
+        "size": 0.0163,
+        "rotate": 66,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 23,
+        "parallax": {
+          "x": 0.9668,
+          "y": 1.0132
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -7.7,
+          "y": 9.4,
+          "rotate": -10.3,
+          "seconds": 18.8,
+          "phase": 0.28
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-1",
+        "name": "Pétalo cercano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.38,
+        "y": 0.62,
+        "size": 0.0299,
+        "rotate": 71,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 56,
+        "parallax": {
+          "x": 1.0035,
+          "y": 0.9193
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 13.7,
+          "y": -12.4,
+          "rotate": -11.6,
+          "seconds": 12.6,
+          "phase": 0.86
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-2",
+        "name": "Pétalo cercano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.09,
+        "y": 0.9,
+        "size": 0.0297,
+        "rotate": 15,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 78,
+        "parallax": {
+          "x": 0.873,
+          "y": 0.8541
+        },
+        "layer": "back",
+        "order": 30,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 13.1,
+          "y": 10.3,
+          "rotate": 13.5,
+          "seconds": 14,
+          "phase": 0.29
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-3",
+        "name": "Pétalo cercano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.43,
+        "y": 0.975,
+        "size": 0.0259,
+        "rotate": 19,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 54,
+        "parallax": {
+          "x": 0.8876,
+          "y": 0.8999
+        },
+        "layer": "front",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -12.8,
+          "y": 10.2,
+          "rotate": -10.1,
+          "seconds": 13.9,
+          "phase": 0.2
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-4",
+        "name": "Pétalo cercano 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.05,
+        "y": 0.48,
+        "size": 0.0311,
+        "rotate": -53,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 60,
+        "parallax": {
+          "x": 1.0013,
+          "y": 1.0174
+        },
+        "layer": "front",
+        "order": 32,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -10.8,
+          "y": 13.8,
+          "rotate": -13.5,
+          "seconds": 16,
+          "phase": 0.07
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-fore-1",
+        "name": "Pétalo primer plano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-1.webp",
+          "width": 200,
+          "height": 174
+        },
+        "x": 0.46,
+        "y": 0.8,
+        "size": 0.0477,
+        "rotate": -29,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 95,
+        "parallax": {
+          "x": 1.0268,
+          "y": 0.9804
+        },
+        "layer": "front",
+        "order": 33,
+        "opacity": 1,
+        "blur": 1.9,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": -13.8,
+          "y": 14.1,
+          "rotate": -14.2,
+          "seconds": 19.9,
+          "phase": 0.04
+        },
+        "visible": true,
+        "locked": false
+      }
+    ],
+    "mobile": [
+      {
+        "id": "gold-bowl",
+        "name": "Cuenco dorado",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp",
+          "width": 556,
+          "height": 414
+        },
+        "x": 0.155,
+        "y": 0.99,
+        "size": 0.09,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 6,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.6,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "table-petal-a",
+        "name": "Pétalo en la mesa A",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.33,
+        "y": 0.955,
+        "size": 0.024,
+        "rotate": 14,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 12,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.2,
+          "opacity": 0.35,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-1",
+        "name": "Pétalo lejano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.14,
+        "y": 0.05,
+        "size": 0.0101,
+        "rotate": -2,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 10,
+        "parallax": {
+          "x": 0.8722,
+          "y": 0.8928
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 5.2,
+          "y": -5.3,
+          "rotate": -6.4,
+          "seconds": 26.5,
+          "phase": 0.56
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-2",
+        "name": "Pétalo lejano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.37,
+        "y": 0.07,
+        "size": 0.01,
+        "rotate": 9,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 0.9725,
+          "y": 0.9408
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": -4.9,
+          "y": 6.3,
+          "rotate": -6.2,
+          "seconds": 20.4,
+          "phase": 0.12
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-3",
+        "name": "Pétalo lejano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.135,
+        "y": 0.45,
+        "size": 0.0111,
+        "rotate": -24,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 10,
+        "parallax": {
+          "x": 0.8608,
+          "y": 1.1199
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.72,
+        "shadow": null,
+        "drift": {
+          "x": 4.7,
+          "y": 4.8,
+          "rotate": 8.8,
+          "seconds": 22.4,
+          "phase": 0.57
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-1",
+        "name": "Pétalo intermedio 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.37,
+        "y": 0.4,
+        "size": 0.0162,
+        "rotate": 67,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 38,
+        "parallax": {
+          "x": 0.9518,
+          "y": 0.9968
+        },
+        "layer": "back",
+        "order": 23,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 7.9,
+          "y": 8.1,
+          "rotate": 8.1,
+          "seconds": 15.8,
+          "phase": 0.16
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-2",
+        "name": "Pétalo intermedio 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-4.webp",
+          "width": 200,
+          "height": 121
+        },
+        "x": 0.15,
+        "y": 0.86,
+        "size": 0.0199,
+        "rotate": -28,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 30,
+        "parallax": {
+          "x": 1.0871,
+          "y": 0.8891
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 7.9,
+          "y": 9.5,
+          "rotate": -10.9,
+          "seconds": 19.5,
+          "phase": 0.54
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-3",
+        "name": "Pétalo intermedio 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-1.webp",
+          "width": 200,
+          "height": 174
+        },
+        "x": 0.345,
+        "y": 0.92,
+        "size": 0.0196,
+        "rotate": -2,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 28,
+        "parallax": {
+          "x": 1.1071,
+          "y": 1.1205
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": 9.7,
+          "y": -9.4,
+          "rotate": -8.2,
+          "seconds": 18.6,
+          "phase": 0.87
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-4",
+        "name": "Pétalo intermedio 4",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.24,
+        "y": 0.975,
+        "size": 0.0182,
+        "rotate": 68,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1.0532,
+          "y": 0.9152
+        },
+        "layer": "back",
+        "order": 26,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.82,
+        "shadow": null,
+        "drift": {
+          "x": -9.6,
+          "y": -8.7,
+          "rotate": 8.4,
+          "seconds": 17.5,
+          "phase": 0.24
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-1",
+        "name": "Pétalo cercano 1",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.37,
+        "y": 0.7,
+        "size": 0.0314,
+        "rotate": -16,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 72,
+        "parallax": {
+          "x": 0.9295,
+          "y": 1.1208
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": -13.6,
+          "y": 10.6,
+          "rotate": -12.4,
+          "seconds": 15.4,
+          "phase": 0.89
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-2",
+        "name": "Pétalo cercano 2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-5.webp",
+          "width": 191,
+          "height": 120
+        },
+        "x": 0.13,
+        "y": 0.66,
+        "size": 0.0279,
+        "rotate": 50,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 48,
+        "parallax": {
+          "x": 1.1112,
+          "y": 0.8529
+        },
+        "layer": "front",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 10.5,
+          "y": -11.6,
+          "rotate": 11.1,
+          "seconds": 12.5,
+          "phase": 0.52
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-3",
+        "name": "Pétalo cercano 3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-6.webp",
+          "width": 200,
+          "height": 145
+        },
+        "x": 0.36,
+        "y": 0.985,
+        "size": 0.0278,
+        "rotate": 79,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 77,
+        "parallax": {
+          "x": 0.9234,
+          "y": 1.0272
+        },
+        "layer": "front",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": null,
+        "drift": {
+          "x": 10.5,
+          "y": -13.1,
+          "rotate": 12.6,
+          "seconds": 16.6,
+          "phase": 0.02
+        },
+        "visible": true,
+        "locked": false
+      }
+    ]
+  }
+}

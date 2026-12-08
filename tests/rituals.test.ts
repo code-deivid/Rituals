@@ -11,7 +11,7 @@ describe('collection data', () => {
       'karma',
       'jing',
       'hammam',
-      'homme',
+      'amsterdam',
     ])
   })
 
@@ -36,11 +36,18 @@ describe('collection data', () => {
     },
   )
 
-  it('represents Homme by its 200 ml foaming shower gel, not a jar', () => {
-    const homme = rituals.find((ritual) => ritual.id === 'homme')
-    expect(homme?.product.name).toBe('Homme Foaming Shower Gel')
-    expect(homme?.product.volume).toBe('200 ml')
-    expect(homme?.model.shape).toBe('foam-can')
+  it('represents Amsterdam Collection by its body cream, with white light', () => {
+    const amsterdam = rituals.find((ritual) => ritual.id === 'amsterdam')
+    expect(amsterdam?.name).toBe('Amsterdam Collection')
+    expect(amsterdam?.product.name).toBe('Amsterdam Collection Body Cream')
+    expect(amsterdam?.product.volume).toBe('220 ml')
+    expect(amsterdam?.ingredients.map((i) => i.name)).toEqual(['Tulipán holandés', 'Yuzu'])
+    expect(amsterdam?.colors.light).toBe('#FFFFFF')
+    expect(amsterdam?.model.glbUrl).toBe('/models/amsterdam-final.glb')
+  })
+
+  it('no longer includes Homme', () => {
+    expect(rituals.some((ritual) => (ritual.id as string) === 'homme')).toBe(false)
   })
 
   it('keeps Hammam product ingredients apart from the collection (rosemary)', () => {
@@ -50,12 +57,12 @@ describe('collection data', () => {
   })
 
   it('wraps indices in both directions', () => {
-    expect(getRitualAt(-1).id).toBe('homme')
+    expect(getRitualAt(-1).id).toBe('amsterdam')
     expect(getRitualAt(8).id).toBe('sakura')
   })
-  it('uses a final GLB for every collection except Homme', () => {
+  it('uses a final GLB for every collection', () => {
     const procedural = rituals.filter((ritual) => !ritual.model.glbUrl).map((ritual) => ritual.id)
-    expect(procedural).toEqual(['homme'])
+    expect(procedural).toEqual([])
   })
 
   it('never points two collections to the same GLB', () => {

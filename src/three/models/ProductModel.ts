@@ -15,7 +15,7 @@ export interface ProductModel {
   readonly id: RitualId
   /** Placed, uniformly scaled and tilted (Z) by the layout. */
   readonly root: Group
-  /** Visual height relative to a cream jar (the taller foam can is > 1). */
+  /** Visual height relative to a cream jar (see packagingDisplayHeight). */
   readonly heightFactor: number
   /** Widest radius relative to the height, for glow sizing. */
   readonly radiusRatio: number

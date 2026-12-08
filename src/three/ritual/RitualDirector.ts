@@ -206,12 +206,17 @@ export class RitualDirector {
       }
       if (!pedestal) continue
       pedestal.setProvisional(provisional)
-      pedestal.update(anchor, this.viewport, amount.set * t)
+      // The provisional pedestal travels with its scene when scenes slide.
+      const shift = amount.shift * this.viewport.height
+      const placed = shift
+        ? { ...anchor, y: anchor.y + shift, surfaceY: anchor.surfaceY + shift }
+        : anchor
+      pedestal.update(placed, this.viewport, amount.set * t)
     }
   }
 
   /**
-   * Weighted blend of the present scenes' lighting. Across a crossfade the
+   * Weighted blend of the present scenes' lighting. Between two scenes the
    * weights add up to 1, so the light passes from one scene to the other.
    */
   private blendSceneLook(): void {

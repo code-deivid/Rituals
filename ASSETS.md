@@ -1,13 +1,14 @@
 # Recursos gráficos necesarios
 
-**Siete colecciones** (Sakura, Yozakura, Ayurveda, Mehr, Karma, Jing y Hammam) usan modelos
-GLB definitivos aportados por el autor del proyecto, modelados y texturizados en Blender
-(`public/models/<id>-final.glb`), con la etiqueta, las texturas y los materiales incrustados.
-Para ellas los campos `textures` siguen en `null`, porque el GLB ya trae su etiqueta.
+**Las ocho colecciones** (Sakura, Yozakura, Ayurveda, Mehr, Karma, Jing, Hammam y Amsterdam
+Collection) usan modelos GLB definitivos aportados por el autor del proyecto, modelados y
+texturizados en Blender (`public/models/<id>-final.glb`), con la etiqueta, las texturas y los
+materiales incrustados. Los campos `textures` siguen en `null`, porque el GLB ya trae su
+etiqueta. Amsterdam Collection sustituyó a Homme el 8 de diciembre de 2026; el bote de espuma
+procedural de Homme se retiró del código.
 
-**Homme** sigue siendo **provisional y generado por código**: geometría torneada, etiqueta
-compuesta en canvas con Cormorant Garamond y Geist. Lo mismo vale para el modelo procedural de
-respaldo de las demás colecciones. No se ha descargado ni reutilizado ninguna fotografía, modelo,
+Solo queda generado por código el **tarro procedural de respaldo**, que se usa si un GLB no
+carga: geometría torneada y etiqueta compuesta en canvas con Cormorant Garamond y Geist. No se ha descargado ni reutilizado ninguna fotografía, modelo,
 artwork ni marca de terceros, y nada de lo provisional debe presentarse como oficial.
 
 Mientras un campo de `src/data/rituals.ts` valga `null`, **no se hace ninguna petición HTTP**:
@@ -21,16 +22,16 @@ se dibuja directamente el fallback procedural. Para usar un archivo:
 
 ## 1. Producto de referencia por colección
 
-| Colección | Producto que se modela                                              | Página oficial (es-es)                                                                        |
-| --------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Sakura    | The Ritual of Sakura Body Cream, 220 ml (tarro)                     | [1118773](https://www.rituals.com/es-es/the-ritual-of-sakura-body-cream-220ml-1118773.html)   |
-| Yozakura  | The Ritual of Yozakura Body Cream, 220 ml (tarro)                   | [1118771](https://www.rituals.com/es-es/the-ritual-of-yozakura-body-cream-220ml-1118771.html) |
-| Ayurveda  | The Ritual of Ayurveda Body Cream, 220 ml (tarro)                   | [1118767](https://www.rituals.com/es-es/the-ritual-of-ayurveda-body-cream-220ml-1118767.html) |
-| Mehr      | The Ritual of Mehr Body Cream, 220 ml (tarro)                       | [1121191](https://www.rituals.com/es-es/the-ritual-of-mehr-body-cream-220ml-1121191.html)     |
-| Karma     | The Ritual of Karma Body Cream, 220 ml (tarro)                      | [1118770](https://www.rituals.com/es-es/the-ritual-of-karma-body-cream-220ml-1118770.html)    |
-| Jing      | The Ritual of Jing Body Cream, 220 ml (tarro)                       | [1118769](https://www.rituals.com/es-es/the-ritual-of-jing-body-cream-220ml-1118769.html)     |
-| Hammam    | The Ritual of Hammam Body Cream, 220 ml (tarro)                     | [1118768](https://www.rituals.com/es-es/the-ritual-of-hammam-body-cream-220ml-1118768.html)   |
-| Homme     | Homme Foaming Shower Gel, 200 ml (bote de espuma con tapón de giro) | [1119072](https://www.rituals.com/es-es/rituals-homme-shower-foam-1119072.html)               |
+| Colección | Producto que se modela                            | Página oficial (es-es)                                                                        |
+| --------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Sakura    | The Ritual of Sakura Body Cream, 220 ml (tarro)   | [1118773](https://www.rituals.com/es-es/the-ritual-of-sakura-body-cream-220ml-1118773.html)   |
+| Yozakura  | The Ritual of Yozakura Body Cream, 220 ml (tarro) | [1118771](https://www.rituals.com/es-es/the-ritual-of-yozakura-body-cream-220ml-1118771.html) |
+| Ayurveda  | The Ritual of Ayurveda Body Cream, 220 ml (tarro) | [1118767](https://www.rituals.com/es-es/the-ritual-of-ayurveda-body-cream-220ml-1118767.html) |
+| Mehr      | The Ritual of Mehr Body Cream, 220 ml (tarro)     | [1121191](https://www.rituals.com/es-es/the-ritual-of-mehr-body-cream-220ml-1121191.html)     |
+| Karma     | The Ritual of Karma Body Cream, 220 ml (tarro)    | [1118770](https://www.rituals.com/es-es/the-ritual-of-karma-body-cream-220ml-1118770.html)    |
+| Jing      | The Ritual of Jing Body Cream, 220 ml (tarro)     | [1118769](https://www.rituals.com/es-es/the-ritual-of-jing-body-cream-220ml-1118769.html)     |
+| Hammam    | The Ritual of Hammam Body Cream, 220 ml (tarro)   | [1118768](https://www.rituals.com/es-es/the-ritual-of-hammam-body-cream-220ml-1118768.html)   |
+| Amsterdam | Amsterdam Collection Body Cream, 220 ml (tarro)   | [1118766](https://www.rituals.com/es-es/amsterdam-collection-body-cream-220ml-1118766.html)   |
 
 ## 2. Fotografías de referencia (para medir y modelar; no se muestran)
 
@@ -49,9 +50,6 @@ salvo que se indique otra cosa.
 | 7   | Tapa cenital      | 90° desde arriba                     | Veta/cepillado y relieve de la tapa                                                       | Opcional                                       |
 | 8   | Contraluz         | Fuente detrás del producto           | Translucidez del cuerpo esmerilado                                                        | Opcional                                       |
 
-Para Homme son especialmente importantes las tomas 2 y 4: sus proporciones actuales
-(alto ≈ 3,4 × diámetro, tapón ≈ 20 % de la altura) son **una aproximación** pendiente de medir.
-
 ## 3. Archivos de textura
 
 Convenciones comunes:
@@ -62,19 +60,18 @@ Convenciones comunes:
 - El centro horizontal de la imagen (u = 0,5) queda **de frente a la cámara**; la costura de la
   tapa queda detrás.
 
-| Archivo          | Carpeta                   | Tamaño                                               | Transparencia       | Uso                                                                                                        | Prioridad                            |
-| ---------------- | ------------------------- | ---------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `label.webp`     | `public/textures/<id>/`   | Tarros: **2048 × 747 px**. Homme: **1536 × 2574 px** | Sí                  | Impresión de la etiqueta. Se envuelve en la banda de la etiqueta (166° del tarro y 150° del bote)          | **Imprescindible** para la fidelidad |
-| `lid.webp`       | `public/textures/<id>/`   | **2048 × 1024 px**                                   | No                  | Color de la tapa (veta de madera, cepillado metálico, tapón mate). No se tiñe: el color va en la imagen    | Recomendado                          |
-| `lid-bump.webp`  | `public/textures/<id>/`   | **2048 × 1024 px**                                   | No                  | Relieve de la tapa                                                                                         | Opcional                             |
-| `<id>.webp`      | `public/images/products/` | Tarros: **1600 × 1600 px**. Homme: **640 × 2000 px** | Sí (recorte limpio) | Packshot de `fallbackImage`, mostrado **solo sin WebGL**. Debe ser una foto oficial o propia, con derechos | Recomendado                          |
-| `<id>-final.glb` | `public/models/`          | < 1,5 MB (actuales: 470 KB – 1,6 MB)                 | —                   | Sustituye al modelo procedural (ver README). Nombre en minúsculas                                          | Hecho: todas salvo Homme             |
+| Archivo          | Carpeta                   | Tamaño                                | Transparencia       | Uso                                                                                                        | Prioridad                            |
+| ---------------- | ------------------------- | ------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `label.webp`     | `public/textures/<id>/`   | **2048 × 747 px**                     | Sí                  | Impresión de la etiqueta. Se envuelve en la banda de la etiqueta (166° del tarro)                          | **Imprescindible** para la fidelidad |
+| `lid.webp`       | `public/textures/<id>/`   | **2048 × 1024 px**                    | No                  | Color de la tapa (veta de madera o cepillado metálico). No se tiñe: el color va en la imagen               | Recomendado                          |
+| `lid-bump.webp`  | `public/textures/<id>/`   | **2048 × 1024 px**                    | No                  | Relieve de la tapa                                                                                         | Opcional                             |
+| `<id>.webp`      | `public/images/products/` | **1600 × 1600 px**                    | Sí (recorte limpio) | Packshot de `fallbackImage`, mostrado **solo sin WebGL**. Debe ser una foto oficial o propia, con derechos | Recomendado                          |
+| `<id>-final.glb` | `public/models/`          | < 1,5 MB (actuales: 470 KB – 2,27 MB) | —                   | Sustituye al modelo procedural (ver README). Nombre en minúsculas                                          | Hecho: las ocho                      |
 
 **Cambio de dimensiones respecto a la fase 2:**
 
 - La etiqueta de los tarros pasa de 2048 × 721 a **2048 × 747 px**, porque la banda ahora va de
   0,16 a 1,22 radios y abarca 166°.
-- La etiqueta de Homme pasa de 2048 × 1477 (frasco) a **1536 × 2574 px** (bote de espuma).
 - Las rutas pasan de `textures/labels/` y `textures/lids/` a una carpeta por colección.
 
 Si se cambian las dimensiones de un envase (`model.dimensions` en `rituals.ts`), el tamaño
@@ -86,10 +83,9 @@ correcto de la etiqueta lo da `labelTextureSize(profiles, anchura)` en
 La textura de tapa recorre el perfil de abajo arriba: v = 0 en el centro de la cara inferior,
 y v = 1 en el centro de la cara superior.
 
-| Envase     | Cara inferior | Lateral visible | Canto + cara superior |
-| ---------- | ------------- | --------------- | --------------------- |
-| Tarro      | v 0–0,39      | **v 0,39–0,60** | v 0,60–1              |
-| Bote Homme | v 0–0,31      | **v 0,31–0,68** | v 0,68–1              |
+| Envase | Cara inferior | Lateral visible | Canto + cara superior |
+| ------ | ------------- | --------------- | --------------------- |
+| Tarro  | v 0–0,39      | **v 0,39–0,60** | v 0,60–1              |
 
 La veta del lateral debe ir en vertical. La de la cara superior se verá de forma radial.
 
@@ -98,37 +94,49 @@ La veta del lateral debe ir en vertical. La de la cara superior se verá de form
 En todas las colecciones: rutas bajo `public/textures/<id>/` y `public/images/products/<id>.webp`,
 y las fotos 1–5 son imprescindibles.
 
-| Colección | Tapa                          | Puntos a comprobar en las fotos                                                                    |
-| --------- | ----------------------------- | -------------------------------------------------------------------------------------------------- |
-| Sakura    | Madera clara lacada           | Rosa empolvado del cuerpo; artwork floral y glifo 桜                                               |
-| Yozakura  | Madera oscura                 | Púrpura del cuerpo; glifo 夜桜; ¿impresión blanca o plateada?                                      |
-| Ayurveda  | Madera lacada roja            | Rojo de la tapa frente al del cuerpo; dorado de la impresión (se trata como metálico)              |
-| Mehr      | **Metálica dorada cepillada** | Confirmar el acabado real (metal o lacado) y la dirección del cepillado                            |
-| Karma     | Madera clara                  | Turquesa del cuerpo; motivo de flor de loto                                                        |
-| Jing      | Madera clara                  | Verde salvia; contraste de la impresión blanca                                                     |
-| Hammam    | Madera media                  | Azul del cuerpo; motivo                                                                            |
-| Homme     | **Tapón mate negro**          | Proporciones (fotos 2 y 4); acabado del cuerpo (aluminio lacado o satinado); textos de la etiqueta |
+| Colección | Tapa                          | Puntos a comprobar en las fotos                                                       |
+| --------- | ----------------------------- | ------------------------------------------------------------------------------------- |
+| Sakura    | Madera clara lacada           | Rosa empolvado del cuerpo; artwork floral y glifo 桜                                  |
+| Yozakura  | Madera oscura                 | Púrpura del cuerpo; glifo 夜桜; ¿impresión blanca o plateada?                         |
+| Ayurveda  | Madera lacada roja            | Rojo de la tapa frente al del cuerpo; dorado de la impresión (se trata como metálico) |
+| Mehr      | **Metálica dorada cepillada** | Confirmar el acabado real (metal o lacado) y la dirección del cepillado               |
+| Karma     | Madera clara                  | Turquesa del cuerpo; motivo de flor de loto                                           |
+| Jing      | Madera clara                  | Verde salvia; contraste de la impresión blanca                                        |
+| Hammam    | Madera media                  | Azul del cuerpo; motivo                                                               |
+| Amsterdam | **Metálica dorada cepillada** | Blanco del cuerpo; azul del estampado de Delft y de la impresión                      |
 
-Los colores de Karma, Jing y Homme son **aproximados**, porque no aparecen en la imagen de
-referencia. Los de las demás colecciones se midieron sobre esa imagen.
+Los colores de Karma y Jing son **aproximados**, porque no aparecen en la imagen de referencia.
+Los de las demás colecciones se midieron sobre esa imagen. En Amsterdam los colores de
+`rituals.ts` solo alimentan la luz (blanco neutro) y el tarro procedural de respaldo: el GLB trae
+los suyos.
 
 ## 5. Notas sobre los GLB actuales
 
 Todos comparten la misma malla (cuerpo 2.295 vértices y tapa 1.100; 6.008 triángulos por
 producto) y solo usan la extensión `KHR_materials_clearcoat`. Difieren en materiales y texturas:
 
-| Colección | Archivo              | Peso    | Cuerpo                                | Tapa                                                     | VRAM aprox. |
-| --------- | -------------------- | ------- | ------------------------------------- | -------------------------------------------------------- | ----------- |
-| Sakura    | `sakura-final.glb`   | 470 KB  | Color plano                           | Madera clara (veta 1024 × 512)                           | 14 MB       |
-| Yozakura  | `yozkura-final.glb`  | 482 KB  | Color plano                           | Madera oscura (veta 1024 × 512)                          | 14 MB       |
-| Ayurveda  | `ayurveda-final.glb` | 1,24 MB | Degradado (UV 2) + roughness satinado | Madera lacada: color, roughness y normal 1024 × 512      | 20 MB       |
-| Mehr      | `mehr-final.glb`     | 882 KB  | Degradado (UV 2) + roughness satinado | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB       |
-| Karma     | `karma-final.glb`    | 873 KB  | Degradado (UV 2) + roughness satinado | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB       |
-| Jing      | `jing-final.glb`     | 478 KB  | Color plano                           | Madera clara (veta 1024 × 512)                           | 14 MB       |
-| Hammam    | `hammam-final.glb`   | 1,60 MB | Degradado (UV 2) + roughness satinado | Madera oscura: color, roughness y normal                 | 20 MB       |
+| Colección | Archivo               | Peso    | Cuerpo                                    | Tapa                                                     | VRAM aprox. |
+| --------- | --------------------- | ------- | ----------------------------------------- | -------------------------------------------------------- | ----------- |
+| Sakura    | `sakura-final.glb`    | 470 KB  | Color plano                               | Madera clara (veta 1024 × 512)                           | 14 MB       |
+| Yozakura  | `yozkura-final.glb`   | 482 KB  | Color plano                               | Madera oscura (veta 1024 × 512)                          | 14 MB       |
+| Ayurveda  | `ayurveda-final.glb`  | 1,24 MB | Degradado (UV 2) + roughness satinado     | Madera lacada: color, roughness y normal 1024 × 512      | 20 MB       |
+| Mehr      | `mehr-final.glb`      | 882 KB  | Degradado (UV 2) + roughness satinado     | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB       |
+| Karma     | `karma-final.glb`     | 873 KB  | Degradado (UV 2) + roughness satinado     | Oro cepillado: color, roughness y normal, metalness 0,84 | 20 MB       |
+| Jing      | `jing-final.glb`      | 478 KB  | Color plano                               | Madera clara (veta 1024 × 512)                           | 14 MB       |
+| Hammam    | `hammam-final.glb`    | 1,60 MB | Degradado (UV 2) + roughness satinado     | Madera oscura: color, roughness y normal                 | 20 MB       |
+| Amsterdam | `amsterdam-final.glb` | 2,27 MB | Blanco + estampado de Delft (1500 × 1500) | Dos tapas superpuestas: oro de Karma y oro de Mehr       | 39 MB       |
 
-Cada etiqueta es un PNG de 1500 × 1500. La VRAM incluye mipmaps; el total de los siete es de
-~120 MB.
+Cada etiqueta es un PNG de 1500 × 1500. La VRAM incluye mipmaps; el total de los ocho es de
+~160 MB.
+
+**Amsterdam** (7 540 triángulos, 4 521 vértices, 5 materiales) es distinto del resto:
+
+- Tiene una malla propia, con una tercera primitiva en el cuerpo para el estampado de Delft
+  (material `Material`, textura `amsterdam-item`).
+- La tapa son dos nodos hermanos en la misma posición: `lid` (dorados de Karma) y `lid.001`
+  (dorados de Mehr). Se elevan juntos. Dejar una sola en Blender ahorraría ~8 MiB de VRAM,
+  1 draw call y peso de archivo. Es también el único GLB por encima de 1,5 MB.
+- Ver la comparación con Homme en el README.
 
 Puntos que solo se pueden corregir en Blender (la integración respeta el archivo):
 
@@ -151,17 +159,20 @@ Puntos que solo se pueden corregir en Blender (la integración respeta el archiv
 La experiencia ya no abre el tarro, así que **no hace falta modelar su interior** (el GLB actual
 es un sólido cerrado y así se queda).
 
-### 6.1 Fotografías de los ingredientes (necesarias)
+### 6.1 Fotografías de los ingredientes (disponibles)
 
-Se muestran recortadas en círculo, encima del producto, en la composición de ingredientes. Mientras no existan, la
-interfaz muestra un disco con la inicial y «Fotografía pendiente», sin pedir ningún archivo.
+**Ya están disponibles e integradas** (7 de diciembre de 2026): son las fotografías definitivas
+aportadas por el usuario, referenciadas en `src/data/experiences/ayurveda.ts` y mostradas con
+`IngredientPortrait`, recortadas en círculo (`object-fit: cover`, centradas) encima del producto.
+El disco con la inicial y «Fotografía pendiente» ya no se muestran; el disco solo vuelve si un
+archivo fallara al cargar.
 
-| Ingrediente              | Ruta                                                               | Contenido sugerido                        |
-| ------------------------ | ------------------------------------------------------------------ | ----------------------------------------- |
-| Rosa de la India         | `public/images/ingredients/ayurveda/rosa-de-la-india.webp`         | Flor o pétalos, encuadre cerrado          |
-| Aceite de almendra dulce | `public/images/ingredients/ayurveda/aceite-de-almendra-dulce.webp` | Almendras con una gota o lámina de aceite |
+| Ingrediente              | Ruta                                                               | Archivo actual                                | Texto alternativo                    |
+| ------------------------ | ------------------------------------------------------------------ | --------------------------------------------- | ------------------------------------ |
+| Rosa de la India         | `public/images/ingredients/ayurveda/rosa-de-la-india.webp`         | 1254 × 1254 px, 81 KB                         | «Capullos secos de rosa de la India» |
+| Aceite de almendra dulce | `public/images/ingredients/ayurveda/aceite-de-almendra-dulce.webp` | 2187 × 1917 px, 81 KB (se recorta a cuadrado) | «Almendras dulces»                   |
 
-Requisitos de cada imagen:
+Requisitos para sustituirlas o para las demás colecciones:
 
 - **Cuadrada, 800 × 800 px** (se muestra a 108–150 px; 800 px cubre pantallas 3x y la escala de
   entrada). Opcionalmente una versión `@2x` de 1200 × 1200 px para `srcset`.
@@ -172,7 +183,7 @@ Requisitos de cada imagen:
 - Fotografía de producción propia o con licencia. No usar imágenes oficiales de Rituals sin
   autorización ni imágenes generadas que se hagan pasar por fotografía real.
 
-Para activarlas, en `src/data/experiences/ayurveda.ts`:
+Para activar una imagen, en `src/data/experiences/<id>.ts`:
 
 ```ts
 image: {
@@ -206,28 +217,26 @@ Cualquier zona puede ser una fotografía a pantalla completa con un **pedestal v
 3D real (el mismo GLB) se coloca encima desde el código. En Ayurveda lo son las propiedades (zona
 3, pedestal a la izquierda) y el cierre (zona 4, pedestal centrado).
 
-**Estado actual de Ayurveda (provisional):**
+**Estado actual de Ayurveda:** fondos limpios aportados por el usuario (pared, luz, mesa y
+pedestal, sin decoración), medidos de nuevo el 7 de diciembre de 2026:
 
-| Zona | Archivo                                                        | Tamaño      | Medidas en la foto                                                                                         |
-| ---- | -------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| 3    | `scene-wide-2.webp` (aportada por el usuario)                  | 1389 × 941  | superficie centrada en x 0,296 / y 0,791 (borde trasero 0,765, delantero 0,816); ancho 34,4 %; elipse 0,10 |
-| 4    | `scene-wide.webp` (referencia HIVEN, autorizada temporalmente) | 2048 × 1376 | superficie centrada en x 0,500 / y 0,742 (0,719–0,765); ancho 33 %; elipse 0,092                           |
+| Zona | Archivo             | Tamaño     | Superficie superior del pedestal (en px de la foto)                                                         |
+| ---- | ------------------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 3    | `scene-wide-2.webp` | 1672 × 941 | x 114–739 (centro 0,2554, ancho 37,4 %); borde trasero y 700, delantero 768 (centro 0,780); elipse 0,109    |
+| 4    | `scene-wide.webp`   | 1672 × 941 | x 510–1160 (centro 0,4994, ancho 38,9 %); borde trasero y 709,5, delantero 779 (centro 0,791); elipse 0,107 |
 
-Ambas **deben sustituirse** por ambientaciones propias. En móvil se usa la misma imagen
-horizontal: en la zona 3 se recorta centrando el pedestal (`centerPedestal`), que así sigue
-visible y sostiene el producto en 320, 390 y 768 px de ancho; pero a esos anchos se ve solo un
-tercio de la foto, con el pedestal a 0,4 de la imagen recortada y sin espacio negativo propio
-(las propiedades se leen en una banda sobre el producto). **Se recomienda una foto vertical
-específica para la zona 3** (7.1).
+La decoración (rosas, almendras, aceite, pétalos) va en capas independientes con parallax (7.4).
+En móvil se usa la misma imagen horizontal, recortada centrando el pedestal (`centerPedestal`) en
+la zona 3. Una versión vertical sigue siendo opcional (7.1).
 
 ### 7.1 Archivos
 
-| Zona | Variante   | Ruta                                                   | Resolución                | Uso                                        |
-| ---- | ---------- | ------------------------------------------------------ | ------------------------- | ------------------------------------------ |
-| 3    | Horizontal | `public/images/scenes/ayurveda/properties-wide.webp`   | **2400 × 1350 px** (16:9) | Escritorio y tableta horizontal            |
-| 3    | Vertical   | `public/images/scenes/ayurveda/properties-narrow.webp` | **1080 × 1920 px** (9:16) | Móvil y tableta vertical (**recomendada**) |
-| 4    | Horizontal | `public/images/scenes/ayurveda/scene-wide.webp`        | **2400 × 1350 px** (16:9) | Escritorio y tableta horizontal            |
-| 4    | Vertical   | `public/images/scenes/ayurveda/scene-narrow.webp`      | **1080 × 1920 px** (9:16) | Móvil y tableta vertical (**recomendada**) |
+| Zona | Variante   | Ruta                                                   | Resolución                | Uso                                 |
+| ---- | ---------- | ------------------------------------------------------ | ------------------------- | ----------------------------------- |
+| 3    | Horizontal | `public/images/scenes/ayurveda/properties-wide.webp`   | **2400 × 1350 px** (16:9) | Escritorio y tableta horizontal     |
+| 3    | Vertical   | `public/images/scenes/ayurveda/properties-narrow.webp` | **1080 × 1920 px** (9:16) | Móvil y tableta vertical (opcional) |
+| 4    | Horizontal | `public/images/scenes/ayurveda/scene-wide.webp`        | **2400 × 1350 px** (16:9) | Escritorio y tableta horizontal     |
+| 4    | Vertical   | `public/images/scenes/ayurveda/scene-narrow.webp`      | **1080 × 1920 px** (9:16) | Móvil y tableta vertical (opcional) |
 
 - **WebP**, calidad 78–82. Máximo **450 KB** la horizontal y **300 KB** la vertical. AVIF
   opcional. Opcionalmente, versiones de 3200 px / 1440 px para `srcset`.
@@ -280,3 +289,31 @@ delantero); el código centra ahí la huella del producto y calcula la parte del
 Con una foto vertical propia, quitar `centerPedestal` de `framing.narrow`. Con la foto activa, el pedestal 3D provisional deja de
 dibujarse y solo queda la sombra de contacto (`scene.shadow`). `productScale` fija el tamaño final
 del producto respecto al ancho del pedestal.
+
+### 7.4 Capas decorativas con parallax
+
+Recortes con **fondo transparente** en `public/images/scenes/ayurveda/parallax/`, aportados por
+el usuario; cada uno es una capa independiente sobre la fotografía (`scenes.*.decor`, componente
+`ParallaxScene`):
+
+| Archivo                                     | Tamaño     | Uso en la composición                                        |
+| ------------------------------------------- | ---------- | ------------------------------------------------------------ |
+| `09-rama-almendro.webp`                     | 741 × 464  | Rama que entra por la izquierda, al fondo (profundidad 5 px) |
+| `08-cuenco-dorado-rosas.webp`               | 556 × 414  | Abajo a la izquierda, sobre la mesa (10–11 px)               |
+| `07-jarron-rosas.webp`                      | 439 × 535  | Extremo derecho, sobre la mesa (7 px)                        |
+| `03-aceite-almendra-dulce.webp`             | 640 × 986  | Abajo a la derecha (10 px)                                   |
+| `04-cuenco-almendras.webp`                  | 365 × 276  | Abajo a la derecha, delante del aceite (12 px)               |
+| `05-almendras-sueltas.webp`                 | 338 × 217  | Sobre la mesa (14 px)                                        |
+| `06-petalos-rosa.webp`                      | 1756 × 846 | Origen de los pétalos sueltos (no se carga)                  |
+| `petalos/petalo-1…6.webp`                   | ≤ 200 px   | Pétalos separados de `06` conservando la transparencia       |
+| `01-rosa-india.webp`, `02-grupo-rosas.webp` | —          | Disponibles, sin usar por ahora (la escena ya tiene rosas)   |
+
+`petalos/` se generó a partir de `06-petalos-rosa.webp`: se detectó cada pétalo por su canal alfa,
+se recortó con 6 px de margen y se exportó a WebP con transparencia (200 px de ancho, 5–7 KB).
+Se usan los pétalos 1, 2, 3, 4 y 6. `background.png` y `background-center.png` (en la misma
+carpeta) no se usan ni se publican en ninguna petición.
+
+Requisitos para nuevos recortes: WebP con canal alfa, bordes limpios (sin halo blanco), luz
+coherente con la escena (cálida, desde arriba a la derecha) y, para objetos apoyados, la base
+completa visible. El código les aplica el tono de la escena (`decorTone`: brillo 0,8,
+saturación 0,9, calidez 0,14) y una sombra de contacto sobre la mesa (`shadow`).

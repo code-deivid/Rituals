@@ -6,12 +6,7 @@
  * y = -0.5. Every model, procedural or GLB, follows that convention, so the
  * carousel can place any of them without knowing what they are.
  */
-import {
-  DEFAULT_FOAM_CAN,
-  DEFAULT_JAR,
-  type FoamCanDimensions,
-  type JarDimensions,
-} from '@/types/packaging'
+import { DEFAULT_JAR, type JarDimensions } from '@/types/packaging'
 
 export interface ProfilePoint {
   x: number
@@ -170,68 +165,6 @@ export function createJarProfiles(
     },
     bodyTop: d.bodyHeight / total - 0.5,
     maxRadius: Math.max(1, r) / total,
-  }
-}
-
-/**
- * Foaming shower gel can: a straight aluminium body, a domed shoulder hidden
- * under a twist cap of almost the same diameter.
- */
-export function createFoamCanProfiles(
-  overrides: Partial<FoamCanDimensions> = {},
-  samples = 160,
-): ProductProfiles {
-  const d: FoamCanDimensions = { ...DEFAULT_FOAM_CAN, ...overrides }
-  const capBottom = d.bodyHeight + d.capGap
-  const total = capBottom + d.capHeight
-
-  const body: ProfilePoint[] = [
-    { x: 0, y: 0 },
-    { x: 1 - d.baseCorner, y: 0 },
-    ...arc(1 - d.baseCorner, d.baseCorner, d.baseCorner, d.baseCorner, -QUARTER, 0, 10),
-    { x: 1, y: d.bodyHeight },
-    ...arc(d.neckRadius, d.bodyHeight, 1 - d.neckRadius, d.shoulderHeight, 0, QUARTER, 16),
-    { x: 0, y: d.bodyHeight + d.shoulderHeight },
-  ]
-
-  const capTop = capBottom + d.capHeight
-  const r = d.capRadius
-  const lid: ProfilePoint[] = [
-    { x: 0, y: capBottom },
-    { x: r - d.capBottomCorner, y: capBottom },
-    ...arc(
-      r - d.capBottomCorner,
-      capBottom + d.capBottomCorner,
-      d.capBottomCorner,
-      d.capBottomCorner,
-      -QUARTER,
-      0,
-      6,
-    ),
-    { x: r, y: capTop - d.capTopCorner },
-    ...arc(
-      r - d.capTopCorner,
-      capTop - d.capTopCorner,
-      d.capTopCorner,
-      d.capTopCorner,
-      0,
-      QUARTER,
-      10,
-    ),
-    { x: 0, y: capTop },
-  ]
-
-  return {
-    body: normalise(resampleByArcLength(body, samples), total),
-    lid: normalise(resampleByArcLength(lid, Math.round(samples * 0.5)), total),
-    label: {
-      bottom: d.labelBottom / total - 0.5,
-      top: d.labelTop / total - 0.5,
-      radius: 1.003 / total,
-      arc: (d.labelArcDegrees * Math.PI) / 180,
-    },
-    bodyTop: d.bodyHeight / total - 0.5,
-    maxRadius: 1 / total,
   }
 }
 

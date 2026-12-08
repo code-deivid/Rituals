@@ -138,8 +138,25 @@ function drawTiles(context: Context, size: number) {
   }
 }
 
-function drawRule(context: Context, size: number) {
-  context.fillRect(-size * 0.04, -size, size * 0.08, size * 2)
+function drawTulip(context: Context, size: number) {
+  // Three petals over a stem: the Dutch tulip of Amsterdam.
+  context.beginPath()
+  context.moveTo(0, size * 0.15)
+  context.bezierCurveTo(
+    -size * 0.7,
+    size * 0.05,
+    -size * 0.75,
+    -size * 0.7,
+    -size * 0.45,
+    -size * 0.85,
+  )
+  context.lineTo(-size * 0.2, -size * 0.45)
+  context.lineTo(0, -size * 0.95)
+  context.lineTo(size * 0.2, -size * 0.45)
+  context.lineTo(size * 0.45, -size * 0.85)
+  context.bezierCurveTo(size * 0.75, -size * 0.7, size * 0.7, size * 0.05, 0, size * 0.15)
+  context.fill()
+  context.fillRect(-size * 0.04, size * 0.1, size * 0.08, size * 0.9)
 }
 
 const motifs: Record<RitualId, (context: Context, size: number) => void> = {
@@ -150,7 +167,7 @@ const motifs: Record<RitualId, (context: Context, size: number) => void> = {
   karma: drawLotus,
   jing: drawRipples,
   hammam: drawTiles,
-  homme: drawRule,
+  amsterdam: drawTulip,
 }
 
 function drawMotif(context: Context, ritual: Ritual, x: number, y: number, size: number) {
@@ -160,6 +177,12 @@ function drawMotif(context: Context, ritual: Ritual, x: number, y: number, size:
   context.strokeStyle = ritual.colors.label
   motifs[ritual.id](context, size)
   context.restore()
+}
+
+/** "AMSTERDAM COLLECTION" → ["AMSTERDAM", "COLLECTION"]. */
+function splitTitle(name: string): [string, string] {
+  const [first = '', ...rest] = name.split(' ')
+  return [first, rest.join(' ')]
 }
 
 /**
@@ -178,13 +201,19 @@ function drawJarLabel(context: Context, ritual: Ritual, width: number, height: n
   context.font = `500 ${unit * 0.9}px ${LABEL_FONTS.sans}`
   spacedText(context, 'RITUALS...', centerX, height * 0.17, 0.36)
 
+  // "The Ritual of …" collections print THE / RITUAL OF NAME; the others
+  // (Amsterdam Collection) print their name on two lines.
+  const ritualOf = ritual.name.startsWith('The Ritual of ')
+  const [over, title] = ritualOf
+    ? ['THE', `RITUAL OF ${titleName}`]
+    : splitTitle(ritual.name.toUpperCase())
   context.font = `600 ${unit * 0.66}px ${LABEL_FONTS.serif}`
-  spacedText(context, 'THE', centerX, height * 0.37, 0.12)
+  spacedText(context, over, centerX, height * 0.37, 0.12)
 
   context.font = `600 ${unit * 0.9}px ${LABEL_FONTS.serif}`
-  spacedText(context, `RITUAL OF ${titleName}`, centerX, height * 0.465, 0.07)
+  spacedText(context, title, centerX, height * 0.465, 0.07)
 
-  const productLine = ritual.product.name.replace(/^The Ritual of \w+ /, '').toLowerCase()
+  const productLine = ritual.product.name.replace(ritual.name, '').trim().toLowerCase()
   if (ritual.labelGlyph) {
     context.font = `500 ${unit * 0.9}px "Hiragino Mincho ProN", "Yu Mincho", serif`
     spacedText(context, ritual.labelGlyph, centerX, height * 0.585, 0.05)
@@ -198,41 +227,8 @@ function drawJarLabel(context: Context, ritual: Ritual, width: number, height: n
   }
 }
 
-/**
- * Label for the Homme foam can: a tall, restrained composition printed on the
- * dark aluminium body.
- */
-function drawCanLabel(context: Context, ritual: Ritual, width: number, height: number) {
-  const centerX = width / 2
-  const unit = width * 0.04
-
-  context.fillStyle = ritual.colors.label
-  context.textAlign = 'center'
-  context.textBaseline = 'middle'
-
-  context.font = `500 ${unit * 0.95}px ${LABEL_FONTS.sans}`
-  spacedText(context, 'RITUALS...', centerX, height * 0.1, 0.36)
-
-  context.font = `500 ${unit * 2.1}px ${LABEL_FONTS.serif}`
-  spacedText(context, ritual.shortName.toUpperCase(), centerX, height * 0.24, 0.24)
-
-  drawMotif(context, ritual, centerX, height * 0.34, unit * 0.55)
-
-  context.font = `500 ${unit * 1.05}px ${LABEL_FONTS.serif}`
-  spacedText(
-    context,
-    ritual.product.name.replace(/^Homme /, '').toLowerCase(),
-    centerX,
-    height * 0.43,
-    0.01,
-  )
-
-  context.font = `500 ${unit * 0.6}px ${LABEL_FONTS.sans}`
-  spacedText(context, ritual.product.volume.toUpperCase(), centerX, height * 0.93, 0.2)
-}
-
 /** Width of the generated label canvas per packaging family. */
-const LABEL_WIDTHS = { 'cream-jar': 2048, 'foam-can': 1536 } as const
+const LABEL_WIDTHS = { 'cream-jar': 2048 } as const
 
 export function createLabelTexture(
   ritual: Ritual,
@@ -242,8 +238,7 @@ export function createLabelTexture(
   const { width, height } = labelTextureSize(profiles, LABEL_WIDTHS[ritual.model.shape])
   const { canvas, context } = createCanvas(width, height)
 
-  if (ritual.model.shape === 'foam-can') drawCanLabel(context, ritual, width, height)
-  else drawJarLabel(context, ritual, width, height)
+  drawJarLabel(context, ritual, width, height)
 
   return toTexture(canvas, { color: true, anisotropy })
 }

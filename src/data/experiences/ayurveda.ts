@@ -21,12 +21,15 @@ import type { RitualExperience } from '@/types/experience'
  *   maravillosamente perfumada"; "Una cálida combinación floral que calma la
  *   piel y los sentidos al mismo tiempo."
  *
- * The ingredient photographs do not exist yet (`image: null`): the interface
- * shows a marked placeholder and requests nothing. See ASSETS.md, section 6.
+ * The ingredient photographs are the user's final files (ASSETS.md, section 6).
  */
-/** The two provisional photographs (ASSETS.md §7). */
-const sceneWide = { src: '/images/scenes/ayurveda/scene-wide.webp', width: 2048, height: 1376 }
-const sceneWide2 = { src: '/images/scenes/ayurveda/scene-wide-2.webp', width: 1389, height: 941 }
+/**
+ * The two scene photographs (ASSETS.md §7): wall, light, table and an empty
+ * pedestal only. The decoration is added on top, layer by layer, from
+ * src/data/scenes/ayurveda/*.json (editable with the Scene Editor).
+ */
+const sceneWide = { src: '/images/scenes/ayurveda/scene-wide.webp', width: 1672, height: 941 }
+const sceneWide2 = { src: '/images/scenes/ayurveda/scene-wide-2.webp', width: 1672, height: 941 }
 
 /**
  * What both Ayurveda scenes share: the same set, a dark warm wall lit low from
@@ -44,6 +47,8 @@ const warmSet = {
   // The light comes from the back right: the shadow falls forward and left.
   shadow: { opacity: 0.78, size: 1.25, offsetX: -0.22, offsetZ: 0.62 },
   palette: { text: '#f6eee2', muted: 'rgb(246 238 226 / 78%)', accent: '#e7c27f' },
+  // Studio cut-outs graded into the warm, low light of the photographs.
+  decorTone: { brightness: 0.8, saturate: 0.9, warmth: 0.14 },
   provisional: {
     wall: '#170a08',
     wallLight: '#4a1c17',
@@ -80,13 +85,19 @@ export const ayurvedaExperience: RitualExperience = {
     {
       name: 'Rosa de la India',
       text: 'Conocida por sus propiedades relajantes y equilibrantes. Su delicado aroma fomenta el equilibrio y la positividad.',
-      image: null,
+      image: {
+        src: '/images/ingredients/ayurveda/rosa-de-la-india.webp',
+        alt: 'Capullos secos de rosa de la India',
+      },
       tone: '#B93A4A',
     },
     {
       name: 'Aceite de almendra dulce',
       text: 'Hidratante y nutritivo, deja la piel suave, flexible y maravillosamente perfumada.',
-      image: null,
+      image: {
+        src: '/images/ingredients/ayurveda/aceite-de-almendra-dulce.webp',
+        alt: 'Almendras dulces',
+      },
       tone: '#C9A06A',
     },
   ],
@@ -126,79 +137,76 @@ export const ayurvedaExperience: RitualExperience = {
     // read on the right, over the wall.
     properties: {
       ...warmSet,
-      // PROVISIONAL photograph provided by the user (scene-wide-2.webp).
       image: { wide: sceneWide2, narrow: sceneWide2 },
       framing: {
-        // Measured on the picture: top of the pedestal centred at x 0.296,
-        // y 0.791 (back rim 0.765, front rim 0.816), 34.4 % of the width; its
-        // ellipse is 0.10 times as tall as it is wide.
+        // Measured on scene-wide-2.webp (1672 × 941): top of the pedestal from
+        // x 114 to 739 px (37.4 % of the width, centre 0.255), back rim at
+        // y 700, front rim at 768 (centre 0.780); its ellipse is 0.109 times
+        // as tall as it is wide. Seen from slightly above (≈ 6°).
         wide: {
-          width: 1389,
+          width: 1672,
           height: 941,
           focusX: 0.5,
           focusY: 0.62,
-          contactX: 0.296,
-          contactY: 0.791,
-          pedestalWidth: 0.344,
-          productScale: 0.68,
-          surfaceRatio: 0.1,
-          tilt: 0.08,
-          horizon: 0.77,
+          contactX: 0.2554,
+          contactY: 0.78,
+          pedestalWidth: 0.3738,
+          productScale: 0.58,
+          surfaceRatio: 0.109,
+          tilt: 0.1,
+          horizon: 0.8,
         },
         // Portrait: same picture, cropped so the pedestal is centred.
         narrow: {
-          width: 1389,
+          width: 1672,
           height: 941,
           focusX: 0.2,
           focusY: 0.6,
           centerPedestal: true,
-          contactX: 0.296,
-          contactY: 0.791,
-          pedestalWidth: 0.344,
-          productScale: 0.42,
-          surfaceRatio: 0.1,
-          tilt: 0.08,
-          horizon: 0.77,
+          contactX: 0.2554,
+          contactY: 0.78,
+          pedestalWidth: 0.3738,
+          productScale: 0.4,
+          surfaceRatio: 0.109,
+          tilt: 0.1,
+          horizon: 0.8,
         },
       },
     },
     // Zone 4: the product stands on the pedestal in the centre.
     closing: {
       ...warmSet,
-      // PROVISIONAL scene, used with the user's authorisation to validate the
-      // integration: an empty wooden pedestal (HIVEN reference plate). It will
-      // be replaced by a custom Ayurveda photograph (ASSETS.md §7).
       image: { wide: sceneWide, narrow: sceneWide },
       framing: {
-        // Measured on the picture: top of the pedestal centred at x 0.500,
-        // y 0.742 (back rim 0.719, front rim 0.765), 33 % of the width; its
-        // ellipse is 0.092 times as tall as it is wide.
+        // Measured on scene-wide.webp (1672 × 941): top of the pedestal from
+        // x 510 to 1160 px (38.9 %, centre 0.499), back rim at y 709.5, front
+        // rim at 779 (centre 0.791); ellipse 0.107.
         wide: {
-          width: 2048,
-          height: 1376,
+          width: 1672,
+          height: 941,
           focusX: 0.5,
           focusY: 0.62,
-          contactX: 0.5,
-          contactY: 0.742,
-          pedestalWidth: 0.3306,
-          productScale: 0.5,
-          surfaceRatio: 0.092,
-          tilt: 0.08,
-          horizon: 0.705,
+          contactX: 0.4994,
+          contactY: 0.791,
+          pedestalWidth: 0.3888,
+          productScale: 0.44,
+          surfaceRatio: 0.107,
+          tilt: 0.1,
+          horizon: 0.8,
         },
         // Same picture on portrait screens, cropped around the pedestal.
         narrow: {
-          width: 2048,
-          height: 1376,
+          width: 1672,
+          height: 941,
           focusX: 0.5,
           focusY: 0.7,
-          contactX: 0.5,
-          contactY: 0.742,
-          pedestalWidth: 0.3306,
-          productScale: 0.42,
-          surfaceRatio: 0.092,
-          tilt: 0.08,
-          horizon: 0.705,
+          contactX: 0.4994,
+          contactY: 0.791,
+          pedestalWidth: 0.3888,
+          productScale: 0.4,
+          surfaceRatio: 0.107,
+          tilt: 0.1,
+          horizon: 0.8,
         },
       },
     },

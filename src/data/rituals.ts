@@ -5,15 +5,17 @@ import type { Ritual, RitualId } from '@/types/ritual'
  *
  * Every collection is represented by one concrete product (`product`). Its key
  * ingredients and notes come from that product's official page on
- * rituals.com/es-es (checked on 5 December 2026; every URL answered 200).
+ * rituals.com/es-es (checked on 5 December 2026, Amsterdam on 8 December 2026;
+ * every URL answered 200).
  * `collectionIngredients` lists what the wider collection is built around when
  * it differs from the product. Do not add claims, percentages or ingredients
  * without an official source.
  *
  * Colours were measured on the art-direction reference (Ayurveda, Yozakura,
- * Mehr, Sakura, Hammam) and corrected for the lighting of the shot. Karma, Jing
- * and Homme do not appear in the reference: their colours are approximations
- * until official packshots are supplied (see ASSETS.md).
+ * Mehr, Sakura, Hammam) and corrected for the lighting of the shot. Karma and
+ * Jing do not appear in the reference: their colours are approximations until
+ * official packshots are supplied (see ASSETS.md). Amsterdam's GLB carries its
+ * own materials; its colours only drive the light and the procedural fallback.
  *
  * Textures: set a path (relative to /public) once the file exists. While a field
  * is `null` no request is made and the procedural fallback is drawn.
@@ -258,34 +260,50 @@ export const rituals: readonly Ritual[] = [
     ],
   },
   {
-    id: 'homme',
-    name: 'Homme',
-    shortName: 'Homme',
-    summary: 'Madera de cedro y un potente complejo de vitamina E.',
+    id: 'amsterdam',
+    name: 'Amsterdam Collection',
+    // Shown in full in the carousel, as Rituals names it.
+    shortName: 'Amsterdam Collection',
+    summary: 'Tulipán holandés y yuzu en una perfumada fusión de culturas.',
     description:
-      'La línea masculina de Rituals: en su cuidado corporal y capilar, la madera de cedro y la vitamina E forman un complejo de alto rendimiento.',
+      'Una colección exclusiva creada con el Rijksmuseum de Ámsterdam: tulipanes holandeses y yuzu rinden homenaje a la conexión histórica entre Oriente y Occidente.',
     product: {
-      name: 'Homme Foaming Shower Gel',
-      type: 'Gel de ducha en espuma',
-      volume: '200 ml',
-      url: 'https://www.rituals.com/es-es/rituals-homme-shower-foam-1119072.html',
+      // The page title reads "Amsterdam Collection Body Cream"; its description
+      // calls it a whipped body cream ("crema corporal batida").
+      name: 'Amsterdam Collection Body Cream',
+      type: 'Crema corporal batida',
+      volume: '220 ml',
+      url: 'https://www.rituals.com/es-es/amsterdam-collection-body-cream-220ml-1118766.html',
     },
     ingredients: [
-      { name: 'Madera de cedro', note: 'Su aceite es conocido por calmar el cuerpo y la mente.' },
-      { name: 'Vitamina E', note: 'Forma, con la madera de cedro, el complejo de la gama.' },
+      {
+        name: 'Tulipán holandés',
+        note: 'Se une al yuzu en una perfumada fusión de culturas entre Oriente y Occidente.',
+      },
+      {
+        name: 'Yuzu',
+        note: 'Procedente del este de Asia, es muy popular por sus propiedades nutritivas.',
+      },
     ],
-    collectionIngredients: ['Madera de cedro', 'Vitamina E'],
-    colors: { primary: '#1F1F21', secondary: '#121214', light: '#C9A46A', label: '#D6D0C4' },
+    collectionIngredients: ['Tulipán holandés', 'Yuzu'],
+    // White jar, blue print, gold lid; neutral white light so the blue stays true.
+    colors: { primary: '#F2F1EE', secondary: '#C8A66A', light: '#FFFFFF', label: '#2E4F8F' },
     labelGlyph: null,
-    model: { shape: 'foam-can', lidFinish: 'matte', glbUrl: null },
+    // Final model modelled in Blender; the procedural jar is only the fallback.
+    // The white jar takes far more light than the coloured ones: a lower gain
+    // keeps the white from blowing out and the blue print from turning lilac.
+    model: {
+      shape: 'cream-jar',
+      lidFinish: 'metal',
+      glbUrl: '/models/amsterdam-final.glb',
+      exposure: 0.78,
+    },
     textures: { label: null, lid: null, lidBump: null },
     fallbackImage: null,
-    officialUrl: 'https://www.rituals.com/es-es/collection/homme',
+    officialUrl: 'https://www.rituals.com/es-es/collection/amsterdam',
     sources: [
-      'https://www.rituals.com/es-es/collection/homme',
-      'https://www.rituals.com/es-es/collection/homme/body-hair',
-      'https://www.rituals.com/es-es/rituals-homme-shower-foam-1119072.html',
-      'https://www.rituals.com/es-es/rituals-homme-shower-foam-50ml-1119070.html',
+      'https://www.rituals.com/es-es/collection/amsterdam',
+      'https://www.rituals.com/es-es/amsterdam-collection-body-cream-220ml-1118766.html',
     ],
   },
 ]

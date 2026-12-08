@@ -3,10 +3,10 @@ import type { PackagingModel } from './packaging'
 export type { PackagingShape } from './packaging'
 
 export type RitualId =
-  'sakura' | 'yozakura' | 'ayurveda' | 'mehr' | 'karma' | 'jing' | 'hammam' | 'homme'
+  'sakura' | 'yozakura' | 'ayurveda' | 'mehr' | 'karma' | 'jing' | 'hammam' | 'amsterdam'
 
 /** Surface treatment of the lid or cap. */
-export type LidFinish = 'wood' | 'metal' | 'matte'
+export type LidFinish = 'wood' | 'metal'
 
 export interface Ingredient {
   /** Name exactly as Rituals publishes it for the product. */
@@ -40,6 +40,13 @@ export type RitualModel = PackagingModel & {
   lidFinish: LidFinish
   /** Path to a GLB in /public/models. `null` means the procedural model is used. */
   glbUrl: string | null
+  /**
+   * Optional gain on the GLB's body and label colours (default 1; the lid is
+   * left as authored). Keeps a white
+   * packaging from blowing out under the studio light, so its print keeps its
+   * hue; the file itself is never changed.
+   */
+  exposure?: number
 }
 
 /**

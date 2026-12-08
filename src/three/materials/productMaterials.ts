@@ -53,8 +53,6 @@ const lidSurfaces: Record<
   wood: { roughness: 0.46, metalness: 0, clearcoat: 0.45, bumpScale: 0.6 },
   // Brushed, anodised metal (Mehr).
   metal: { roughness: 0.28, metalness: 0.95, clearcoat: 0, bumpScale: 0.25 },
-  // Soft-touch plastic cap (Homme).
-  matte: { roughness: 0.62, metalness: 0, clearcoat: 0.1, bumpScale: 0.15 },
 }
 
 export interface ExternalSurfaceTextures {
@@ -86,7 +84,6 @@ export function createProductMaterials(
   external: ExternalSurfaceTextures = { lid: null, lidBump: null },
 ): ProductMaterials {
   const { colors, model } = ritual
-  const isCan = model.shape === 'foam-can'
   const bodyColor = new Color(colors.primary)
   // An external lid map carries its own colour, so it is not tinted again.
   const lidColor = new Color(external.lid ? '#ffffff' : colors.secondary)
@@ -96,12 +93,12 @@ export function createProductMaterials(
   const body = new MeshPhysicalMaterial({
     color: bodyColor.clone(),
     vertexColors: true,
-    // Frosted, slightly soft-touch body (jars) or satin-lacquered aluminium (can).
-    roughness: isCan ? 0.42 : 0.52,
-    metalness: isCan ? 0.35 : 0,
-    clearcoat: isCan ? 0.6 : 0.3,
-    clearcoatRoughness: isCan ? 0.25 : 0.42,
-    sheen: isCan ? 0 : 0.18,
+    // Frosted, slightly soft-touch glass body.
+    roughness: 0.52,
+    metalness: 0,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.42,
+    sheen: 0.18,
     sheenRoughness: 0.8,
     sheenColor: bodyColor.clone().lerp(new Color('#ffffff'), 0.35),
     emissive: new Color(colors.light),

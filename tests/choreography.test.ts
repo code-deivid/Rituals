@@ -20,9 +20,8 @@ import {
   sceneAmountAt,
   sceneAnchor,
   sceneFraming,
-  DIM_FLOOR,
-  DIM_WINDOW,
-  REVEAL_WINDOW,
+  SLIDE_WINDOW,
+  zoneLayerAt,
   travelEase,
   travelSeconds,
   zoneKind,
@@ -152,38 +151,68 @@ describe('photographic scenes', () => {
   })
 
   it('brings the first scene out of the black as the product lands on it', () => {
-    expect(sceneAmountAt(1, 2, hasScene)).toEqual({ set: 0, weight: 0, contact: 0 })
+    expect(sceneAmountAt(1, 2, hasScene)).toEqual({ set: 0, shift: 0, weight: 0, contact: 0 })
     const half = sceneAmountAt(1.5, 2, hasScene)
     expect(half.set).toBeGreaterThan(0.2)
     expect(half.set).toBeLessThan(0.8)
     expect(half.contact).toBe(0)
-    expect(sceneAmountAt(2, 2, hasScene)).toEqual({ set: 1, weight: 1, contact: 1 })
+    expect(sceneAmountAt(2, 2, hasScene)).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
     // The final scene is not there yet.
     expect(sceneAmountAt(2, 3, hasScene).set).toBe(0)
   })
 
-  it('passes from one photograph to the other through shadow, never showing both', () => {
+  it('slides from one photograph to the other like two sections of a page', () => {
     const at = (progress: number) => ({
       first: sceneAmountAt(progress, 2, hasScene),
       second: sceneAmountAt(progress, 3, hasScene),
     })
     // The first shadow goes as the product lifts off…
     expect(at(2.15).first.contact).toBe(0)
-    for (let progress = 2; progress <= 3; progress += 0.01) {
+    let previous = at(2)
+    for (let progress = 2.01; progress < 3; progress += 0.01) {
       const { first, second } = at(progress)
-      // What shows of the first picture through the second (drawn on top).
-      const firstSeen = first.set * (1 - second.set)
-      expect(Math.min(firstSeen, second.set)).toBeLessThan(0.22)
+      // Both fully opaque, edge to edge (no gap, no overlap), moving upwards.
+      expect(first.set).toBe(1)
+      expect(second.set).toBe(1)
+      expect(second.shift - first.shift).toBeCloseTo(1, 9)
+      expect(first.shift).toBeLessThanOrEqual(previous.first.shift)
       // The light passes from one scene to the other.
       expect(first.weight + second.weight).toBeCloseTo(1, 6)
+      previous = { first, second }
     }
-    expect(at(2 + DIM_WINDOW.to).first.set).toBeCloseTo(DIM_FLOOR, 6)
-    expect(at(2 + REVEAL_WINDOW.from).second.set).toBe(0)
-    expect(at(2 + REVEAL_WINDOW.to).second.set).toBeCloseTo(1, 6)
-    // …and the second shadow appears only as it lands.
+    expect(at(2).first.shift).toBe(0)
+    expect(at(2).second.set).toBe(0)
+    expect(at(2 + SLIDE_WINDOW.to).second.shift).toBeCloseTo(0, 6)
+    // …and the second shadow appears only as it lands, on a still pedestal.
     expect(at(2.6).second.contact).toBe(0)
-    expect(at(3).second).toEqual({ set: 1, weight: 1, contact: 1 })
+    expect(at(3).second).toEqual({ set: 1, shift: 0, weight: 1, contact: 1 })
     expect(at(3).first.set).toBe(0)
+    // Out of sight at either end: above once passed, below before its turn.
+    expect(at(3).first.shift).toBe(-1)
+    expect(at(2).second.shift).toBe(1)
+    expect(zoneLayerAt(3, 2, hasScene, { enter: 0, leave: 0 }, LAYER_WINDOWS).leave).toBe(1)
+  })
+
+  it('does not slide with reduced motion: the next scene fades in, in place', () => {
+    const first = sceneAmountAt(2.5, 2, hasScene, undefined, { reducedMotion: true })
+    const second = sceneAmountAt(2.5, 3, hasScene, undefined, { reducedMotion: true })
+    expect(first.shift).toBe(0)
+    expect(second.shift).toBe(0)
+    expect(first.set).toBe(1)
+    expect(second.set).toBeGreaterThan(0)
+    expect(second.set).toBeLessThan(1)
+  })
+
+  it('keeps the texts of a sliding scene on it, and brings the next ones late', () => {
+    const out = { enter: 0, leave: 0 }
+    // The properties stay and leave with their photograph.
+    expect(zoneLayerAt(2.5, 2, hasScene, out, LAYER_WINDOWS).leave).toBe(0)
+    // The closing words arrive with theirs, and come forward once it is in place.
+    expect(zoneLayerAt(2.4, 3, hasScene, out, LAYER_WINDOWS).enter).toBe(0)
+    expect(zoneLayerAt(3, 3, hasScene, out, LAYER_WINDOWS).enter).toBe(1)
+    // Elsewhere, and with reduced motion, the usual fades.
+    expect(zoneLayerAt(1.3, 1, hasScene, out, LAYER_WINDOWS).leave).toBeGreaterThan(0.5)
+    expect(zoneLayerAt(2.5, 2, hasScene, out, LAYER_WINDOWS, true).leave).toBe(1)
   })
 
   it('is reversible: the same position gives the same scene state', () => {

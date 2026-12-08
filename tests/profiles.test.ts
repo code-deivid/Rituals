@@ -1,16 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
-  createFoamCanProfiles,
   createJarProfiles,
   labelTextureSize,
   profileLength,
   resampleByArcLength,
 } from '@/three/geometry/profiles'
 
-describe.each([
-  ['jar', createJarProfiles()],
-  ['foam can', createFoamCanProfiles()],
-])('%s profiles', (_name, profiles) => {
+describe.each([['jar', createJarProfiles()]])('%s profiles', (_name, profiles) => {
   it('spans exactly one unit, base at -0.5', () => {
     const ys = [...profiles.body, ...profiles.lid].map((p) => p.y)
     expect(Math.min(...ys)).toBeCloseTo(-0.5)
@@ -37,11 +33,6 @@ describe('parametric dimensions', () => {
     const base = createJarProfiles()
     const tall = createJarProfiles({ bodyHeight: 1.6 })
     expect(tall.bodyTop).toBeGreaterThan(base.bodyTop)
-  })
-
-  it('the foam can is much taller than wide', () => {
-    const can = createFoamCanProfiles()
-    expect(1 / (can.maxRadius * 2)).toBeGreaterThan(3)
   })
 
   it('label texture size follows the band aspect', () => {

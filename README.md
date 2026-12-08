@@ -19,19 +19,21 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 
 ## Estado por fases
 
-| Fase | Contenido                                                                                                                                                          | Estado                                           |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| 1    | Arquitectura, geometría de envases, materiales, iluminación                                                                                                        | Hecha                                            |
-| 2    | Carrusel de 8 colecciones, navegación, rotaciones, transiciones                                                                                                    | Hecha                                            |
-| 2.5  | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central                                                                    | Hecha                                            |
-| 2.6  | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel                                                         | Hecha                                            |
-| 2.7  | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento                                                                             | Hecha                                            |
-| 3    | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto                                                                                         | Hecha (solo Ayurveda)                            |
-| 3.1  | Experiencia replanteada en cuatro zonas a pantalla completa (scroll por secciones, referencia HIVEN)                                                               | Sustituida por 3.2                               |
-| 3.2  | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap                                                                       | Sustituida por 3.3                               |
-| 3.3  | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escenas fotográficas con pedestal en las zonas 3 y 4 | Hecha (solo Ayurveda, fotografías provisionales) |
-| 4    | Experiencias de las demás colecciones, Homme, recursos definitivos de ingredientes                                                                                 | Pendiente                                        |
-| 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                         | Pendiente                                        |
+| Fase | Contenido                                                                                                                                                                               | Estado                |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 1    | Arquitectura, geometría de envases, materiales, iluminación                                                                                                                             | Hecha                 |
+| 2    | Carrusel de 8 colecciones, navegación, rotaciones, transiciones                                                                                                                         | Hecha                 |
+| 2.5  | Fidelidad visual: envases parametrizables, bote Homme, texturas externas, configuración central                                                                                         | Hecha                 |
+| 2.6  | Modelos GLB definitivos de Ayurveda y Mehr, resplandor solo en el producto activo, preparación para Vercel                                                                              | Hecha                 |
+| 2.7  | GLB definitivos para siete colecciones (todas salvo Homme), ajuste de la luz de acento                                                                                                  | Hecha                 |
+| 3    | Experiencias de ritual guiadas por datos; Ayurveda como prueba de concepto                                                                                                              | Hecha (solo Ayurveda) |
+| 3.1  | Experiencia replanteada en cuatro zonas a pantalla completa (scroll por secciones, referencia HIVEN)                                                                                    | Sustituida por 3.2    |
+| 3.2  | Recorrido continuo ligado al scroll nativo (GSAP ScrollTrigger con `scrub`), sin scroll snap                                                                                            | Sustituida por 3.3    |
+| 3.3  | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escenas fotográficas con pedestal y capas con parallax en las zonas 3 y 4 | Hecha (solo Ayurveda) |
+| 3.4  | Homme sustituida por Amsterdam Collection (GLB definitivo, luz blanca neutra); retirado el bote de espuma procedural                                                                    | Hecha                 |
+| 3.5  | Decoración en JSON por colección y zona, 23 pétalos por zona en cuatro planos de profundidad, Scene Editor integrado (solo desarrollo)                                                  | Hecha (solo Ayurveda) |
+| 4    | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
+| 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                                              | Pendiente             |
 
 Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
 han retirado: el carrusel es la portada permanente.
@@ -98,6 +100,12 @@ tests/                       Vitest
 
 ### Movimiento del carrusel
 
+El nombre de la colección seleccionada usa **EB Garamond Regular** (400, sin cursiva), la
+alternativa libre (SIL Open Font License) a Garamond, alojada en
+`public/fonts/eb-garamond-latin-400.woff2` con su licencia (`EB-Garamond-OFL.txt`) y declarada con
+`@font-face` y `font-display: swap` en `styles/main.scss` (`--font-collection`). Sin peticiones a
+Google Fonts. Solo afecta a `.carousel-caption__name`; el resto de la identidad no cambia.
+
 Todo deriva de un único valor continuo, `position`, animado con GSAP. Para cada producto se
 calcula su distancia en el anillo y de ella salen, por interpolación, el desplazamiento
 horizontal, la escala **uniforme**, la inclinación, el giro hacia el centro, la presencia y el
@@ -124,14 +132,16 @@ saltos.
 - `carouselConfig.tilt`, `depthPerSlot` y `presence`: inclinación, profundidad y atenuación;
 - `carouselConfig.glow`: intensidad, tamaño y brillo interior de la base;
 - `lightingConfig`: exposición, entorno, luz principal, contraluces, relleno, acento y softboxes;
-- `packagingDisplayHeight`: altura de cada familia de envase respecto al tarro (los envases se
-  alinean sobre la misma base).
+- `packagingDisplayHeight`: altura de cada familia de envase respecto al tarro (hoy solo el tarro;
+  los envases se alinean sobre la misma base).
 
 ### Envases
 
-`src/types/packaging.ts` describe dos familias, `cream-jar` (tarro de 220 ml) y `foam-can`
-(bote de espuma de 200 ml). Cada colección puede sobrescribir cualquier medida en
-`model.dimensions`, y la geometría se cachea por forma y dimensiones. Un sombreado bakeado en
+`src/types/packaging.ts` describe la familia `cream-jar` (tarro de 220 ml), la única que usan
+las ocho colecciones desde que Amsterdam Collection sustituyó a Homme (el bote de espuma
+`foam-can`, su etiqueta alta y el acabado `matte` se retiraron). Cada colección puede
+sobrescribir cualquier medida en `model.dimensions`, y la geometría se cachea por forma y
+dimensiones. Un sombreado bakeado en
 los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 ## Navegación
@@ -180,11 +190,13 @@ la pose del producto, la visibilidad de cada capa de texto y la presencia de cad
 3. **Propiedades.** Los ingredientes se desvanecen; el producto viaja a la izquierda, se reduce y
    se posa en el pedestal de una escena fotográfica que sale del negro. El resplandor inferior se
    apaga, aparece la sombra de contacto y las propiedades entran escalonadas a la derecha.
-4. **Escena final.** Las propiedades se desvanecen; el producto se eleva en un arco suave del
-   pedestal izquierdo al central (su sombra se va al despegar). La primera foto se oscurece y la
-   segunda surge de esa penumbra mientras el producto está en el aire, de modo que nunca se ven
-   los dos pedestales a la vez; al posarse aparece la nueva sombra. Arriba, una cita, «Ver la
-   colección» y «Volver a las colecciones». La tapa no se abre en ningún momento.
+4. **Escena final.** Como si se bajara por la página: las dos escenas son secciones consecutivas
+   a pantalla completa. La foto de las propiedades sube y sale por arriba, con sus textos, mientras
+   la final entra desde abajo, pegada a ella, las dos siempre opacas. El producto, siempre
+   visible, deja el pedestal izquierdo en un arco suave (su sombra se va al despegar), va al centro
+   reduciéndose y se posa en el pedestal central cuando este ya está quieto; entonces aparece la
+   nueva sombra, y la cita, «Ver la colección» y «Volver a las colecciones» se asientan arriba. La
+   tapa no se abre en ningún momento.
 
 ### Navegación por zonas
 
@@ -222,16 +234,24 @@ la pose del producto, la visibilidad de cada capa de texto y la presencia de cad
   cruzarse con el texto siguiente.
 - **Textos.** Cada fotograma fija `--in` y `--out` (0–1) en cada capa; los elementos entran
   escalonados (`--d`) y salen juntos (`LAYER_WINDOWS`).
-- **Escenas.** `sceneAmountAt(progress, zona, hasScene)` da, para cada escena, la opacidad de su
-  foto (`set`), su peso en la luz (`weight`) y su sombra de contacto (`contact`). Desde el negro,
-  la foto aparece del 15 % al 85 % del tramo. Entre dos escenas, la primera se oscurece hasta un
-  10 % (`DIM_WINDOW`, 14–42 %) y la segunda, dibujada encima, aparece del 42 % al 72 %
-  (`REVEAL_WINDOW`): en ningún momento se superponen dos fotos visibles. La sombra se va en el
-  primer 12 % del despegue y llega en el último 30 % del aterrizaje. La luz del producto es la
-  mezcla ponderada de la de cada escena (`RitualDirector.setScenes`).
+- **Escenas.** `sceneAmountAt(progress, zona, hasScene)` da, para cada escena, valores
+  separados: la opacidad de su foto (`set`, solo cambia junto al escenario negro, del 15 % al 85 %
+  del tramo), su **posición vertical** (`shift`, en alturas de pantalla: 0 en su sitio, −1 justo
+  encima, 1 justo debajo), su peso en la luz (`weight`) y su sombra de contacto (`contact`: se va
+  en el primer 12 % del despegue y llega en el último 30 % del aterrizaje). Entre dos escenas
+  (`slidesBetweenScenes`) ambas fotos quedan al 100 % y se desplazan juntas con `translate`, la
+  segunda exactamente debajo de la primera (`shift` de una = `shift` de la otra + 1: sin huecos
+  ni solapes), del 4 % al 82 % del tramo (`SLIDE_WINDOW`), así que el pedestal final ya está quieto
+  cuando el producto se posa. La foto, su sombra de contacto (dibujada en la misma capa) y los
+  textos de la zona se desplazan juntos; el pedestal 3D provisional, si lo hay, también. Los textos
+  de la escena que se va no se desvanecen: salen con ella; los de la que llega se asientan del 68 %
+  al 100 % (`SLIDE_LAYER_ENTER`, `zoneLayerAt`), para no cruzarse con el producto. La luz del
+  producto es la mezcla ponderada de la de cada escena (`RitualDirector.setScenes`).
 - **La cámara no se mueve**: la colocación en píxeles depende de un FOV fijo.
 
-Con `prefers-reduced-motion` cada tramo dura 0,35 s, el producto solo cambia de posición y escala
+Con `prefers-reduced-motion` cada tramo dura 0,35 s, no hay deslizamiento vertical entre escenas
+(la siguiente aparece en su sitio con un fundido breve, para no mover toda la pantalla), el
+producto solo cambia de posición y escala
 y los textos solo cambian de opacidad. Sin WebGL, la silueta del envase sigue el mismo recorrido.
 
 ### Escenas fotográficas con pedestal
@@ -264,23 +284,170 @@ referencia). La sombra de contacto es CSS sobre la foto y bajo el producto: oclu
 y una sombra suave desplazada lejos de la luz, aplanadas con `surfaceRatio`. Con foto no se dibuja
 ningún pedestal ni decorado por código.
 
-**Ayurveda** usa dos fotografías **provisionales**:
+**Ayurveda** usa dos fondos limpios (pared, luz, mesa y pedestal), medidos de nuevo:
 
-- Zona 3: `public/images/scenes/ayurveda/scene-wide-2.webp` (1389 × 941, aportada por el usuario),
-  pedestal a la izquierda (centro x 0,296, y 0,791, ancho 34,4 %, elipse 0,10). En vertical se
-  recorta la misma imagen centrando el pedestal; el producto es menor (`productScale` 0,42).
-- Zona 4: `public/images/scenes/ayurveda/scene-wide.webp` (2048 × 1376), el pedestal vacío de la
-  referencia HIVEN, usado temporalmente con autorización expresa (centro 0,5 / 0,742, ancho 33 %).
+- Zona 3: `scene-wide-2.webp` (1672 × 941), pedestal a la izquierda (centro 0,2554 / 0,780,
+  ancho 37,4 %, elipse 0,109, inclinación 0,1). En vertical se recorta centrando el pedestal.
+- Zona 4: `scene-wide.webp` (1672 × 941), pedestal centrado (0,4994 / 0,791, ancho 38,9 %,
+  elipse 0,107).
+
+### Capas decorativas y parallax
+
+La decoración de cada escena es **un JSON por colección y zona**:
+`src/data/scenes/<colección>/<zona>.json` (hoy `ayurveda/properties.json` y
+`ayurveda/closing.json`). Se cargan en el build con `import.meta.glob` (`sceneComposition.ts`),
+se validan en los tests con el esquema de `src/experience/compositionSchema.ts` y los dibuja
+`ParallaxScene.vue` con recortes WebP transparentes. No hay geometría 3D por elemento: la única
+capa WebGL es la del producto. Lo normal es editarlos con el **Scene Editor** (sección
+siguiente), no a mano.
+
+Cada elemento (`DecorItem`) tiene su propio `id`, aunque varios compartan imagen:
+
+- **Posición** `x`/`y` en fracciones de la foto, dentro del mismo rectángulo `cover` (sigue su
+  recorte y escala). También tiene **ancla** (centro o base, para los objetos apoyados),
+  **escala** (`size`, ancho / ancho de la foto), **rotación** y **espejo**.
+- **Profundidad Z** (`depth`, px al llevar el cursor al borde): define la sensación de distancia
+  y cuánto se mueve el elemento. Es independiente del orden de dibujado. `parallax.x/y` matiza la
+  intensidad por eje (los objetos apoyados usan `y` 0,15 para no separarse de la mesa).
+- **Plano y orden** (`layer` y `order`): `back` dibuja detrás del canvas del producto y `front`
+  delante (bajo los textos); `order` ordena dentro de cada plano.
+- **Aspecto:** `opacity`, `blur` (solo en primer plano: es caro), `light` (sobre el `decorTone`
+  de la escena) y una sombra de contacto opcional (`shadow`).
+- **Animación ambiental** (`drift`): bucles muy lentos (≥ 10 s) de pocos px y grados, con fase
+  propia.
+- **`visible` / `locked`:** ocultar o bloquear un elemento (el bloqueo solo afecta al editor).
+- **Pantallas:** `breakpoints.desktop` es la composición principal. `tablet` y `mobile` son
+  listas propias o `null` (heredan: móvil → tablet → escritorio). Móvil es < 640 px; tablet,
+  < 1024 px o vertical.
+
+**Pétalos de Ayurveda (zonas 3 y 4, escritorio):**
+
+| Plano        | Pétalos                    | Tamaño                        | Recorrido por eje |
+| ------------ | -------------------------- | ----------------------------- | ----------------- |
+| Lejano       | 6                          | pequeño                       | 5–14 px           |
+| Intermedio   | 8                          | moderado                      | 16–39 px          |
+| Cercano      | 6 (3 delante del producto) | mayor                         | 42–78 px          |
+| Primer plano | 3                          | grande, con desenfoque ligero | 84–118 px         |
+
+- Tablet lleva 14 pétalos y móvil 10, sin desenfoque.
+- Están colocados fuera de la etiqueta, los textos y los botones (lo comprueba
+  `tests/parallax.test.ts`).
+- Las seis variantes reutilizan los recortes `petalo-1…6`.
+- Cada pétalo mezcla dos canales del cursor, uno rápido (τ 0,42 s) y otro lento (τ 0,95 s), con
+  un retardo propio (`--lag`). Así no se mueven en bloque.
+
+**Cursor.** `usePointerParallax` escucha `pointermove` (solo ratón: `hover: hover` y
+`pointer: fine`; sin giroscopio), amortigua con una exponencial independiente de la tasa de
+fotogramas (`damp`, τ = 0,42 s) en el ticker de GSAP y escribe `--px` / `--py` (−1…1) en los dos
+contenedores de escenas: ningún estado de Vue cambia por fotograma y el ticker se detiene cuando
+todo está quieto. Al salir el cursor de la ventana, perder el foco o dejar de verse las escenas,
+las capas vuelven despacio a su sitio. Cada elemento se mueve solo con `transform` (GPU).
+
+**Con el desplazamiento entre escenas** cada capa viaja con su foto, y además `--slide` le añade
+un pequeño recorrido vertical proporcional a su profundidad (`SLIDE_DEPTH`): las capas cercanas se
+adelantan un poco, lo que da profundidad al desplazamiento. Es reversible porque deriva del mismo
+`progress`. Pedestal, producto y sombra de contacto son la foto (profundidad 0): siempre
+alineados.
+
+Con `prefers-reduced-motion` no hay parallax ni deriva. Los listeners y el ticker se liberan al
+volver al carrusel (`onScopeDispose`). Las imágenes decorativas tienen `alt=""`,
+`aria-hidden` y `pointer-events: none`.
 
 **Sin fotografía** (`image` a `null`) no se pide ningún archivo: el fondo es un decorado en CSS y
 el pedestal un cilindro de madera en Three.js (`ScenePedestal`). Requisitos: `ASSETS.md`, sección 7.
+
+### Scene Editor (solo desarrollo)
+
+Editor visual de las composiciones de decoración, integrado en la propia página: la escena real
+(con su recorte, su luz y el canvas del producto) es el viewport.
+
+**Disponibilidad.**
+
+- Solo existe con `npm run dev`. `App.vue` lo carga con una importación dinámica detrás de
+  `import.meta.env.DEV`, así que el build de producción no contiene ni sus componentes, ni sus
+  estilos, ni sus listeners.
+- El middleware de guardado (`tools/sceneEditorServer.ts`) es un plugin `apply: 'serve'`.
+- En Vercel o con `npm run preview`, `?editor=1` y Ctrl + Shift + E no hacen nada.
+
+**Abrir y cerrar.**
+
+- Para abrirlo, añade `?editor=1` a la URL (por ejemplo `http://localhost:5173/?editor=1`) o pulsa
+  Ctrl + Shift + E. Queda abierto al recargar esa pestaña.
+- Ctrl + Shift + E o ✕ lo cierran y quitan `?editor=1`: el sitio vuelve a ser exactamente el
+  publicado.
+- Al abrirlo, entra en la experiencia de la colección y viaja a la zona elegida.
+
+**Interfaz.**
+
+- **Barra superior:**
+  - colección y zona;
+  - pantalla: Auto, Escritorio, Tablet o Móvil, para forzar qué composición se edita y se ve;
+  - herramientas G/S/R, deshacer y rehacer;
+  - **Congelado / En movimiento**: congela el parallax y la animación ambiental mientras colocas;
+  - **Vista previa** (sin controles; Esc vuelve);
+  - **⧉ Tablet / ⧉ Móvil**: ventanas de 768 × 1024 y 390 × 844 que siguen en directo los
+    cambios y la zona;
+  - guardar, exportar, importar, restablecer y cerrar.
+- **Izquierda:**
+  - jerarquía por plano (delante o detrás del producto), con visibilidad, bloqueo, doble clic para
+    renombrar, subir y bajar en el orden, y la profundidad de cada elemento;
+  - **biblioteca** con los WebP de `public/images/scenes/<colección>/parallax/` (clic para añadir
+    una instancia nueva).
+- **Derecha:** propiedades, con deslizador y campo numérico:
+  - posición, escala, rotación, espejo y ancla;
+  - profundidad Z (indica el plano), intensidad del parallax X/Y, plano y orden;
+  - opacidad, desenfoque y luz;
+  - sombra de contacto y animación ambiental;
+  - visible y bloqueado; duplicar y eliminar.
+
+**Edición directa sobre la escena.**
+
+- Clic para seleccionar (gana el elemento más pequeño bajo el cursor) y arrastrar para mover.
+- El tirador de la esquina escala y el superior rota. Con Mayúsculas el movimiento va en un solo
+  eje y el giro en pasos de 15°.
+
+**Atajos.** Solo con el editor abierto y nunca mientras escribes en un campo de texto:
+
+| Tecla | Acción  |
+| ----- | ------- |
+| G     | Mover   |
+| S     | Escalar |
+| R     | Rotar   |
+
+- Estas tres siguen al cursor: clic o Intro confirma; Esc o clic derecho cancela.
+- Supr elimina.
+- Ctrl + D duplica.
+- Ctrl + Z deshace y Ctrl + Shift + Z (o Ctrl + Y) rehace.
+- Esc deselecciona; con el editor abierto, no cierra la experiencia.
+
+**Pantallas.** Tablet y móvil heredan de la pantalla mayor hasta su primer cambio. Entonces
+reciben una copia propia, editable por separado. «Volver a heredar» la descarta.
+
+**Guardar.**
+
+1. **Borrador automático:** cada cambio se guarda en `localStorage`
+   (`rituals.sceneEditor.v1.draft.<colección>/<zona>`). Sobrevive a recargas, y el punto naranja
+   de la barra inferior indica que hay cambios sin llevar al proyecto.
+2. **Guardar** escribe `src/data/scenes/<colección>/<zona>.json` a través del servidor de
+   desarrollo. El navegador nunca envía una ruta: el servidor valida la composición con el mismo
+   esquema, comprueba que cada imagen exista en la carpeta de la colección, construye el nombre
+   del archivo a partir de la colección y la zona, y solo reescribe escenas que ya existen dentro
+   de `src/data/scenes`. Además exige el mismo origen, la cabecera `X-Scene-Editor`, JSON y como
+   máximo 1 MB. La escritura es atómica.
+3. **Exportar / Importar** descarga o carga el JSON de la escena, validado al importar. Sirve de
+   alternativa si el servidor no está disponible.
+4. **Restablecer** vuelve a la versión del proyecto (se puede deshacer).
+
+Producción solo lee los JSON guardados: nunca `localStorage` ni el editor. Después de guardar,
+revisa el diff de `src/data/scenes/` y pasa `npm test`.
 
 ### Imágenes de los ingredientes
 
 `IngredientPortrait` carga la fotografía real (`image.src`, opcional `srcset`), la decodifica y
 la muestra con un fundido. Mientras `image` sea `null`, muestra un disco del tono del ingrediente
 con su inicial y la indicación «Fotografía pendiente», **sin hacer ninguna petición**. Si el
-archivo falla, vuelve a ese disco. Qué imágenes preparar: `ASSETS.md`, sección 6.
+archivo falla, vuelve a ese disco. Ayurveda ya tiene sus dos fotografías definitivas. Qué
+imágenes preparar para otras colecciones: `ASSETS.md`, sección 6.
 
 ### Añadir la experiencia de otra colección
 
@@ -300,27 +467,64 @@ rutas de imagen, fuentes).
 
 Estado actual de los modelos:
 
-| Colección | Modelo                      | Archivo                                                     | Peso    |
-| --------- | --------------------------- | ----------------------------------------------------------- | ------- |
-| Sakura    | GLB definitivo (Blender)    | `public/models/sakura-final.glb`                            | 470 KB  |
-| Yozakura  | GLB definitivo (Blender)    | `public/models/yozkura-final.glb` (así se llama el archivo) | 482 KB  |
-| Ayurveda  | GLB definitivo (Blender)    | `public/models/ayurveda-final.glb`                          | 1,24 MB |
-| Mehr      | GLB definitivo (Blender)    | `public/models/mehr-final.glb`                              | 882 KB  |
-| Karma     | GLB definitivo (Blender)    | `public/models/karma-final.glb`                             | 873 KB  |
-| Jing      | GLB definitivo (Blender)    | `public/models/jing-final.glb`                              | 478 KB  |
-| Hammam    | GLB definitivo (Blender)    | `public/models/hammam-final.glb`                            | 1,60 MB |
-| Homme     | Procedural (bote de espuma) | —                                                           | —       |
+| Colección | Modelo                   | Archivo                                                     | Peso    |
+| --------- | ------------------------ | ----------------------------------------------------------- | ------- |
+| Sakura    | GLB definitivo (Blender) | `public/models/sakura-final.glb`                            | 470 KB  |
+| Yozakura  | GLB definitivo (Blender) | `public/models/yozkura-final.glb` (así se llama el archivo) | 482 KB  |
+| Ayurveda  | GLB definitivo (Blender) | `public/models/ayurveda-final.glb`                          | 1,24 MB |
+| Mehr      | GLB definitivo (Blender) | `public/models/mehr-final.glb`                              | 882 KB  |
+| Karma     | GLB definitivo (Blender) | `public/models/karma-final.glb`                             | 873 KB  |
+| Jing      | GLB definitivo (Blender) | `public/models/jing-final.glb`                              | 478 KB  |
+| Hammam    | GLB definitivo (Blender) | `public/models/hammam-final.glb`                            | 1,60 MB |
+| Amsterdam | GLB definitivo (Blender) | `public/models/amsterdam-final.glb`                         | 2,27 MB |
 
 Los GLB traen incrustadas la etiqueta, las texturas y los materiales PBR (color, roughness,
 metalness, normal maps, clearcoat y, en varios, un degradado del cuerpo en el segundo juego de
 UV). Se usan tal cual: no se recolorean, no se sustituye la etiqueta y no se genera ninguna
 etiqueta procedural encima. Si el GLB no carga, se usa el procedural como respaldo.
 
+**Amsterdam Collection** (`amsterdam-final.glb`): tarro blanco con estampado azul de Delft
+(textura `amsterdam-item`, material propio), etiqueta `amsterdam-label` y tapa dorada en dos
+nodos hermanos (`lid` y `lid.001`, con los acabados dorados de Karma y Mehr) que se elevan juntos.
+Su luz de acento y su resplandor son blanco neutro (`#FFFFFF`), y `model.exposure: 0.78` baja
+la ganancia del cuerpo y la etiqueta (no la de la tapa), para que el blanco no se queme y el azul
+no vire a lila bajo la luz de estudio. El archivo no se modifica.
+
+#### Rendimiento: Homme (procedural) → Amsterdam (GLB)
+
+Medido el 8 de diciembre de 2026 en el build de producción a 1440 × 900. La geometría se mide
+en los buffers. Las llamadas de dibujo y los triángulos por fotograma se cuentan interceptando
+`drawElements`/`drawArrays` de WebGL durante ocho transiciones seguidas (unos 900 fotogramas).
+La memoria gráfica es una estimación: RGBA8 con mipmaps (×1,33) más los buffers de vértices.
+
+| Métrica                                  | Homme (antes)                                       | Amsterdam (después)                                                       |
+| ---------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
+| Triángulos del modelo                    | 61 184 (cuerpo 40 704, tapa 20 224, etiqueta 256)   | 7 540 (−88 %)                                                             |
+| Vértices                                 | 31 218                                              | 4 521                                                                     |
+| Materiales                               | 3 (cuerpo, tapa, etiqueta)                          | 5 (cuerpo, etiqueta, estampado de Delft, 2 tapas)                         |
+| Texturas                                 | etiqueta en canvas 1536 × 2574; tapa 2 × 1024 × 512 | 2 × 1500 × 1500 (etiqueta, estampado); 6 × 1024 × 512 (dorados); 8 × 1024 |
+| Peso del archivo                         | — (generado en el navegador)                        | 2,27 MB (GLB)                                                             |
+| Memoria gráfica estimada                 | ≈ 27 MiB (texturas 25,4 + geometría 1,5)            | ≈ 39 MiB (texturas 38,9 + geometría 0,2)                                  |
+| Triángulos del carrusel (8 productos)    | 103 240                                             | 49 596 (−52 %)                                                            |
+| Triángulos por fotograma en transiciones | media 92 472, máx. 103 244                          | media 44 592, máx. 49 600                                                 |
+| Draw calls por fotograma en transiciones | media 23, máx. 26                                   | media 25, máx. 28                                                         |
+| Buffers de vértices subidos a la GPU     | 2,6 MB                                              | 1,3 MB                                                                    |
+
+La carga geométrica del carrusel baja a menos de la mitad. La memoria de texturas, en cambio,
+sube unos 12 MiB, y Amsterdam añade 2 draw calls, por dos motivos del GLB:
+
+- dos texturas de 1500 × 1500 (etiqueta y estampado);
+- dos tapas superpuestas en la misma posición (`lid` con los dorados de Karma y `lid.001` con
+  los de Mehr), cada una con su juego de tres texturas de 1024 × 512.
+
+Dejar una sola tapa en Blender ahorraría unos 8 MiB, 1 draw call y peso de archivo.
+
 Al cargarlos, `GltfProduct` hace estos ajustes sin modificar el archivo:
 
 - **Nombres:** acepta `lid`/`label` y sus duplicados de Blender (`lid.001`, `label.003`;
-  GLTFLoader quita el punto de los nodos, así que también `lid001`). No presupone que todos
-  los archivos tengan la misma estructura de materiales.
+  GLTFLoader quita el punto de los nodos, así que también `lid001`). Si hay varias tapas
+  hermanas (`lid` y `lid.001`, como en Amsterdam), todas se elevan juntas. No presupone que
+  todos los archivos tengan la misma estructura de materiales.
 - **Pivote:** el eje de giro se sitúa en el centro del cuerpo (los archivos traen el tarro
   desplazado en X: ~1,04 en Ayurveda, ~−0,31 en el resto).
 - **Orientación:** gira el modelo para que el centro de los vértices de `label` quede de frente
@@ -328,7 +532,8 @@ Al cargarlos, `GltfProduct` hace estos ajustes sin modificar el archivo:
 - **Escala:** escala uniforme a 1 unidad de alto con la base en −0,5, igual que el procedural;
   ningún eje se deforma.
 - **Materiales:** se clonan por producto, se aplica anisotropía a todas sus texturas y, como
-  secundario, se atenúan color, reflejos y clearcoat. Al liberar el producto se liberan también
+  secundario, se atenúan color, reflejos y clearcoat. `model.exposure` (opcional, por defecto 1)
+  multiplica el color del cuerpo y la etiqueta, nunca el de la tapa. Al liberar el producto se liberan también
   sus texturas incrustadas.
 
 Para añadir otro:
@@ -342,7 +547,13 @@ Para añadir otro:
    archivo existe con ese nombre exacto y que dos colecciones no comparten GLB.
 
 `GltfProduct` implementa la misma interfaz `ProductModel` que el modelo procedural. Si el GLB
-falla al cargar, se usa el procedural automáticamente. Si comprimes con meshopt o Draco,
+falla al cargar, se usa el procedural automáticamente.
+
+**¿Sigue haciendo falta el procedural?** Ya ninguna colección lo usa de forma normal: las ocho
+tienen GLB y no se genera ninguna geometría procedural al cargar la página. Se conserva solo el
+tarro (`cream-jar`), por dos motivos: es el respaldo si un GLB falla (red, archivo corrupto), para
+que el carrusel nunca quede con un hueco, y lo usa la herramienta de desarrollo
+`tools/export-glb.html`. Sin WebGL no interviene: se muestra la silueta HTML. Si comprimes con meshopt o Draco,
 registra el decodificador en `GltfProduct.load`.
 
 ### Texturas
@@ -370,9 +581,18 @@ rituals.com/es-es se comprobó el 5 de diciembre de 2026 (todas las páginas res
   ficha.
 - `collectionIngredients` recoge lo que añade la colección. Por ejemplo, la página de Hammam
   menciona el romero, mientras que la crema corporal lista el aceite de argán y el eucalipto.
-- Homme se representa con el **Homme Foaming Shower Gel, 200 ml** (SKU 1119072), un bote negro
-  con cierre de giro. Su par de ingredientes es «Madera de cedro & Vitamin E Complex».
+- **Amsterdam Collection** (comprobada el 8 de diciembre de 2026) se representa con la
+  **Amsterdam Collection Body Cream, 220 ml** (SKU 1118766). El título de la ficha la llama
+  «crema corporal densa», pero su descripción dice «crema corporal batida» (_whipped body
+  cream_, como su etiqueta). La colección se construye en torno a «Tulipán holandés y yuzu». La
+  nota del yuzu es literal de la página de la colección; la del tulipán resume la misma frase
+  («combina tulipán holandés y yuzu en una perfumada fusión de culturas»), porque la ficha no
+  describe el tulipán por separado. La colección está en `/collection/amsterdam`
+  (`/collection/amsterdam-collection` da 404). Sustituye a Homme, que se retiró del proyecto.
 - Los enlaces «Ver colección» apuntan a `https://www.rituals.com/es-es/collection/<id>`.
+- El nombre visible del carrusel es `shortName`. En Amsterdam es el nombre completo, «Amsterdam
+  Collection». Se compone en una sola línea (`white-space: nowrap`): mide 294 px a 320 px de
+  ancho y 561 px a 1920 px, y puede sobresalir, centrado, de la columna de 560 px.
 
 ## Despliegue provisional en Vercel
 

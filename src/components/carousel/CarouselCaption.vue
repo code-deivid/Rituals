@@ -27,13 +27,24 @@ defineProps<{ ritual: Ritual }>()
   min-height: calc(max(40px, 58 * var(--u)) + 2.7em);
 }
 
+.carousel-caption__inner {
+  display: grid;
+  justify-items: center;
+}
+
 .carousel-caption__name {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: max(36px, calc(58 * var(--u)));
+  // EB Garamond Regular, upright. It is wider than the italic Cormorant it
+  // replaces, so it is set a touch smaller to keep the same footprint.
+  font-family: var(--font-collection);
+  font-style: normal;
+  font-weight: 400;
+  font-size: max(34px, calc(54 * var(--u)));
   line-height: 1.05;
   letter-spacing: -0.005em;
+  font-kerning: normal;
+  // One line, even for "Amsterdam Collection": it may run past the 560 px
+  // details column on large screens (centred), never past the screen.
+  white-space: nowrap;
   color: var(--color-ivory);
 }
 

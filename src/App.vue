@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import ExperienceStage from '@/components/experience/ExperienceStage.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import { provideCarouselBridge } from '@/composables/useCarouselBridge'
@@ -16,6 +16,15 @@ import RitualScene from '@/scenes/RitualScene.vue'
  */
 const navigation = provideExperienceNavigation()
 provideCarouselBridge()
+
+/**
+ * Development only: the Scene Editor (?editor=1 or Ctrl + Shift + E). In a
+ * production build this is `null` and the dynamic import is removed, so none
+ * of its code, styles or listeners reach the bundle.
+ */
+const SceneEditorHost = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('@/editor/SceneEditorHost.vue'))
+  : null
 
 const view = navigation.view
 const open = computed(() => {
@@ -52,4 +61,5 @@ const announcement = computed(() =>
     @back="navigation.closeRitual"
   />
   <p class="visually-hidden" aria-live="polite">{{ announcement }}</p>
+  <component :is="SceneEditorHost" v-if="SceneEditorHost" />
 </template>

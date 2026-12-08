@@ -93,19 +93,6 @@ function drawBrushedMetal(
   }
 }
 
-function drawMatte(color: CanvasRenderingContext2D, bump: CanvasRenderingContext2D, seed: number) {
-  const random = createSeededRandom(seed)
-  color.fillStyle = '#ffffff'
-  color.fillRect(0, 0, WIDTH, HEIGHT)
-  bump.fillStyle = '#808080'
-  bump.fillRect(0, 0, WIDTH, HEIGHT)
-  for (let i = 0; i < 12000; i++) {
-    const shade = random() < 0.5 ? 0 : 255
-    bump.fillStyle = `rgba(${shade},${shade},${shade},${random() * 0.18})`
-    bump.fillRect(random() * WIDTH, random() * HEIGHT, 1.2, 1.2)
-  }
-}
-
 const cache = new Map<LidFinish, LidTextureSet>()
 
 export function getLidTextures(finish: LidFinish, anisotropy: number): LidTextureSet {
@@ -115,8 +102,7 @@ export function getLidTextures(finish: LidFinish, anisotropy: number): LidTextur
   const color = createCanvas(WIDTH, HEIGHT)
   const bump = createCanvas(WIDTH, HEIGHT)
   if (finish === 'wood') drawWood(color.context, bump.context, 11)
-  else if (finish === 'metal') drawBrushedMetal(color.context, bump.context, 23)
-  else drawMatte(color.context, bump.context, 37)
+  else drawBrushedMetal(color.context, bump.context, 23)
 
   const set: LidTextureSet = {
     map: toTexture(color.canvas, { color: true, anisotropy, repeatX: true }),

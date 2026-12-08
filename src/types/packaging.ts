@@ -29,23 +29,6 @@ export interface JarDimensions {
   labelArcDegrees: number
 }
 
-/** Foaming shower gel can, 200 ml, with a twist cap of nearly the same diameter. */
-export interface FoamCanDimensions {
-  bodyHeight: number
-  baseCorner: number
-  /** Height of the domed shoulder (mostly hidden under the cap). */
-  shoulderHeight: number
-  neckRadius: number
-  capGap: number
-  capHeight: number
-  capRadius: number
-  capTopCorner: number
-  capBottomCorner: number
-  labelBottom: number
-  labelTop: number
-  labelArcDegrees: number
-}
-
 /**
  * Proportions measured on the art-direction reference (Ayurveda jar: lid ≈ one
  * third of the height, overall height ≈ width).
@@ -66,28 +49,9 @@ export const DEFAULT_JAR: JarDimensions = {
   labelArcDegrees: 166,
 }
 
-/**
- * PROVISIONAL: approximate proportions of a 200 ml aerosol foam can
- * (height ≈ 3.4 × diameter). To be refined with the measured packshot
- * (see ASSETS.md).
- */
-export const DEFAULT_FOAM_CAN: FoamCanDimensions = {
-  bodyHeight: 5.3,
-  baseCorner: 0.1,
-  shoulderHeight: 0.35,
-  neckRadius: 0.6,
-  capGap: 0.016,
-  capHeight: 1.3,
-  capRadius: 0.99,
-  capTopCorner: 0.08,
-  capBottomCorner: 0.03,
-  labelBottom: 0.45,
-  labelTop: 4.85,
-  labelArcDegrees: 150,
+export interface PackagingModel {
+  shape: 'cream-jar'
+  dimensions?: Partial<JarDimensions>
 }
-
-export type PackagingModel =
-  | { shape: 'cream-jar'; dimensions?: Partial<JarDimensions> }
-  | { shape: 'foam-can'; dimensions?: Partial<FoamCanDimensions> }
 
 export type PackagingShape = PackagingModel['shape']

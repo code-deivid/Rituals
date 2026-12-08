@@ -39,8 +39,9 @@ function texturesOf(material: Material): Texture[] {
  * Adapter for products modelled in Blender and exported as GLB.
  *
  * Export guide (also in README.md):
- * - one object (or empty) named `lid` holding every lid mesh (Blender
- *   duplicates such as `lid.001` are accepted, as are `label.003` materials);
+ * - the lid: objects (or empties) named `lid`; Blender duplicates such as
+ *   `lid.001` are accepted, and sibling lids (`lid` + `lid.001`) lift
+ *   together, as are `label.003` materials;
  * - everything else is treated as the body;
  * - any position, scale or yaw: on load the model is pivoted on the axis of the
  *   body, turned so the meshes using a material named `label` face the camera
@@ -59,19 +60,28 @@ export class GltfProduct implements ProductModel {
   radiusRatio = 0.5
 
   private readonly turn = new Group()
-  private lid: Object3D | null = null
-  private lidRestY = 0
+  /** Topmost lid nodes, each with its rest height. */
+  private readonly lids: { node: Object3D; restY: number }[] = []
   /** Product heights per unit of the lid's parent space, measured once on load. */
   private lidUnit = 1
-  private readonly tintable: { material: Material & { color?: Color }; base: Color }[] = []
+  private readonly tintable: {
+    material: Material & { color?: Color }
+    base: Color
+    /** `exposure` for the body and label; the lid keeps its authored finish. */
+    gain: number
+  }[] = []
   /** Reflective materials, dimmed with presence like the procedural ones. */
   private readonly reflective: { material: MeshStandardMaterial; clearcoat: number }[] = []
 
   readonly id: RitualId
 
-  constructor(id: RitualId, heightFactor = 1) {
+  /** Gain on the authored colours (`model.exposure`). */
+  private readonly exposure: number
+
+  constructor(id: RitualId, heightFactor = 1, exposure = 1) {
     this.id = id
     this.heightFactor = heightFactor
+    this.exposure = exposure
     this.root.add(this.turn)
     this.root.name = `product-${id}`
   }
@@ -87,7 +97,7 @@ export class GltfProduct implements ProductModel {
     heightFactor: number,
     context: ModelContext,
   ): Promise<GltfProduct> {
-    const product = new GltfProduct(ritual.id, heightFactor)
+    const product = new GltfProduct(ritual.id, heightFactor, ritual.model.exposure)
     const gltf = await new GLTFLoader().loadAsync(url)
     product.adopt(gltf.scene, context.anisotropy)
 
@@ -139,16 +149,18 @@ export class GltfProduct implements ProductModel {
 
   private adopt(scene: Group, anisotropy: number): void {
     scene.updateMatrixWorld(true)
-    // Topmost node named like the lid (pre-order traversal meets parents first).
-    scene.traverse((node) => {
-      if (!this.lid && isPartName(node.name, 'lid')) this.lid = node
-    })
     const isLidPart = (node: Object3D): boolean => {
       for (let current: Object3D | null = node; current; current = current.parent) {
-        if (current === this.lid) return true
+        if (this.lids.some((lid) => lid.node === current)) return true
       }
       return false
     }
+    // Topmost nodes named like the lid (pre-order traversal meets parents first).
+    scene.traverse((node) => {
+      if (isPartName(node.name, 'lid') && !isLidPart(node)) {
+        this.lids.push({ node, restY: node.position.y })
+      }
+    })
 
     // The body's axis is the pivot: the product must spin on itself, whatever
     // offset it was authored with.
@@ -210,7 +222,10 @@ export class GltfProduct implements ProductModel {
       )
       node.material = Array.isArray(node.material) ? materials : materials[0]
       for (const material of materials as (Material & { color?: Color })[]) {
-        if (material.color) this.tintable.push({ material, base: material.color.clone() })
+        if (material.color) {
+          const gain = isLidPart(node) ? 1 : this.exposure
+          this.tintable.push({ material, base: material.color.clone(), gain })
+        }
         if (material instanceof MeshStandardMaterial) {
           this.reflective.push({
             material,
@@ -221,11 +236,10 @@ export class GltfProduct implements ProductModel {
       }
     })
 
-    this.lidRestY = this.lid?.position.y ?? 0
     normalise.updateMatrixWorld(true)
     // Product heights per unit of the lid's parent space, so a lift of 0.1 always
     // means a tenth of the product's height.
-    this.lidUnit = this.lid?.parent?.getWorldScale(new Vector3()).y ?? 1
+    this.lidUnit = this.lids[0]?.node.parent?.getWorldScale(new Vector3()).y ?? 1
     this.turn.add(normalise)
   }
 
@@ -234,12 +248,13 @@ export class GltfProduct implements ProductModel {
   }
 
   setLidLift(amount: number): void {
-    if (!this.lid) return
-    this.lid.position.y = this.lidRestY + amount / (this.lidUnit || 1)
+    for (const lid of this.lids) lid.node.position.y = lid.restY + amount / (this.lidUnit || 1)
   }
 
   setPresence(value: number): void {
-    for (const { material, base } of this.tintable) material.color?.copy(base).multiplyScalar(value)
+    for (const { material, base, gain } of this.tintable) {
+      material.color?.copy(base).multiplyScalar(value * gain)
+    }
     // Same falloff as ProceduralProduct, so secondaries match whatever their model.
     const reflections = 0.25 + value * 0.75
     for (const { material, clearcoat } of this.reflective) {
