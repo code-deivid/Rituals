@@ -1,14 +1,16 @@
 import { gsap } from 'gsap'
 import { Color, Group } from 'three'
+import type { CarouselScene } from '@/types/carousel'
 import type { Ritual } from '@/types/ritual'
 import { carouselConfig, lightingConfig } from '@/config/experience'
 import type { ExperienceWorld } from '@/composables/useThreeScene'
 import { cubicBezier } from '@/utils/easing'
-import { ringDelta, wrap } from '@/utils/math'
+import { lerp, ringDelta, wrap } from '@/utils/math'
 import type { StudioLighting } from '../lighting/studioLighting'
 import { pixelToWorld, worldPerPixel, type Viewport, type WorldPoint } from '../core/screenSpace'
 import type { Stage } from '../core/Stage'
 import { createGlowPool, type GlowPool } from '../materials/glowMaterial'
+import { applyStage, stageWeight, type CarouselStage } from './carouselStage'
 import { createProductModel } from '../models/createProductModel'
 import type { ModelContext } from '../models/modelContext'
 import type { ProductModel } from '../models/ProductModel'
@@ -40,7 +42,15 @@ interface Slot {
   glow: GlowPool
   pose: ProductPose
   lightColor: Color
+  /** Photographic setting (null: black studio) and where its pedestal is on screen. */
+  scene: CarouselScene | null
+  stage: CarouselStage | null
+  keyTint: Color | null
+  rimTint: Color | null
 }
+
+/** Called after every rendered frame with the carousel's continuous position. */
+export type MotionListener = (position: number) => void
 
 const ease = cubicBezier(...carouselConfig.transition.ease)
 const fadeEase = cubicBezier(0.25, 0.1, 0.25, 1)
@@ -70,6 +80,25 @@ export class ProductCarousel {
   private disposed = false
   private readonly point: WorldPoint = { x: 0, y: 0, z: 0 }
   private readonly accentColor = new Color()
+  private readonly motionListeners = new Set<MotionListener>()
+  /** Studio values, before any photographic setting changes them. */
+  private readonly studio: {
+    exposure: number
+    key: number
+    keyColor: Color
+    rims: { intensity: number; color: Color }[]
+  }
+  /** Lighting of the settings on this frame (weight 0 = the black studio). */
+  private readonly look = {
+    weight: 0,
+    exposure: 0,
+    key: 0,
+    rim: 0,
+    accent: 0,
+    keyTint: new Color(),
+    rimTint: new Color(),
+  }
+  private readonly scratch = new Color()
   private readonly removeFrame: () => void
   private readonly removeResize: () => void
   private readonly stage: Stage
@@ -92,14 +121,28 @@ export class ProductCarousel {
       const glow = createGlowPool()
       glow.setColor(new Color(ritual.colors.light))
       this.group.add(glow.mesh)
+      const scene = ritual.carouselScene
       return {
         ritual,
         model: null,
         glow,
         pose: createPose(),
         lightColor: new Color(ritual.colors.light),
+        scene,
+        stage: null,
+        keyTint: scene ? new Color(scene.lighting.keyTint) : null,
+        rimTint: scene ? new Color(scene.lighting.rimTint) : null,
       }
     })
+    this.studio = {
+      exposure: stage.renderer.toneMappingExposure,
+      key: world.lighting.key.intensity,
+      keyColor: world.lighting.key.color.clone(),
+      rims: world.lighting.rims.map((light) => ({
+        intensity: light.intensity,
+        color: light.color.clone(),
+      })),
+    }
 
     this.metrics = computeCarouselMetrics(stage.viewport)
     stage.scene.add(this.group)
@@ -185,6 +228,35 @@ export class ProductCarousel {
   setActivePoseHook(hook: ActivePoseHook | null): void {
     this.activePoseHook = hook
     this.stage.requestRender()
+  }
+
+  /**
+   * Where each collection's pedestal is on screen (by ring index; `null`: no
+   * photographic setting). Recomputed by the page on resize.
+   */
+  setStages(stages: readonly (CarouselStage | null)[]): void {
+    this.slots.forEach((slot, index) => {
+      slot.stage = slot.scene ? (stages[index] ?? null) : null
+    })
+    this.stage.requestRender()
+  }
+
+  /** Follows the continuous position on every rendered frame (the HTML backdrop). */
+  onMotion(listener: MotionListener): () => void {
+    this.motionListeners.add(listener)
+    listener(this.motion.position)
+    return () => this.motionListeners.delete(listener)
+  }
+
+  /** The product of a collection and its pose on the last frame (Scene Editor). */
+  productAt(index: number): { model: ProductModel | null; pose: ProductPose } | null {
+    const slot = this.slots[wrap(index, this.count)]
+    return slot ? { model: slot.model, pose: slot.pose } : null
+  }
+
+  /** The renderer it draws in (the Scene Editor's 3D gizmo shares it). */
+  get renderStage(): Stage {
+    return this.stage
   }
 
   /** Multiplies the accent light, for per-ritual lighting. */
@@ -274,11 +346,18 @@ export class ProductCarousel {
     const centred = this.focusIndex ?? this.centredIndex
     const focus = this.focus * this.focus * (3 - 2 * this.focus)
     let activePose: ProductPose | null = null
+    this.beginLook()
 
     for (let index = 0; index < this.slots.length; index++) {
       const slot = this.slots[index]
       if (!slot) continue
       const pose = computeProductPose(index, position, this.count, this.metrics, slot.pose)
+      // At the centre, the product stands on its setting's pedestal.
+      const standing = slot.stage ? stageWeight(pose.distance) : 0
+      if (slot.stage && standing > 0) {
+        applyStage(pose, slot.stage, standing)
+        this.addLook(slot, standing)
+      }
       if (index === centred) {
         this.activePoseHook?.(pose, viewport)
         activePose = pose
@@ -323,10 +402,65 @@ export class ProductCarousel {
         pose.height * glowConfig.height * glowUnit,
         1,
       )
-      slot.glow.setIntensity(onScreen && model ? glow * glowConfig.intensity : 0)
+      // On a photograph the coloured pool would read as neon on stone: it
+      // becomes a faint warmth at the base.
+      const pool = standing > 0 && slot.scene ? lerp(1, slot.scene.lighting.glow, standing) : 1
+      slot.glow.setIntensity(onScreen && model ? glow * glowConfig.intensity * pool : 0)
     }
 
+    this.endLook()
     this.updateAccentLight(position, reveal, activePose, focus)
+    for (const listener of this.motionListeners) listener(position)
+  }
+
+  private beginLook(): void {
+    const look = this.look
+    look.weight = look.exposure = look.key = look.rim = look.accent = 0
+    look.keyTint.setRGB(0, 0, 0)
+    look.rimTint.setRGB(0, 0, 0)
+  }
+
+  private addLook(slot: Slot, weight: number): void {
+    const light = slot.scene?.lighting
+    if (!light || !slot.keyTint || !slot.rimTint) return
+    const look = this.look
+    look.weight += weight
+    look.exposure += light.exposure * weight
+    look.key += light.key * weight
+    look.rim += light.rim * weight
+    look.accent += light.accent * weight
+    look.keyTint.add(this.scratch.copy(slot.keyTint).multiplyScalar(weight))
+    look.rimTint.add(this.scratch.copy(slot.rimTint).multiplyScalar(weight))
+  }
+
+  /**
+   * Studio lighting → the settings' lighting, by how much each setting holds
+   * the centre. While a ritual experience is open, it owns these lights.
+   */
+  private endLook(): void {
+    const look = this.look
+    if (look.weight > 0) {
+      const inverse = 1 / look.weight
+      look.exposure *= inverse
+      look.key *= inverse
+      look.rim *= inverse
+      look.accent *= inverse
+      look.keyTint.multiplyScalar(inverse)
+      look.rimTint.multiplyScalar(inverse)
+    }
+    const w = Math.min(look.weight, 1)
+    if (this.activePoseHook) return
+    const { studio } = this
+    const lighting = this.lighting
+    this.stage.renderer.toneMappingExposure = lerp(studio.exposure, look.exposure, w)
+    lighting.key.intensity = studio.key * lerp(1, look.key, w)
+    lighting.key.color.copy(studio.keyColor).lerp(look.keyTint, w)
+    lighting.rims.forEach((light, i) => {
+      const base = studio.rims[i]
+      if (!base) return
+      light.intensity = base.intensity * lerp(1, look.rim, w)
+      light.color.copy(base.color).lerp(look.rimTint, w)
+    })
   }
 
   /** Colour blends between the two collections the carousel is travelling between. */
@@ -361,13 +495,15 @@ export class ProductCarousel {
     accent.color.copy(this.accentColor)
     accent.position.set(this.point.x, this.point.y, this.point.z)
     accent.distance = height * unit * lightingConfig.accent.reach
+    const setting = lerp(1, this.look.accent, Math.min(this.look.weight, 1))
     accent.intensity =
-      lightingConfig.accent.intensity * this.accentScale * reveal * (height * unit) ** 2
+      lightingConfig.accent.intensity * this.accentScale * setting * reveal * (height * unit) ** 2
   }
 
   dispose(): void {
     this.disposed = true
     gsap.killTweensOf(this.motion)
+    this.motionListeners.clear()
     this.removeFrame()
     this.removeResize()
     for (const slot of this.slots) {

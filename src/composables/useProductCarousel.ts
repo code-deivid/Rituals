@@ -2,6 +2,7 @@ import { onBeforeUnmount, ref, shallowRef, watch, type Ref } from 'vue'
 import { rituals } from '@/data/rituals'
 import { ProductCarousel } from '@/three/carousel/ProductCarousel'
 import { computeCarouselMetrics, type CarouselMetrics } from '@/three/carousel/carouselLayout'
+import type { CarouselStage } from '@/three/carousel/carouselStage'
 import { loadLabelFonts } from '@/three/materials/labelTexture'
 import { ringDelta, wrap } from '@/utils/math'
 import { useCarouselBridge } from './useCarouselBridge'
@@ -26,6 +27,8 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
   )
   /** +1 when the last move went forwards, -1 backwards (drives text direction). */
   const direction = ref<1 | -1>(1)
+  /** Pedestal of each collection's photographic setting, set by the page. */
+  const stages = shallowRef<readonly (CarouselStage | null)[]>([])
   let carousel: ProductCarousel | null = null
 
   const stopWorldWatch = watch(
@@ -44,6 +47,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
       })
       carousel = created
       metrics.value = created.metrics
+      created.setStages(stages.value)
       if (bridge) bridge.value = created
       created.setVisible(visible.value)
       await loadLabelFonts()
@@ -65,6 +69,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
   window.addEventListener('resize', handleResize)
 
   watch(visible, (isVisible) => carousel?.setVisible(isVisible))
+  watch(stages, (next) => carousel?.setStages(next))
   watch(reducedMotion, (reduced) => carousel?.setReducedMotion(reduced))
 
   function step(delta: 1 | -1) {
@@ -93,6 +98,7 @@ export function useProductCarousel({ initialIndex, visible, reducedMotion }: Opt
     activeIndex,
     direction,
     metrics,
+    stages,
     webgl: supported,
     next: () => {
       step(1)

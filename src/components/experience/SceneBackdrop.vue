@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CoverRect, SceneAnchor } from '@/experience/choreography'
+import { contactShadow, type ShadowBox } from '@/experience/contactShadow'
 import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experience'
 
 /**
@@ -35,32 +36,27 @@ const props = defineProps<{
 
 const shadowStyles = computed(() => {
   const { anchor, productWidth: width } = props
-  const ratio = props.framing.surfaceRatio
-  const { opacity, size, offsetX, offsetZ } = props.scene.shadow
-  // Centre of the product's footprint on the surface.
-  const footY = anchor.y - (width / 2) * ratio
-  const box = (x: number, y: number, w: number, h: number) => ({
-    left: `${(x - w / 2).toFixed(1)}px`,
-    top: `${(y - h / 2).toFixed(1)}px`,
-    width: `${w.toFixed(1)}px`,
-    height: `${h.toFixed(1)}px`,
+  const { occlusion, cast } = contactShadow(
+    {
+      x: anchor.x,
+      y: anchor.y,
+      width,
+      surfaceRatio: props.framing.surfaceRatio,
+      lift: anchor.lift,
+      lean: anchor.lean,
+      amount: anchor.shadowAmount,
+    },
+    props.scene.shadow,
+  )
+  const style = (box: ShadowBox) => ({
+    left: `${box.left.toFixed(1)}px`,
+    top: `${box.top.toFixed(1)}px`,
+    width: `${box.width.toFixed(1)}px`,
+    height: `${box.height.toFixed(1)}px`,
+    '--strength': box.strength.toFixed(3),
+    '--blur': `${box.blur.toFixed(1)}px`,
   })
-  const castWidth = width * size
-  return {
-    occlusion: {
-      ...box(anchor.x, footY, width * 1.04, Math.max(width * ratio * 1.25, 6)),
-      '--strength': Math.min(opacity * 1.2, 1),
-    },
-    cast: {
-      ...box(
-        anchor.x + offsetX * width,
-        footY + offsetZ * width * ratio,
-        castWidth,
-        Math.max(castWidth * ratio * 1.2, 10),
-      ),
-      '--strength': opacity,
-    },
-  }
+  return { occlusion: style(occlusion), cast: style(cast) }
 })
 
 const frameStyle = computed(() => ({
@@ -132,7 +128,7 @@ const frameStyle = computed(() => ({
     rgb(0 0 0 / calc(var(--strength) * 55%)) 45%,
     transparent 100%
   );
-  filter: blur(6px);
+  filter: blur(var(--blur, 6px));
 }
 
 // Where the base meets the wood: dense and tight, mostly hidden by the jar.
@@ -142,7 +138,7 @@ const frameStyle = computed(() => ({
     rgb(0 0 0 / calc(var(--strength) * 100%)) 72%,
     transparent 100%
   );
-  filter: blur(1.5px);
+  filter: blur(var(--blur, 1.5px));
 }
 
 // ---------- Provisional set ----------

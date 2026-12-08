@@ -1,37 +1,50 @@
 /**
  * DEVELOPMENT TOOL — state of the Scene Editor (never in the production bundle:
- * only reachable through the dynamic import in App.vue, behind
+ * only reachable through the dynamic import in src/main.ts, behind
  * `import.meta.env.DEV`).
  *
  * The editor works on copies of the saved compositions and hands them to the
- * real scene through `devScene.overrides`: the page itself is the viewport, no
- * second representation is drawn.
+ * real scene in the viewport's iframe (FrameApi.setComposition): the site
+ * itself draws them, nothing is drawn twice.
  *
  * - Every change is recorded (undo/redo) and kept as a draft in localStorage,
- *   so a reload never loses work.
- * - «Guardar en el proyecto» sends the composition to the dev server, which
- *   validates it and writes src/data/scenes/<collection>/<zone>.json.
+ *   so a reload never loses work. Drafts from the first version of the editor
+ *   (version 1 compositions) are read and migrated.
+ * - «Guardar» sends the composition to the dev server, which validates it and
+ *   rewrites src/data/scenes/<collection>/<zone>.json.
+ * - The product's transform and the photograph's framing are the composition's
+ *   `staging`, per screen class, with the same inheritance as the decor.
  */
 import { reactive, toRaw, watch } from 'vue'
+import { getExperience } from '@/data/experiences'
+import { rituals } from '@/data/rituals'
 import {
   BREAKPOINTS,
+  COMPOSITION_ZONES,
+  EMPTY_BACKDROP,
+  IDENTITY_TRANSFORM,
+  defaultStaging,
   inheritedFrom,
   itemsFor,
   serializeComposition,
+  stagingFor,
+  stagingInheritedFrom,
   validateComposition,
+  type BackdropFraming,
   type Breakpoint,
   type CompositionZone,
   type DecorItem,
+  type ProductTransform,
   type SceneComposition,
+  type Staging,
 } from '@/experience/compositionSchema'
 import { hashUnit } from '@/experience/parallax'
-import {
-  breakpointOf,
-  compositionKey,
-  devScene,
-  savedCompositions,
-} from '@/experience/sceneComposition'
-import { ZONES } from '@/types/experience'
+import { breakpointOf, compositionKey, savedCompositions } from '@/experience/sceneComposition'
+import type { RitualId } from '@/types/ritual'
+import { PRODUCT_ID, type FrameApi, type Tool } from './protocol'
+
+export { PRODUCT_ID }
+export type { Tool }
 
 export interface LibraryAsset {
   src: string
@@ -48,7 +61,17 @@ interface Document {
   lastRecord: { key: string; time: number } | null
 }
 
-export type Tool = 'move' | 'scale' | 'rotate'
+/** Logical sizes of the viewport (the iframe is exactly this size, scaled to fit). */
+export const VIEWPORTS = [
+  { id: 'desktop-1920', label: 'Escritorio 1920 × 1080', width: 1920, height: 1080 },
+  { id: 'desktop-1440', label: 'Escritorio 1440 × 900', width: 1440, height: 900 },
+  { id: 'laptop-1280', label: 'Portátil 1280 × 800', width: 1280, height: 800 },
+  { id: 'tablet-land', label: 'Tablet horizontal 1024 × 768', width: 1024, height: 768 },
+  { id: 'tablet', label: 'Tablet 768 × 1024', width: 768, height: 1024 },
+  { id: 'mobile-390', label: 'Móvil 390 × 844', width: 390, height: 844 },
+  { id: 'mobile-360', label: 'Móvil 360 × 800', width: 360, height: 800 },
+  { id: 'mobile-320', label: 'Móvil 320 × 568', width: 320, height: 568 },
+] as const
 
 const STORAGE = 'rituals.sceneEditor.v1'
 const draftKey = (key: string) => `${STORAGE}.draft.${key}`
@@ -61,85 +84,182 @@ export const BREAKPOINT_LABELS: Record<Breakpoint, string> = {
   tablet: 'Tablet',
   mobile: 'Móvil',
 }
-export const ZONE_LABELS: Partial<Record<CompositionZone, string>> = {
+export const ZONE_LABELS: Record<CompositionZone, string> = {
+  carousel: 'Inicio · Carrusel',
+  presentation: 'Zona 1 · Presentación',
+  ingredients: 'Zona 2 · Ingredientes',
   properties: 'Zona 3 · Propiedades',
   closing: 'Zona 4 · Cierre',
 }
-
-function bridge() {
-  if (!devScene) throw new Error('The Scene Editor only runs in development.')
-  return devScene
-}
+/** Order of the zone selector: the home carousel first. */
+const ZONE_ORDER: readonly CompositionZone[] = [
+  'carousel',
+  ...COMPOSITION_ZONES.filter((zone) => zone !== 'carousel'),
+]
 
 const clone = <T>(value: T): T => structuredClone(toRaw(value))
 
-interface EditorState {
+export interface PanelState {
+  width: number
   open: boolean
+}
+
+interface EditorState {
   /** No panels, no outline: the page exactly as visitors see it. */
   preview: boolean
-  /** A device window opened from the editor: shows, never writes drafts. */
-  follower: boolean
+  /** Tab: both side panels hidden (the viewport takes the room). */
+  panelsHidden: boolean
+  left: PanelState
+  right: PanelState
   /** Parallax and ambient motion paused while placing elements. */
   frozen: boolean
   collection: string
   zone: CompositionZone
-  /** `null`: the breakpoint of this window's viewport. */
-  forcedBreakpoint: Breakpoint | null
-  viewportBreakpoint: Breakpoint
+  /** Logical size of the viewport: it decides the screen class being edited. */
+  viewport: { id: string; width: number; height: number }
+  /** Zoom of the viewport (1 = one logical px per screen px). */
+  zoom: number
   selectedId: string | null
   tool: Tool | null
+  gizmo: 'translate' | 'rotate' | 'scale'
   assets: LibraryAsset[]
   assetsError: string
   status: string
   statusKind: 'info' | 'ok' | 'error'
   errors: string[]
   documents: Record<string, Document>
+  /** Where the scene in the iframe is (polled). */
+  frame: {
+    connected: boolean
+    collection: string | null
+    zone: CompositionZone | null
+    ready: boolean
+  }
 }
 
+const initialViewport = VIEWPORTS[1]
+
 export const editor = reactive<EditorState>({
-  open: false,
   preview: false,
-  follower: false,
+  panelsHidden: false,
+  left: { width: 280, open: true },
+  right: { width: 320, open: true },
   frozen: true,
   collection: 'ayurveda',
   zone: 'properties',
-  forcedBreakpoint: null,
-  viewportBreakpoint: breakpointOf({ width: window.innerWidth, height: window.innerHeight }),
+  viewport: {
+    id: initialViewport.id,
+    width: initialViewport.width,
+    height: initialViewport.height,
+  },
+  zoom: 1,
   selectedId: null,
   tool: null,
+  gizmo: 'translate',
   assets: [],
   assetsError: '',
   status: '',
   statusKind: 'info',
   errors: [],
   documents: {},
+  frame: { connected: false, collection: null, zone: null, ready: false },
 })
+
+// --- The scene in the viewport ---
+
+let frame: FrameApi | null = null
+const pushed = new Map<string, string>()
+
+export function connectFrame(api: FrameApi | null) {
+  frame = api
+  pushed.clear()
+  editor.frame.connected = Boolean(api)
+  if (!api) return
+  api.setFrozen(editor.frozen)
+  api.setPreview(editor.preview)
+  api.setUiScale(1 / editor.zoom)
+  pushCompositions()
+}
+
+export function frameApi(): FrameApi | null {
+  return frame
+}
+
+/** Sends the working copies that changed to the scene (JSON, read in its own realm). */
+function pushCompositions() {
+  if (!frame) return
+  for (const [key, document] of Object.entries(editor.documents)) {
+    const json = JSON.stringify(document.composition)
+    if (pushed.get(key) === json) continue
+    pushed.set(key, json)
+    frame.setComposition(key, json)
+  }
+}
+
+let pushQueued = false
+watch(
+  () => editor.documents,
+  () => {
+    if (pushQueued) return
+    pushQueued = true
+    queueMicrotask(() => {
+      pushQueued = false
+      pushCompositions()
+    })
+  },
+  { deep: true },
+)
+
+watch(
+  () => editor.frozen,
+  (frozen) => frame?.setFrozen(frozen),
+)
+watch(
+  () => editor.preview,
+  (preview) => frame?.setPreview(preview),
+)
+watch(
+  () => editor.zoom,
+  (zoom) => frame?.setUiScale(1 / zoom),
+)
 
 // --- Collections, zones and documents ---
 
 /** Collections and zones that have a saved composition. */
 export function availableScenes(): { collection: string; zones: CompositionZone[] }[] {
   const map = new Map<string, Set<CompositionZone>>()
-  for (const composition of [...savedCompositions(), ...bridge().saved.values()]) {
+  for (const composition of savedCompositions()) {
     const zones = map.get(composition.collection) ?? new Set()
     zones.add(composition.zone)
     map.set(composition.collection, zones)
   }
   return [...map].map(([collection, zones]) => ({
     collection,
-    zones: ZONES.filter((zone) => zones.has(zone)),
+    zones: ZONE_ORDER.filter((zone) => zones.has(zone)),
   }))
 }
 
 export const currentKey = () => compositionKey(editor.collection, editor.zone)
-export const breakpoint = (): Breakpoint => editor.forcedBreakpoint ?? editor.viewportBreakpoint
+export const breakpoint = (): Breakpoint => breakpointOf(editor.viewport)
+
+/** What the current zone can hold: decor needs a photograph of an experience zone. */
+export function capabilities(collection = editor.collection, zone = editor.zone) {
+  const ritual = rituals.find((entry) => entry.id === collection)
+  if (zone === 'carousel') {
+    return { decor: false, backdrop: Boolean(ritual?.carouselScene), product: true }
+  }
+  const experience = ritual ? getExperience(ritual.id) : undefined
+  return { decor: Boolean(experience?.scenes[zone]), backdrop: false, product: true }
+}
 
 function savedComposition(key: string): SceneComposition | null {
-  return (
-    bridge().saved.get(key) ??
-    savedCompositions().find((entry) => compositionKey(entry.collection, entry.zone) === key) ??
-    null
+  const file = savedCompositions().find(
+    (entry) => compositionKey(entry.collection, entry.zone) === key,
   )
+  if (!file) return null
+  // Files of version 1 are migrated (staging added) like any imported data.
+  const result = validateComposition(file)
+  return result.ok ? result.value : clone(file)
 }
 
 /** Loads (once) the working copy of a scene: its draft, or the saved file. */
@@ -151,9 +271,7 @@ export function ensureDocument(key: string): Document | null {
   const savedText = serializeComposition(saved)
   const composition = readDraft(key) ?? clone(saved)
   editor.documents[key] = { composition, savedText, past: [], future: [], lastRecord: null }
-  const document = editor.documents[key]
-  bridge().overrides.set(key, document.composition)
-  return document
+  return editor.documents[key]
 }
 
 export function currentDocument(): Document | null {
@@ -163,6 +281,10 @@ export function currentDocument(): Document | null {
 export function isDirty(key = currentKey()): boolean {
   const document = editor.documents[key]
   return Boolean(document && serializeComposition(document.composition) !== document.savedText)
+}
+
+export function dirtyKeys(): string[] {
+  return Object.keys(editor.documents).filter((key) => isDirty(key))
 }
 
 /** Items drawn for the breakpoint being edited (inherited ones included). */
@@ -180,6 +302,10 @@ export function selectedItem(): DecorItem | null {
   return currentItems().find((item) => item.id === editor.selectedId) ?? null
 }
 
+export function productSelected(): boolean {
+  return editor.selectedId === PRODUCT_ID
+}
+
 /**
  * The list this breakpoint edits. A breakpoint that inherits gets its own copy
  * at the first change, so tablet and mobile can be tuned on their own.
@@ -195,6 +321,99 @@ function editableItems(document: Document): DecorItem[] {
   return lists[target] ?? copy
 }
 
+// --- Staging: the product and the photograph's framing ---
+
+/** Staging on the breakpoint being edited (identity when nothing was changed). */
+export function currentStaging(): Staging {
+  const document = currentDocument()
+  const staging = document ? stagingFor(document.composition, breakpoint()) : null
+  return staging ?? defaultStaging()
+}
+
+export function stagingInheritance(): Breakpoint | null {
+  const document = currentDocument()
+  return document ? stagingInheritedFrom(document.composition, breakpoint()) : null
+}
+
+/** The staging this breakpoint edits, created from what it inherits on first change. */
+function editableStaging(document: Document): Staging {
+  const target = breakpoint()
+  const set = document.composition.staging
+  const own = set[target]
+  if (own) return own
+  set[target] = clone(stagingFor(document.composition, target) ?? defaultStaging())
+  return set[target] ?? defaultStaging()
+}
+
+function mutateStaging(change: (staging: Staging) => void, coalesce?: string) {
+  const document = currentDocument()
+  if (!document) return
+  record(document, coalesce)
+  change(editableStaging(document))
+}
+
+export function updateProduct(patch: Partial<ProductTransform>, coalesce?: string) {
+  mutateStaging(
+    (staging) => {
+      Object.assign(staging.product, patch)
+    },
+    coalesce ?? `product:${Object.keys(patch).join()}`,
+  )
+}
+
+/** Live change during a gesture on the product (the gesture records the step). */
+export function setProductLive(transform: ProductTransform) {
+  const document = currentDocument()
+  if (!document) return
+  Object.assign(editableStaging(document).product, roundTransform(transform))
+}
+
+export function updateBackdrop(patch: Partial<BackdropFraming>, coalesce?: string) {
+  mutateStaging(
+    (staging) => {
+      Object.assign(staging.backdrop, patch)
+    },
+    coalesce ?? `backdrop:${Object.keys(patch).join()}`,
+  )
+}
+
+/** Back on the pedestal (or the zone's own place): keeps the rotation and the scale. */
+export function realignProduct() {
+  updateProduct({ x: 0, y: 0, z: 0 }, 'product:realign')
+  notify('Producto alineado de nuevo con el pedestal.')
+}
+
+/** The scene's own pose: every transform of this screen class undone. */
+export function resetProduct() {
+  updateProduct({ ...IDENTITY_TRANSFORM }, 'product:reset')
+  notify('Transformaciones del producto restablecidas.')
+}
+
+export function resetBackdrop() {
+  updateBackdrop({ ...EMPTY_BACKDROP }, 'backdrop:reset')
+}
+
+/** Back to inheriting the staging from the larger screen. */
+export function inheritStaging() {
+  const document = currentDocument()
+  const target = breakpoint()
+  if (!document || target === 'desktop') return
+  record(document)
+  document.composition.staging[target] = null
+}
+
+function roundTransform(transform: ProductTransform): ProductTransform {
+  return {
+    x: round(transform.x),
+    y: round(transform.y),
+    z: round(transform.z, 3),
+    rotateX: round(transform.rotateX, 2),
+    rotateY: round(transform.rotateY, 2),
+    rotateZ: round(transform.rotateZ, 2),
+    scale: round(transform.scale, 4),
+  }
+}
+
 // --- History ---
 
 const snapshot = (document: Document) => JSON.stringify(toRaw(document.composition))
@@ -202,6 +421,7 @@ const snapshot = (document: Document) => JSON.stringify(toRaw(document.compositi
 function restore(document: Document, text: string) {
   const data = JSON.parse(text) as SceneComposition
   document.composition.breakpoints = data.breakpoints
+  document.composition.staging = data.staging
 }
 
 /**
@@ -221,7 +441,7 @@ function record(document: Document, coalesce?: string) {
   document.lastRecord = coalesce ? { key: coalesce, time: now } : null
 }
 
-/** For gestures (drag, G/S/R): the state when it started, recorded if it commits. */
+/** For gestures (drag, G/S/R, gizmo): the state when it started, recorded if it commits. */
 export function beginGesture(): string | null {
   const document = currentDocument()
   return document ? snapshot(document) : null
@@ -231,6 +451,7 @@ export function commitGesture(before: string | null) {
   const document = currentDocument()
   if (!document || before === null || before === snapshot(document)) return
   document.past.push(before)
+  if (document.past.length > HISTORY_LIMIT) document.past.shift()
   document.future = []
   document.lastRecord = null
 }
@@ -261,10 +482,11 @@ export function redo() {
 }
 
 function keepSelection() {
+  if (editor.selectedId === PRODUCT_ID) return
   if (!currentItems().some((item) => item.id === editor.selectedId)) editor.selectedId = null
 }
 
-// --- Editing ---
+// --- Editing the decor ---
 
 function mutate(change: (items: DecorItem[]) => void, coalesce?: string) {
   const document = currentDocument()
@@ -319,6 +541,10 @@ const topOrder = (items: DecorItem[], layer: DecorItem['layer']) =>
 
 /** New instance of a library image, centred in what is on screen. */
 export function addAsset(asset: LibraryAsset, at: { x: number; y: number; size: number }) {
+  if (!capabilities().decor) {
+    notify('Esta zona no tiene fotografía: no admite elementos decorativos.', 'error')
+    return
+  }
   const file =
     asset.src
       .split('/')
@@ -356,6 +582,10 @@ export function addAsset(asset: LibraryAsset, at: { x: number; y: number; size: 
 }
 
 export function duplicate(id = editor.selectedId) {
+  if (id === PRODUCT_ID) {
+    notify('El producto 3D no se duplica.', 'error')
+    return
+  }
   const source = currentItems().find((item) => item.id === id)
   if (!source) return
   let created = ''
@@ -375,6 +605,10 @@ export function duplicate(id = editor.selectedId) {
 }
 
 export function remove(id = editor.selectedId) {
+  if (id === PRODUCT_ID) {
+    notify('El producto principal no se puede eliminar.', 'error')
+    return
+  }
   const item = currentItems().find((entry) => entry.id === id)
   if (!item) return
   if (item.locked) {
@@ -391,8 +625,9 @@ export function remove(id = editor.selectedId) {
 
 /** One step up or down in the drawing order of its layer. */
 export function reorder(id: string, direction: 1 | -1) {
+  const layer = currentItems().find((entry) => entry.id === id)?.layer
   const sorted = currentItems()
-    .filter((item) => item.layer === currentItems().find((entry) => entry.id === id)?.layer)
+    .filter((item) => item.layer === layer)
     .sort((a, b) => a.order - b.order)
   const index = sorted.findIndex((item) => item.id === id)
   const neighbour = sorted[index + direction]
@@ -452,60 +687,58 @@ let draftTimer = 0
 watch(
   () => editor.documents,
   () => {
-    if (editor.follower) return
     window.clearTimeout(draftTimer)
     draftTimer = window.setTimeout(writeDrafts, 250)
   },
   { deep: true },
 )
 
-function writeDrafts() {
+export function writeDrafts() {
+  window.clearTimeout(draftTimer)
   for (const [key, document] of Object.entries(editor.documents)) {
-    if (isDirty(key))
+    if (isDirty(key)) {
       localStorage.setItem(draftKey(key), serializeComposition(document.composition))
-    else localStorage.removeItem(draftKey(key))
+    } else localStorage.removeItem(draftKey(key))
   }
 }
 
-/** Device windows follow the editor's drafts and zone live. */
-window.addEventListener('storage', (event) => {
-  if (!editor.open || !event.key?.startsWith(STORAGE)) return
-  if (event.key === UI_KEY) {
-    if (editor.follower) followUi?.()
-    return
-  }
-  const key = event.key.slice(draftKey('').length)
-  const document = editor.documents[key]
-  if (!document) return
-  const draft = readDraft(key)
-  document.composition.breakpoints = draft
-    ? draft.breakpoints
-    : (JSON.parse(document.savedText) as SceneComposition).breakpoints
-})
+interface UiMemory {
+  collection: string
+  zone: CompositionZone
+  viewport: string
+  left: PanelState
+  right: PanelState
+  frozen: boolean
+}
 
 export function rememberUi() {
-  if (editor.follower) return
-  localStorage.setItem(UI_KEY, JSON.stringify({ collection: editor.collection, zone: editor.zone }))
-}
-
-export function readUi(): { collection: string; zone: CompositionZone } | null {
-  try {
-    const data = JSON.parse(localStorage.getItem(UI_KEY) ?? 'null') as {
-      collection?: unknown
-      zone?: unknown
-    } | null
-    if (typeof data?.collection === 'string' && ZONES.includes(data.zone as CompositionZone)) {
-      return { collection: data.collection, zone: data.zone as CompositionZone }
-    }
-  } catch {
-    // ignore
+  const memory: UiMemory = {
+    collection: editor.collection,
+    zone: editor.zone,
+    viewport: editor.viewport.id,
+    left: { ...editor.left },
+    right: { ...editor.right },
+    frozen: editor.frozen,
   }
-  return null
+  localStorage.setItem(UI_KEY, JSON.stringify(memory))
 }
 
-let followUi: (() => void) | null = null
-export function onFollowUi(handler: () => void) {
-  followUi = handler
+function readUi(): Partial<UiMemory> {
+  try {
+    const data = JSON.parse(localStorage.getItem(UI_KEY) ?? 'null') as Partial<UiMemory> | null
+    return data && typeof data === 'object' ? data : {}
+  } catch {
+    return {}
+  }
+}
+
+const panelOf = (value: unknown, fallback: PanelState): PanelState => {
+  const panel = value as Partial<PanelState> | undefined
+  return {
+    width:
+      typeof panel?.width === 'number' ? Math.min(Math.max(panel.width, 200), 560) : fallback.width,
+    open: typeof panel?.open === 'boolean' ? panel.open : fallback.open,
+  }
 }
 
 /** Back to the saved file (the change itself can be undone). */
@@ -550,11 +783,15 @@ export async function importFile(file: File) {
     notify(`No existe la escena ${key} en el proyecto.`, 'error')
     return
   }
+  const zoneChanged =
+    editor.collection !== result.value.collection || editor.zone !== result.value.zone
   editor.collection = result.value.collection
   editor.zone = result.value.zone
   record(document)
   document.composition.breakpoints = result.value.breakpoints
+  document.composition.staging = result.value.staging
   keepSelection()
+  if (zoneChanged) travel()
   notify(`Importada la composición de ${key}. Revísala y guárdala en el proyecto.`, 'ok')
 }
 
@@ -578,7 +815,6 @@ export async function saveToProject() {
       return
     }
     document.savedText = serializeComposition(result.value)
-    bridge().saved.set(currentKey(), clone(result.value))
     localStorage.removeItem(draftKey(currentKey()))
     notify(`Guardado en ${answer.file ?? 'el proyecto'}.`, 'ok')
   } catch {
@@ -588,6 +824,10 @@ export async function saveToProject() {
 
 export async function loadAssets() {
   editor.assetsError = ''
+  if (!capabilities().decor) {
+    editor.assets = []
+    return
+  }
   try {
     const response = await fetch(
       `/__scene-editor/assets?collection=${encodeURIComponent(editor.collection)}`,
@@ -613,41 +853,66 @@ export function notify(
   if (kind !== 'error') statusTimer = window.setTimeout(() => (editor.status = ''), 4000)
 }
 
-// --- Open and close ---
+// --- Navigation of the scene ---
 
-export function openEditor(options: { preview?: boolean; follower?: boolean } = {}) {
-  editor.preview = options.preview ?? false
-  editor.follower = options.follower ?? false
-  const ui = readUi()
+/** Sends the scene in the viewport to the collection and zone being edited. */
+export function travel() {
+  frame?.goTo(editor.collection, editor.zone)
+}
+
+export function selectCollection(collection: string) {
+  const zones = availableScenes().find((entry) => entry.collection === collection)?.zones ?? []
+  editor.collection = collection
+  if (!zones.includes(editor.zone)) editor.zone = zones[0] ?? 'carousel'
+  editor.selectedId = null
+  rememberUi()
+  void loadAssets()
+  travel()
+}
+
+export function selectZone(zone: CompositionZone) {
+  editor.zone = zone
+  editor.selectedId = null
+  rememberUi()
+  void loadAssets()
+  travel()
+}
+
+export function setViewport(id: string) {
+  const preset = VIEWPORTS.find((entry) => entry.id === id)
+  if (!preset) return
+  editor.viewport = { id: preset.id, width: preset.width, height: preset.height }
+  rememberUi()
+}
+
+/** Frame URL for the current target (the site, plus the agent). */
+export function frameUrl(): string {
+  const ritualZone = editor.zone !== 'carousel' && getExperience(editor.collection as RitualId)
+  return `${location.pathname}?scene-frame=1${ritualZone ? `#ritual/${editor.collection}` : ''}`
+}
+
+// --- Start ---
+
+export function initEditor() {
+  const memory = readUi()
   const scenes = availableScenes()
-  const scene = scenes.find((entry) => entry.collection === ui?.collection) ?? scenes[0]
+  const scene = scenes.find((entry) => entry.collection === memory.collection) ?? scenes[0]
   if (scene) {
     editor.collection = scene.collection
-    editor.zone = ui && scene.zones.includes(ui.zone) ? ui.zone : (scene.zones[0] ?? 'properties')
+    editor.zone =
+      memory.zone && scene.zones.includes(memory.zone)
+        ? memory.zone
+        : (scene.zones[0] ?? 'carousel')
   }
+  const preset = VIEWPORTS.find((entry) => entry.id === memory.viewport)
+  if (preset) editor.viewport = { id: preset.id, width: preset.width, height: preset.height }
+  editor.left = panelOf(memory.left, editor.left)
+  editor.right = panelOf(memory.right, editor.right)
+  if (typeof memory.frozen === 'boolean') editor.frozen = memory.frozen
   for (const entry of scenes) {
     for (const zone of entry.zones) ensureDocument(compositionKey(entry.collection, zone))
   }
-  editor.open = true
   void loadAssets()
 }
-
-export function closeEditor() {
-  window.clearTimeout(draftTimer)
-  if (!editor.follower) writeDrafts()
-  editor.open = false
-  editor.tool = null
-  editor.selectedId = null
-  editor.documents = {}
-  bridge().overrides.clear()
-  bridge().breakpoint.value = null
-}
-
-watch(
-  () => [editor.open, editor.forcedBreakpoint] as const,
-  ([open, forced]) => {
-    bridge().breakpoint.value = open ? forced : null
-  },
-)
 
 export { BREAKPOINTS }

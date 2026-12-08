@@ -32,6 +32,7 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 | 3.3  | Zonas a pantalla completa (un gesto = una transición completa), sin indicadores, regreso directo al carrusel, escenas fotográficas con pedestal y capas con parallax en las zonas 3 y 4 | Hecha (solo Ayurveda) |
 | 3.4  | Homme sustituida por Amsterdam Collection (GLB definitivo, luz blanca neutra); retirado el bote de espuma procedural                                                                    | Hecha                 |
 | 3.5  | Decoración en JSON por colección y zona, 23 pétalos por zona en cuatro planos de profundidad, Scene Editor integrado (solo desarrollo)                                                  | Hecha (solo Ayurveda) |
+| 3.6  | Carrusel con escenas fotográficas por colección (Ayurveda y Yozakura), Scene Editor v2 (viewport escalado, paneles, producto 3D editable por zona)                                      | Hecha (2 de 8 fondos) |
 | 4    | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
 | 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                                              | Pendiente             |
 
@@ -254,6 +255,52 @@ Con `prefers-reduced-motion` cada tramo dura 0,35 s, no hay deslizamiento vertic
 producto solo cambia de posición y escala
 y los textos solo cambian de opacidad. Sin WebGL, la silueta del envase sigue el mismo recorrido.
 
+### Carrusel con escenas fotográficas
+
+En las colecciones que tienen fotografía (por ahora Ayurveda y Yozakura), el carrusel de inicio
+deja el estudio negro y se compone sobre una sala fotografiada. El producto activo se apoya en el
+pedestal central de la foto y los laterales siguen flotando, con sus inclinaciones y escalas. Las
+otras seis colecciones conservan el fondo negro y su resplandor original.
+
+- **Datos:** `src/data/carouselScenes.ts` (tipos en `src/types/carousel.ts`). Por colección:
+  - imágenes horizontal y vertical, con sus variantes;
+  - encuadre: foco, zoom, punto de apoyo medido en la foto, ancho del pedestal y perspectiva de
+    la superficie;
+  - escala del producto activo;
+  - luz: exposición, luz principal, contraluces, acento y resplandor;
+  - sombra;
+  - paleta de textos y controles.
+    Las coordenadas se midieron sobre cada original de 3840 × 2160; no reutilizan las de las escenas
+    interiores. El editor puede ajustarlas por pantalla (zona «Inicio · Carrusel»).
+- **Cálculo:** `src/three/carousel/carouselStage.ts` es puro y compartido.
+  - El carrusel 3D lleva al pedestal el producto que ocupa el centro, con un peso que se desvanece
+    con la distancia en el anillo.
+  - La foto (`CarouselBackdrop.vue`, HTML detrás del canvas, nunca una textura WebGL) dibuja la
+    sombra de contacto con los mismos números.
+- **Transiciones** (flechas, rueda, teclado, gestos):
+  - La foto entrante aparece sobre la saliente, que sigue opaca debajo: nunca hay un fotograma
+    negro.
+  - El fundido ocurre en mitad del deslizamiento, mientras los productos se cruzan, así que no se
+    ven dos pedestales a la vez.
+  - Hacia una colección sin foto, la foto se desvanece sobre el estudio negro.
+  - La luz pasa de una escena a otra con el mismo peso y las duraciones del carrusel no cambian.
+- **Experiencias:**
+  - Al entrar en un ritual la foto se desvanece con el carrusel.
+  - Al volver con «Colecciones», reaparece en cuanto empieza el regreso, por debajo de la escena
+    que se va, y el producto aterriza en un pedestal que ya está ahí.
+  - La transición vertical entre zonas no se ha tocado.
+- **Carga:**
+  - Solo la colección activa y sus vecinas tienen `<img>`.
+  - La foto inicial se pide sola y con prioridad alta; las vecinas, cuando ha llegado.
+  - Una foto entra a un paso de distancia y sale a dos, así que ir y volver no la pide otra vez.
+  - `srcset` y `sizes` eligen 1280, 1920 o 2560 px; en pantallas verticales, un recorte vertical
+    de 720, 1080 o 1440 px.
+- **Accesibilidad:**
+  - Con `prefers-reduced-motion`, o sin WebGL (la silueta también se apoya en el pedestal), la foto
+    cambia con un fundido CSS corto.
+  - Los textos llevan una sombra suave y un velo degradado estático (sin filtros) y las flechas un
+    relleno translúcido, para leerse sobre la foto.
+
 ### Escenas fotográficas con pedestal
 
 Cualquier zona puede tener su escena opcional en `scenes` (`types/experience.ts`,
@@ -358,88 +405,138 @@ el pedestal un cilindro de madera en Three.js (`ScenePedestal`). Requisitos: `AS
 
 ### Scene Editor (solo desarrollo)
 
-Editor visual de las composiciones de decoración, integrado en la propia página: la escena real
-(con su recorte, su luz y el canvas del producto) es el viewport.
+Editor visual de las composiciones (decoración, producto 3D y encuadre de las fotografías), con
+una disposición de editor 3D: barra superior, jerarquía y biblioteca a la izquierda, propiedades a
+la derecha y, en el centro, el **viewport**.
+
+**El viewport.** Es el propio sitio, cargado en un `iframe` del tamaño lógico que se edita
+(1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, 360 × 800 o
+320 × 568) y escalado con una transformación CSS para caber en el hueco que dejan los paneles.
+
+- El sitio se maqueta a su tamaño lógico, así que las coordenadas, el tipo de pantalla
+  (escritorio, tablet, móvil) y lo que se guarda son exactamente los de esa pantalla. Ajustar,
+  acercar o desplazar la vista, o plegar y ocultar los paneles, solo cambia la escala de la vista:
+  nunca mueve nada.
+- El puntero llega al `iframe` ya convertido a sus coordenadas lógicas; la escena entera, con sus
+  bordes, queda siempre visible al ajustar.
+- **Ajustar** (F o Ctrl + 0) vuelve a encajar la escena; la rueda acerca y aleja alrededor del
+  cursor; el botón central o Espacio + arrastrar desplazan; «100 %» muestra el tamaño real.
+- **Tab** oculta o muestra los dos paneles (salvo cuando el foco recorre sus controles). Cada panel
+  se pliega con su botón y se redimensiona arrastrando su borde (200–560 px); cada uno tiene su
+  propio scroll. La disposición se recuerda.
+- **Vista previa** quita paneles y contornos y deja que la página reaccione como para un
+  visitante (rueda y teclado incluidos); Esc vuelve.
 
 **Disponibilidad.**
 
-- Solo existe con `npm run dev`. `App.vue` lo carga con una importación dinámica detrás de
-  `import.meta.env.DEV`, así que el build de producción no contiene ni sus componentes, ni sus
-  estilos, ni sus listeners.
+- Solo existe con `npm run dev`. `src/main.ts` monta la página del editor (`?editor=1`) con una
+  importación dinámica detrás de `import.meta.env.DEV`, y `App.vue` carga del mismo modo el agente
+  que vive dentro del viewport (`?scene-frame=1`). El build de producción no contiene ninguno de
+  los dos (comprobado con una búsqueda en `dist/`).
 - El middleware de guardado (`tools/sceneEditorServer.ts`) es un plugin `apply: 'serve'`.
-- En Vercel o con `npm run preview`, `?editor=1` y Ctrl + Shift + E no hacen nada.
+- Se abre con `http://localhost:5173/?editor=1` o con Ctrl + Shift + E desde el sitio. ✕ guarda
+  los borradores y vuelve al sitio en la colección editada.
 
-**Abrir y cerrar.**
+**Zonas.** El selector incluye **Inicio · Carrusel** y las zonas de la experiencia. El carrusel
+solo admite el producto, el encuadre de la foto y la sombra (sin capas decorativas); las zonas sin
+fotografía, solo el producto. Al cambiar de zona, el viewport viaja a ella (cierra o abre la
+experiencia y mueve el carrusel si hace falta).
 
-- Para abrirlo, añade `?editor=1` a la URL (por ejemplo `http://localhost:5173/?editor=1`) o pulsa
-  Ctrl + Shift + E. Queda abierto al recargar esa pestaña.
-- Ctrl + Shift + E o ✕ lo cierran y quitan `?editor=1`: el sitio vuelve a ser exactamente el
-  publicado.
-- Al abrirlo, entra en la experiencia de la colección y viaja a la zona elegida.
+**Producto 3D.** Primer elemento de la jerarquía; no se puede eliminar ni duplicar.
 
-**Interfaz.**
+- Se selecciona con un clic sobre el envase o en la jerarquía. Arrastrar su cuerpo lo mueve en el
+  plano de la pantalla.
+- **Gizmo 3D** (`TransformControls`, solo en el editor) en modo Mover, Rotar o Escalar: mueve
+  también en profundidad y gira en cada eje. Dibuja en el mismo canvas y sobre la misma instancia
+  del modelo: no hay un segundo canvas ni una copia del GLB.
+- Teclado: G mueve, S escala, R rota (por defecto en Z, el ladeo; X o Y cambian el eje).
+- Propiedades: posición X/Y/Z, rotación X/Y/Z y escala uniforme, con deslizador y campo numérico;
+  **Realinear con el pedestal** (vuelve a X/Y/Z = 0 conservando giro y escala) y
+  **Restablecer**.
+- Los valores son desplazamientos sobre la pose que la coreografía da a esa zona, guardados en
+  el JSON de la escena (`staging.<pantalla>.product`). Los GLB no se tocan.
+  - X e Y van en fracciones de la fotografía (o de la pantalla, en zonas sin foto); Y negativa
+    eleva el producto sobre el pedestal.
+  - Z va en unidades del mundo, los giros en grados y la escala es uniforme (20–400 %).
+- Las transiciones mezclan las poses de las zonas, así que una pose editada es a la vez origen y
+  destino de las transiciones que la tocan, sin saltos. Mientras se edita, la coreografía usa esos
+  mismos datos: no hay ningún controlador que la sobrescriba.
+- La sombra de contacto sigue la posición, la escala y el ladeo. Si el producto se eleva, la sombra
+  se queda en la superficie, se agranda, se difumina y se aclara, y la línea de contacto
+  desaparece.
 
-- **Barra superior:**
-  - colección y zona;
-  - pantalla: Auto, Escritorio, Tablet o Móvil, para forzar qué composición se edita y se ve;
-  - herramientas G/S/R, deshacer y rehacer;
-  - **Congelado / En movimiento**: congela el parallax y la animación ambiental mientras colocas;
-  - **Vista previa** (sin controles; Esc vuelve);
-  - **⧉ Tablet / ⧉ Móvil**: ventanas de 768 × 1024 y 390 × 844 que siguen en directo los
-    cambios y la zona;
-  - guardar, exportar, importar, restablecer y cerrar.
-- **Izquierda:**
-  - jerarquía por plano (delante o detrás del producto), con visibilidad, bloqueo, doble clic para
-    renombrar, subir y bajar en el orden, y la profundidad de cada elemento;
-  - **biblioteca** con los WebP de `public/images/scenes/<colección>/parallax/` (clic para añadir
-    una instancia nueva).
-- **Derecha:** propiedades, con deslizador y campo numérico:
-  - posición, escala, rotación, espejo y ancla;
-  - profundidad Z (indica el plano), intensidad del parallax X/Y, plano y orden;
-  - opacidad, desenfoque y luz;
-  - sombra de contacto y animación ambiental;
-  - visible y bloqueado; duplicar y eliminar.
+**Fondo y apoyo** (solo carrusel): encuadre X/Y, zoom, punto de apoyo X/Y sobre la foto e
+intensidad de la sombra. Vacío significa «el valor medido en `src/data/carouselScenes.ts`».
 
-**Edición directa sobre la escena.**
+**Decoración.** Igual que antes:
 
-- Clic para seleccionar (gana el elemento más pequeño bajo el cursor) y arrastrar para mover.
-- El tirador de la esquina escala y el superior rota. Con Mayúsculas el movimiento va en un solo
-  eje y el giro en pasos de 15°.
+- clic para seleccionar (gana el elemento más pequeño; los de delante ganan al producto);
+- tiradores de escala y giro, y G/S/R con Mayúsculas para un eje o pasos de 15°;
+- jerarquía por plano con visibilidad, bloqueo, renombrado y orden;
+- biblioteca con los WebP de `public/images/scenes/<colección>/parallax/`;
+- propiedades de posición, escala, rotación, ancla, profundidad, parallax, aspecto, sombra y
+  animación ambiental.
 
-**Atajos.** Solo con el editor abierto y nunca mientras escribes en un campo de texto:
+**Avisos de composición (no bloquean).** `src/experience/compositionAdvice.ts` señala lo que suele
+perjudicar la lectura de una escena:
 
-| Tecla | Acción  |
-| ----- | ------- |
-| G     | Mover   |
-| S     | Escalar |
-| R     | Rotar   |
+- elementos sobre los textos o, por delante, sobre la etiqueta del producto (zonas medidas por
+  escena, solo en escritorio);
+- objetos apoyados en la mesa que suben y bajan más de 4 px con el cursor, según su
+  desplazamiento real: profundidad × parallax;
+- animaciones ambientales amplias o rápidas;
+- un número de pétalos en móvil fuera de 8–12.
 
-- Estas tres siguen al cursor: clic o Intro confirma; Esc o clic derecho cancela.
-- Supr elimina.
-- Ctrl + D duplica.
-- Ctrl + Z deshace y Ctrl + Shift + Z (o Ctrl + Y) rehace.
-- Esc deselecciona; con el editor abierto, no cierra la experiencia.
+El editor los muestra en la barra inferior, con un «!» en la jerarquía y en las propiedades del
+elemento, pero nunca impiden guardar. Los tests solo bloquean por motivos técnicos:
 
-**Pantallas.** Tablet y móvil heredan de la pantalla mayor hasta su primer cambio. Entonces
-reciben una copia propia, editable por separado. «Volver a heredar» la descarta.
+- el esquema y la compatibilidad de las composiciones guardadas;
+- el movimiento del parallax;
+- la independencia y el orden de las capas;
+- los límites de las transformaciones;
+- el desenfoque en móvil;
+- el recorrido real de los objetos apoyados en escritorio y tablet, donde existe cursor.
+
+**Atajos** (nunca mientras escribes en un campo):
+
+| Tecla                           | Acción                                          |
+| ------------------------------- | ----------------------------------------------- |
+| G / S / R                       | Mover / escalar / rotar (clic o Intro confirma) |
+| X / Y / Z (rotando el producto) | Eje de giro                                     |
+| Esc / clic derecho              | Cancelar; Esc sin gesto deselecciona            |
+| Supr                            | Eliminar (nunca el producto)                    |
+| Ctrl + D                        | Duplicar                                        |
+| Ctrl + Z / Ctrl + Shift + Z     | Deshacer / rehacer                              |
+| Ctrl + S                        | Guardar en el proyecto                          |
+| F / Ctrl + 0                    | Ajustar al espacio disponible                   |
+| Tab                             | Ocultar o mostrar los paneles                   |
+
+**Pantallas.** El tamaño del viewport decide qué composición se edita. Tablet y móvil heredan de
+la pantalla mayor (la decoración y el producto por separado) hasta su primer cambio. Entonces
+reciben una copia propia; «Volver a heredar» la descarta.
 
 **Guardar.**
 
-1. **Borrador automático:** cada cambio se guarda en `localStorage`
-   (`rituals.sceneEditor.v1.draft.<colección>/<zona>`). Sobrevive a recargas, y el punto naranja
-   de la barra inferior indica que hay cambios sin llevar al proyecto.
+1. **Borrador automático** en `localStorage` (`rituals.sceneEditor.v1.draft.<colección>/<zona>`).
+   Sobrevive a recargas, y la barra inferior avisa de los cambios sin guardar, también en otras
+   zonas.
 2. **Guardar** escribe `src/data/scenes/<colección>/<zona>.json` a través del servidor de
-   desarrollo. El navegador nunca envía una ruta: el servidor valida la composición con el mismo
-   esquema, comprueba que cada imagen exista en la carpeta de la colección, construye el nombre
-   del archivo a partir de la colección y la zona, y solo reescribe escenas que ya existen dentro
-   de `src/data/scenes`. Además exige el mismo origen, la cabecera `X-Scene-Editor`, JSON y como
-   máximo 1 MB. La escritura es atómica.
-3. **Exportar / Importar** descarga o carga el JSON de la escena, validado al importar. Sirve de
-   alternativa si el servidor no está disponible.
+   desarrollo, con las mismas garantías que antes:
+   - el navegador nunca envía una ruta;
+   - se valida con el mismo esquema y cada imagen debe existir en la carpeta de la colección;
+   - solo se reescriben escenas que ya existen;
+   - mismo origen, cabecera `X-Scene-Editor`, JSON y escritura atómica.
+3. **Exportar / Importar** descarga o carga el JSON validado.
 4. **Restablecer** vuelve a la versión del proyecto (se puede deshacer).
 
-Producción solo lee los JSON guardados: nunca `localStorage` ni el editor. Después de guardar,
-revisa el diff de `src/data/scenes/` y pasa `npm test`.
+**Esquema, versión 2.** Añade `staging` (producto y encuadre por pantalla) y la zona `carousel`.
+
+- Los archivos y borradores de la versión 1 se leen y migran sin perder nada: misma decoración,
+  `staging` vacío.
+- Las composiciones existentes ya se han reescrito en versión 2 con la decoración idéntica.
+
+Producción solo lee los JSON guardados. Después de guardar, revisa el diff de `src/data/scenes/`
+y pasa `npm test`.
 
 ### Imágenes de los ingredientes
 

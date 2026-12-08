@@ -9,94 +9,114 @@ import {
   pointerToParallax,
   resolveItems,
 } from '@/experience/parallax'
+import {
+  STANDING_TRAVEL_MAX,
+  compositionWarnings,
+  pointerTravel,
+} from '@/experience/compositionAdvice'
 import { getComposition } from '@/experience/sceneComposition'
 
 const properties = getComposition('ayurveda', 'properties')
 const closing = getComposition('ayurveda', 'closing')
 const compositions = [properties, closing].flatMap((entry) => (entry ? [entry] : []))
-const petals = (items: DecorItem[]) => items.filter((item) => item.drift)
 
-describe('Ayurveda compositions', () => {
+describe('saved Ayurveda compositions (technical checks)', () => {
   it('exist for both photographic scenes', () => {
     expect(compositions).toHaveLength(2)
   })
 
-  it('fill zones 3 and 4 with petals in four planes on desktop', () => {
+  it('keep objects standing on the table still when the cursor moves (real travel)', () => {
+    // The real offset is depth × parallax share × cursor: an object at depth 0
+    // never moves, whatever its parallax share. The cursor parallax only runs
+    // with a mouse (usePointerParallax: hover + fine pointer), so it is checked
+    // on the desktop and tablet compositions; on the phone composition the
+    // Scene Editor shows it as advice instead.
     for (const composition of compositions) {
-      const floating = petals(composition.breakpoints.desktop)
-      const plane = (min: number, max: number) =>
-        floating.filter((item) => item.depth >= min && item.depth <= max).length
-      expect(plane(5, 15)).toBe(6)
-      expect(plane(16, 40)).toBe(8)
-      expect(plane(41, 80)).toBe(6)
-      expect(plane(81, 120)).toBe(3)
-      // Some behind the product, some in front of it.
-      expect(floating.some((item) => item.layer === 'back')).toBe(true)
-      expect(floating.filter((item) => item.layer === 'front').length).toBeGreaterThanOrEqual(5)
-    }
-  })
-
-  it('gives the nearest petals a bigger size and a light optical blur, only to them', () => {
-    for (const composition of compositions) {
-      const floating = petals(composition.breakpoints.desktop)
-      const far = floating.filter((item) => item.depth <= 15)
-      const fore = floating.filter((item) => item.depth > 80)
-      expect(Math.min(...fore.map((item) => item.size))).toBeGreaterThan(
-        Math.max(...far.map((item) => item.size)),
-      )
-      for (const item of floating) {
-        if (item.depth > 80) expect(item.blur).toBeGreaterThan(1)
-        else expect(item.blur).toBe(0)
-      }
-    }
-  })
-
-  it('shows 8–12 petals on phones', () => {
-    for (const composition of compositions) {
-      const mobile = petals(itemsFor(composition, 'mobile'))
-      expect(mobile.length).toBeGreaterThanOrEqual(8)
-      expect(mobile.length).toBeLessThanOrEqual(12)
-      // No costly blur on phones.
-      expect(mobile.every((item) => item.blur === 0)).toBe(true)
-    }
-  })
-
-  it('keeps the ambient motion slow and small', () => {
-    for (const composition of compositions) {
-      for (const item of petals(composition.breakpoints.desktop)) {
-        const drift = item.drift
-        if (!drift) continue
-        expect(drift.seconds).toBeGreaterThanOrEqual(10)
-        expect(Math.abs(drift.x)).toBeLessThanOrEqual(16)
-        expect(Math.abs(drift.y)).toBeLessThanOrEqual(16)
-        expect(Math.abs(drift.rotate)).toBeLessThanOrEqual(15)
-      }
-    }
-  })
-
-  it('keeps objects standing on the table almost still vertically', () => {
-    for (const composition of compositions) {
-      for (const item of composition.breakpoints.desktop) {
-        if (item.shadow) {
-          expect(item.parallax.y).toBeLessThanOrEqual(0.2)
-          expect(item.depth).toBeLessThanOrEqual(20)
+      for (const breakpoint of ['desktop', 'tablet'] as const) {
+        for (const item of itemsFor(composition, breakpoint)) {
+          if (!item.shadow || !item.visible) continue
+          expect(
+            pointerTravel(item).y,
+            `${composition.zone}/${breakpoint}/${item.id}`,
+          ).toBeLessThanOrEqual(STANDING_TRAVEL_MAX)
         }
       }
     }
   })
 
-  it('keeps the texts and the label clear (desktop)', () => {
-    const inside = (item: DecorItem, box: [number, number, number, number]) =>
-      item.x > box[0] && item.x < box[1] && item.y > box[2] && item.y < box[3]
-    // Measured with Playwright at 1440 × 900, in fractions of the picture.
-    for (const item of properties?.breakpoints.desktop ?? []) {
-      expect(inside(item, [0.52, 0.86, 0.15, 0.9])).toBe(false)
-      if (item.layer === 'front') expect(inside(item, [0.17, 0.34, 0.48, 0.78])).toBe(false)
+  it('draw no costly blur on phones', () => {
+    for (const composition of compositions) {
+      expect(itemsFor(composition, 'mobile').every((item) => item.blur === 0)).toBe(true)
     }
-    for (const item of closing?.breakpoints.desktop ?? []) {
-      expect(inside(item, [0.29, 0.71, 0.12, 0.36])).toBe(false)
-      if (item.layer === 'front') expect(inside(item, [0.42, 0.58, 0.5, 0.79])).toBe(false)
+  })
+
+  it('keep every layer resolvable and in a stable drawing order', () => {
+    for (const composition of compositions) {
+      for (const breakpoint of ['desktop', 'tablet', 'mobile'] as const) {
+        const items = itemsFor(composition, breakpoint)
+        const back = resolveItems(items, 'back')
+        const front = resolveItems(items, 'front')
+        // Every visible element is drawn exactly once, in its own plane.
+        expect(back.length + front.length).toBe(items.filter((item) => item.visible).length)
+        for (const plane of [back, front]) {
+          const orders = plane.map((item) => item.order)
+          expect(orders).toEqual([...orders].sort((a, b) => a - b))
+        }
+      }
     }
+  })
+})
+
+describe('composition advice (never blocking)', () => {
+  it('lists the art-direction notes of the saved scenes without failing', () => {
+    for (const composition of compositions) {
+      const notes = compositionWarnings(composition, 'desktop')
+      // Informative only: the composition is the art director's decision.
+      if (notes.length) {
+        console.info(
+          `Avisos de composición en ${composition.collection}/${composition.zone}:`,
+          notes.map((note) => `${note.id}: ${note.message}`),
+        )
+      }
+      expect(Array.isArray(notes)).toBe(true)
+    }
+  })
+
+  it('points out an element over the texts, only on the screens measured', () => {
+    if (!properties) throw new Error('missing composition')
+    const composition = structuredClone(properties)
+    const [first] = composition.breakpoints.desktop
+    if (!first) throw new Error('empty composition')
+    Object.assign(first, { x: 0.7, y: 0.5, visible: true, layer: 'back', shadow: null })
+    const notes = compositionWarnings(composition, 'desktop').filter((n) => n.id === first.id)
+    expect(notes.map((note) => note.message)).toContain('Sobre textos de la zona.')
+    composition.breakpoints.mobile = [first]
+    expect(compositionWarnings(composition, 'mobile')).toEqual([])
+  })
+
+  it('points out a standing object that would bob with the cursor', () => {
+    if (!properties) throw new Error('missing composition')
+    const composition = structuredClone(properties)
+    const [first] = composition.breakpoints.desktop
+    if (!first) throw new Error('empty composition')
+    Object.assign(first, {
+      x: 0.05,
+      y: 0.05,
+      visible: true,
+      depth: 30,
+      parallax: { x: 1, y: 1 },
+      shadow: { width: 1, height: 0.2, opacity: 0.5, offsetX: 0 },
+      drift: null,
+    })
+    const notes = compositionWarnings(composition, 'desktop').filter((n) => n.id === first.id)
+    expect(notes).toHaveLength(1)
+    expect(notes[0]?.message).toMatch(/30\.0 px/)
+  })
+
+  it('measures the real travel: depth 0 never moves, whatever its parallax share', () => {
+    expect(pointerTravel({ depth: 0, parallax: { x: 1, y: 1.35 } })).toEqual({ x: 0, y: 0 })
+    expect(pointerTravel({ depth: 20, parallax: { x: 1, y: 0.2 } }).y).toBeCloseTo(4)
+    expect(pointerTravel({ depth: 10, parallax: { x: 0.5, y: 1 } })).toEqual({ x: 5, y: 10 })
   })
 })
 

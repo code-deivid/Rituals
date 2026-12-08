@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "collection": "ayurveda",
   "zone": "properties",
   "breakpoints": {
@@ -12,8 +12,8 @@
           "width": 741,
           "height": 464
         },
-        "x": -0.0095,
-        "y": 0.3362,
+        "x": -0.034,
+        "y": 0.5179,
         "size": 0.18,
         "rotate": -6,
         "flip": false,
@@ -26,10 +26,10 @@
           "x": 1,
           "y": 1
         },
-        "layer": "back",
+        "layer": "front",
         "order": 1,
         "opacity": 1,
-        "blur": 0,
+        "blur": 0.3,
         "light": 0.9,
         "shadow": null,
         "drift": null,
@@ -44,120 +44,9 @@
           "width": 439,
           "height": 535
         },
-        "x": 0.985,
-        "y": 0.86,
-        "size": 0.11,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.96
-        },
-        "depth": 7,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1.02,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.6,
-          "offsetX": -0.06
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "oil",
-        "name": "Aceite de almendra",
-        "asset": {
-          "src": "/images/scenes/ayurveda/parallax/03-aceite-almendra-dulce.webp",
-          "width": 640,
-          "height": 986
-        },
-        "x": 0.937,
-        "y": 0.935,
-        "size": 0.052,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.96
-        },
-        "depth": 10,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 3,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "almond-bowl",
-        "name": "Cuenco de almendras",
-        "asset": {
-          "src": "/images/scenes/ayurveda/parallax/04-cuenco-almendras.webp",
-          "width": 365,
-          "height": 276
-        },
-        "x": 0.868,
-        "y": 0.997,
-        "size": 0.064,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.96
-        },
-        "depth": 12,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 4,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.55,
-          "offsetX": -0.06
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "gold-bowl",
-        "name": "Cuenco dorado",
-        "asset": {
-          "src": "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp",
-          "width": 556,
-          "height": 414
-        },
-        "x": 0.1244,
-        "y": 0.9286,
-        "size": 0.15,
+        "x": 0.8106,
+        "y": 1.2679,
+        "size": 0.1847,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -169,52 +58,15 @@
           "x": 1,
           "y": 0.15
         },
-        "layer": "front",
-        "order": 55,
+        "layer": "back",
+        "order": 2,
         "opacity": 1,
-        "blur": 0,
-        "light": 0.92,
+        "blur": 0.8,
+        "light": 1.02,
         "shadow": {
           "width": 1.05,
           "height": 0.16,
           "opacity": 0.6,
-          "offsetX": -0.06
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "almonds",
-        "name": "Almendras sueltas",
-        "asset": {
-          "src": "/images/scenes/ayurveda/parallax/05-almendras-sueltas.webp",
-          "width": 338,
-          "height": 217
-        },
-        "x": 0.785,
-        "y": 0.995,
-        "size": 0.036,
-        "rotate": -4,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.96
-        },
-        "depth": 14,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 5,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
           "offsetX": -0.06
         },
         "drift": null,
@@ -1177,8 +1029,8 @@
           "width": 556,
           "height": 414
         },
-        "x": 0.4006,
-        "y": 0.9203,
+        "x": 0.0832,
+        "y": 0.9319,
         "size": 0.1396,
         "rotate": 0,
         "flip": false,
@@ -1194,9 +1046,14 @@
         "layer": "front",
         "order": 39,
         "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
+        "blur": 0.5,
+        "light": 1.2,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -1209,8 +1066,8 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.9399,
-        "y": 0.4891,
+        "x": 0.9361,
+        "y": 0.989,
         "size": 0.207,
         "rotate": 0,
         "flip": true,
@@ -1218,15 +1075,15 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 20,
+        "depth": 35,
         "parallax": {
           "x": 1,
           "y": 1
         },
         "layer": "back",
-        "order": 36,
+        "order": 17,
         "opacity": 1,
-        "blur": 0,
+        "blur": 4.1,
         "light": 1,
         "shadow": null,
         "drift": null,
@@ -1369,8 +1226,8 @@
           "width": 365,
           "height": 276
         },
-        "x": 0.4696,
-        "y": 0.7801,
+        "x": 0.4766,
+        "y": 0.8537,
         "size": 0.0904,
         "rotate": 0,
         "flip": false,
@@ -1386,9 +1243,14 @@
         "layer": "back",
         "order": 38,
         "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
+        "blur": 0.8,
+        "light": 1.41,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -1401,8 +1263,8 @@
           "width": 640,
           "height": 986
         },
-        "x": 0.4159,
-        "y": 0.7769,
+        "x": 0.7578,
+        "y": 0.7866,
         "size": 0.0499,
         "rotate": 0,
         "flip": false,
@@ -1410,7 +1272,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1418,8 +1280,45 @@
         "layer": "back",
         "order": 43,
         "opacity": 1,
-        "blur": 0,
+        "blur": 0.7,
         "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "05-almendras-sueltas",
+        "name": "05-almendras-sueltas",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/05-almendras-sueltas.webp",
+          "width": 338,
+          "height": 217
+        },
+        "x": 0.3987,
+        "y": 0.7903,
+        "size": 0.044,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 44,
+        "opacity": 1,
+        "blur": 0.4,
+        "light": 1.19,
         "shadow": null,
         "drift": null,
         "visible": true,
@@ -2043,8 +1942,8 @@
           "width": 556,
           "height": 414
         },
-        "x": 0.1627,
-        "y": 0.9489,
+        "x": 0.1582,
+        "y": 0.9597,
         "size": 0.1445,
         "rotate": 0,
         "flip": false,
@@ -2052,7 +1951,7 @@
           "x": 0.5,
           "y": 0.96
         },
-        "depth": 6,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -2060,7 +1959,7 @@
         "layer": "front",
         "order": 5,
         "opacity": 1,
-        "blur": 0,
+        "blur": 0.1,
         "light": 0.92,
         "shadow": {
           "width": 1.05,
@@ -2497,8 +2396,8 @@
           "width": 439,
           "height": 535
         },
-        "x": 0.4075,
-        "y": 0.8333,
+        "x": 0.5159,
+        "y": 0.6459,
         "size": 0.1465,
         "rotate": 0,
         "flip": false,
@@ -2511,7 +2410,7 @@
           "x": 1,
           "y": 1
         },
-        "layer": "back",
+        "layer": "front",
         "order": 47,
         "opacity": 1,
         "blur": 0,
@@ -2529,8 +2428,8 @@
           "width": 365,
           "height": 276
         },
-        "x": 0.3505,
-        "y": 0.917,
+        "x": 0.3691,
+        "y": 0.9291,
         "size": 0.0894,
         "rotate": 0,
         "flip": false,
@@ -2538,13 +2437,13 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 20,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
         },
         "layer": "front",
-        "order": -50,
+        "order": -3,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2566,8 +2465,8 @@
           "width": 640,
           "height": 986
         },
-        "x": 0.2973,
-        "y": 0.8944,
+        "x": 0.3867,
+        "y": 0.8776,
         "size": 0.0638,
         "rotate": 0,
         "flip": false,
@@ -2583,7 +2482,7 @@
         "layer": "front",
         "order": -50,
         "opacity": 1,
-        "blur": 0,
+        "blur": 0.1,
         "light": 1,
         "shadow": null,
         "drift": null,
@@ -2598,8 +2497,8 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.3817,
-        "y": 0.5834,
+        "x": 0.3897,
+        "y": 0.5329,
         "size": 0.1371,
         "rotate": 27.8,
         "flip": true,
@@ -2607,7 +2506,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 20,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
@@ -2630,8 +2529,8 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.1415,
-        "y": 0.6554,
+        "x": 0.1029,
+        "y": 0.7065,
         "size": 0.1371,
         "rotate": -26.5,
         "flip": false,
@@ -2639,7 +2538,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 20,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
@@ -2655,5 +2554,28 @@
         "locked": false
       }
     ]
+  },
+  "staging": {
+    "desktop": {
+      "product": {
+        "x": 0.0045,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
+    "tablet": null,
+    "mobile": null
   }
 }

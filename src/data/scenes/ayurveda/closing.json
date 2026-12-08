@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "collection": "ayurveda",
   "zone": "closing",
   "breakpoints": {
@@ -2160,5 +2160,10 @@
         "locked": false
       }
     ]
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
   }
 }

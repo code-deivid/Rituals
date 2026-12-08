@@ -30,7 +30,9 @@ defineEmits<{ press: [] }>()
   width: var(--tap-target);
   height: var(--tap-target);
   border-radius: 50%;
-  border: 1px solid var(--color-ivory-faint);
+  border: 1px solid var(--stage-control-border, var(--color-ivory-faint));
+  // Over a photograph (carousel settings) a faint fill keeps it legible.
+  background-color: var(--stage-control, transparent);
   color: var(--color-ivory);
   transition:
     border-color 0.4s var(--ease-fade),
@@ -42,7 +44,7 @@ defineEmits<{ press: [] }>()
   @media (hover: hover) {
     &:hover {
       border-color: var(--color-ivory);
-      background-color: rgb(243 238 230 / 6%);
+      background-color: var(--stage-control-hover, rgb(243 238 230 / 6%));
     }
   }
 

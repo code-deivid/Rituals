@@ -1,24 +1,38 @@
 /**
  * Scene compositions: the decorative layers of one photographic scene (one
- * collection, one zone), saved as JSON in `src/data/scenes/<collection>/<zone>.json`.
+ * collection, one zone), saved as JSON in `src/data/scenes/<collection>/<zone>.json`,
+ * and the staging of the product in it (its transform relative to the
+ * pedestal, and the framing of the photograph). The zone `carousel` is the
+ * collection's scene on the home carousel.
  *
  * This module is pure (no DOM, no Vue, no path aliases): the Scene Editor, the
  * dev-server plugin that writes the files (tools/sceneEditorServer.ts) and the
- * tests share it. Production only uses `itemsFor` (the rest is tree-shaken):
+ * tests share it. Production only uses `itemsFor` and `stagingFor` (the rest is tree-shaken):
  * the saved files are trusted data, checked by the tests.
  *
  * Coordinates are fractions of the scene photograph, so every element keeps
  * its place on the table whatever the crop of the picture (`coverRect`).
  */
 
-export const COMPOSITION_VERSION = 1
+/**
+ * 2: adds `staging` and the zone `carousel`. Version 1 files are still read
+ * (they get an empty staging) and are written back as version 2.
+ */
+export const COMPOSITION_VERSION = 2
+const READABLE_VERSIONS: readonly number[] = [1, 2]
 
 /** Screen classes with their own composition. */
 export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'] as const
 export type Breakpoint = (typeof BREAKPOINTS)[number]
 
-/** Zones that can hold a photographic scene (same names as `ZONES`). */
-export const COMPOSITION_ZONES = ['presentation', 'ingredients', 'properties', 'closing'] as const
+/** The four zones of an experience (same names as `ZONES`) and the home carousel. */
+export const COMPOSITION_ZONES = [
+  'presentation',
+  'ingredients',
+  'properties',
+  'closing',
+  'carousel',
+] as const
 export type CompositionZone = (typeof COMPOSITION_ZONES)[number]
 
 /** Slow ambient loop of a floating element. */
@@ -89,6 +103,51 @@ export interface DecorItem {
   locked: boolean
 }
 
+/**
+ * Manual transform of the 3D product, on top of the pose the scene gives it
+ * (standing on the pedestal, or the zone's pose). Identity = no change. The
+ * GLB files are never touched.
+ */
+export interface ProductTransform {
+  /**
+   * Offset of the point where the product meets its surface, as fractions of
+   * the scene's picture (or of the screen in a zone without a photograph).
+   * Negative `y` lifts the product off the surface.
+   */
+  x: number
+  y: number
+  /** Towards the viewer, in world units (perspective only: the size on screen is kept). */
+  z: number
+  /** Degrees: lean forwards (X), turn on its own axis (Y), sideways lean (Z). */
+  rotateX: number
+  rotateY: number
+  rotateZ: number
+  /** Uniform scale (1 = as the scene sizes it). */
+  scale: number
+}
+
+/**
+ * Framing of the scene's photograph and contact point, over the values of the
+ * scene's data. `null` keeps the data's value.
+ */
+export interface BackdropFraming {
+  /** Focal point of the crop (`object-position`), 0–1. */
+  focusX: number | null
+  focusY: number | null
+  /** Extra enlargement over `object-fit: cover` (1 = cover). */
+  zoom: number | null
+  /** Where the product stands on the pedestal, as fractions of the picture. */
+  contactX: number | null
+  contactY: number | null
+  /** Multiplier of the contact shadow's darkness. */
+  shadow: number | null
+}
+
+export interface Staging {
+  product: ProductTransform
+  backdrop: BackdropFraming
+}
+
 export interface SceneComposition {
   version: typeof COMPOSITION_VERSION
   collection: string
@@ -98,6 +157,38 @@ export interface SceneComposition {
    * tablet → desktop).
    */
   breakpoints: { desktop: DecorItem[]; tablet: DecorItem[] | null; mobile: DecorItem[] | null }
+  /**
+   * Staging of the product per screen class, with the same inheritance.
+   * `desktop: null` = the scene's own staging (identity).
+   */
+  staging: { desktop: Staging | null; tablet: Staging | null; mobile: Staging | null }
+}
+
+export const IDENTITY_TRANSFORM: Readonly<ProductTransform> = Object.freeze({
+  x: 0,
+  y: 0,
+  z: 0,
+  rotateX: 0,
+  rotateY: 0,
+  rotateZ: 0,
+  scale: 1,
+})
+
+export const EMPTY_BACKDROP: Readonly<BackdropFraming> = Object.freeze({
+  focusX: null,
+  focusY: null,
+  zoom: null,
+  contactX: null,
+  contactY: null,
+  shadow: null,
+})
+
+export function defaultStaging(): Staging {
+  return { product: { ...IDENTITY_TRANSFORM }, backdrop: { ...EMPTY_BACKDROP } }
+}
+
+export function emptyStagingSet(): SceneComposition['staging'] {
+  return { desktop: null, tablet: null, mobile: null }
 }
 
 /** Limits of every numeric property (the editor's sliders use them too). */
@@ -119,6 +210,14 @@ export const LIMITS = {
   driftSeconds: [4, 120],
   phase: [0, 1],
   assetSide: [1, 8192],
+  productOffset: [-1, 1],
+  productDepth: [-4, 4],
+  productRotate: [-180, 180],
+  productScale: [0.2, 4],
+  focus: [0, 1],
+  zoom: [1, 3],
+  contact: [-0.25, 1.25],
+  shadowAmount: [0, 3],
 } as const satisfies Record<string, readonly [number, number]>
 
 export const MAX_ITEMS = 200
@@ -160,6 +259,32 @@ export function itemsFor(composition: SceneComposition, breakpoint: Breakpoint):
   return desktop
 }
 
+/** The staging used on a screen class, following the inheritance (`null` = identity). */
+export function stagingFor(composition: SceneComposition, breakpoint: Breakpoint): Staging | null {
+  const { desktop, tablet, mobile } = composition.staging
+  if (breakpoint === 'mobile') return mobile ?? tablet ?? desktop
+  if (breakpoint === 'tablet') return tablet ?? desktop
+  return desktop
+}
+
+/** Which breakpoint a screen class takes its staging from, when it has none of its own. */
+export function stagingInheritedFrom(
+  composition: SceneComposition,
+  breakpoint: Breakpoint,
+): Breakpoint | null {
+  const { tablet, mobile } = composition.staging
+  if (breakpoint === 'desktop') return null
+  if (breakpoint === 'tablet') return tablet ? null : 'desktop'
+  if (mobile) return null
+  return tablet ? 'tablet' : 'desktop'
+}
+
+export function isIdentityTransform(transform: ProductTransform): boolean {
+  return (Object.keys(IDENTITY_TRANSFORM) as (keyof ProductTransform)[]).every(
+    (key) => transform[key] === IDENTITY_TRANSFORM[key],
+  )
+}
+
 /** Which breakpoint a screen class inherits from, when it has no list of its own. */
 export function inheritedFrom(
   composition: SceneComposition,
@@ -186,8 +311,8 @@ export function validateComposition(input: unknown): ValidationResult {
   }
 
   if (!isObject(input)) return { ok: false, errors: ['La composición debe ser un objeto JSON.'] }
-  if (input.version !== COMPOSITION_VERSION) {
-    fail('version', `debe ser ${COMPOSITION_VERSION}`)
+  if (typeof input.version !== 'number' || !READABLE_VERSIONS.includes(input.version)) {
+    fail('version', `debe ser ${READABLE_VERSIONS.join(' o ')}`)
   }
   const collection = input.collection
   if (typeof collection !== 'string' || !SLUG.test(collection)) {
@@ -230,6 +355,20 @@ export function validateComposition(input: unknown): ValidationResult {
     })
   }
 
+  // Version 1 had no staging: it is read as the scene's own (identity).
+  const staging = emptyStagingSet()
+  if (input.version !== 1 || input.staging !== undefined) {
+    const raw = input.staging
+    if (!isObject(raw)) fail('staging', 'falta el objeto con desktop, tablet y mobile')
+    else {
+      for (const breakpoint of BREAKPOINTS) {
+        const value = raw[breakpoint]
+        if (value === null || value === undefined) continue
+        staging[breakpoint] = readStaging(value, `staging.${breakpoint}`, fail)
+      }
+    }
+  }
+
   if (errors.length > 0) return { ok: false, errors }
   return {
     ok: true,
@@ -242,6 +381,45 @@ export function validateComposition(input: unknown): ValidationResult {
         tablet: lists.tablet ?? null,
         mobile: lists.mobile ?? null,
       },
+      staging,
+    },
+  }
+}
+
+function readStaging(raw: unknown, path: string, fail: Fail): Staging {
+  if (!isObject(raw)) fail(path, 'debe ser un objeto o null')
+  const value = isObject(raw) ? raw : {}
+  const product = isObject(value.product) ? value.product : {}
+  if (!isObject(value.product)) fail(`${path}.product`, 'debe ser un objeto')
+  const backdrop = isObject(value.backdrop) ? value.backdrop : {}
+  if (!isObject(value.backdrop)) fail(`${path}.backdrop`, 'debe ser un objeto')
+  const num = (input: unknown, key: string, [min, max]: readonly [number, number]) => {
+    if (typeof input !== 'number' || !Number.isFinite(input)) {
+      fail(`${path}.${key}`, 'debe ser un número')
+      return key === 'product.scale' ? 1 : 0
+    }
+    if (input < min || input > max) fail(`${path}.${key}`, `fuera de rango (${min} a ${max})`)
+    return input
+  }
+  const optional = (input: unknown, key: string, range: readonly [number, number]) =>
+    input === null || input === undefined ? null : num(input, `backdrop.${key}`, range)
+  return {
+    product: {
+      x: num(product.x, 'product.x', LIMITS.productOffset),
+      y: num(product.y, 'product.y', LIMITS.productOffset),
+      z: num(product.z, 'product.z', LIMITS.productDepth),
+      rotateX: num(product.rotateX, 'product.rotateX', LIMITS.productRotate),
+      rotateY: num(product.rotateY, 'product.rotateY', LIMITS.productRotate),
+      rotateZ: num(product.rotateZ, 'product.rotateZ', LIMITS.productRotate),
+      scale: num(product.scale, 'product.scale', LIMITS.productScale),
+    },
+    backdrop: {
+      focusX: optional(backdrop.focusX, 'focusX', LIMITS.focus),
+      focusY: optional(backdrop.focusY, 'focusY', LIMITS.focus),
+      zoom: optional(backdrop.zoom, 'zoom', LIMITS.zoom),
+      contactX: optional(backdrop.contactX, 'contactX', LIMITS.contact),
+      contactY: optional(backdrop.contactY, 'contactY', LIMITS.contact),
+      shadow: optional(backdrop.shadow, 'shadow', LIMITS.shadowAmount),
     },
   }
 }

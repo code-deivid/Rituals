@@ -1,3 +1,4 @@
+import { carouselScenes } from './carouselScenes'
 import type { Ritual, RitualId } from '@/types/ritual'
 
 /**
@@ -23,6 +24,7 @@ import type { Ritual, RitualId } from '@/types/ritual'
 export const rituals: readonly Ritual[] = [
   {
     id: 'sakura',
+    carouselScene: carouselScenes.sakura ?? null,
     name: 'The Ritual of Sakura',
     shortName: 'Sakura',
     summary: 'Leche de arroz relajante y el dulce aroma de la flor de cerezo.',
@@ -59,6 +61,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'yozakura',
+    carouselScene: carouselScenes.yozakura ?? null,
     name: 'The Ritual of Yozakura',
     shortName: 'Yozakura',
     summary: 'El aroma etéreo de la cereza Yoshino y el arroz negro.',
@@ -89,6 +92,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'ayurveda',
+    carouselScene: carouselScenes.ayurveda ?? null,
     name: 'The Ritual of Ayurveda',
     shortName: 'Ayurveda',
     summary: 'Aceite de almendra dulce y el delicado aroma de la rosa de la India.',
@@ -125,6 +129,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'mehr',
+    carouselScene: carouselScenes.mehr ?? null,
     name: 'The Ritual of Mehr',
     shortName: 'Mehr',
     summary: 'Revitalizante naranja dulce y relajante madera de cedro.',
@@ -158,6 +163,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'karma',
+    carouselScene: carouselScenes.karma ?? null,
     name: 'The Ritual of Karma',
     shortName: 'Karma',
     summary: 'Flor de loto y té blanco, con una fragancia fresca y ligeramente floral.',
@@ -194,6 +200,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'jing',
+    carouselScene: carouselScenes.jing ?? null,
     name: 'The Ritual of Jing',
     shortName: 'Jing',
     summary: 'Relajante jínjol y el aroma floral de la flor de loto.',
@@ -227,6 +234,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'hammam',
+    carouselScene: carouselScenes.hammam ?? null,
     name: 'The Ritual of Hammam',
     shortName: 'Hammam',
     summary: 'Refrescante eucalipto y nutritivo aceite de argán, como en un verdadero hamán.',
@@ -261,6 +269,7 @@ export const rituals: readonly Ritual[] = [
   },
   {
     id: 'amsterdam',
+    carouselScene: carouselScenes.amsterdam ?? null,
     name: 'Amsterdam Collection',
     // Shown in full in the carousel, as Rituals names it.
     shortName: 'Amsterdam Collection',

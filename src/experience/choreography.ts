@@ -8,6 +8,7 @@ import type {
 import { ZONES } from '@/types/experience'
 import { cubicBezier } from '@/utils/easing'
 import { clamp, lerp } from '@/utils/math'
+import type { BackdropFraming, ProductTransform, Staging } from './compositionSchema'
 
 /**
  * Choreography engine of the ritual experiences. Pure and free of Three.js and
@@ -357,11 +358,13 @@ export interface CoverRect {
 export function coverRect(
   framing: Pick<
     SceneFraming,
-    'width' | 'height' | 'focusX' | 'focusY' | 'contactX' | 'centerPedestal'
+    'width' | 'height' | 'focusX' | 'focusY' | 'contactX' | 'centerPedestal' | 'zoom'
   >,
   viewport: ViewportSize,
 ): CoverRect {
-  const scale = Math.max(viewport.width / framing.width, viewport.height / framing.height)
+  const scale =
+    Math.max(viewport.width / framing.width, viewport.height / framing.height) *
+    Math.max(framing.zoom ?? 1, 1)
   const width = framing.width * scale
   const height = framing.height * scale
   const spare = viewport.width - width
@@ -385,6 +388,14 @@ export interface SceneAnchor {
   productWidth: number
   /** Perspective of the surface (height ÷ width of its ellipse). */
   surfaceRatio: number
+  /**
+   * Staging (Scene Editor): how far the product is lifted above the surface,
+   * in px (the shadow stays on the surface and softens), its sideways lean in
+   * radians, and a multiplier of the shadow's darkness.
+   */
+  lift?: number
+  lean?: number
+  shadowAmount?: number
 }
 
 /**
@@ -443,27 +454,126 @@ export function scenePose(
 }
 
 export type ZoneScenes = Partial<Record<ZoneKind, ExperienceScene>>
+/** Staging of each zone (Scene Editor), for this screen class. */
+export type ZoneStaging = Partial<Record<ZoneKind, Staging | null>>
+
+const DEG = Math.PI / 180
+
+/** The scene's framing with the editor's framing patch applied. */
+export function applyBackdrop<
+  T extends Pick<SceneFraming, 'focusX' | 'focusY' | 'zoom' | 'contactX' | 'contactY'>,
+>(framing: T, backdrop: BackdropFraming | null | undefined): T {
+  if (!backdrop) return framing
+  return {
+    ...framing,
+    focusX: backdrop.focusX ?? framing.focusX,
+    focusY: backdrop.focusY ?? framing.focusY,
+    zoom: backdrop.zoom ?? framing.zoom,
+    contactX: backdrop.contactX ?? framing.contactX,
+    contactY: backdrop.contactY ?? framing.contactY,
+  }
+}
+
+/**
+ * The product's place in a scene with its staging: the contact point moves
+ * with the offset (fractions of the picture), the size with the scale. A lift
+ * (negative `y`) raises the product while its shadow stays on the surface.
+ */
+export function stagedAnchor(
+  anchor: SceneAnchor,
+  rect: CoverRect,
+  staging: Staging | null | undefined,
+): SceneAnchor {
+  if (!staging) return anchor
+  const { product, backdrop } = staging
+  const scale = product.scale
+  const productWidth = anchor.productWidth * scale
+  const dx = product.x * rect.width
+  const dy = product.y * rect.height
+  // The front of the base, for the scaled footprint, then the offset.
+  const baseY = anchor.surfaceY + (productWidth / 2) * anchor.surfaceRatio
+  return {
+    ...anchor,
+    x: anchor.x + dx,
+    y: baseY + dy,
+    surfaceY: anchor.surfaceY + Math.max(dy, 0),
+    productHeight: anchor.productHeight * scale,
+    productWidth,
+    lift: Math.max(-dy, 0),
+    lean: product.rotateZ * DEG,
+    shadowAmount: backdrop.shadow ?? 1,
+  }
+}
+
+/** A zone's pose with the editor's transform (zones without a photograph: screen fractions). */
+export function transformPose(
+  pose: StagePose,
+  transform: ProductTransform | null | undefined,
+): StagePose {
+  if (!transform) return pose
+  return {
+    ...pose,
+    x: pose.x + transform.x,
+    y: pose.y + transform.y,
+    size: pose.size * transform.scale,
+    depth: pose.depth + transform.z,
+    turn: pose.turn + transform.rotateY * DEG,
+    tiltX: pose.tiltX + transform.rotateX * DEG,
+    tiltZ: pose.tiltZ + transform.rotateZ * DEG,
+  }
+}
+
+/** Everything a scene needs on this viewport, with its staging. */
+export function stageScene(
+  scene: ExperienceScene,
+  viewport: ViewportSize,
+  aspect: number,
+  staging: Staging | null | undefined,
+) {
+  const framing = applyBackdrop(sceneFraming(scene, viewport), staging?.backdrop)
+  const rect = coverRect(framing, viewport)
+  const anchor = stagedAnchor(sceneAnchor(framing, viewport, aspect), rect, staging)
+  return { framing, rect, anchor }
+}
 
 /** Framing of a scene for a viewport (portrait screens use `narrow`). */
 export function sceneFraming(scene: ExperienceScene, viewport: ViewportSize): SceneFraming {
   return isNarrowViewport(viewport) ? scene.framing.narrow : scene.framing.wide
 }
 
-/** Zone poses for a viewport, standing on the pedestal in every zone with a scene. */
+/**
+ * Zone poses for a viewport, standing on the pedestal in every zone with a
+ * scene, with each zone's staging (Scene Editor) applied. The transitions
+ * blend between these poses, so an edited pose is both their origin and
+ * their destination.
+ */
 export function resolvePoses(
   poses: { wide: ZonePoses; narrow: ZonePoses },
   scenes: ZoneScenes,
   viewport: ViewportSize,
   aspect = 1,
+  staging: ZoneStaging = {},
 ): ZonePoses {
   const set: Record<ZoneKind, StagePose> = {
     ...(isNarrowViewport(viewport) ? poses.narrow : poses.wide),
   }
   for (const kind of ZONES) {
     const scene = scenes[kind]
-    if (!scene) continue
-    const framing = sceneFraming(scene, viewport)
-    set[kind] = scenePose(sceneAnchor(framing, viewport, aspect), viewport, set[kind], framing.tilt)
+    const zoneStaging = staging[kind]
+    if (!scene) {
+      set[kind] = transformPose(set[kind], zoneStaging?.product)
+      continue
+    }
+    const { framing, anchor } = stageScene(scene, viewport, aspect, zoneStaging)
+    const product = zoneStaging?.product
+    const tilt = framing.tilt + (product?.rotateX ?? 0) * DEG
+    const pose = scenePose(anchor, viewport, set[kind], tilt)
+    if (product) {
+      pose.depth += product.z
+      pose.turn += product.rotateY * DEG
+      pose.tiltZ += product.rotateZ * DEG
+    }
+    set[kind] = pose
   }
   return set
 }

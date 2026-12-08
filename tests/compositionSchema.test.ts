@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+  COMPOSITION_VERSION,
+  IDENTITY_TRANSFORM,
   compositionFile,
+  defaultStaging,
   inheritedFrom,
+  stagingFor,
+  stagingInheritedFrom,
   isAssetPath,
   itemsFor,
   serializeComposition,
@@ -16,10 +21,13 @@ const files = import.meta.glob<string>('../src/data/scenes/*/*.json', {
   import: 'default',
 })
 
+/** The saved composition with the most decor (carousel files have none). */
 function sample(): SceneComposition {
-  const first = savedCompositions()[0]
-  if (!first) throw new Error('no saved composition')
-  return structuredClone(first)
+  const richest = [...savedCompositions()].sort(
+    (a, b) => b.breakpoints.desktop.length - a.breakpoints.desktop.length,
+  )[0]
+  if (!richest) throw new Error('no saved composition')
+  return structuredClone(richest)
 }
 
 describe('saved compositions', () => {
@@ -140,5 +148,54 @@ describe('breakpoints', () => {
     expect(itemsFor(input, 'mobile')).toBe(input.breakpoints.tablet)
     expect(inheritedFrom(input, 'mobile')).toBe('tablet')
     expect(inheritedFrom(input, 'desktop')).toBeNull()
+  })
+})
+
+describe('staging (version 2)', () => {
+  it('migrates a version 1 file: same decor, no staging', () => {
+    const input = sample() as unknown as Record<string, unknown>
+    input.version = 1
+    delete input.staging
+    const result = validateComposition(input)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.version).toBe(COMPOSITION_VERSION)
+    expect(result.value.breakpoints).toEqual(sample().breakpoints)
+    expect(result.value.staging).toEqual({ desktop: null, tablet: null, mobile: null })
+  })
+
+  it('keeps a product transform and a framing per screen class, with inheritance', () => {
+    const input = sample()
+    const desktop = defaultStaging()
+    desktop.product = { ...IDENTITY_TRANSFORM, x: 0.02, y: -0.05, rotateY: 30, scale: 1.2 }
+    desktop.backdrop.zoom = 1.1
+    input.staging = { desktop, tablet: null, mobile: null }
+    const result = validateComposition(input)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(stagingFor(result.value, 'mobile')).toEqual(desktop)
+    expect(stagingInheritedFrom(result.value, 'mobile')).toBe('desktop')
+    expect(stagingInheritedFrom(result.value, 'desktop')).toBeNull()
+    // Saved and read again: identical.
+    const again = validateComposition(JSON.parse(serializeComposition(result.value)))
+    expect(again.ok && again.value.staging).toEqual(result.value.staging)
+  })
+
+  it('rejects non-uniform or out-of-range transforms', () => {
+    const input = sample()
+    const staging = defaultStaging()
+    staging.product.scale = 9
+    staging.product.rotateX = 400
+    ;(staging.product as unknown as Record<string, unknown>).scaleX = 2
+    input.staging = { desktop: staging, tablet: null, mobile: null }
+    const result = validateComposition(input)
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    expect(result.errors.join(' | ')).toMatch(/scale: fuera de rango/)
+    expect(result.errors.join(' | ')).toMatch(/rotateX: fuera de rango/)
+  })
+
+  it('names carousel files like the zones', () => {
+    expect(compositionFile('yozakura', 'carousel')).toBe('yozakura/carousel.json')
   })
 })

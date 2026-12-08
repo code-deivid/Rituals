@@ -111,6 +111,11 @@ export interface SceneFraming {
   focusX: number
   focusY: number
   /**
+   * Extra enlargement over `object-fit: cover` (default 1). Lets a portrait
+   * crop raise or lower the pedestal, which `cover` alone cannot do.
+   */
+  zoom?: number
+  /**
    * Keep the pedestal centred horizontally when the picture is cropped at the
    * sides (portrait screens), within the picture's edges. Overrides `focusX`.
    */

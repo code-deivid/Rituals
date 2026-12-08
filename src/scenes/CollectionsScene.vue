@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch, watchEffect } from 'vue'
+import CarouselBackdrop from '@/components/carousel/CarouselBackdrop.vue'
 import CarouselCaption from '@/components/carousel/CarouselCaption.vue'
 import CarouselControls from '@/components/carousel/CarouselControls.vue'
 import ProductFallback from '@/components/carousel/ProductFallback.vue'
@@ -7,6 +8,10 @@ import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useProductCarousel } from '@/composables/useProductCarousel'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { INITIAL_RITUAL_ID, getRitualAt, getRitualIndex, rituals } from '@/data/rituals'
+import { stagingFor } from '@/experience/compositionSchema'
+import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
+import { computeProductPose } from '@/three/carousel/carouselLayout'
+import { applyStage, carouselStage, poseBase } from '@/three/carousel/carouselStage'
 
 /**
  * The home of the experience: the collections carousel. It is never unmounted.
@@ -29,12 +34,68 @@ const ritual = computed(() => getRitualAt(carousel.activeIndex.value))
 const previousRitual = computed(() => getRitualAt(carousel.activeIndex.value - 1))
 const nextRitual = computed(() => getRitualAt(carousel.activeIndex.value + 1))
 
+/**
+ * Where each collection's pedestal is, from its photographic setting and its
+ * staging (Scene Editor, zone «Carrusel»). Black-studio collections: null.
+ */
+watchEffect(() => {
+  const { viewport, activeHeight } = carousel.metrics.value
+  const breakpoint =
+    import.meta.env.DEV && devScene?.breakpoint.value
+      ? devScene.breakpoint.value
+      : breakpointOf(viewport)
+  carousel.stages.value = rituals.map((item) => {
+    const scene = item.carouselScene
+    if (!scene) return null
+    const composition = getComposition(item.id, 'carousel')
+    const staging = composition ? stagingFor(composition, breakpoint) : null
+    return carouselStage(scene, viewport, activeHeight, staging)
+  })
+})
+
+/**
+ * The photograph leaves with the carousel when a ritual opens, and comes back
+ * as soon as the way back starts, under the leaving scene: the product lands
+ * on a pedestal that is already there.
+ */
+const backdropAway = computed(() => props.focused && navigation.phase.value !== 'leaving')
+
+/** Colours of the words and controls over the active collection's photograph. */
+const paletteStyle = computed(() => {
+  const palette = ritual.value.carouselScene?.palette
+  return palette
+    ? {
+        '--stage-text': palette.text,
+        '--stage-muted': palette.muted,
+        '--stage-control': palette.control,
+        '--stage-control-border': 'rgb(255 250 243 / 55%)',
+        '--stage-control-hover': 'rgb(255 250 243 / 16%)',
+      }
+    : {}
+})
+
+/** Without WebGL, the silhouette stands on the pedestal too. */
+const fallbackStyle = computed(() => {
+  const index = carousel.activeIndex.value
+  const stage = carousel.stages.value[index]
+  const scene = ritual.value.carouselScene
+  if (!stage || !scene) return {}
+  const metrics = carousel.metrics.value
+  const pose = applyStage(computeProductPose(index, index, rituals.length, metrics), stage, 1)
+  const base = poseBase(pose, scene.productAspect)
+  return {
+    top: `${(base.y - pose.height / 2).toFixed(1)}px`,
+    left: `${base.x.toFixed(1)}px`,
+  }
+})
+
 const layoutStyle = computed(() => {
   const { activeBottom, centerY, activeHeight } = carousel.metrics.value
   return {
     '--active-bottom': `${activeBottom}px`,
     '--active-center': `${centerY}px`,
     '--active-height': `${activeHeight}px`,
+    ...paletteStyle.value,
   }
 })
 
@@ -66,10 +127,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <CarouselBackdrop
+    :rituals="rituals"
+    :active-index="carousel.activeIndex.value"
+    :metrics="carousel.metrics.value"
+    :stages="carousel.stages.value"
+    :focused="backdropAway"
+    :static="!carousel.webgl.value"
+    :reduced-motion="reducedMotion"
+  />
   <section
     ref="root"
     class="collections"
-    :class="{ 'is-focused': focused }"
+    :class="{ 'is-focused': focused, 'is-staged': Boolean(ritual.carouselScene) }"
     aria-labelledby="collections-title"
     :style="layoutStyle"
     :inert="focused"
@@ -79,7 +149,7 @@ onBeforeUnmount(() => {
       <p class="collections__subtitle">Un momento para ti</p>
     </header>
 
-    <div v-if="!carousel.webgl.value" class="collections__fallback">
+    <div v-if="!carousel.webgl.value" class="collections__fallback" :style="fallbackStyle">
       <ProductFallback :ritual="ritual" :height="carousel.metrics.value.activeHeight" />
     </div>
 
@@ -122,7 +192,13 @@ onBeforeUnmount(() => {
 .collections {
   position: absolute;
   inset: 0;
-  color: var(--color-ivory);
+  color: var(--stage-text, var(--color-ivory));
+  transition: color 0.8s var(--ease-fade);
+}
+
+// Over a photograph: a soft shadow keeps the words legible without boxes.
+.collections.is-staged {
+  text-shadow: 0 1px 22px rgb(30 14 8 / 45%);
 }
 
 // Texts and controls leave first when a ritual opens, and come back last.
@@ -201,7 +277,8 @@ onBeforeUnmount(() => {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: max(18px, calc(27 * var(--u)));
-  color: var(--color-ivory-muted);
+  color: var(--stage-muted, var(--color-ivory-muted));
+  transition: color 0.8s var(--ease-fade);
 }
 
 .collections__fallback {

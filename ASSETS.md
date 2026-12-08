@@ -317,3 +317,52 @@ Requisitos para nuevos recortes: WebP con canal alfa, bordes limpios (sin halo b
 coherente con la escena (cálida, desde arriba a la derecha) y, para objetos apoyados, la base
 completa visible. El código les aplica el tono de la escena (`decorTone`: brillo 0,8,
 saturación 0,9, calidez 0,14) y una sombra de contacto sobre la mesa (`shadow`).
+
+## 8. Fondos fotográficos del carrusel
+
+Una fotografía por colección, 16:9, con un pedestal central libre donde se apoya el producto
+activo. Por ahora existen **Ayurveda** y **Yozakura**; las demás colecciones mantienen el estudio
+negro hasta que haya foto (no se reutiliza la de Ayurveda).
+
+Originales aportados por el usuario: PNG de 3840 × 2160 (`Ayurveda-fondo-4K-3840x2160.png`,
+3,72 MB; `Yozakura-fondo-4K-3840x2160.png`, 5,98 MB). No se modifican. A partir de ellos se
+generaron con ffmpeg/libwebp, en `public/images/carousel/`:
+
+| Archivo                   | Ayurveda | Yozakura | Uso                                  |
+| ------------------------- | -------- | -------- | ------------------------------------ |
+| `<id>.webp` (3840 × 2160) | 326 KB   | 418 KB   | Copia maestra en WebP, nunca se pide |
+| `<id>-1280.webp`          | 80 KB    | 100 KB   | Pantallas horizontales pequeñas      |
+| `<id>-1920.webp`          | 131 KB   | 162 KB   | Escritorio habitual (1 x)            |
+| `<id>-2560.webp`          | 163 KB   | 197 KB   | Pantallas grandes o de alta densidad |
+| `<id>-portrait-720.webp`  | 20 KB    | 26 KB    | Móvil vertical (recorte 1440 × 2160) |
+| `<id>-portrait-1080.webp` | 33 KB    | 45 KB    | Móvil/tablet vertical                |
+| `<id>-portrait-1440.webp` | 47 KB    | 66 KB    | Móvil de alta densidad               |
+
+- Las variantes horizontales usan calidad 88 (2560 px: 86). Con 82, los degradados de Yozakura
+  mostraban bloques.
+- El recorte vertical toma 1440 px de ancho centrados en el pedestal: x = 1185 en Ayurveda y
+  1200 en Yozakura.
+
+Medidas sobre el original (fracciones de la imagen), en `src/data/carouselScenes.ts`:
+
+| Colección | Apoyo X | Apoyo Y (superficie) | Ancho del pedestal | Perspectiva |
+| --------- | ------- | -------------------- | ------------------ | ----------- |
+| Ayurveda  | 0,496   | 0,614                | 0,523              | 0,070       |
+| Yozakura  | 0,500   | 0,594                | 0,508              | 0,057       |
+
+Peso en la carga inicial (Ayurveda activa):
+
+| Pantalla                   | Foto activa | Vecina (después) |
+| -------------------------- | ----------- | ---------------- |
+| Escritorio 1 x (1440–1920) | 131 KB      | 162 KB           |
+| Móvil 2 x                  | 47 KB       | 66 KB            |
+
+La vecina se pide solo cuando la foto activa ha llegado.
+
+**Para añadir otra colección:**
+
+1. Partir de un original de 3840 × 2160 con el pedestal centrado y libre.
+2. Generar las mismas variantes.
+3. Medir el apoyo y el ancho del pedestal.
+4. Añadir la entrada en `carouselScenes.ts` y crear `src/data/scenes/<id>/carousel.json` (versión
+   2, sin decoración), que el Scene Editor puede ajustar.

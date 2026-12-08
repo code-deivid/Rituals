@@ -16,7 +16,6 @@ import { useZoneNavigation } from '@/composables/useZoneNavigation'
 import {
   LAYER_WINDOWS,
   LAYER_WINDOWS_NARROW,
-  coverRect,
   createStagePose,
   ingredientArc,
   isNarrowViewport,
@@ -27,13 +26,12 @@ import {
   referenceSize,
   resolvePoses,
   sceneAmountAt,
-  sceneAnchor,
-  sceneFraming,
+  stageScene,
   type LayerVisibility,
   type SceneAmount,
   type TrackFrame,
 } from '@/experience/choreography'
-import { itemsFor } from '@/experience/compositionSchema'
+import { itemsFor, stagingFor } from '@/experience/compositionSchema'
 import { resolveItems } from '@/experience/parallax'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
@@ -91,12 +89,30 @@ function sceneDecor(kind: ZoneKind) {
   return { back: resolveItems(items, 'back'), front: resolveItems(items, 'front') }
 }
 
+/**
+ * Staging of each zone for this screen class (Scene Editor): the product's
+ * transform and the photograph's framing. Empty when nothing was edited.
+ */
+const staging = computed(() =>
+  Object.fromEntries(
+    ZONES.map((kind) => {
+      const composition = getComposition(props.experience.ritualId, kind)
+      return [kind, composition ? stagingFor(composition, breakpoint.value) : null]
+    }),
+  ),
+)
+
 /** The zones that have a photographic scene, with their layout for this viewport. */
 const sceneZones = computed(() =>
   ZONES.flatMap((kind, index) => {
     const scene = props.experience.scenes[kind]
     if (!scene) return []
-    const framing = sceneFraming(scene, viewport.value)
+    const { framing, rect, anchor } = stageScene(
+      scene,
+      viewport.value,
+      props.experience.productAspect,
+      staging.value[kind],
+    )
     const decor = sceneDecor(kind)
     return [
       {
@@ -105,8 +121,8 @@ const sceneZones = computed(() =>
         scene,
         framing,
         image: narrow.value ? scene.image.narrow : scene.image.wide,
-        rect: coverRect(framing, viewport.value),
-        anchor: sceneAnchor(framing, viewport.value, props.experience.productAspect),
+        rect,
+        anchor,
         // Decorative layers: behind the product, and in front of it.
         decorBack: decor.back,
         decorFront: decor.front,
@@ -121,6 +137,7 @@ const poses = computed(() =>
     props.experience.scenes,
     viewport.value,
     props.experience.productAspect,
+    staging.value,
   ),
 )
 

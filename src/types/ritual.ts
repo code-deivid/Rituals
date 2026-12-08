@@ -1,3 +1,4 @@
+import type { CarouselScene } from './carousel'
 import type { PackagingModel } from './packaging'
 
 export type { PackagingShape } from './packaging'
@@ -64,6 +65,11 @@ export interface RitualTextures {
 
 export interface Ritual {
   id: RitualId
+  /**
+   * Photographic setting on the home carousel (photograph with its pedestal).
+   * `null`: the night-black studio with the coloured light pool.
+   */
+  carouselScene: CarouselScene | null
   name: string
   shortName: string
   /** One sentence shown under the active product in the carousel. */
