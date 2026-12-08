@@ -12,8 +12,8 @@
           "width": 741,
           "height": 464
         },
-        "x": -0.015,
-        "y": 0.27,
+        "x": -0.0095,
+        "y": 0.3362,
         "size": 0.18,
         "rotate": -6,
         "flip": false,
@@ -155,8 +155,8 @@
           "width": 556,
           "height": 414
         },
-        "x": 0.045,
-        "y": 0.985,
+        "x": 0.1244,
+        "y": 0.9286,
         "size": 0.15,
         "rotate": 0,
         "flip": false,
@@ -164,13 +164,13 @@
           "x": 0.5,
           "y": 0.96
         },
-        "depth": 11,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
-        "layer": "back",
-        "order": 5,
+        "layer": "front",
+        "order": 55,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -207,7 +207,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 6,
+        "order": 5,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -244,7 +244,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 7,
+        "order": 6,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -281,7 +281,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 8,
+        "order": 7,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -318,7 +318,7 @@
           "y": 0.9556
         },
         "layer": "back",
-        "order": 20,
+        "order": 8,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -356,7 +356,7 @@
           "y": 1.0838
         },
         "layer": "back",
-        "order": 21,
+        "order": 20,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -394,7 +394,7 @@
           "y": 0.91
         },
         "layer": "back",
-        "order": 22,
+        "order": 21,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -432,7 +432,7 @@
           "y": 1.0164
         },
         "layer": "back",
-        "order": 23,
+        "order": 22,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -470,7 +470,7 @@
           "y": 0.9921
         },
         "layer": "back",
-        "order": 24,
+        "order": 23,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -508,7 +508,7 @@
           "y": 0.8788
         },
         "layer": "back",
-        "order": 25,
+        "order": 24,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -546,7 +546,7 @@
           "y": 0.863
         },
         "layer": "back",
-        "order": 26,
+        "order": 25,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -584,7 +584,7 @@
           "y": 1.0208
         },
         "layer": "back",
-        "order": 27,
+        "order": 26,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -622,7 +622,7 @@
           "y": 1.0144
         },
         "layer": "back",
-        "order": 28,
+        "order": 27,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -660,7 +660,7 @@
           "y": 1.0944
         },
         "layer": "back",
-        "order": 29,
+        "order": 28,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -698,7 +698,7 @@
           "y": 1.0852
         },
         "layer": "back",
-        "order": 30,
+        "order": 29,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -736,7 +736,7 @@
           "y": 0.9796
         },
         "layer": "back",
-        "order": 31,
+        "order": 30,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -774,7 +774,7 @@
           "y": 1.0831
         },
         "layer": "back",
-        "order": 32,
+        "order": 31,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -812,7 +812,7 @@
           "y": 0.9303
         },
         "layer": "back",
-        "order": 33,
+        "order": 32,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -850,7 +850,7 @@
           "y": 1.0961
         },
         "layer": "back",
-        "order": 34,
+        "order": 33,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -888,7 +888,7 @@
           "y": 0.9122
         },
         "layer": "back",
-        "order": 35,
+        "order": 34,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -926,7 +926,7 @@
           "y": 0.8813
         },
         "layer": "back",
-        "order": 36,
+        "order": 35,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -987,9 +987,9 @@
           "width": 200,
           "height": 147
         },
-        "x": 0.4,
-        "y": 0.935,
-        "size": 0.0273,
+        "x": 0.8732,
+        "y": 0.6439,
+        "size": 0.0741,
         "rotate": 35,
         "flip": false,
         "anchor": {
@@ -1166,6 +1166,262 @@
           "seconds": 16.8,
           "phase": 0.15
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "08-cuenco-dorado-rosas",
+        "name": "08-cuenco-dorado-rosas",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp",
+          "width": 556,
+          "height": 414
+        },
+        "x": 0.4006,
+        "y": 0.9203,
+        "size": 0.1396,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 0.65,
+          "y": 1.35
+        },
+        "layer": "front",
+        "order": 39,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "09-rama-almendro",
+        "name": "09-rama-almendro",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/09-rama-almendro.webp",
+          "width": 741,
+          "height": 464
+        },
+        "x": 0.9399,
+        "y": 0.4891,
+        "size": 0.207,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 36,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-3",
+        "name": "petalo-3",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.7505,
+        "y": 0.6204,
+        "size": 0.0352,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 37,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-2",
+        "name": "petalo-3 (copia)",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-3.webp",
+          "width": 200,
+          "height": 147
+        },
+        "x": 0.7908,
+        "y": 0.3282,
+        "size": 0.0352,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 40,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-2-2",
+        "name": "petalo-2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.7188,
+        "y": 0.1818,
+        "size": 0.0352,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 41,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-2-3",
+        "name": "petalo-2",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/petalos/petalo-2.webp",
+          "width": 200,
+          "height": 86
+        },
+        "x": 0.5432,
+        "y": 0.589,
+        "size": 0.061,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 150,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 42,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "04-cuenco-almendras",
+        "name": "04-cuenco-almendras",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/04-cuenco-almendras.webp",
+          "width": 365,
+          "height": 276
+        },
+        "x": 0.4696,
+        "y": 0.7801,
+        "size": 0.0904,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 38,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "03-aceite-almendra-dulce",
+        "name": "03-aceite-almendra-dulce",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/03-aceite-almendra-dulce.webp",
+          "width": 640,
+          "height": 986
+        },
+        "x": 0.4159,
+        "y": 0.7769,
+        "size": 0.0499,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 2,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 43,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
