@@ -1,0 +1,14 @@
+{
+  "ayurveda": {
+    "url": "/models/optimized/ayurveda-final.glb",
+    "source": "/models/ayurveda-final.glb",
+    "sourceSha256": "1d5238859fb237f2a77777f847a01f98b2d2121610d27bb9cc2c58cb01d0def0",
+    "ktx2": true
+  },
+  "amsterdam": {
+    "url": "/models/optimized/amsterdam-final.glb",
+    "source": "/models/amsterdam-final.glb",
+    "sourceSha256": "abd2b82a599246baa8facf96a179a855ef1b872eb6bd983b52f92542fa305a2d",
+    "ktx2": true
+  }
+}

@@ -227,6 +227,27 @@ página de la colección (enlaces en `sources`; citas exactas en el comentario d
   batida» / «Elegante textura batida» en la descripción. La experiencia usa «batida», como la
   descripción oficial y la etiqueta del GLB.
 
+### 6.4 Sakura y Yozakura: lo que falta
+
+Textos verificados el 9 de diciembre de 2026 en rituals.com/es-es (`sources` de cada archivo de
+`src/data/experiences/`). Fotografías **pendientes** (hasta entonces, disco del tono con la
+inicial y «Fotografía pendiente», sin ninguna petición):
+
+| Colección | Ingrediente    | Archivo a preparar                                       |
+| --------- | -------------- | -------------------------------------------------------- |
+| Sakura    | Flor de cerezo | `public/images/ingredients/sakura/flor-de-cerezo.webp`   |
+| Sakura    | Leche de arroz | `public/images/ingredients/sakura/leche-de-arroz.webp`   |
+| Yozakura  | Cereza Yoshino | `public/images/ingredients/yozakura/cereza-yoshino.webp` |
+| Yozakura  | Arroz negro    | `public/images/ingredients/yozakura/arroz-negro.webp`    |
+
+Mismo formato que las de Ayurveda (6.1). Al tenerlas, se rellena `image: { src, alt }` en el
+ingrediente.
+
+**Fondo de la zona 1 de Sakura:** no existe `public/images/scenes/sakura/ingredients.webp`; la
+zona usa el escenario negro (el respaldo de siempre). Para un fondo: 3840 × 2160, WebP, sin
+pedestal, con la mitad superior despejada para el título y los ingredientes, y después
+`npm run optimize:images`. Yozakura ya lo tiene (`ingredients.webp`, variantes de 51 KB y 20 KB).
+
 ## 7. Escenas con pedestal (zonas 2 y 3: propiedades y cierre)
 
 Cualquier zona puede ser una fotografía a pantalla completa con un **pedestal vacío**; el producto
@@ -333,6 +354,39 @@ Requisitos para nuevos recortes: WebP con canal alfa, bordes limpios (sin halo b
 coherente con la escena (cálida, desde arriba a la derecha) y, para objetos apoyados, la base
 completa visible. El código les aplica el tono de la escena (`decorTone`: brillo 0,8,
 saturación 0,9, calidez 0,14) y una sombra de contacto sobre la mesa (`shadow`).
+
+### 7.5 Sakura y Yozakura
+
+Recursos del usuario, analizados el 9 de diciembre de 2026 (no se ha generado ni sobrescrito
+ninguna imagen):
+
+| Recurso                         | Formato y tamaño          | Peso     | Uso                                       |
+| ------------------------------- | ------------------------- | -------- | ----------------------------------------- |
+| `sakura/scene-wide-2.webp`      | WebP 3840 × 2160          | 308 KB   | Zona 2; variante 1920 px de 134 KB        |
+| `sakura/scene-wide.webp`        | WebP 3840 × 2160          | 413 KB   | Zona 3; variante 1920 px de 190 KB        |
+| `yozakura/scene-wide-2.webp`    | WebP 3840 × 2160          | 319 KB   | Zona 2; variante 1920 px de 133 KB        |
+| `yozakura/scene-wide.webp`      | WebP 3840 × 2160          | 523 KB   | Zona 3; variante 1920 px de 228 KB        |
+| `yozakura/ingredients.webp`     | WebP 3840 × 2160          | 133 KB   | Zona 1 (sin pedestal); variantes 51/20 KB |
+| `sakura/parallax/*.webp` (23)   | WebP con alfa, 87–1060 px | 3–142 KB | Decoración                                |
+| `yozakura/parallax/*.webp` (24) | WebP con alfa, 144–956 px | 5–109 KB | Decoración                                |
+
+- Todos los recortes tienen canal alfa real (mínimo 0) y se muestran a su tamaño nativo o menor:
+  ninguno se amplía. No se convirtió nada: los PNG originales del parallax de Sakura ya estaban
+  sustituidos por sus WebP en la carpeta.
+- Los `.png` maestros, `scene-wide-2-2.*`, `*-decorado.*` y `Sakura-*-decorado-4K.webp` (las
+  referencias de dirección de arte) no se publican en ninguna petición.
+- Composiciones: `src/data/scenes/{sakura,yozakura}/{ingredients,properties,closing}.json`, con
+  listas propias para escritorio, tablet y móvil (móvil: 8–12 elementos con deriva, sin bodegones
+  fuera del recorte vertical). Los objetos del suelo tienen profundidad 2–5 y parallax vertical
+  0,15: casi quietos, con sombra de contacto. Los pétalos en cuatro planos y las ramas o flores
+  en primer plano dan la profundidad con la deriva WAAPI de la fase 4.3.
+  - **Sakura** sigue las referencias decoradas del usuario: jarrón de cerezo junto a la
+    barandilla y el servicio de leche de arroz sobre lino y bandeja (bajado y desplazado para no
+    tocar los textos); en el cierre, bodegón a ambos lados (jarrón, farol, incensario / bandeja
+    con jarra, cuencos y granos) y flores en las esquinas inferiores.
+  - **Yozakura** no es Sakura oscura: pedestal de piedra, farol de piedra entre pedestal y
+    textos, seda burdeos con arroz negro al pie, jarrón lacado con incensario, pétalos esparcidos
+    por el suelo lacado, y en el cierre una ceremonia simétrica con ramas enmarcando la luna.
 
 ## 8. Fondos fotográficos del carrusel
 

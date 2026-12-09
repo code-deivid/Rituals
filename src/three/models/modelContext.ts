@@ -1,5 +1,6 @@
 import type { Ritual } from '@/types/ritual'
 import type { SharedTextureCache } from '../materials/sharedTextures'
+import type { Ktx2Textures } from './ktx2Textures'
 import type { TextureLibrary, TextureRequest } from '../materials/textureLibrary'
 
 /** What a model needs from the stage to build itself. */
@@ -8,6 +9,8 @@ export interface ModelContext {
   textures: TextureLibrary
   /** Identical GLB textures, shared between products (see SharedTextureCache). */
   sharedTextures?: SharedTextureCache
+  /** KTX2 textures of the optimised GLB files (Phase 4.4). */
+  ktx2?: Ktx2Textures
 }
 
 export interface ExternalTextureRequests {

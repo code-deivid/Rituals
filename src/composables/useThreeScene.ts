@@ -13,6 +13,7 @@ import { lightingConfig } from '@/config/experience'
 import { Stage } from '@/three/core/Stage'
 import { TextureLibrary } from '@/three/materials/textureLibrary'
 import { SharedTextureCache } from '@/three/materials/sharedTextures'
+import { Ktx2Textures } from '@/three/models/ktx2Textures'
 import { createStudioLighting, type StudioLighting } from '@/three/lighting/studioLighting'
 import { disposeProductGeometry } from '@/three/geometry/productGeometry'
 import { disposeLidTextures } from '@/three/materials/lidTextures'
@@ -25,6 +26,8 @@ export interface ExperienceWorld {
   textures: TextureLibrary
   /** Identical textures embedded in several GLB files, shared and reference-counted. */
   sharedTextures: SharedTextureCache
+  /** The single KTX2 loader (optimised GLB files), created on first use. */
+  ktx2: Ktx2Textures
 }
 
 interface ThreeSceneContext {
@@ -89,6 +92,7 @@ export function provideThreeScene(canvas: Ref<HTMLCanvasElement | null>): ThreeS
             lighting,
             textures: new TextureLibrary(stage.maxAnisotropy),
             sharedTextures: new SharedTextureCache(),
+            ktx2: new Ktx2Textures(stage.renderer),
           }
         } catch (error) {
           stage.dispose()
@@ -107,6 +111,7 @@ export function provideThreeScene(canvas: Ref<HTMLCanvasElement | null>): ThreeS
     current.lighting.dispose()
     current.textures.dispose()
     current.sharedTextures.dispose()
+    current.ktx2.dispose()
     disposeProductGeometry()
     disposeLidTextures()
     current.stage.dispose()

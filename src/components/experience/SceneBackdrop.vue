@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { CoverRect, SceneAnchor } from '@/experience/choreography'
 import { contactShadow, type ShadowBox } from '@/experience/contactShadow'
 import { choosePhotoFile } from '@/experience/photoVariants'
+import { isDarkInk } from '@/experience/sceneInk'
 import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experience'
 
 /**
@@ -30,6 +31,8 @@ import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experien
  * (`scene.photo`: the portrait one when it covers the screen, else the
  * landscape one, else the source if a variant fails), a scrim behind the texts
  * and no contact shadow. The picture fades in once decoded, never pops in.
+ * A scene with a pedestal may also set a scrim (Yozakura's closing: the words
+ * over the blossom of the night garden); Ayurveda's scenes have none.
  */
 const props = defineProps<{
   scene: ExperienceScene
@@ -44,6 +47,15 @@ const props = defineProps<{
 }>()
 
 const hasPedestal = computed(() => props.scene.pedestal !== false)
+
+/** Strength of the veil behind the texts on this orientation (0: none). */
+const scrim = computed(() => {
+  const value = props.scene.scrim
+  if (value === undefined) return 0
+  return typeof value === 'number' ? value : props.narrow ? value.narrow : value.wide
+})
+/** Dark words over a bright photograph get an ivory veil instead of a dark one. */
+const lightVeil = computed(() => isDarkInk(props.scene.palette.text))
 
 /** Files of the photograph that failed to load (the next candidate is used). */
 const failed = ref(new Set<string>())
@@ -155,9 +167,10 @@ const frameStyle = computed(() => ({
   </div>
   <!-- Legibility of the texts over a background: darker at the top, where they sit. -->
   <div
-    v-if="!hasPedestal && scene.scrim"
+    v-if="scrim"
     class="backdrop__scrim"
-    :style="{ '--scrim': scene.scrim }"
+    :class="{ 'backdrop__scrim--light': lightVeil }"
+    :style="{ '--scrim': scrim }"
   />
   <template v-if="hasPedestal">
     <div class="backdrop__shadow backdrop__shadow--cast" :style="shadowStyles.cast" data-contact />
@@ -204,6 +217,16 @@ const frameStyle = computed(() => ({
     rgb(0 0 0 / calc(var(--scrim) * 20%)) 65%,
     transparent 100%
   );
+
+  &--light {
+    background: linear-gradient(
+      to bottom,
+      rgb(252 244 240 / calc(var(--scrim) * 100%)) 0%,
+      rgb(252 244 240 / calc(var(--scrim) * 70%)) 35%,
+      rgb(252 244 240 / calc(var(--scrim) * 20%)) 65%,
+      transparent 100%
+    );
+  }
 }
 
 // ---------- Contact shadow ----------

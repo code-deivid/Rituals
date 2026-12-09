@@ -1,0 +1,119 @@
+{
+  "id": "amsterdam",
+  "ktx": "ktx version: v4.4.2",
+  "sourceBytes": 2379916,
+  "bytes": 1140788,
+  "textures": [
+    {
+      "texture": "amsterdam-label",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "uastc",
+      "width": 1500,
+      "height": 1500,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 95177,
+      "bytes": 109402
+    },
+    {
+      "texture": "Karma frosted satin roughness",
+      "role": "data",
+      "colorSpace": "linear",
+      "preset": "uastc",
+      "width": 8,
+      "height": 1024,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 1063,
+      "bytes": 3256
+    },
+    {
+      "texture": "amsterdam-item",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "uastc",
+      "width": 1500,
+      "height": 1500,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 840171,
+      "bytes": 506821
+    },
+    {
+      "texture": "Karma brushed gold normal",
+      "role": "normal",
+      "colorSpace": "linear",
+      "preset": "uastc-rdo-0.25",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 182321,
+      "bytes": 215789
+    },
+    {
+      "texture": "Karma brushed gold base color",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "etc1s",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 248259,
+      "bytes": 44275
+    },
+    {
+      "texture": "Karma brushed gold roughness",
+      "role": "data",
+      "colorSpace": "linear",
+      "preset": "etc1s",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 187607,
+      "bytes": 54870
+    },
+    {
+      "texture": "Mehr fine brushed gold normal",
+      "role": "normal",
+      "colorSpace": "linear",
+      "preset": "uastc-rdo-0.25",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 182321,
+      "bytes": 215789,
+      "sharedWith": "Karma brushed gold normal"
+    },
+    {
+      "texture": "Mehr fine brushed gold base color",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "etc1s",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 248259,
+      "bytes": 44275,
+      "sharedWith": "Karma brushed gold base color"
+    },
+    {
+      "texture": "Mehr brushed gold roughness",
+      "role": "data",
+      "colorSpace": "linear",
+      "preset": "etc1s",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 187607,
+      "bytes": 54870,
+      "sharedWith": "Karma brushed gold roughness"
+    }
+  ]
+}

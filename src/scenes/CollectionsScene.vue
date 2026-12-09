@@ -8,6 +8,7 @@ import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useProductCarousel } from '@/composables/useProductCarousel'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { INITIAL_RITUAL_ID, getRitualAt, getRitualIndex, rituals } from '@/data/rituals'
+import { collectionTransition } from '@/experience/collectionTransition'
 import { stagingFor } from '@/experience/compositionSchema'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { computeProductPose } from '@/three/carousel/carouselLayout'
@@ -171,7 +172,11 @@ onBeforeUnmount(() => {
   <section
     ref="root"
     class="collections"
-    :class="{ 'is-focused': focused, 'is-staged': Boolean(ritual.carouselScene) }"
+    :class="{
+      'is-focused': focused,
+      'is-staged': Boolean(ritual.carouselScene),
+      'is-fluid': collectionTransition === 'fluida',
+    }"
     aria-labelledby="collections-title"
     :style="layoutStyle"
     :inert="focused"
@@ -226,6 +231,18 @@ onBeforeUnmount(() => {
   inset: 0;
   color: var(--stage-text, var(--color-ivory));
   transition: color 0.8s var(--ease-fade);
+}
+
+// Phase 4.3.1 (`collectionTransition`): the same colour change, eased on the
+// only visible text that inherits it, the title. On the section, an inherited
+// property eases every descendant's style on every frame (≈ 75 % of the style
+// work of a collection change on mobile); the others set their own colour.
+.collections.is-fluid {
+  transition: none;
+
+  .collections__title {
+    transition: color 0.8s var(--ease-fade);
+  }
 }
 
 // Over a photograph: a soft shadow keeps the words legible without boxes.

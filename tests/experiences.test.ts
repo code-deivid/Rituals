@@ -5,9 +5,14 @@ import { rituals } from '@/data/rituals'
 import { ZONES } from '@/types/experience'
 
 describe('ritual experiences', () => {
-  it('only Ayurveda has an experience so far', () => {
-    expect(Object.keys(experiences)).toEqual(['ayurveda'])
+  it('Ayurveda, Sakura and Yozakura have an experience; the rest link to rituals.com', () => {
+    expect(Object.keys(experiences)).toEqual(['ayurveda', 'sakura', 'yozakura'])
     expect(hasExperience('ayurveda')).toBe(true)
+    expect(hasExperience('sakura')).toBe(true)
+    expect(hasExperience('yozakura')).toBe(true)
+    for (const id of ['mehr', 'karma', 'jing', 'hammam', 'amsterdam'] as const) {
+      expect(hasExperience(id)).toBe(false)
+    }
     expect(hasExperience('mehr')).toBe(false)
     expect(getExperience('mehr')).toBeNull()
   })
@@ -92,6 +97,12 @@ describe('ritual experiences', () => {
           if (narrow && narrow.src !== wide?.src) {
             expect(scene.framing.narrow.height).toBeGreaterThan(scene.framing.narrow.width)
           }
+          // Optimised variants (npm run optimize:images) of the same photograph.
+          if (scene.photo && scene.pedestal !== false) {
+            expect(scene.photo.source.src).toBe(scene.image.wide?.src)
+            expect(scene.photo.source.width).toBe(scene.framing.wide.width)
+            expect(scene.photo.desktop?.src).toMatch(/\/generated\/scene-wide(-2)?\/desktop\.webp$/)
+          }
           expect(scene.shadow.opacity).toBeGreaterThan(0)
           expect(scene.shadow.opacity).toBeLessThanOrEqual(1)
           expect(scene.lighting.exposure).toBeGreaterThan(0)
@@ -109,6 +120,8 @@ describe('ritual experiences', () => {
 
   it('reads the route of a collection with an experience only', () => {
     expect(ritualFromHash('#ritual/ayurveda')).toBe('ayurveda')
+    expect(ritualFromHash('#ritual/sakura')).toBe('sakura')
+    expect(ritualFromHash('#ritual/yozakura')).toBe('yozakura')
     expect(ritualFromHash('#ritual/mehr')).toBeNull()
     expect(ritualFromHash('#ritual/unknown')).toBeNull()
     expect(ritualFromHash('')).toBeNull()

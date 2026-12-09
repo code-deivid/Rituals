@@ -17,6 +17,9 @@ import type { ExperienceScene } from '@/types/experience'
  * elements also drift slowly (a Web Animation on `.decor__body`, paused while
  * the scene is out of sight or the tab is hidden, off with reduced motion).
  *
+ * The cut-outs of later zones download at low priority: the first zone's
+ * photograph and decor come first.
+ *
  * Purely decorative: hidden from assistive tech, never catches the pointer.
  */
 const props = defineProps<{
@@ -89,6 +92,7 @@ function itemStyle(item: ResolvedDecor) {
           :height="item.height"
           alt=""
           decoding="async"
+          :fetchpriority="zone === 0 ? undefined : 'low'"
           draggable="false"
         />
       </div>

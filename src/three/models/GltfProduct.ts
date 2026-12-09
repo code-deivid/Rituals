@@ -19,6 +19,8 @@ import {
   type ExternalTextureRequests,
   type ModelContext,
 } from './modelContext'
+import { measureSince } from '@/utils/perfMarks'
+import { needsKtx2 } from './modelSources'
 import type { ProductModel } from './ProductModel'
 import {
   closeBitmap,
@@ -113,9 +115,27 @@ export class GltfProduct implements ProductModel {
   ): Promise<GltfProduct> {
     const product = new GltfProduct(ritual.id, heightFactor, ritual.model.exposure)
     const loader = new GLTFLoader()
-    const gltf = data
-      ? await loader.parseAsync(await data, LoaderUtils.extractUrlBase(url))
+    // KTX2 textures (optimised files): the world's single KTX2 loader, its
+    // transcoder ready first (if it cannot be downloaded, this file fails and
+    // the original is loaded instead).
+    const ktx2 = needsKtx2(url)
+    if (ktx2) {
+      if (!context.ktx2?.usable) throw new Error('No compressed texture format for KTX2.')
+      const ktx2Loader = await context.ktx2.loader()
+      await ktx2Loader.init()
+      loader.setKTX2Loader(ktx2Loader)
+    }
+    const bytes = data ? await data : null
+    const parsing = performance.now()
+    const gltf = bytes
+      ? await loader.parseAsync(bytes, LoaderUtils.extractUrlBase(url))
       : await loader.loadAsync(url)
+    // Decoding the GLB and its textures (KTX2: transcoding included).
+    measureSince(`parse:${ritual.id}`, parsing)
+    // GLTFLoader leaves a texture it could not decode out (only a console
+    // error): a KTX2 file missing any is rejected, so the original is loaded.
+    if (ktx2 && (await gltf.parser.getDependencies('texture')).some((texture) => !texture))
+      throw new Error('KTX2 textures could not be transcoded.')
     product.adopt(gltf.scene, context.anisotropy)
     if (context.sharedTextures) await product.shareTextures(gltf.parser, context.sharedTextures)
 
@@ -134,8 +154,9 @@ export class GltfProduct implements ProductModel {
   /**
    * Replaces each embedded texture by the identical one another product
    * already uses, if any (same image bytes and same parameters). Textures that
-   * cannot be identified with certainty (no embedded image, extensions, a UV
-   * channel clone) are left as they are: they stay this product's own.
+   * cannot be identified with certainty (no embedded image, extensions other than
+   * KHR_texture_basisu, a UV channel clone) are left as they are: they stay this
+   * product's own. KTX2 images are identified by their KTX2 bytes.
    */
   private async shareTextures(parser: GLTFParser, cache: SharedTextureCache): Promise<void> {
     const json = parser.json as GltfJson
@@ -148,10 +169,20 @@ export class GltfProduct implements ProductModel {
       const reference = parser.associations.get(texture)
       const definition =
         reference?.textures === undefined ? undefined : json.textures?.[reference.textures]
-      if (!definition || definition.extensions || definition.source === undefined) continue
-      const image = json.images?.[definition.source]
+      // Plain images, or KTX2 images (KHR_texture_basisu) and nothing else.
+      const extensions = Object.keys(definition?.extensions ?? {})
+      const source =
+        extensions.length === 0
+          ? definition?.source
+          : extensions.length === 1
+            ? definition?.extensions?.KHR_texture_basisu?.source
+            : undefined
+      if (!definition || source === undefined) continue
+      const image = json.images?.[source]
       if (image?.bufferView === undefined || !image.mimeType) continue
-      const bytes = (await parser.getDependency('bufferView', image.bufferView)) as ArrayBuffer
+      const bytes = await imageBytes(parser, json, image.bufferView)
+      // Bytes unavailable: this texture cannot be identified, it stays its own.
+      if (!bytes) continue
       const digest = await digestBytes(bytes)
       // No Web Crypto (insecure origin): nothing more can be identified.
       if (!digest) break
@@ -370,8 +401,31 @@ export class GltfProduct implements ProductModel {
   }
 }
 
+/**
+ * The bytes of an embedded image, read from its buffer (the GLB's binary
+ * chunk) rather than from the `bufferView` dependency: KTX2Loader receives
+ * that very ArrayBuffer and transfers it to its worker, which leaves it
+ * empty (detached) once the texture is loaded. `null` when they cannot be read.
+ */
+export async function imageBytes(
+  parser: GLTFParser,
+  json: GltfJson,
+  bufferViewIndex: number,
+): Promise<ArrayBuffer | null> {
+  const view = json.bufferViews?.[bufferViewIndex]
+  if (!view) return null
+  const buffer = (await parser.getDependency('buffer', view.buffer)) as ArrayBuffer
+  const start = view.byteOffset ?? 0
+  if (buffer.byteLength < start + view.byteLength || view.byteLength === 0) return null
+  return buffer.slice(start, start + view.byteLength)
+}
+
 /** The parts of the glTF JSON read to identify embedded images. */
-interface GltfJson {
-  textures?: { source?: number; extensions?: object }[]
+export interface GltfJson {
+  bufferViews?: { buffer: number; byteOffset?: number; byteLength: number }[]
+  textures?: {
+    source?: number
+    extensions?: { KHR_texture_basisu?: { source?: number } } & Record<string, unknown>
+  }[]
   images?: { bufferView?: number; mimeType?: string }[]
 }

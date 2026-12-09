@@ -1,6 +1,8 @@
 import type { RitualExperience } from '@/types/experience'
 import type { RitualId } from '@/types/ritual'
 import { ayurvedaExperience } from './ayurveda'
+import { sakuraExperience } from './sakura'
+import { yozakuraExperience } from './yozakura'
 
 /**
  * Registry of the individual experiences. A collection without an entry keeps
@@ -9,6 +11,8 @@ import { ayurvedaExperience } from './ayurveda'
  */
 export const experiences: Partial<Record<RitualId, RitualExperience>> = {
   ayurveda: ayurvedaExperience,
+  sakura: sakuraExperience,
+  yozakura: yozakuraExperience,
 }
 
 export function getExperience(id: RitualId): RitualExperience | null {

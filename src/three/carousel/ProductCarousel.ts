@@ -11,7 +11,9 @@ import { pixelToWorld, worldPerPixel, type Viewport, type WorldPoint } from '../
 import type { Stage } from '../core/Stage'
 import { createGlowPool, type GlowPool } from '../materials/glowMaterial'
 import { applyStage, stageWeight, type CarouselStage } from './carouselStage'
-import { createProductModel } from '../models/createProductModel'
+import { measureSince } from '@/utils/perfMarks'
+import { createProductModel, productSources } from '../models/createProductModel'
+import { needsKtx2 } from '../models/modelSources'
 import type { ModelContext } from '../models/modelContext'
 import { ModelDownloads } from '../models/modelDownloads'
 import type { ProductModel } from '../models/ProductModel'
@@ -128,6 +130,7 @@ export class ProductCarousel {
       anisotropy: stage.maxAnisotropy,
       textures: world.textures,
       sharedTextures: world.sharedTextures,
+      ktx2: world.ktx2,
     }
     this.options = options
     this.group.name = 'product-carousel'
@@ -283,27 +286,35 @@ export class ProductCarousel {
     }
   }
 
-  /** Starts (or raises the priority of) the download of a collection's GLB. */
+  /**
+   * Starts (or raises the priority of) the download of a collection's GLB: the
+   * first of its sources (an optimised file falls back to its original only if
+   * it fails, see createProductModel).
+   */
   private download(index: number, urgent: boolean): void {
-    const url = this.slots[index]?.ritual.model.glbUrl
-    if (url) this.downloads.request(url, urgent)
+    const slot = this.slots[index]
+    const url = slot ? productSources(slot.ritual, this.modelContext)[0] : undefined
+    if (!url) return
+    this.downloads.request(url, urgent)
+    // KTX2 textures: the transcoder downloads alongside the file.
+    if (needsKtx2(url)) this.modelContext.ktx2?.warmUp()
   }
 
   private async build(index: number): Promise<void> {
     const slot = this.slots[index]
     if (!slot || slot.model) return
-    const url = slot.ritual.model.glbUrl
-    const model = await createProductModel(
-      slot.ritual,
-      this.modelContext,
-      url ? this.downloads.take(url) : undefined,
+    const building = performance.now()
+    const model = await createProductModel(slot.ritual, this.modelContext, (url) =>
+      this.downloads.take(url),
     )
     try {
       if (this.isDisposed()) return
       // Decoding and GPU preparation never share a task.
       await idle()
       if (this.isDisposed()) return
+      const preparing = performance.now()
       await this.prepare(model)
+      measureSince(`prepare:${slot.ritual.id}`, preparing)
       if (this.isDisposed()) return
     } finally {
       // Disposed meanwhile: the model never joined the scene, it is freed here.
@@ -327,6 +338,8 @@ export class ProductCarousel {
         },
       })
     }
+    // From the request to build it (bytes awaited) to its arrival on stage.
+    measureSince(`ready:${slot.ritual.id}`, building)
     for (const resolve of this.modelWaiters.get(index) ?? []) resolve()
     this.modelWaiters.delete(index)
     this.stage.requestRender()

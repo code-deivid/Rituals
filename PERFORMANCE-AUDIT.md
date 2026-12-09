@@ -17,6 +17,12 @@ se han añadido herramientas de diagnóstico en `tools/perf/` (fuera del bundle)
 >
 > **Fase 4.3 (parallax, animaciones ambientales, transiciones y recálculos de estilo):** cambios y
 > resultados en [PERFORMANCE-PHASE-4.3.md](PERFORMANCE-PHASE-4.3.md).
+>
+> **Fase 4.3.1 (transiciones entre colecciones del carrusel):** cambios y resultados en
+> [PERFORMANCE-PHASE-4.3.1.md](PERFORMANCE-PHASE-4.3.1.md).
+>
+> **Fase 4.4 (texturas KTX2 de los GLB, piloto Ayurveda y Amsterdam):** resultados y recomendación
+> en [PERFORMANCE-PHASE-4.4.md](PERFORMANCE-PHASE-4.4.md). Producción sigue con los GLB originales.
 
 > **Cómo leer este documento.** Cada dato lleva una etiqueta:
 >
@@ -539,15 +545,20 @@ Informes en `tools/perf/lighthouse-4.1/` (HTML, JSON y `summary.json`).
 
 ### Herramientas añadidas
 
-| Archivo                             | Uso                                                                                         |
-| ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| `tools/optimize-images.mjs`         | `npm run optimize:images [-- --force]`: variantes de las fotos del carrusel y su manifiesto |
-| `tools/perf/capture-collections.js` | Capturas de las 8 colecciones, escritorio y móvil, para Playwright MCP                      |
-| `tools/perf/lighthouse-4.1/`        | Informes de Lighthouse de la fase 4.1                                                       |
-| `tools/perf/lighthouse-pre-4.2/`    | Informes de Lighthouse de la referencia previa a la fase 4.2 (sección 13)                   |
-| `tools/perf/lighthouse-4.2/`        | Informes de Lighthouse de la fase 4.2 (`PERFORMANCE-PHASE-4.2.md`)                          |
-| `tools/perf/lighthouse-4.3/`        | Informes de Lighthouse de la fase 4.3 (`PERFORMANCE-PHASE-4.3.md`)                          |
-| `tools/perf/interactions.js`        | A/B de interacciones (traza, fotogramas, CPU, memoria) para Playwright MCP, fase 4.3        |
+| Archivo                             | Uso                                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `tools/optimize-images.mjs`         | `npm run optimize:images [-- --force]`: variantes de las fotos del carrusel y su manifiesto           |
+| `tools/perf/capture-collections.js` | Capturas de las 8 colecciones, escritorio y móvil, para Playwright MCP                                |
+| `tools/perf/lighthouse-4.1/`        | Informes de Lighthouse de la fase 4.1                                                                 |
+| `tools/perf/lighthouse-pre-4.2/`    | Informes de Lighthouse de la referencia previa a la fase 4.2 (sección 13)                             |
+| `tools/perf/lighthouse-4.2/`        | Informes de Lighthouse de la fase 4.2 (`PERFORMANCE-PHASE-4.2.md`)                                    |
+| `tools/perf/lighthouse-4.3/`        | Informes de Lighthouse de la fase 4.3 (`PERFORMANCE-PHASE-4.3.md`)                                    |
+| `tools/perf/interactions.js`        | A/B de interacciones (traza, fotogramas, CPU, memoria) para Playwright MCP, fase 4.3                  |
+| `tools/perf/collections.js`         | A/B de cambios de colección (estilo, JS, paint, fotogramas, CPU) para Playwright MCP, 4.3.1           |
+| `tools/optimize-models.mjs`         | `npm run optimize:models -- <id>`: GLB con texturas KTX2 (presets en `tools/ktx2-textures.json`), 4.4 |
+| `tools/perf/gpuTextures.js`         | Memoria de texturas por formato (residente y subida), script de inicio para Playwright, 4.4           |
+| `tools/perf/textures.js`            | A/B de recorrido con texturas originales y KTX2 para Playwright MCP, 4.4                              |
+| `tools/perf/texturesLoad.js`        | A/B de carga en frío y en caliente de varias estrategias de texturas, 4.4                             |
 
 ## 13. Referencia previa a la fase 4.2: fondo de ingredientes
 

@@ -59,7 +59,9 @@ defineEmits<{ back: [] }>()
   justify-content: space-between;
   min-height: 44px;
   padding: max(14px, calc(26 * var(--u))) max(16px, calc(40 * var(--u)));
-  color: var(--color-ivory);
+  // Dark over a bright scene photograph (set by the experience on <html>).
+  color: var(--header-ink, var(--color-ivory));
+  transition: color 0.6s var(--ease-fade);
   font-family: var(--font-sans);
   font-size: 11px;
   letter-spacing: 0.16em;

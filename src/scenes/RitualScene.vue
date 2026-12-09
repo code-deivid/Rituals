@@ -35,6 +35,7 @@ import {
 import { itemsFor, stagingFor } from '@/experience/compositionSchema'
 import { resolveItems } from '@/experience/parallax'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
+import { inkHalo, isDarkInk } from '@/experience/sceneInk'
 import { standsOnPedestal, zoneScenes } from '@/experience/zoneBackground'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
 import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
@@ -177,6 +178,7 @@ function sceneColors(kind: ZoneKind) {
     '--scene-text': palette.text,
     '--scene-muted': palette.muted,
     '--scene-accent': palette.accent,
+    '--scene-halo': inkHalo(palette.text),
   }
 }
 
@@ -327,6 +329,24 @@ const zones = useZoneNavigation(sections, {
   },
 })
 const zone = zones.zone
+
+/**
+ * The fixed header takes the ink of the scene on screen: dark over a bright
+ * photograph (Sakura), its usual ivory otherwise. Removed when leaving.
+ */
+const headerInk = computed(() => {
+  const palette = scenes.value[ZONES[zone.value] ?? 'ingredients']?.palette
+  return stage.value !== 'leaving' && palette && isDarkInk(palette.text) ? palette.text : null
+})
+watch(
+  headerInk,
+  (ink) => {
+    const style = document.documentElement.style
+    if (ink) style.setProperty('--header-ink', ink)
+    else style.removeProperty('--header-ink')
+  },
+  { immediate: true },
+)
 
 // The decor follows the cursor while a scene is on screen (never with reduced
 // motion; mouse only).
@@ -486,6 +506,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  document.documentElement.style.removeProperty('--header-ink')
   stopSetup()
   gsap.killTweensOf(arrival)
   window.removeEventListener('resize', handleResize)
@@ -854,7 +875,8 @@ onBeforeUnmount(() => {
   --color-ivory-muted: var(--scene-muted);
   --accent: var(--scene-accent);
 
-  text-shadow: 0 1px 18px rgb(0 0 0 / 40%);
+  color: var(--color-ivory);
+  text-shadow: var(--scene-halo, 0 1px 18px rgb(0 0 0 / 40%));
 }
 
 .zone--properties {
@@ -895,11 +917,11 @@ onBeforeUnmount(() => {
   grid-template-columns: 2.6em 1fr;
   column-gap: 0.6em;
   padding-block: max(12px, calc(16 * var(--u)));
-  border-bottom: 1px solid rgb(243 238 230 / 14%);
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
 
   // The top rule enters with the first item.
   &:first-child {
-    border-top: 1px solid rgb(243 238 230 / 14%);
+    border-top: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
   }
 }
 

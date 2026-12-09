@@ -141,6 +141,13 @@ describe('resolving a zone background', () => {
     }
     expect(backgroundPhotos('no-such-collection')).toEqual([])
   })
+
+  it('never offers the photographs of the pedestal scenes as a background', () => {
+    // The manifest also holds yozakura/scene-wide*.webp (their 1920 px variants).
+    expect(Object.keys(manifest)).toContain('/images/scenes/yozakura/scene-wide.webp')
+    expect(backgroundPhotos('yozakura')).toEqual(['/images/scenes/yozakura/ingredients.webp'])
+    expect(scenePhoto('/images/scenes/yozakura/scene-wide.webp')?.desktop?.width).toBe(1920)
+  })
 })
 
 describe('the product over a background without pedestal', () => {

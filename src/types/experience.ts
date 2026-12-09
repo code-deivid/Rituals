@@ -210,8 +210,12 @@ export interface ExperienceScene {
    * When set, it is drawn instead of `image` (which then only gives the size).
    */
   photo?: CarouselPhoto
-  /** Darkening behind the texts at the top of the screen (0–1). */
-  scrim?: number
+  /**
+   * Veil behind the texts at the top of the screen (0–1): dark under light
+   * words, ivory under dark ones (`palette.text`). Per orientation when the
+   * words sit elsewhere on landscape screens (Sakura's properties).
+   */
+  scrim?: number | { wide: number; narrow: number }
   /** The studio light pool under the product over the picture (0–1, scenes without pedestal). */
   glow?: number
 }

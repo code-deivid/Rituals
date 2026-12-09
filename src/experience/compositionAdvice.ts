@@ -87,6 +87,60 @@ export const KEEP_CLEAR: Readonly<Record<string, readonly KeepClearArea[]>> = {
       breakpoints: ['desktop'],
     },
   ],
+  // Sakura and Yozakura: same layout of the words; the label boxes follow
+  // each pedestal (measured on the photographs, checked at 1440 × 900).
+  'sakura/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.13, right: 0.33, top: 0.45, bottom: 0.72 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'sakura/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.42, right: 0.58, top: 0.45, bottom: 0.71 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'yozakura/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.15, right: 0.37, top: 0.42, bottom: 0.7 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'yozakura/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.42, right: 0.58, top: 0.4, bottom: 0.66 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
 }
 
 export interface CompositionWarning {

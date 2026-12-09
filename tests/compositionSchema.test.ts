@@ -199,3 +199,25 @@ describe('staging (version 2)', () => {
     expect(compositionFile('yozakura', 'carousel')).toBe('yozakura/carousel.json')
   })
 })
+
+describe('collections never cross', () => {
+  it('reads every Sakura and Yozakura scene, and refuses one collection’s images in another', () => {
+    const own = savedCompositions().filter((entry) =>
+      ['sakura', 'yozakura'].includes(entry.collection),
+    )
+    expect(own.map((entry) => `${entry.collection}/${entry.zone}`).sort()).toEqual([
+      'sakura/carousel',
+      'sakura/closing',
+      'sakura/ingredients',
+      'sakura/properties',
+      'yozakura/carousel',
+      'yozakura/closing',
+      'yozakura/ingredients',
+      'yozakura/properties',
+    ])
+    for (const entry of own) expect(validateComposition(entry).ok).toBe(true)
+    const sakura = own.find((entry) => entry.collection === 'sakura' && entry.zone === 'closing')
+    const crossed = validateComposition({ ...sakura, collection: 'yozakura' })
+    expect(crossed.ok).toBe(false)
+  })
+})

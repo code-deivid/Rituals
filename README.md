@@ -14,7 +14,7 @@ npm run build       # typecheck + build de producción
 ```
 
 La web abre directamente en el carrusel de colecciones. Parámetros útiles en la URL:
-`#ritual/ayurveda` abre la experiencia de Ayurveda; `?webgl=off` fuerza el fallback sin WebGL;
+`#ritual/ayurveda`, `#ritual/sakura` y `#ritual/yozakura` abren cada experiencia; `?webgl=off` fuerza el fallback sin WebGL;
 `?motion=reduce` fuerza el movimiento reducido.
 
 ## Estado por fases
@@ -36,6 +36,7 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 | 4    | Auditoría de rendimiento (`PERFORMANCE-AUDIT.md`), sin optimizaciones                                                                                                                   | Hecha                 |
 | 4.1  | Fotos en las 8 colecciones con calibración propia y variantes optimizadas, 3 productos en móvil, carga progresiva, experiencia sin zona de presentación (3 zonas)                       | Hecha                 |
 | 4.2  | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
+| 4.4b | Experiencias de Sakura y Yozakura: datos, escenas calibradas, composiciones por dispositivo, variantes de 1920 px de las fotos con pedestal                                             | Hecha                 |
 | 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                                              | Pendiente             |
 
 Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
@@ -177,8 +178,20 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 ## Experiencias de ritual
 
-Cada colección puede tener una experiencia individual. **Solo Ayurveda la tiene por ahora**; las
-demás conservan el enlace «Ver colección» a rituals.com en el carrusel.
+Cada colección puede tener una experiencia individual. **Ayurveda, Sakura y Yozakura la tienen**;
+las otras cinco conservan el enlace «Ver colección» a rituals.com en el carrusel. Las tres usan el
+mismo componente (`RitualScene`), la misma coreografía, el mismo motor de parallax y animación
+(`SceneMotion`, deriva WAAPI) y el mismo lienzo Three.js: solo cambian sus datos
+(`src/data/experiences/<id>.ts`), sus composiciones (`src/data/scenes/<id>/*.json`) y sus
+recursos (`public/images/scenes/<id>/`).
+
+**Carga bajo demanda.** Nada de una experiencia se pide durante la carga del carrusel: la escena
+se monta al pulsar «Descubrir ritual» y solo pide los archivos de esa colección (comprobado con
+Playwright: 0 peticiones de `/images/scenes/` en la portada; al abrir Sakura, 0 de Ayurveda o
+Yozakura). La foto y la decoración de la zona 1 van primero; las de las zonas 2 y 3 se piden a la
+vez con prioridad baja (`fetchpriority="low"`). Al volver a Colecciones la escena se desmonta:
+imágenes, animaciones de deriva y estado se liberan (0 elementos y 0 animaciones activas tras el
+regreso).
 
 ### Tres zonas, una coreografía continua
 
@@ -358,6 +371,34 @@ ningún pedestal ni decorado por código.
   ancho 37,4 %, elipse 0,109, inclinación 0,1). En vertical se recorta centrando el pedestal.
 - Zona 3 (cierre): `scene-wide.webp` (1672 × 941), pedestal centrado (0,4994 / 0,791, ancho 38,9 %,
   elipse 0,107).
+
+**Sakura** (pabellón de madera al atardecer, rosa empolvado, marfil y madera) y **Yozakura**
+(pabellón nocturno con luna y faroles; ciruela, violeta, burdeos y oro; pedestal de piedra) usan
+fotos de 3840 × 2160 medidas sobre el original:
+
+| Escena                 | Centro del pedestal | Ancho  | Elipse | Inclinación | Producto (ancho / alto) |
+| ---------------------- | ------------------- | ------ | ------ | ----------- | ----------------------- |
+| Sakura · propiedades   | 0,230 / 0,705       | 34,4 % | 0,129  | 0,12        | 0,48 / 0,29             |
+| Sakura · cierre        | 0,500 / 0,697       | 42,1 % | 0,133  | 0,12        | 0,34 / 0,26             |
+| Yozakura · propiedades | 0,262 / 0,692       | 43,3 % | 0,147  | 0,135       | 0,40 / 0,25             |
+| Yozakura · cierre      | 0,4985 / 0,646      | 44,3 % | 0,171  | 0,155       | 0,33 / 0,26             |
+
+- **Luz.** Sakura: exposición 0,84 y clave marfil rosado, para que la tapa blanca y la etiqueta no
+  se quemen con el sol de la foto. Yozakura: exposición 1,0, clave cálida de farol y contraluz
+  violeta de luna, para que la noche no esconda la etiqueta ni el relieve de la tapa.
+- **Tinta de la escena** (`experience/sceneInk.ts`). Sakura escribe en ciruela oscuro sobre la foto
+  luminosa: el halo de las letras pasa a marfil y la cabecera fija toma esa misma tinta mientras la
+  escena está en pantalla (`--header-ink`). Ayurveda y Yozakura siguen en marfil con el halo
+  oscuro de siempre.
+- **Velo** (`scrim`, ahora también en escenas con pedestal y opcionalmente por orientación,
+  `{ wide, narrow }`): oscuro bajo letras claras, marfil bajo letras oscuras. Sakura: solo en
+  vertical en propiedades (0,62) y suave en el cierre; Yozakura: en el cierre (las letras van
+  sobre los cerezos del jardín) y en vertical en propiedades. Ayurveda no tiene velo: no cambia.
+- **Fotos optimizadas.** `npm run optimize:images` genera también variantes de 1920 px (y un
+  recorte vertical) de `scene-wide.webp` y `scene-wide-2.webp` cuando la fuente es mayor que
+  1920 px; la experiencia las usa con `scenePhoto()` y deja la fuente de 4K solo en `srcset`
+  para pantallas grandes o densas. Las fotos de Ayurveda (1672 px) no generan variantes. Cuando
+  hay PNG y WebP de la misma foto, la fuente es siempre el WebP.
 
 ### Fondo fotográfico de la zona de ingredientes
 
@@ -609,16 +650,29 @@ y pasa `npm test`.
 `IngredientPortrait` carga la fotografía real (`image.src`, opcional `srcset`), la decodifica y
 la muestra con un fundido. Mientras `image` sea `null`, muestra un disco del tono del ingrediente
 con su inicial y la indicación «Fotografía pendiente», **sin hacer ninguna petición**. Si el
-archivo falla, vuelve a ese disco. Ayurveda ya tiene sus dos fotografías definitivas. Qué
+archivo falla, vuelve a ese disco. Ayurveda ya tiene sus dos fotografías definitivas; Sakura y
+Yozakura aún no (`ASSETS.md`, 6.4). Qué
 imágenes preparar para otras colecciones: `ASSETS.md`, sección 6.
 
 ### Añadir la experiencia de otra colección
 
-1. Crear `src/data/experiences/<id>.ts` con un `RitualExperience`: color de interfaz,
-   iluminación, proporción del producto, textos de cada composición, ingredientes (con su imagen o
-   `null`), propiedades, cierre, escenas opcionales por zona (`scenes`), poses `wide` y `narrow` por composición y
-   fuentes oficiales.
-2. Registrarla en `src/data/experiences/index.ts`.
+Sakura y Yozakura se añadieron exactamente así; las otras cinco colecciones siguen los mismos
+pasos:
+
+1. Verificar los textos en rituals.com/es-es (colección y producto) y anotarlos en `sources`.
+2. Poner los recursos en `public/images/scenes/<id>/`: `scene-wide-2.webp` (pedestal a la
+   izquierda, zona 2), `scene-wide.webp` (pedestal centrado, zona 3), `ingredients.webp`
+   (opcional, zona 1, sin pedestal) y los recortes WebP con alfa en `parallax/`.
+3. `npm run optimize:images` (variantes de 1920 px y manifiesto `src/data/sceneImages.json`).
+4. Crear `src/data/experiences/<id>.ts` con un `RitualExperience` (puede partir de
+   `sakura.ts`): color de interfaz, iluminación, textos, ingredientes (imagen o `null`),
+   propiedades, cierre, escenas con el pedestal medido sobre la foto (centro, ancho, elipse,
+   inclinación), `palette` y `scrim` según la luminosidad de la foto, poses y fuentes.
+5. Registrarla en `src/data/experiences/index.ts`.
+6. Crear `src/data/scenes/<id>/{ingredients,properties,closing}.json` (pueden empezar con
+   `"desktop": []`): el Scene Editor solo reescribe archivos existentes. Después se compone todo
+   desde el editor.
+7. Opcional: zonas de aviso en `KEEP_CLEAR` (`experience/compositionAdvice.ts`).
 
 No hace falta tocar componentes ni código 3D: el carrusel mostrará «Descubrir ritual» para esa
 colección y `tests/experiences.test.ts` comprobará la integridad de los datos (poses en pantalla,

@@ -2,7 +2,12 @@ import imagesFile from '@/data/sceneImages.json'
 import type { CarouselPhoto, CarouselPhotoVariant } from '@/types/carousel'
 import type { ExperienceScene, RitualExperience, SceneFraming, ZoneKind } from '@/types/experience'
 import { ZONES } from '@/types/experience'
-import { isBackgroundZone, type SceneComposition, type ZoneBackground } from './compositionSchema'
+import {
+  isBackgroundPath,
+  isBackgroundZone,
+  type SceneComposition,
+  type ZoneBackground,
+} from './compositionSchema'
 
 /**
  * Photographic backgrounds of the zones without pedestal (zone ingredients),
@@ -49,11 +54,14 @@ export function scenePhoto(src: string): CarouselPhoto | null {
   }
 }
 
-/** Every background photograph available for a collection (sorted). */
+/**
+ * Every background photograph available for a collection (sorted): the
+ * `ingredients[-name]` files only. The manifest also lists the photographs of
+ * the scenes with a pedestal (`scene-wide*`), which are never a background.
+ */
 export function backgroundPhotos(collection: string): string[] {
-  const folder = `/images/scenes/${collection}/`
   return Object.keys(photos)
-    .filter((src) => src.startsWith(folder) && !src.slice(folder.length).includes('/'))
+    .filter((src) => isBackgroundPath(src, collection))
     .sort()
 }
 

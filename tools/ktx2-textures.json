@@ -1,0 +1,69 @@
+{
+  "$comment": [
+    "Texture compression of the optimised GLB files (Phase 4.4). Read by tools/optimize-models.mjs.",
+    "presets: arguments of `ktx create` (KTX-Software >= 4.3) for each kind of encoding.",
+    "defaults: preset of a texture not listed in its model, by role (colour, normal map, other data).",
+    "models.<id>.source: the original GLB in public/models (never modified).",
+    "models.<id>.textures: preset per texture, by its name in the GLB. Either a preset name or",
+    "{ \"preset\": ..., \"resize\": \"pot\" } to resample it to the next power of two (not used yet).",
+    "Choices, measurements and procedure: PERFORMANCE-PHASE-4.4.md."
+  ],
+  "presets": {
+    "uastc": ["--encode", "uastc", "--uastc-quality", "4", "--zstd", "20"],
+    "uastc-rdo-0.25": [
+      "--encode",
+      "uastc",
+      "--uastc-quality",
+      "4",
+      "--uastc-rdo",
+      "--uastc-rdo-l",
+      "0.25",
+      "--zstd",
+      "20"
+    ],
+    "uastc-rdo-0.5": [
+      "--encode",
+      "uastc",
+      "--uastc-quality",
+      "4",
+      "--uastc-rdo",
+      "--uastc-rdo-l",
+      "0.5",
+      "--zstd",
+      "20"
+    ],
+    "etc1s": ["--encode", "basis-lz", "--clevel", "5", "--qlevel", "255"]
+  },
+  "defaults": {
+    "color": "uastc",
+    "normal": "uastc-rdo-0.25",
+    "data": "uastc-rdo-0.5"
+  },
+  "models": {
+    "ayurveda": {
+      "source": "ayurveda-final.glb",
+      "textures": {
+        "Ayurveda printed red satin base color": "uastc",
+        "Ayurveda lacquered red wood base color": "uastc-rdo-0.5",
+        "Ayurveda continuous ruby gradient": "uastc",
+        "Ayurveda frosted satin roughness": "uastc",
+        "Ayurveda lacquered wood roughness": "uastc-rdo-0.5",
+        "Ayurveda fine wood grain normal": "uastc-rdo-0.25"
+      }
+    },
+    "amsterdam": {
+      "source": "amsterdam-final.glb",
+      "textures": {
+        "amsterdam-label": "uastc",
+        "Karma frosted satin roughness": "uastc",
+        "amsterdam-item": "uastc",
+        "Karma brushed gold normal": "uastc-rdo-0.25",
+        "Karma brushed gold base color": "etc1s",
+        "Karma brushed gold roughness": "etc1s",
+        "Mehr fine brushed gold normal": "uastc-rdo-0.25",
+        "Mehr fine brushed gold base color": "etc1s",
+        "Mehr brushed gold roughness": "etc1s"
+      }
+    }
+  }
+}

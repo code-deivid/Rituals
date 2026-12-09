@@ -1,0 +1,80 @@
+{
+  "id": "ayurveda",
+  "ktx": "ktx version: v4.4.2",
+  "sourceBytes": 1295364,
+  "bytes": 1218800,
+  "textures": [
+    {
+      "texture": "Ayurveda printed red satin base color",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "uastc",
+      "width": 1500,
+      "height": 1500,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 121452,
+      "bytes": 159727
+    },
+    {
+      "texture": "Ayurveda lacquered red wood base color",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "uastc-rdo-0.5",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 408016,
+      "bytes": 330487
+    },
+    {
+      "texture": "Ayurveda continuous ruby gradient",
+      "role": "color",
+      "colorSpace": "sRGB",
+      "preset": "uastc",
+      "width": 8,
+      "height": 1024,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 395,
+      "bytes": 5231
+    },
+    {
+      "texture": "Ayurveda frosted satin roughness",
+      "role": "data",
+      "colorSpace": "linear",
+      "preset": "uastc",
+      "width": 8,
+      "height": 1024,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 228,
+      "bytes": 3171
+    },
+    {
+      "texture": "Ayurveda lacquered wood roughness",
+      "role": "data",
+      "colorSpace": "linear",
+      "preset": "uastc-rdo-0.5",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 326627,
+      "bytes": 239278
+    },
+    {
+      "texture": "Ayurveda fine wood grain normal",
+      "role": "normal",
+      "colorSpace": "linear",
+      "preset": "uastc-rdo-0.25",
+      "width": 1024,
+      "height": 512,
+      "resized": false,
+      "alpha": false,
+      "pngBytes": 270000,
+      "bytes": 312815
+    }
+  ]
+}
