@@ -14,6 +14,9 @@ se han añadido herramientas de diagnóstico en `tools/perf/` (fuera del bundle)
 >
 > **Fase 4.2 (materiales, shaders, GLB progresivos y texturas compartidas):** cambios y
 > resultados en [PERFORMANCE-PHASE-4.2.md](PERFORMANCE-PHASE-4.2.md).
+>
+> **Fase 4.3 (parallax, animaciones ambientales, transiciones y recálculos de estilo):** cambios y
+> resultados en [PERFORMANCE-PHASE-4.3.md](PERFORMANCE-PHASE-4.3.md).
 
 > **Cómo leer este documento.** Cada dato lleva una etiqueta:
 >
@@ -543,6 +546,8 @@ Informes en `tools/perf/lighthouse-4.1/` (HTML, JSON y `summary.json`).
 | `tools/perf/lighthouse-4.1/`        | Informes de Lighthouse de la fase 4.1                                                       |
 | `tools/perf/lighthouse-pre-4.2/`    | Informes de Lighthouse de la referencia previa a la fase 4.2 (sección 13)                   |
 | `tools/perf/lighthouse-4.2/`        | Informes de Lighthouse de la fase 4.2 (`PERFORMANCE-PHASE-4.2.md`)                          |
+| `tools/perf/lighthouse-4.3/`        | Informes de Lighthouse de la fase 4.3 (`PERFORMANCE-PHASE-4.3.md`)                          |
+| `tools/perf/interactions.js`        | A/B de interacciones (traza, fotogramas, CPU, memoria) para Playwright MCP, fase 4.3        |
 
 ## 13. Referencia previa a la fase 4.2: fondo de ingredientes
 

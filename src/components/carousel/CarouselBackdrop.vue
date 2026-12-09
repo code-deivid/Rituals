@@ -209,15 +209,34 @@ function whenReady(index: number, timeout = 1500): Promise<void> {
 defineExpose({ isReady, whenReady })
 
 const layerElements = new Map<number, HTMLElement>()
+/** Each layer's two shadow elements (found once, not on every frame). */
+const shadowElements = new Map<HTMLElement, { cast: HTMLElement; occlusion: HTMLElement } | null>()
 const layerRef = (index: number) => (element: unknown) => {
+  const previous = layerElements.get(index)
+  if (previous && previous !== element) shadowElements.delete(previous)
   if (element instanceof HTMLElement) layerElements.set(index, element)
   else layerElements.delete(index)
+}
+
+function shadowsOf(layer: HTMLElement) {
+  let found = shadowElements.get(layer)
+  if (found === undefined) {
+    const cast = layer.querySelector<HTMLElement>('[data-shadow="cast"]')
+    const occlusion = layer.querySelector<HTMLElement>('[data-shadow="occlusion"]')
+    found = cast && occlusion ? { cast, occlusion } : null
+    shadowElements.set(layer, found)
+  }
+  return found
 }
 
 let lastPosition = props.activeIndex
 const scratchPose = createPose()
 
-/** One frame: photographs' opacity and order, and the shadow under the product. */
+/**
+ * One frame: photographs' opacity and order, and the shadow under the product.
+ * A layer that cannot be seen (opacity 0, hidden) keeps its shadow as it was:
+ * it is brought up to date in the frame in which it appears.
+ */
 function paint(position: number) {
   lastPosition = position
   updateNear(position)
@@ -247,16 +266,16 @@ function paint(position: number) {
     element.style.opacity = opacity.toFixed(4)
     element.style.zIndex = String(order)
     element.classList.toggle('is-idle', opacity <= 0)
-    paintShadow(index, position, element)
+    if (opacity > 0) paintShadow(index, position, element)
   }
 }
 
 function paintShadow(index: number, position: number, layer: HTMLElement) {
   const stage = props.stages[index]
   const scene = props.rituals[index]?.carouselScene
-  const cast = layer.querySelector<HTMLElement>('[data-shadow="cast"]')
-  const occlusion = layer.querySelector<HTMLElement>('[data-shadow="occlusion"]')
-  if (!stage || !scene || !cast || !occlusion) return
+  const shadows = shadowsOf(layer)
+  if (!stage || !scene || !shadows) return
+  const { cast, occlusion } = shadows
   const pose = computeProductPose(index, position, count.value, props.metrics, scratchPose)
   const weight = stageWeight(pose.distance)
   applyStage(pose, stage, weight)

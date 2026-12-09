@@ -1,0 +1,398 @@
+[
+  {
+    "build": "base",
+    "profile": "mobile",
+    "pair": 1,
+    "score": 71,
+    "fcp": 2299,
+    "lcp": 2299,
+    "si": 2505,
+    "tbt": 1238,
+    "cls": 0.00845606089511046,
+    "bytes": 4651637,
+    "bootup": 1794,
+    "mainThread": 2482,
+    "longTasks": [
+      1001,
+      224,
+      163
+    ],
+    "glb": 5
+  },
+  {
+    "build": "new",
+    "profile": "mobile",
+    "pair": 1,
+    "score": 72,
+    "fcp": 2296,
+    "lcp": 2296,
+    "si": 2546,
+    "tbt": 1131,
+    "cls": 0.009086156586192135,
+    "bytes": 4652896,
+    "bootup": 1842,
+    "mainThread": 2587,
+    "longTasks": [
+      971,
+      260,
+      61,
+      60
+    ],
+    "glb": 5
+  },
+  {
+    "build": "new",
+    "profile": "mobile",
+    "pair": 2,
+    "score": 71,
+    "fcp": 2299,
+    "lcp": 2299,
+    "si": 2497,
+    "tbt": 1205,
+    "cls": 0.00845606089511046,
+    "bytes": 4652896,
+    "bootup": 1784,
+    "mainThread": 2493,
+    "longTasks": [
+      966,
+      204,
+      185
+    ],
+    "glb": 5
+  },
+  {
+    "build": "base",
+    "profile": "mobile",
+    "pair": 2,
+    "score": 71,
+    "fcp": 2291,
+    "lcp": 2291,
+    "si": 2582,
+    "tbt": 1340,
+    "cls": 0.00845606089511046,
+    "bytes": 4651637,
+    "bootup": 1778,
+    "mainThread": 2540,
+    "longTasks": [
+      968,
+      472,
+      60
+    ],
+    "glb": 5
+  },
+  {
+    "build": "base",
+    "profile": "mobile",
+    "pair": 3,
+    "score": 70,
+    "fcp": 2292,
+    "lcp": 2292,
+    "si": 2458,
+    "tbt": 1406,
+    "cls": 0.009086156586192135,
+    "bytes": 4651637,
+    "bootup": 1819,
+    "mainThread": 2517,
+    "longTasks": [
+      999,
+      360,
+      197
+    ],
+    "glb": 5
+  },
+  {
+    "build": "new",
+    "profile": "mobile",
+    "pair": 3,
+    "score": 73,
+    "fcp": 2296,
+    "lcp": 2296,
+    "si": 2381,
+    "tbt": 1091,
+    "cls": 0.00845606089511046,
+    "bytes": 4652896,
+    "bootup": 1552,
+    "mainThread": 2253,
+    "longTasks": [
+      989,
+      182,
+      70,
+      54
+    ],
+    "glb": 5
+  },
+  {
+    "build": "new",
+    "profile": "mobile",
+    "pair": 4,
+    "score": 72,
+    "fcp": 2295,
+    "lcp": 2295,
+    "si": 2388,
+    "tbt": 1196,
+    "cls": 0.009086156586192135,
+    "bytes": 4652896,
+    "bootup": 1647,
+    "mainThread": 2499,
+    "longTasks": [
+      938,
+      358,
+      162
+    ],
+    "glb": 5
+  },
+  {
+    "build": "base",
+    "profile": "mobile",
+    "pair": 4,
+    "score": 73,
+    "fcp": 2293,
+    "lcp": 2293,
+    "si": 2446,
+    "tbt": 1059,
+    "cls": 0.00845606089511046,
+    "bytes": 4651637,
+    "bootup": 1596,
+    "mainThread": 2477,
+    "longTasks": [
+      976,
+      177,
+      131,
+      102,
+      50
+    ],
+    "glb": 5
+  },
+  {
+    "build": "base",
+    "profile": "mobile",
+    "pair": 5,
+    "score": 76,
+    "fcp": 753,
+    "lcp": 753,
+    "si": 2373,
+    "tbt": 1191,
+    "cls": 0.00845606089511046,
+    "bytes": 4651637,
+    "bootup": 1797,
+    "mainThread": 2487,
+    "longTasks": [
+      935,
+      203,
+      203,
+      57
+    ],
+    "glb": 5
+  },
+  {
+    "build": "new",
+    "profile": "mobile",
+    "pair": 5,
+    "score": 72,
+    "fcp": 2291,
+    "lcp": 2291,
+    "si": 2504,
+    "tbt": 1137,
+    "cls": 0.00845606089511046,
+    "bytes": 4652896,
+    "bootup": 1572,
+    "mainThread": 2503,
+    "longTasks": [
+      923,
+      312,
+      201,
+      58,
+      56,
+      53
+    ],
+    "glb": 5
+  },
+  {
+    "build": "base",
+    "profile": "desktop",
+    "pair": 1,
+    "score": 94,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 823,
+    "tbt": 198,
+    "cls": 0.003858348254677057,
+    "bytes": 9560464,
+    "bootup": 435,
+    "mainThread": 725,
+    "longTasks": [
+      233,
+      65
+    ],
+    "glb": 8
+  },
+  {
+    "build": "new",
+    "profile": "desktop",
+    "pair": 1,
+    "score": 95,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 783,
+    "tbt": 181,
+    "cls": 0.003890606485129732,
+    "bytes": 9561723,
+    "bootup": 383,
+    "mainThread": 689,
+    "longTasks": [
+      231
+    ],
+    "glb": 8
+  },
+  {
+    "build": "new",
+    "profile": "desktop",
+    "pair": 2,
+    "score": 92,
+    "fcp": 505,
+    "lcp": 505,
+    "si": 771,
+    "tbt": 229,
+    "cls": 0.003858348254677057,
+    "bytes": 9561723,
+    "bootup": 438,
+    "mainThread": 673,
+    "longTasks": [
+      233,
+      96
+    ],
+    "glb": 8
+  },
+  {
+    "build": "base",
+    "profile": "desktop",
+    "pair": 2,
+    "score": 91,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 834,
+    "tbt": 246,
+    "cls": 0.003858348254677057,
+    "bytes": 9560464,
+    "bootup": 454,
+    "mainThread": 698,
+    "longTasks": [
+      229,
+      117
+    ],
+    "glb": 8
+  },
+  {
+    "build": "base",
+    "profile": "desktop",
+    "pair": 3,
+    "score": 94,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 762,
+    "tbt": 204,
+    "cls": 0.003858348254677057,
+    "bytes": 9560464,
+    "bootup": 419,
+    "mainThread": 664,
+    "longTasks": [
+      236,
+      68
+    ],
+    "glb": 8
+  },
+  {
+    "build": "new",
+    "profile": "desktop",
+    "pair": 3,
+    "score": 92,
+    "fcp": 505,
+    "lcp": 505,
+    "si": 767,
+    "tbt": 234,
+    "cls": 0.003858348254677057,
+    "bytes": 9561723,
+    "bootup": 444,
+    "mainThread": 677,
+    "longTasks": [
+      237,
+      97
+    ],
+    "glb": 8
+  },
+  {
+    "build": "new",
+    "profile": "desktop",
+    "pair": 4,
+    "score": 92,
+    "fcp": 504,
+    "lcp": 504,
+    "si": 766,
+    "tbt": 226,
+    "cls": 0.003858348254677057,
+    "bytes": 9561723,
+    "bootup": 438,
+    "mainThread": 675,
+    "longTasks": [
+      237,
+      89
+    ],
+    "glb": 8
+  },
+  {
+    "build": "base",
+    "profile": "desktop",
+    "pair": 4,
+    "score": 95,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 750,
+    "tbt": 186,
+    "cls": 0.004985786562764498,
+    "bytes": 9560464,
+    "bootup": 390,
+    "mainThread": 645,
+    "longTasks": [
+      236
+    ],
+    "glb": 8
+  },
+  {
+    "build": "base",
+    "profile": "desktop",
+    "pair": 5,
+    "score": 92,
+    "fcp": 504,
+    "lcp": 504,
+    "si": 769,
+    "tbt": 226,
+    "cls": 0.003858348254677057,
+    "bytes": 9560464,
+    "bootup": 431,
+    "mainThread": 667,
+    "longTasks": [
+      233,
+      93
+    ],
+    "glb": 8
+  },
+  {
+    "build": "new",
+    "profile": "desktop",
+    "pair": 5,
+    "score": 92,
+    "fcp": 203,
+    "lcp": 203,
+    "si": 776,
+    "tbt": 224,
+    "cls": 0.003858348254677057,
+    "bytes": 9561723,
+    "bootup": 436,
+    "mainThread": 686,
+    "longTasks": [
+      239,
+      85
+    ],
+    "glb": 8
+  }
+]

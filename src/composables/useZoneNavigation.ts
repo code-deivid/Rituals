@@ -28,6 +28,11 @@ const READING_MS = 140
  *
  * `freeze()` decouples everything (used when leaving for the carousel): no more
  * input, no more frames, so nothing can move the product afterwards.
+ *
+ * A frame never reads the layout: the zones' scroll positions come from their
+ * `scroll` events and their overflow is measured again only when a size
+ * changes (ResizeObserver, `remeasure()`), so a frame's writes are never
+ * followed by a forced style and layout pass in the same frame.
  */
 export function useZoneNavigation(
   layers: Ref<HTMLElement[]>,
@@ -60,16 +65,35 @@ export function useZoneNavigation(
    * (and be at the edge), while this still holds the position before it.
    */
   const knownTop: number[] = ZONES.map(() => 0)
+  /** How far each zone can scroll (measured again only when a size changed). */
+  const overflow: number[] = ZONES.map(() => 0)
+  let measured = false
   const gestures = new WheelGestureDetector()
+
+  /** Reads the zones' overflow and scroll positions (one layout read, only after a change). */
+  function measure() {
+    layers.value.forEach((layer, index) => {
+      overflow[index] = Math.max(layer.scrollHeight - layer.clientHeight, 0)
+      knownTop[index] = layer.scrollTop
+    })
+    measured = true
+  }
+
+  /** The zones' sizes may have changed: measure them before the next frame. */
+  function remeasure() {
+    measured = false
+  }
 
   function paint() {
     if (frozen) return
+    if (!measured) measure()
     frame.progress = state.progress
-    layers.value.forEach((layer, index) => {
+    layers.value.forEach((_layer, index) => {
       const anchor = options.productAnchor?.(index) ?? 'top'
-      const overflow = Math.max(layer.scrollHeight - layer.clientHeight, 0)
       frame.offsets[index] =
-        anchor === 'fixed' ? 0 : layer.scrollTop - (anchor === 'bottom' ? overflow : 0)
+        anchor === 'fixed'
+          ? 0
+          : (knownTop[index] ?? 0) - (anchor === 'bottom' ? (overflow[index] ?? 0) : 0)
     })
     const current = activeZone(state.progress)
     if (current !== zone.value) zone.value = current
@@ -219,11 +243,30 @@ export function useZoneNavigation(
   function handleLayerScroll(event: Event) {
     const index = layers.value.indexOf(event.currentTarget as HTMLElement)
     if (index >= 0) knownTop[index] = layers.value[index]?.scrollTop ?? 0
-    if (!tween) lastInnerScroll = performance.now()
+    // During a step the tween paints this same frame, after the scroll events.
+    if (tween) return
+    lastInnerScroll = performance.now()
     paint()
   }
 
+  // A zone, or its content, changed size (fonts, pictures, viewport).
+  const resizes =
+    typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(() => {
+          remeasure()
+        })
+
   onMounted(() => {
+    // The zone, its blocks and their items (positioned items do not resize
+    // their parent, so they are watched too).
+    for (const layer of layers.value) {
+      resizes?.observe(layer)
+      for (const child of layer.children) {
+        resizes?.observe(child)
+        for (const item of child.children) resizes?.observe(item)
+      }
+    }
     paint()
     window.addEventListener('wheel', handleWheel, { passive: true })
     window.addEventListener('touchstart', handleTouchStart, { passive: true })
@@ -241,7 +284,8 @@ export function useZoneNavigation(
     window.removeEventListener('touchend', handleTouchEnd)
     window.removeEventListener('keydown', handleKeydown)
     for (const layer of layers.value) layer.removeEventListener('scroll', handleLayerScroll)
+    resizes?.disconnect()
   })
 
-  return { zone, goTo, freeze, repaint: paint }
+  return { zone, goTo, freeze, repaint: paint, remeasure }
 }

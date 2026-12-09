@@ -43,6 +43,8 @@ export const devScene = import.meta.env.DEV
       saved: shallowReactive(new Map<string, SceneComposition>()),
       /** Draw this screen class whatever the viewport (editor preview). */
       breakpoint: shallowRef<Breakpoint | null>(null),
+      /** «Congelado»: the scenes keep still (no cursor parallax, no drift) while edited. */
+      frozen: shallowRef(false),
       /** The open ritual experience, so the editor can move between its zones. */
       ritual: shallowRef<{
         collection: string

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
+import { useSceneMotionLayer } from '@/composables/useSceneMotion'
 import type { CoverRect } from '@/experience/choreography'
-import { SLIDE_DEPTH, type ResolvedDecor } from '@/experience/parallax'
+import type { ResolvedDecor } from '@/experience/parallax'
 import type { ExperienceScene } from '@/types/experience'
 
 /**
@@ -9,15 +10,12 @@ import type { ExperienceScene } from '@/types/experience'
  *
  * Laid out in the same cover rectangle as the photograph, in fractions of the
  * picture, so every element keeps its place on the table at any resolution.
- * Each element moves on its own from inherited custom properties (no Vue
- * update per frame, no listener per element):
- * - `--px`, `--py` (fast) and `--pxs`, `--pys` (slow): the damped cursor
- *   (usePointerParallax); each element mixes both by its own `lag`, so
- *   neighbours never move in lockstep;
- * - `--slide`: the scene's slide between zones (the choreography);
- * times its depth and its parallax share per axis. Floating elements also
- * drift slowly (CSS animation, paused by the parent while the scene is out of
- * sight or the tab is hidden — `.is-idle` — and off with reduced motion).
+ * Each element is placed by its anchor here (CSS `translate`) and moved by the
+ * experience's motion engine (experience/sceneMotion.ts, no Vue update per
+ * frame): the damped cursor and the scene's slide between zones, times its
+ * depth and its parallax share per axis, in its own `transform`. Floating
+ * elements also drift slowly (a Web Animation on `.decor__body`, paused while
+ * the scene is out of sight or the tab is hidden, off with reduced motion).
  *
  * Purely decorative: hidden from assistive tech, never catches the pointer.
  */
@@ -25,7 +23,12 @@ const props = defineProps<{
   items: readonly ResolvedDecor[]
   rect: CoverRect
   tone?: ExperienceScene['decorTone']
+  /** Index of the zone the layer belongs to (its slide and its visibility). */
+  zone: number
 }>()
+
+const root = useTemplateRef<HTMLElement>('root')
+useSceneMotionLayer({ zone: () => props.zone, items: () => props.items, root: () => root.value })
 
 const frameStyle = computed(() => ({
   left: `${props.rect.left}px`,
@@ -35,7 +38,7 @@ const frameStyle = computed(() => ({
 }))
 
 function itemStyle(item: ResolvedDecor) {
-  const { placement, anchor, drift, shadow } = item
+  const { placement, anchor, shadow } = item
   const tone = props.tone ?? { brightness: 1, saturate: 1, warmth: 0 }
   const filters = [
     `brightness(${(tone.brightness * item.light).toFixed(3)})`,
@@ -52,23 +55,9 @@ function itemStyle(item: ResolvedDecor) {
     opacity: item.opacity === 1 ? undefined : item.opacity,
     '--ax': anchor.x,
     '--ay': anchor.y,
-    '--depth': item.depth,
-    '--kx': item.parallax.x,
-    '--ky': item.parallax.y,
-    '--lag': item.lag.toFixed(3),
-    '--slide-k': SLIDE_DEPTH * Math.min(item.parallax.y, 1),
     '--rotate': `${placement.rotate}deg`,
     '--flip': placement.flip ? -1 : 1,
     '--filter': filters.join(' '),
-    ...(drift
-      ? {
-          '--dx': `${drift.x}px`,
-          '--dy': `${drift.y}px`,
-          '--dr': `${drift.rotate}deg`,
-          '--ds': `${drift.seconds}s`,
-          '--dd': `${-drift.phase * drift.seconds}s`,
-        }
-      : {}),
     ...(shadow
       ? {
           '--sw': shadow.width,
@@ -82,7 +71,7 @@ function itemStyle(item: ResolvedDecor) {
 </script>
 
 <template>
-  <div class="parallax" :style="frameStyle" aria-hidden="true">
+  <div ref="root" class="parallax" :style="frameStyle" aria-hidden="true">
     <div
       v-for="item in items"
       :key="item.id"
@@ -114,20 +103,13 @@ function itemStyle(item: ResolvedDecor) {
   user-select: none;
 }
 
-// Placed by its anchor, then moved by the cursor and the slide (GPU only).
+// Placed by its anchor (`translate`); the motion engine adds the cursor and the
+// slide in `transform`, element by element (GPU only). Written only for the
+// elements that move: the rest keep this default.
 .decor {
-  --mx: calc(var(--px, 0) * (1 - var(--lag)) + var(--pxs, 0) * var(--lag));
-  --my: calc(var(--py, 0) * (1 - var(--lag)) + var(--pys, 0) * var(--lag));
-
   position: absolute;
-  transform: translate3d(
-    calc(var(--ax) * -100% - var(--mx) * var(--depth) * var(--kx) * 1px),
-    calc(
-      var(--ay) * -100% - var(--my) * var(--depth) * var(--ky) * 1px + var(--slide, 0) *
-        var(--depth) * var(--slide-k) * 1px
-    ),
-    0
-  );
+  translate: calc(var(--ax) * -100%) calc(var(--ay) * -100%);
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
@@ -162,36 +144,7 @@ function itemStyle(item: ResolvedDecor) {
   mix-blend-mode: multiply;
 }
 
-// A slow loop around its place: never in step with the others.
-.is-drifting .decor__body {
-  animation: decor-drift var(--ds) var(--dd) ease-in-out infinite;
-}
-
-@keyframes decor-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-
-  25% {
-    transform: translate3d(var(--dx), calc(var(--dy) * 0.45), 0) rotate(var(--dr));
-  }
-
-  50% {
-    transform: translate3d(calc(var(--dx) * 0.15), var(--dy), 0) rotate(calc(var(--dr) * 0.2));
-  }
-
-  75% {
-    transform: translate3d(calc(var(--dx) * -0.7), calc(var(--dy) * 0.5), 0)
-      rotate(calc(var(--dr) * -0.65));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .is-drifting .decor__body {
-    animation: none;
-  }
-
   .decor {
     will-change: auto;
   }

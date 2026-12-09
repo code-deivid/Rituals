@@ -700,6 +700,8 @@ const api: FrameApi = {
   state,
   setFrozen(frozen) {
     document.documentElement.classList.toggle('scene-editor-frozen', frozen)
+    // The decor's cursor parallax and drift (experience/sceneMotion.ts).
+    if (devScene) devScene.frozen.value = frozen
   },
   setPreview(value) {
     preview = value
@@ -802,17 +804,6 @@ onBeforeUnmount(() => {
 
 <style>
 /* Global on purpose: this agent only exists in the editor's viewport (dev). */
-html.scene-editor-frozen .ritual-backdrops {
-  --px: 0 !important;
-  --py: 0 !important;
-  --pxs: 0 !important;
-  --pys: 0 !important;
-}
-
-html.scene-editor-frozen .decor__body {
-  animation: none !important;
-}
-
 html.scene-editor-frame {
   --editor-ui: 1;
 }

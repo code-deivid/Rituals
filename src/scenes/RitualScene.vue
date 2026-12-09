@@ -9,6 +9,7 @@ import PillButton from '@/components/ui/PillButton.vue'
 import PillLink from '@/components/ui/PillLink.vue'
 import { useCarouselBridge } from '@/composables/useCarouselBridge'
 import { usePointerParallax } from '@/composables/usePointerParallax'
+import { provideSceneMotion } from '@/composables/useSceneMotion'
 import { useExperienceNavigation } from '@/composables/useExperienceNavigation'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { useThreeScene } from '@/composables/useThreeScene'
@@ -213,8 +214,13 @@ const foregrounds = ref<HTMLElement[]>([])
 const foregroundRef = (index: number) => (element: unknown) => {
   if (element instanceof HTMLElement) foregrounds.value[index] = element
 }
-const backdropsRoot = useTemplateRef<HTMLElement>('backdropsRoot')
-const foregroundsRoot = useTemplateRef<HTMLElement>('foregroundsRoot')
+/**
+ * Motion of the scenes' decor (experience/sceneMotion.ts): the slide between
+ * zones, the cursor parallax and the ambient drift, element by element.
+ */
+const motion = provideSceneMotion({ reducedMotion: reducedMotion.value, hidden: document.hidden })
+/** Last contact-shadow amount written per zone (its shadows are only touched when it changes). */
+const contactWritten = new Map<number, string>()
 const fallbackBase = computed(() => referenceSize(viewport.value) * 0.5)
 
 function paintFrame(frame: TrackFrame) {
@@ -244,19 +250,24 @@ function paintFrame(frame: TrackFrame) {
     }
     sceneWeight = Math.max(sceneWeight, amount.weight)
     // The photograph, its pedestal and shadow, and the zone's texts move as one
-    // section of the page.
+    // section of the page. The layer fades in from the black (`set`), settling
+    // slightly as it appears. Written on the layer itself: nothing inherited,
+    // so its decor is not restyled.
     const offset = `0 ${(amount.shift * viewport.value.height).toFixed(2)}px`
-    // Its decor slides with it; nearer layers a little further (`--slide`).
-    // Out of sight, its ambient motion pauses.
-    const idle = amount.set <= 0 || Math.abs(amount.shift) >= 1
+    const set = Number(amount.set.toFixed(4))
+    const opacity = String(set)
+    const scale = `scale(${1.03 - 0.03 * set})`
     for (const layer of [backdrops.value[entry.index], foregrounds.value[entry.index]]) {
       if (!layer) continue
-      layer.style.setProperty('--scene', amount.set.toFixed(4))
-      layer.style.setProperty('--slide', amount.shift.toFixed(4))
+      layer.style.opacity = opacity
+      layer.style.transform = scale
       layer.style.translate = offset
-      layer.classList.toggle('is-idle', idle)
     }
-    backdrops.value[entry.index]?.style.setProperty('--contact', amount.contact.toFixed(4))
+    // Its decor slides with it, nearer layers a little further; out of sight,
+    // it is neither moved nor animated.
+    const idle = amount.set <= 0 || Math.abs(amount.shift) >= 1
+    motion.setZone(entry.index, Number(amount.shift.toFixed(4)), !idle)
+    paintContact(entry.index, amount.contact)
     const section = sections.value[entry.index]
     if (section) section.style.translate = offset
     return {
@@ -266,6 +277,8 @@ function paintFrame(frame: TrackFrame) {
       provisional: entry.image === null,
     }
   })
+
+  motion.flush()
 
   productPoseAt(
     frame,
@@ -288,6 +301,18 @@ function paintFrame(frame: TrackFrame) {
   }
 }
 
+/** The contact shadow under the product on a pedestal appears as it lands. */
+function paintContact(index: number, amount: number) {
+  const value = amount.toFixed(4)
+  if (contactWritten.get(index) === value) return
+  const backdrop = backdrops.value[index]
+  if (!backdrop) return
+  contactWritten.set(index, value)
+  for (const shadow of backdrop.querySelectorAll<HTMLElement>('[data-contact]')) {
+    shadow.style.opacity = value
+  }
+}
+
 const zones = useZoneNavigation(sections, {
   // Gestures only once the product has arrived, and never while leaving.
   enabled: () => stage.value === 'shown',
@@ -306,26 +331,50 @@ const zone = zones.zone
 // The decor follows the cursor while a scene is on screen (never with reduced
 // motion; mouse only).
 usePointerParallax({
-  targets: () => [backdropsRoot.value, foregroundsRoot.value],
+  onChange: (fast, slow) => {
+    motion.setPointer(fast, slow)
+    motion.flush()
+  },
   enabled: () =>
     stage.value === 'shown' &&
     !reducedMotion.value &&
     sceneZones.value.some((entry) => Math.abs(entry.index - zone.value) <= 1),
 })
 
-watch([poses, reducedMotion], () => {
-  zones.repaint()
-})
+watch(
+  [poses, reducedMotion],
+  () => {
+    zones.remeasure()
+    zones.repaint()
+  },
+  { flush: 'post' },
+)
+// New scene elements (Scene Editor): their contact shadows start from the CSS default.
+watch(
+  sceneZones,
+  () => {
+    contactWritten.clear()
+    zones.repaint()
+  },
+  { flush: 'post' },
+)
 
 // A hidden tab pauses the ambient motion of every scene.
-const tabHidden = ref(document.hidden)
 function handleVisibility() {
-  tabHidden.value = document.hidden
+  motion.setHidden(document.hidden)
 }
 
 // Development only: lets the Scene Editor move between the zones it edits.
 if (import.meta.env.DEV && devScene) {
   const bridge = devScene
+  // «Congelado»: no cursor parallax and no drift while a scene is edited.
+  watch(
+    bridge.frozen,
+    (frozen) => {
+      motion.setFrozen(frozen)
+    },
+    { immediate: true },
+  )
   bridge.ritual.value = {
     collection: props.experience.ritualId,
     ready: () => stage.value === 'shown',
@@ -419,7 +468,10 @@ const stopSetup = watch(
   { immediate: true },
 )
 
-watch(reducedMotion, (reduced) => director?.setReducedMotion(reduced))
+watch(reducedMotion, (reduced) => {
+  director?.setReducedMotion(reduced)
+  motion.setReducedMotion(reduced)
+})
 watch(
   () => navigation.phase.value,
   (phase) => {
@@ -446,12 +498,7 @@ onBeforeUnmount(() => {
 <template>
   <!-- Photographic scenes, behind the canvas; later zones are drawn on top. -->
   <Teleport to="body">
-    <div
-      ref="backdropsRoot"
-      class="ritual-backdrops"
-      :class="[`is-${stage}`, { 'is-paused': tabHidden }]"
-      aria-hidden="true"
-    >
+    <div class="ritual-backdrops" :class="`is-${stage}`" aria-hidden="true">
       <div
         v-for="entry in sceneZones"
         :key="entry.kind"
@@ -475,6 +522,7 @@ onBeforeUnmount(() => {
           :items="entry.decorBack"
           :rect="entry.rect"
           :tone="entry.scene.decorTone"
+          :zone="entry.index"
         />
       </div>
     </div>
@@ -482,12 +530,7 @@ onBeforeUnmount(() => {
 
   <!-- Foreground decor of the scenes: over the product, under the texts. -->
   <Teleport to="body">
-    <div
-      ref="foregroundsRoot"
-      class="ritual-backdrops ritual-backdrops--front"
-      :class="[`is-${stage}`, { 'is-paused': tabHidden }]"
-      aria-hidden="true"
-    >
+    <div class="ritual-backdrops ritual-backdrops--front" :class="`is-${stage}`" aria-hidden="true">
       <template v-for="entry in sceneZones" :key="entry.kind">
         <div
           v-if="entry.decorFront.length"
@@ -499,6 +542,7 @@ onBeforeUnmount(() => {
             :items="entry.decorFront"
             :rect="entry.rect"
             :tone="entry.scene.decorTone"
+            :zone="entry.index"
           />
         </div>
       </template>
@@ -953,23 +997,18 @@ onBeforeUnmount(() => {
   }
 }
 
-// One layer per scene, in zone order. Set every frame: `--scene` fades it from
-// the black (the picture settles slightly as it appears, as in HIVEN), and
-// `translate` slides it, with the zone's texts, when two scenes follow each
-// other.
+// One layer per scene, in zone order. Set every frame, on the layer itself:
+// `opacity` fades it from the black, `transform` lets the picture settle
+// slightly as it appears (as in HIVEN), and `translate` slides it, with the
+// zone's texts, when two scenes follow each other. These are the values
+// before the first frame.
 .ritual-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: var(--scene, 0);
-  transform: scale(calc(1.03 - 0.03 * var(--scene, 0)));
+  opacity: 0;
+  transform: scale(1.03);
   transform-origin: 50% 70%;
-}
-
-// A scene out of sight does no work: its petals stop drifting.
-.ritual-backdrops.is-paused :deep(.decor__body),
-.ritual-backdrop.is-idle :deep(.decor__body) {
-  animation-play-state: paused;
 }
 
 // ---------- Fallback without WebGL ----------

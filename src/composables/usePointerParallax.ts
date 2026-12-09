@@ -3,11 +3,11 @@ import { onScopeDispose, watch, type WatchSource } from 'vue'
 import { PARALLAX_DAMPING_SLOW, damp, pointerToParallax } from '@/experience/parallax'
 
 /**
- * Cursor parallax: one listener and one ticker for every layer. It follows the
- * mouse with damping and writes on the given elements `--px` / `--py` (−1…1)
- * and a slower copy, `--pxs` / `--pys`, that each element mixes in by its own
- * share, so the layers do not move in lockstep. Nothing reactive changes per
- * frame.
+ * Cursor parallax: one listener and one ticker (GSAP's, shared with the rest of
+ * the page) for every layer. It follows the mouse with damping and hands the
+ * position (−1…1) and a slower copy, that each element mixes in by its own
+ * share so the layers do not move in lockstep, to `onChange`, which moves the
+ * elements (experience/sceneMotion.ts). Nothing reactive changes per frame.
  *
  * - Mouse only (`hover: hover` and `pointer: fine`): no gyroscope, no touch.
  * - When the cursor leaves the window, the window loses focus, the tab is
@@ -15,8 +15,8 @@ import { PARALLAX_DAMPING_SLOW, damp, pointerToParallax } from '@/experience/par
  * - The ticker only runs while something is moving.
  */
 export function usePointerParallax(options: {
-  /** Elements that carry the custom properties (their children use them). */
-  targets: () => readonly (HTMLElement | null | undefined)[]
+  /** The damped cursor changed (`slow` is its slower copy), already rounded. */
+  onChange: (fast: { x: number; y: number }, slow: { x: number; y: number }) => void
   /** Parallax allowed now (scene visible, no reduced motion…). */
   enabled: WatchSource<boolean>
 }) {
@@ -37,14 +37,8 @@ export function usePointerParallax(options: {
     const key = values.join()
     if (key === last) return
     last = key
-    const [px, py, pxs, pys] = values.map(String)
-    for (const element of options.targets()) {
-      if (!element) continue
-      element.style.setProperty('--px', px ?? '0')
-      element.style.setProperty('--py', py ?? '0')
-      element.style.setProperty('--pxs', pxs ?? '0')
-      element.style.setProperty('--pys', pys ?? '0')
-    }
+    const [fx = 0, fy = 0, sx = 0, sy = 0] = values
+    options.onChange({ x: fx, y: fy }, { x: sx, y: sy })
   }
 
   function settle(value: { x: number; y: number }): boolean {

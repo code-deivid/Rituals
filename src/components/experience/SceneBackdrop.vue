@@ -22,8 +22,8 @@ import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experien
  * The contact shadow is drawn here too, over the picture and under the
  * product: an occlusion line where the base meets the surface and a soft cast
  * shadow away from the light, both flattened with the perspective of the
- * pedestal's top (`surfaceRatio`). It appears with `--contact` (0–1), set by
- * the choreography as the product lands.
+ * pedestal's top (`surfaceRatio`). It appears as the product lands: the
+ * choreography sets the opacity of the `[data-contact]` elements (0–1).
  *
  * A background without pedestal (`scene.pedestal === false`, zone
  * ingredients) draws its photograph from the optimised variants
@@ -160,8 +160,12 @@ const frameStyle = computed(() => ({
     :style="{ '--scrim': scene.scrim }"
   />
   <template v-if="hasPedestal">
-    <div class="backdrop__shadow backdrop__shadow--cast" :style="shadowStyles.cast" />
-    <div class="backdrop__shadow backdrop__shadow--occlusion" :style="shadowStyles.occlusion" />
+    <div class="backdrop__shadow backdrop__shadow--cast" :style="shadowStyles.cast" data-contact />
+    <div
+      class="backdrop__shadow backdrop__shadow--occlusion"
+      :style="shadowStyles.occlusion"
+      data-contact
+    />
   </template>
 </template>
 
@@ -206,7 +210,8 @@ const frameStyle = computed(() => ({
 
 .backdrop__shadow {
   position: absolute;
-  opacity: var(--contact, 0);
+  // Set by the choreography as the product lands.
+  opacity: 0;
   mix-blend-mode: multiply;
 }
 
