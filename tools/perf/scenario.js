@@ -123,19 +123,20 @@
     await p.getByRole('button', { name: /Descubrir ritual/ }).click()
     await wait(4000)
     await end('enter Ayurveda')
+    steps.at(-1).requests = requests.slice(loadRequests.length).filter((r) => /scenes/.test(r.url))
 
-    // 5. Zone transitions 1→2→3→4.
-    for (const label of ['zone 1→2', 'zone 2→3', 'zone 3→4']) {
+    // 5. Zone transitions: ingredients → properties → closing.
+    for (const label of ['ingredients→properties', 'properties→closing']) {
       await begin()
       await p.keyboard.press('ArrowDown')
       await wait(2600)
       await end(label)
     }
 
-    // 6. Ambient animation, no interaction (zone 4).
+    // 6. Ambient animation, no interaction (closing).
     await begin()
     await wait(5000)
-    await end('zone 4 idle, ambient (5 s)')
+    await end('closing idle, ambient (5 s)')
 
     // 7. Cursor parallax (desktop only: needs a mouse).
     if (profile.name === 'desktop') {
@@ -150,7 +151,7 @@
         await wait(50)
       }
       await wait(1500)
-      await end('zone 4 cursor parallax (5.5 s)')
+      await end('closing cursor parallax (5.5 s)')
       await p.keyboard.press('ArrowUp')
       await wait(2600)
       await begin()
@@ -163,7 +164,7 @@
         await wait(50)
       }
       await wait(1000)
-      await end('zone 3 cursor parallax (4 s)')
+      await end('properties cursor parallax (4 s)')
     }
 
     // 8. Back to the collections.

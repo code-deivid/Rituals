@@ -2,6 +2,7 @@ import {
   Box3,
   Color,
   Group,
+  LoaderUtils,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
@@ -11,7 +12,7 @@ import {
   type Material,
   type Object3D,
 } from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { GLTFLoader, type GLTFParser } from 'three/addons/loaders/GLTFLoader.js'
 import type { Ritual, RitualId } from '@/types/ritual'
 import {
   externalTextureRequests,
@@ -19,6 +20,12 @@ import {
   type ModelContext,
 } from './modelContext'
 import type { ProductModel } from './ProductModel'
+import {
+  closeBitmap,
+  digestBytes,
+  textureKey,
+  type SharedTextureCache,
+} from '../materials/sharedTextures'
 
 /**
  * True when `name` is `part` or a Blender duplicate of it: `lid`, `lid.001`, and
@@ -90,16 +97,27 @@ export class GltfProduct implements ProductModel {
   private requests: ExternalTextureRequests | null = null
   /** glTF UVs are not flipped: the shared textures are cloned with flipY off. */
   private readonly clonedTextures: Texture[] = []
+  /** Shared textures this product uses, once per use (each is released once). */
+  private readonly sharedUses: Texture[] = []
 
+  /**
+   * Builds the product from its GLB. `data` is the file already downloaded
+   * (ModelDownloads); without it the file is downloaded here.
+   */
   static async load(
     ritual: Ritual,
     url: string,
     heightFactor: number,
     context: ModelContext,
+    data?: Promise<ArrayBuffer>,
   ): Promise<GltfProduct> {
     const product = new GltfProduct(ritual.id, heightFactor, ritual.model.exposure)
-    const gltf = await new GLTFLoader().loadAsync(url)
+    const loader = new GLTFLoader()
+    const gltf = data
+      ? await loader.parseAsync(await data, LoaderUtils.extractUrlBase(url))
+      : await loader.loadAsync(url)
     product.adopt(gltf.scene, context.anisotropy)
+    if (context.sharedTextures) await product.shareTextures(gltf.parser, context.sharedTextures)
 
     const requests = externalTextureRequests(ritual)
     product.context = context
@@ -111,6 +129,64 @@ export class GltfProduct implements ProductModel {
     ])
     product.applyExternalTextures({ label, lid, lidBump })
     return product
+  }
+
+  /**
+   * Replaces each embedded texture by the identical one another product
+   * already uses, if any (same image bytes and same parameters). Textures that
+   * cannot be identified with certainty (no embedded image, extensions, a UV
+   * channel clone) are left as they are: they stay this product's own.
+   */
+  private async shareTextures(parser: GLTFParser, cache: SharedTextureCache): Promise<void> {
+    const json = parser.json as GltfJson
+    const materials = this.materials()
+    const candidates = new Set<Texture>()
+    for (const material of materials) for (const map of texturesOf(material)) candidates.add(map)
+
+    const replaced = new Map<Texture, Texture>()
+    for (const texture of candidates) {
+      const reference = parser.associations.get(texture)
+      const definition =
+        reference?.textures === undefined ? undefined : json.textures?.[reference.textures]
+      if (!definition || definition.extensions || definition.source === undefined) continue
+      const image = json.images?.[definition.source]
+      if (image?.bufferView === undefined || !image.mimeType) continue
+      const bytes = (await parser.getDependency('bufferView', image.bufferView)) as ArrayBuffer
+      const digest = await digestBytes(bytes)
+      // No Web Crypto (insecure origin): nothing more can be identified.
+      if (!digest) break
+      const shared = cache.share(textureKey(texture, digest, image.mimeType), texture)
+      this.sharedUses.push(shared)
+      if (shared !== texture) replaced.set(texture, shared)
+    }
+    if (replaced.size === 0) return
+
+    for (const material of materials) {
+      const slots = material as unknown as Record<string, unknown>
+      for (const [slot, value] of Object.entries(slots)) {
+        const replacement = value instanceof Texture ? replaced.get(value) : undefined
+        if (replacement) slots[slot] = replacement
+      }
+    }
+    // The replaced copies are never uploaded; free their decoded pixels unless
+    // a texture still in use shares the same image.
+    const inUse = new Set(
+      materials.flatMap((material) => texturesOf(material).map((t) => t.source)),
+    )
+    for (const texture of replaced.keys()) {
+      if (!inUse.has(texture.source)) closeBitmap(texture.image)
+    }
+  }
+
+  /** Every material of the product, once. */
+  private materials(): Material[] {
+    const found = new Set<Material>()
+    this.root.traverse((node) => {
+      if (!(node instanceof Mesh)) return
+      const list = (Array.isArray(node.material) ? node.material : [node.material]) as Material[]
+      for (const material of list) found.add(material)
+    })
+    return [...found]
   }
 
   private applyExternalTextures(textures: {
@@ -275,16 +351,27 @@ export class GltfProduct implements ProductModel {
       this.context.textures.release(this.requests.lid)
       this.context.textures.release(this.requests.lidBump)
     }
+    const shared = this.context?.sharedTextures
+    const textures = new Set<Texture>()
+    for (const material of this.materials()) {
+      for (const texture of texturesOf(material)) textures.add(texture)
+      material.dispose()
+    }
+    // Embedded textures not shared belong to this product only; shared ones
+    // are released (one per use) and disposed by their last user.
+    for (const texture of textures) {
+      if (!shared?.has(texture)) texture.dispose()
+    }
+    if (shared) for (const texture of this.sharedUses) shared.release(texture)
+    this.sharedUses.length = 0
     this.root.traverse((node) => {
-      if (node instanceof Mesh) {
-        node.geometry.dispose()
-        const materials = Array.isArray(node.material) ? node.material : [node.material]
-        for (const material of materials as Material[]) {
-          // Embedded GLB textures belong to this product only.
-          for (const texture of texturesOf(material)) texture.dispose()
-          material.dispose()
-        }
-      }
+      if (node instanceof Mesh) node.geometry.dispose()
     })
   }
+}
+
+/** The parts of the glTF JSON read to identify embedded images. */
+interface GltfJson {
+  textures?: { source?: number; extensions?: object }[]
+  images?: { bufferView?: number; mimeType?: string }[]
 }

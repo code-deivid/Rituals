@@ -1,0 +1,83 @@
+[
+  {
+    "build": "base",
+    "pair": 1,
+    "score": 79,
+    "fcp": 3472,
+    "lcp": 3472,
+    "si": 6310,
+    "tbt": 0,
+    "longTasks": [
+      725
+    ]
+  },
+  {
+    "build": "new",
+    "pair": 1,
+    "score": 75,
+    "fcp": 3029,
+    "lcp": 3029,
+    "si": 6027,
+    "tbt": 363,
+    "longTasks": [
+      413,
+      172,
+      94,
+      88
+    ]
+  },
+  {
+    "build": "new",
+    "pair": 2,
+    "score": 75,
+    "fcp": 2974,
+    "lcp": 2974,
+    "si": 5995,
+    "tbt": 382,
+    "longTasks": [
+      432,
+      166,
+      92,
+      88
+    ]
+  },
+  {
+    "build": "base",
+    "pair": 2,
+    "score": 77,
+    "fcp": 3626,
+    "lcp": 3626,
+    "si": 6471,
+    "tbt": 0,
+    "longTasks": [
+      825
+    ]
+  },
+  {
+    "build": "base",
+    "pair": 3,
+    "score": 78,
+    "fcp": 3524,
+    "lcp": 3524,
+    "si": 6401,
+    "tbt": 0,
+    "longTasks": [
+      750
+    ]
+  },
+  {
+    "build": "new",
+    "pair": 3,
+    "score": 74,
+    "fcp": 3014,
+    "lcp": 3014,
+    "si": 6025,
+    "tbt": 399,
+    "longTasks": [
+      449,
+      182,
+      101,
+      91
+    ]
+  }
+]

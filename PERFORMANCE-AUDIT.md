@@ -7,6 +7,13 @@ se han añadido herramientas de diagnóstico en `tools/perf/` (fuera del bundle)
 > **Fase 4.1 (8 de diciembre de 2026).** Las secciones 1–11 son la referencia inicial y no se han
 > reescrito. Los cambios de la fase 4.1 y la nueva medición de Lighthouse están en la
 > [sección 12](#12-fase-41-carga-progresiva-y-carrusel-móvil-de-tres-productos).
+>
+> **Referencia previa a la fase 4.2 (9 de diciembre de 2026).** Tras el fondo fotográfico de la
+> zona de ingredientes, la referencia vigente es la de la
+> [sección 13](#13-referencia-previa-a-la-fase-42-fondo-de-ingredientes).
+>
+> **Fase 4.2 (materiales, shaders, GLB progresivos y texturas compartidas):** cambios y
+> resultados en [PERFORMANCE-PHASE-4.2.md](PERFORMANCE-PHASE-4.2.md).
 
 > **Cómo leer este documento.** Cada dato lleva una etiqueta:
 >
@@ -534,3 +541,111 @@ Informes en `tools/perf/lighthouse-4.1/` (HTML, JSON y `summary.json`).
 | `tools/optimize-images.mjs`         | `npm run optimize:images [-- --force]`: variantes de las fotos del carrusel y su manifiesto |
 | `tools/perf/capture-collections.js` | Capturas de las 8 colecciones, escritorio y móvil, para Playwright MCP                      |
 | `tools/perf/lighthouse-4.1/`        | Informes de Lighthouse de la fase 4.1                                                       |
+| `tools/perf/lighthouse-pre-4.2/`    | Informes de Lighthouse de la referencia previa a la fase 4.2 (sección 13)                   |
+| `tools/perf/lighthouse-4.2/`        | Informes de Lighthouse de la fase 4.2 (`PERFORMANCE-PHASE-4.2.md`)                          |
+
+## 13. Referencia previa a la fase 4.2: fondo de ingredientes
+
+Fecha: 9 de diciembre de 2026, commit `ffe9f95` («feat: ingredients»). Mismo equipo, Chromium 1255
+y presets de Lighthouse que en la sección 12; `vite preview`.
+
+### Método
+
+Para separar el efecto del cambio de la variación del equipo, se midieron **dos builds en la misma
+sesión**:
+
+- **4.1:** el commit `44abc74`, el último antes del fondo de ingredientes. Se compiló desde una
+  copia con `git archive`, sin tocar el repositorio, y se sirvió en el puerto 4174.
+- **Actual:** `ffe9f95`, servido en el puerto 4173.
+
+`tools/perf/scenario.js` se ha actualizado a la experiencia de tres zonas: ingredientes →
+propiedades → cierre. Antes recorría cuatro zonas, y la zona de presentación ya no existe.
+
+### Qué cambia el fondo de ingredientes
+
+- **Carga inicial: nada medible.**
+  - La foto no se pide en el carrusel: 0 peticiones en las 24 pasadas de Lighthouse.
+  - El JavaScript crece 3,7 KB (1,2 KB gzip), y la transferencia total aumenta 1,3 KB.
+- **Al entrar en Ayurveda:** una petición más, `generated/ingredients/mobile.webp` (5,5 KB) en
+  móvil o `desktop.webp` (16 KB) en escritorio. Es un 1–2 % de lo que ya descarga la experiencia
+  (≈1,1 MB de escenarios y decoración).
+- **Coste en la entrada (móvil, CPU 4×, 3 pasadas por build):** script de 330 a 384 ms y estilo de
+  456 a 514 ms, de mediana. Son unos +55 ms cada uno: la capa de la foto, su decodificación y el
+  fundido. FPS, fotogramas lentos y long task (≈180 ms) iguales.
+- **Ingredientes ↔ propiedades (móvil):** antes, la foto de propiedades se deslizaba sobre negro;
+  ahora se deslizan dos fotos. El estilo es el mismo (≈1,2 s por transición), pero el ritmo de
+  fotogramas empeora un poco y es más irregular:
+  - 4.1: 145–150 FPS, 1–3 fotogramas > 16,7 ms, ninguno > 33 ms;
+  - actual: 119–143 FPS, 2–16 fotogramas > 16,7 ms, como mucho 1 > 33 ms.
+  - Es la transición más cara de la experiencia en móvil, ya lo era antes, y es el principal
+    objetivo de la fase 4.2.
+- **Escritorio:** sin diferencias apreciables.
+
+### Lighthouse [Medido]
+
+Informes en `tools/perf/lighthouse-pre-4.2/` (build actual, 3 pasadas por perfil, `summary.json`).
+La misma medición del build 4.1, tomada en esta sesión, está en
+`summary-4.1-build-same-session.json`.
+
+| Métrica (mediana)          | Móvil 4.1, hoy | **Móvil actual** | Escritorio 4.1, hoy | **Escritorio actual** |
+| -------------------------- | -------------- | ---------------- | ------------------- | --------------------- |
+| Performance                | 73             | **71**           | 76                  | **76**                |
+| First Contentful Paint     | 0,75 s         | 0,75 s           | 0,20 s              | 0,20 s                |
+| Largest Contentful Paint   | 0,75 s         | 0,75 s           | 0,20 s              | 0,20 s                |
+| Speed Index                | 2,67 s         | 2,88 s           | 0,96 s              | 0,96 s                |
+| Total Blocking Time        | 1,76 s         | 2,37 s           | 608 ms              | 585 ms                |
+| Cumulative Layout Shift    | 0,009          | 0,007            | 0,004               | 0,005                 |
+| Transferencia total        | 4 576 KB       | 4 577 KB         | 9 369 KB            | 9 370 KB              |
+| Ejecución de JavaScript    | 3,16 s         | 3,80 s           | 1,01 s              | 0,99 s                |
+| Trabajo del hilo principal | 3,75 s         | 4,65 s           | 1,25 s              | 1,24 s                |
+
+**La diferencia de TBT móvil de esta tabla es sobre todo ruido.** Los dos bloques de tres pasadas
+se ejecutaron uno detrás de otro. Con 6 pares más **intercalados** (4.1, actual, actual, 4.1…):
+
+- TBT: 2,12 s (4.1) frente a 2,24 s (actual), con rangos que se solapan (1,62–2,49 s y
+  1,96–2,48 s);
+- nota: 72 frente a 71;
+- ninguna petición a la foto de ingredientes.
+
+Las nueve pasadas de cada build dan 2,07 s (4.1) y 2,32 s (actual) de mediana. No hay ninguna
+tarea nueva en la carga a la que atribuir la diferencia. En la carga inicial, el cambio queda
+dentro de la variación de la medida, como mucho un ≈5–10 % de TBT.
+
+**El equipo mide peor que el día de la sección 12.** El mismo build 4.1 da hoy:
+
+- escritorio: 76 de nota y 608 ms de TBT, frente a 82 y 414 ms;
+- móvil: 1,76–2,12 s de TBT, frente a 1,62 s.
+
+Por eso **las cifras de esta sección, y no las de la sección 12, son la referencia para la
+fase 4.2**. Para comparar, conviene medir siempre los dos builds en la misma sesión.
+
+### Fluidez por escenario, build actual [Medido]
+
+Mismo recorrido que la sección 8, ahora con tres zonas (`tools/perf/scenario.js`). Los FPS de
+escritorio están limitados por la pantalla de 240 Hz. La emulación móvil no es un teléfono real.
+
+| Escenario                        | Escritorio: FPS · p95 · > 33 ms | Móvil: FPS · p95 · > 16,7 / > 33 ms | Móvil: long tasks | Móvil: script / estilo (ms) |
+| -------------------------------- | ------------------------------- | ----------------------------------- | ----------------- | --------------------------- |
+| Carga (0–8 s)                    | 227 · 4,3 · 2                   | 203 · 8,2 · 11 / 7                  | 1 (451 ms)        | 569 / 105                   |
+| Carrusel en reposo               | 230 · 4,3 · 0                   | 223 · 8,2 · 0 / 0                   | 0                 | 30 / 0                      |
+| 3 cambios de colección           | 236 · 4,3 · 0                   | 187 · 8,4 · 9 / 3                   | 1 (51 ms)         | 572 / 1 041                 |
+| Entrada en Ayurveda              | 229 · 4,3 · 1                   | 208 · 8,3 · 2 / 2                   | 1 (151 ms)        | 371 / 517                   |
+| **Ingredientes → propiedades**   | 236 · 4,3 · 0                   | **138 · 16,6 · 4 / 0**              | 0                 | 272 / **1 140**             |
+| Propiedades → cierre             | 206 · 8,4 · 0                   | 240 · 4,3 · 0 / 0                   | 0                 | 95 / 378                    |
+| Cierre en reposo (ambiental)     | 240 · 4,2 · 0                   | 240 · 4,3 · 0 / 0                   | 0                 | 61 / 762                    |
+| Parallax con cursor, cierre      | 228 · 4,3 · 2                   | —                                   | —                 | —                           |
+| Parallax con cursor, propiedades | 240 · 4,3 · 0                   | —                                   | —                 | —                           |
+| Regreso a Colecciones            | 213 · 8,3 · 4                   | 237 · 4,3 · 0 / 0                   | 0                 | 370 / 357                   |
+| Carrusel en reposo tras volver   | 237 · 4,3 · 0                   | 230 · 4,3 · 0 / 0                   | 0                 | 15 / 0                      |
+
+- Sin errores de consola. Al volver no queda nada: 0 fondos, 0 decoración, 0 animaciones activas y
+  1 canvas.
+- Heap estable entre 8 y 10 MB.
+- **Prioridades para la fase 4.2 (móvil), según esta referencia:**
+  1. La carga: long task de ≈450 ms y 7 fotogramas > 33 ms.
+  2. Ingredientes ↔ propiedades: ≈1,1–1,2 s de recálculo de estilo por transición y p95 de
+     12–21 ms.
+  3. Los cambios de colección: ≈1 s de estilo y 2–3 fotogramas > 33 ms.
+  4. El estilo en reposo de la animación ambiental (P5).
+- El regreso a Colecciones en escritorio repite el patrón P8 en algunas pasadas (4 fotogramas
+  > 33 ms en esta y 0 en la del build 4.1). Es irregular y no depende del fondo.

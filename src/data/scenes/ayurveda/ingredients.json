@@ -8,8 +8,44 @@
     "mobile": null
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": 0.5,
+        "focusY": null,
+        "zoom": 1,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
     "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/ayurveda/ingredients.webp",
+    "lighting": {
+      "exposure": 0.38,
+      "key": 0,
+      "keyTint": "#fff1e2",
+      "rim": 1.2,
+      "rimTint": "#ffd9cf",
+      "accentIntensity": 0.4
+    },
+    "palette": {
+      "text": "#fffaf3",
+      "muted": "rgb(255 248 238 / 88%)",
+      "accent": "#E7C27F"
+    },
+    "scrim": 0.35,
+    "glow": 0
   }
 }

@@ -1,10 +1,13 @@
 import type { Ritual } from '@/types/ritual'
+import type { SharedTextureCache } from '../materials/sharedTextures'
 import type { TextureLibrary, TextureRequest } from '../materials/textureLibrary'
 
 /** What a model needs from the stage to build itself. */
 export interface ModelContext {
   anisotropy: number
   textures: TextureLibrary
+  /** Identical GLB textures, shared between products (see SharedTextureCache). */
+  sharedTextures?: SharedTextureCache
 }
 
 export interface ExternalTextureRequests {

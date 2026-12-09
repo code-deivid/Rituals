@@ -4,14 +4,14 @@
     "/images/scenes/ayurveda/ingredients.webp": {
       "source": {
         "src": "/images/scenes/ayurveda/ingredients.webp",
-        "width": 1586,
-        "height": 992,
-        "hash": "2a7cdb1f45fe"
+        "width": 3840,
+        "height": 2160,
+        "hash": "ce4641cfea41"
       },
       "desktop": {
         "src": "/images/scenes/ayurveda/generated/ingredients/desktop.webp",
-        "width": 1586,
-        "height": 992,
+        "width": 1920,
+        "height": 1080,
         "crop": {
           "left": 0,
           "top": 0,
@@ -21,12 +21,12 @@
       },
       "mobile": {
         "src": "/images/scenes/ayurveda/generated/ingredients/mobile.webp",
-        "width": 661,
-        "height": 992,
+        "width": 1080,
+        "height": 1620,
         "crop": {
-          "left": 0.2919,
+          "left": 0.3125,
           "top": 0,
-          "width": 0.4168,
+          "width": 0.375,
           "height": 1
         }
       }

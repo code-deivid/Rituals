@@ -13,6 +13,7 @@ import { createGlowPool, type GlowPool } from '../materials/glowMaterial'
 import { applyStage, stageWeight, type CarouselStage } from './carouselStage'
 import { createProductModel } from '../models/createProductModel'
 import type { ModelContext } from '../models/modelContext'
+import { ModelDownloads } from '../models/modelDownloads'
 import type { ProductModel } from '../models/ProductModel'
 import {
   computeCarouselMetrics,
@@ -107,6 +108,11 @@ export class ProductCarousel {
   private loadingStarted = false
   private loading = false
   private readonly modelWaiters = new Map<number, (() => void)[]>()
+  /** Ends the loader's wait for stillness early (new work came up). */
+  private wake: (() => void) | null = null
+  /** Collections the page is waiting for (a held step): prepared first. */
+  private readonly requested = new Set<number>()
+  private readonly downloads = new ModelDownloads()
   private readonly removeFrame: () => void
   private readonly removeResize: () => void
   private readonly stage: Stage
@@ -118,7 +124,11 @@ export class ProductCarousel {
     const { stage } = world
     this.stage = stage
     this.lighting = world.lighting
-    this.modelContext = { anisotropy: stage.maxAnisotropy, textures: world.textures }
+    this.modelContext = {
+      anisotropy: stage.maxAnisotropy,
+      textures: world.textures,
+      sharedTextures: world.sharedTextures,
+    }
     this.options = options
     this.group.name = 'product-carousel'
     this.group.visible = false
@@ -177,24 +187,34 @@ export class ProductCarousel {
    * the active product first, then its neighbours, then one more on each side
    * (`neighbours + 1`), around the navigation target and the current position.
    * Each new target extends the set; the rest of the ring is never requested.
-   * One model at a time, in idle time, and each model's shaders and textures
-   * are prepared on the GPU in their own slices: the main thread never stalls.
+   *
+   * Download, decoding and GPU preparation are separate steps:
+   * - the files are downloaded in the background (ModelDownloads): those on
+   *   screen first, the others afterwards at low priority;
+   * - one model at a time is decoded and prepared off stage: shaders compiled
+   *   in parallel when the driver allows it, then its textures uploaded one
+   *   per idle slice. It joins the scene only when all of that is done, so no
+   *   frame ever compiles or uploads it;
+   * - the models not on screen (the extra one on each side) are prepared only
+   *   while the carousel is still: never during its reveal, a move or the
+   *   ritual experience.
    */
   load(): Promise<void> {
     this.loadingStarted = true
     return this.pump()
   }
 
-  /** True once the model of a collection is built (or has fallen back). */
+  /** True once the model of a collection is ready to draw (or has fallen back). */
   isModelReady(index: number): boolean {
     return Boolean(this.slots[wrap(index, this.count)]?.model)
   }
 
-  /** Resolves once the model is built, or after `timeout` ms. */
+  /** Resolves once the model is ready to draw, or after `timeout` ms. */
   whenModelReady(index: number, timeout = 1500): Promise<void> {
     const i = wrap(index, this.count)
     if (this.isModelReady(i)) return Promise.resolve()
-    void this.pump([i])
+    this.requested.add(i)
+    void this.pump()
     return new Promise((resolve) => {
       const timer = window.setTimeout(resolve, timeout)
       const list = this.modelWaiters.get(i) ?? []
@@ -206,23 +226,55 @@ export class ProductCarousel {
     })
   }
 
-  private wantedModels(extra: readonly number[] = []): number[] {
+  private wantedModels(): number[] {
     const order = preloadOrder(
       [this.target, this.motion.position],
       this.metrics.neighbours,
       this.count,
     )
-    return [...extra.filter((index) => !order.includes(index)), ...order]
+    return [...[...this.requested].filter((index) => !order.includes(index)), ...order]
   }
 
-  private async pump(extra: readonly number[] = []): Promise<void> {
+  /** On screen now or at the destination, or awaited by the page. */
+  private isUrgent(index: number): boolean {
+    if (this.requested.has(index)) return true
+    const reach = this.metrics.neighbours
+    return [this.target, this.motion.position].some(
+      (centre) => Math.abs(ringDelta(centre, index, this.count)) <= reach + 0.5,
+    )
+  }
+
+  /** Nothing moving: no reveal, no carousel move, not in the experience. */
+  private isQuiet(): boolean {
+    return this.focus === 0 && !gsap.isTweening(this.motion)
+  }
+
+  private async pump(): Promise<void> {
+    // Already running: if it is waiting for stillness, re-evaluate now.
+    if (this.loading) this.wake?.()
     if (!this.loadingStarted || this.loading) return
     this.loading = true
     try {
       for (;;) {
         if (this.isDisposed()) return
-        const index = this.wantedModels(extra).find((i) => !this.slots[i]?.model)
+        const pending = this.wantedModels().filter((i) => !this.slots[i]?.model)
+        for (const index of pending) this.download(index, this.isUrgent(index))
+        const index = pending[0]
         if (index === undefined) return
+        // Not on screen: wait until the carousel is still, checking a few
+        // times a second (anything urgent that comes up meanwhile goes first).
+        // A timer, not a frame request: waiting never keeps the page awake.
+        if (!this.isUrgent(index) && !this.isQuiet()) {
+          await new Promise<void>((resolve) => {
+            const timer = window.setTimeout(resolve, QUIET_CHECK_MS)
+            this.wake = () => {
+              window.clearTimeout(timer)
+              resolve()
+            }
+          })
+          this.wake = null
+          continue
+        }
         await this.build(index)
         await idle()
       }
@@ -231,14 +283,31 @@ export class ProductCarousel {
     }
   }
 
+  /** Starts (or raises the priority of) the download of a collection's GLB. */
+  private download(index: number, urgent: boolean): void {
+    const url = this.slots[index]?.ritual.model.glbUrl
+    if (url) this.downloads.request(url, urgent)
+  }
+
   private async build(index: number): Promise<void> {
     const slot = this.slots[index]
     if (!slot || slot.model) return
-    const model = await createProductModel(slot.ritual, this.modelContext)
-    // The carousel may have been disposed while the model was being built.
-    if (this.isDisposed()) {
-      model.dispose()
-      return
+    const url = slot.ritual.model.glbUrl
+    const model = await createProductModel(
+      slot.ritual,
+      this.modelContext,
+      url ? this.downloads.take(url) : undefined,
+    )
+    try {
+      if (this.isDisposed()) return
+      // Decoding and GPU preparation never share a task.
+      await idle()
+      if (this.isDisposed()) return
+      await this.prepare(model)
+      if (this.isDisposed()) return
+    } finally {
+      // Disposed meanwhile: the model never joined the scene, it is freed here.
+      if (this.isDisposed()) model.dispose()
     }
     // Arriving while in view (late network): it fades in instead of popping.
     const inView =
@@ -246,9 +315,8 @@ export class ProductCarousel {
     slot.appear.value = inView && !this.options.reducedMotion ? 0 : 1
     model.root.visible = false
     slot.model = model
+    this.requested.delete(index)
     this.group.add(model.root)
-    await this.prepare(model)
-    if (this.isDisposed()) return
     if (slot.appear.value < 1) {
       gsap.to(slot.appear, {
         value: 1,
@@ -265,12 +333,14 @@ export class ProductCarousel {
   }
 
   /**
-   * Shaders compiled in parallel when the driver allows it, then textures
-   * uploaded one per idle slice, before the model is ever drawn.
+   * Off stage (the model is not in the scene yet, so no frame can draw it
+   * half-prepared): shaders compiled against the scene's lights and
+   * environment, in parallel when the driver allows it, then textures uploaded
+   * one per idle slice. Textures shared with a product already on stage are
+   * on the GPU already and cost nothing.
    */
   private async prepare(model: ProductModel): Promise<void> {
     const { renderer, camera, scene } = this.stage
-    model.root.visible = true
     try {
       await renderer.compileAsync(model.root, camera, scene)
     } catch {
@@ -289,8 +359,10 @@ export class ProductCarousel {
     })
     for (const texture of textures) {
       if (this.isDisposed()) return
+      // Already on the GPU (shared with a product on stage): a no-op, no slice.
+      if (!renderer.properties.has(texture)) await idle()
+      if (this.isDisposed()) return
       renderer.initTexture(texture)
-      await idle()
     }
   }
 
@@ -404,7 +476,7 @@ export class ProductCarousel {
   private moveTo(target: number, steps: number): void {
     this.target = target
     this.options.onActiveChange?.(this.activeIndex)
-    // The models that may come into view next are prepared as the move starts.
+    // The models that may come into view next are requested as the move starts.
     void this.pump()
 
     const distance = Math.abs(target - this.motion.position)
@@ -622,6 +694,7 @@ export class ProductCarousel {
     this.motionListeners.clear()
     this.removeFrame()
     this.removeResize()
+    this.downloads.dispose()
     for (const slot of this.slots) {
       slot.model?.dispose()
       slot.glow.dispose()
@@ -629,6 +702,8 @@ export class ProductCarousel {
     this.group.removeFromParent()
   }
 }
+
+const QUIET_CHECK_MS = 250
 
 /** Next idle moment of the main thread (at most ~120 ms away), after a frame. */
 function idle(): Promise<void> {
