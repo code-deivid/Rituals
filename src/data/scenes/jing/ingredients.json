@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "collection": "jing",
+  "zone": "ingredients",
+  "breakpoints": {
+    "desktop": [],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/jing/ingredients.webp",
+    "lighting": {
+      "exposure": 0.9,
+      "key": 1,
+      "keyTint": "#fff0dc",
+      "rim": 1.15,
+      "rimTint": "#e6f2dc",
+      "accentIntensity": 0.22
+    },
+    "palette": {
+      "text": "#f6f4ea",
+      "muted": "rgb(246 244 234 / 88%)",
+      "accent": "#d9c690"
+    },
+    "scrim": 0.38,
+    "glow": 0
+  }
+}

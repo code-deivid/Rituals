@@ -141,6 +141,138 @@ export const KEEP_CLEAR: Readonly<Record<string, readonly KeepClearArea[]>> = {
       breakpoints: ['desktop'],
     },
   ],
+  // Collections integrated on 15 December 2026: the product boxes follow each
+  // pedestal (computed from the scene data at 1440 × 900); same text layout.
+  'amsterdam/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.2, right: 0.36, top: 0.49, bottom: 0.77 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'amsterdam/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.43, right: 0.56, top: 0.49, bottom: 0.71 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'mehr/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.17, right: 0.33, top: 0.52, bottom: 0.8 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'mehr/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.43, right: 0.57, top: 0.5, bottom: 0.75 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'hammam/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.15, right: 0.31, top: 0.37, bottom: 0.66 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'hammam/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.43, right: 0.57, top: 0.46, bottom: 0.71 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'jing/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.17, right: 0.33, top: 0.48, bottom: 0.77 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'jing/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.44, right: 0.57, top: 0.49, bottom: 0.73 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'karma/properties': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.52, right: 0.86, top: 0.15, bottom: 0.88 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.16, right: 0.32, top: 0.43, bottom: 0.71 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
+  'karma/closing': [
+    {
+      label: 'textos de la zona',
+      box: { left: 0.29, right: 0.71, top: 0.12, bottom: 0.36 },
+      breakpoints: ['desktop'],
+    },
+    {
+      label: 'etiqueta del producto',
+      box: { left: 0.43, right: 0.57, top: 0.46, bottom: 0.71 },
+      layers: ['front'],
+      breakpoints: ['desktop'],
+    },
+  ],
 }
 
 export interface CompositionWarning {

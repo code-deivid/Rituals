@@ -63,8 +63,19 @@ export interface DecorShadow {
   width: number
   height: number
   opacity: number
-  /** Shift away from the light, as a fraction of the element's width. */
+  /** Horizontal shift (+ right), as a fraction of the element's width. */
   offsetX: number
+  /**
+   * Vertical shift (+ down), as a fraction of the element's height. Absent in
+   * the files written before it existed: read as 0, the way they were always
+   * drawn, and left out when the file is written again.
+   */
+  offsetY?: number
+}
+
+/** A decor shadow with both shifts resolved (`offsetY` absent = 0). */
+export function shadowOffsets(shadow: DecorShadow): { x: number; y: number } {
+  return { x: shadow.offsetX, y: shadow.offsetY ?? 0 }
 }
 
 /** One instance of an image in a scene. Several instances may share an image. */
@@ -169,6 +180,17 @@ export function isBackgroundZone(zone: unknown): zone is BackgroundZone {
   return BACKGROUND_ZONES.includes(zone as BackgroundZone)
 }
 
+/**
+ * Zones whose photograph has a pedestal (data in src/data/experiences): their
+ * composition may override the scene's light (`lighting`).
+ */
+export const PEDESTAL_ZONES = ['properties', 'closing'] as const
+export type PedestalZone = (typeof PEDESTAL_ZONES)[number]
+
+export function isPedestalZone(zone: unknown): zone is PedestalZone {
+  return PEDESTAL_ZONES.includes(zone as PedestalZone)
+}
+
 /** Light on the product while the background is on screen. */
 export interface BackgroundLighting {
   /** Tone-mapping exposure. */
@@ -224,6 +246,12 @@ export interface SceneComposition {
    * exists, the black stage otherwise.
    */
   background?: ZoneBackground
+  /**
+   * Light on the product in a zone with a pedestal (`PEDESTAL_ZONES`), the
+   * same on every screen class, over the scene's own light (experience data).
+   * Absent: the data's light. Written by the Scene Editor's «Iluminación».
+   */
+  lighting?: BackgroundLighting
 }
 
 export const IDENTITY_TRANSFORM: Readonly<ProductTransform> = Object.freeze({
@@ -461,6 +489,12 @@ export function validateComposition(input: unknown): ValidationResult {
     )
   }
 
+  let lighting: BackgroundLighting | undefined
+  if (input.lighting !== undefined) {
+    if (!isPedestalZone(zone)) fail('lighting', 'solo las zonas con pedestal admiten iluminación')
+    lighting = readLighting(input.lighting, 'lighting', fail)
+  }
+
   if (errors.length > 0) return { ok: false, errors }
   const value: SceneComposition = {
     version: COMPOSITION_VERSION,
@@ -475,15 +509,43 @@ export function validateComposition(input: unknown): ValidationResult {
   }
   // Only written when set: files without it stay exactly as they were.
   if (background) value.background = background
+  if (lighting) value.lighting = lighting
   return { ok: true, value }
+}
+
+/** Light values (a background's or a pedestal scene's), checked against `LIMITS`. */
+function readLighting(raw: unknown, path: string, fail: Fail): BackgroundLighting {
+  if (!isObject(raw)) fail(path, 'debe ser un objeto')
+  const lighting = isObject(raw) ? raw : {}
+  const num = (input: unknown, key: string, [min, max]: readonly [number, number]) => {
+    if (typeof input !== 'number' || !Number.isFinite(input)) {
+      fail(`${path}.${key}`, 'debe ser un número')
+      return min
+    }
+    if (input < min || input > max) fail(`${path}.${key}`, `fuera de rango (${min} a ${max})`)
+    return input
+  }
+  const color = (input: unknown, key: string) => {
+    if (typeof input !== 'string' || !COLOR.test(input.trim())) {
+      fail(`${path}.${key}`, 'debe ser un color (#hex o rgb())')
+      return '#ffffff'
+    }
+    return input.trim()
+  }
+  return {
+    exposure: num(lighting.exposure, 'exposure', LIMITS.exposure),
+    key: num(lighting.key, 'key', LIMITS.lightAmount),
+    keyTint: color(lighting.keyTint, 'keyTint'),
+    rim: num(lighting.rim, 'rim', LIMITS.lightAmount),
+    rimTint: color(lighting.rimTint, 'rimTint'),
+    accentIntensity: num(lighting.accentIntensity, 'accentIntensity', LIMITS.lightAmount),
+  }
 }
 
 function readBackground(raw: unknown, collection: string, fail: Fail): ZoneBackground {
   const path = 'background'
   if (!isObject(raw)) fail(path, 'debe ser un objeto')
   const value = isObject(raw) ? raw : {}
-  const lighting = isObject(value.lighting) ? value.lighting : {}
-  if (!isObject(value.lighting)) fail(`${path}.lighting`, 'debe ser un objeto')
   const palette = isObject(value.palette) ? value.palette : {}
   if (!isObject(value.palette)) fail(`${path}.palette`, 'debe ser un objeto')
   const num = (input: unknown, key: string, [min, max]: readonly [number, number]) => {
@@ -510,18 +572,7 @@ function readBackground(raw: unknown, collection: string, fail: Fail): ZoneBackg
   }
   return {
     src: typeof src === 'string' ? src : null,
-    lighting: {
-      exposure: num(lighting.exposure, 'lighting.exposure', LIMITS.exposure),
-      key: num(lighting.key, 'lighting.key', LIMITS.lightAmount),
-      keyTint: color(lighting.keyTint, 'lighting.keyTint'),
-      rim: num(lighting.rim, 'lighting.rim', LIMITS.lightAmount),
-      rimTint: color(lighting.rimTint, 'lighting.rimTint'),
-      accentIntensity: num(
-        lighting.accentIntensity,
-        'lighting.accentIntensity',
-        LIMITS.lightAmount,
-      ),
-    },
+    lighting: readLighting(value.lighting, `${path}.lighting`, fail),
     palette: {
       text: color(palette.text, 'palette.text'),
       muted: color(palette.muted, 'palette.muted'),
@@ -614,6 +665,10 @@ function readItem(raw: unknown, path: string, collection: string, fail: Fail): D
       height: num(raw.height, 'shadow.height', LIMITS.shadowSize),
       opacity: num(raw.opacity, 'shadow.opacity', LIMITS.opacity),
       offsetX: num(raw.offsetX, 'shadow.offsetX', LIMITS.shadowOffset),
+    }
+    // Only kept when the file has it: older files stay byte for byte as they were.
+    if (raw.offsetY !== undefined) {
+      shadow.offsetY = num(raw.offsetY, 'shadow.offsetY', LIMITS.shadowOffset)
     }
   }
   let drift: DecorDrift | null = null

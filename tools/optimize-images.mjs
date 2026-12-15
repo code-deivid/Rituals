@@ -30,6 +30,10 @@
 //
 //   desktop.webp  ≈ 1920 × 1080, the whole picture
 //   mobile.webp   ≈ 1080 × 1620, a 2:3 crop
+//   full.webp     only for scene photographs whose source is not a web format
+//                 (a PNG master without its WebP, e.g. Karma's): the whole
+//                 picture at its native size, drawn on large or dense screens
+//                 instead of the multi-megabyte master. The master stays untouched.
 //
 // - A variant is regenerated when its source or its crop changed (or with
 //   --force); otherwise it is kept as is.
@@ -60,6 +64,10 @@ const VARIANTS = {
   desktop: { width: 1920, height: 1080, quality: 80 },
   mobile: { width: 1080, height: 1620, quality: 78 },
 }
+
+/** Formats a browser can draw at full size without a heavy download. */
+const WEB_FORMATS = new Set(['.webp', '.avif', '.jpg', '.jpeg'])
+const FULL_QUALITY = 82
 
 const publicPath = (file) => '/' + path.relative(PUBLIC, file).replaceAll('\\', '/')
 const round = (value) => Math.round(value * 10000) / 10000
@@ -99,7 +107,7 @@ function imagesIn(folder) {
  * Both variants of one source, into `outDir`. Returns the manifest entry, or
  * null when the source cannot be read.
  */
-async function processSource({ file, outDir, centre, previous, force, log }) {
+async function processSource({ file, outDir, centre, previous, force, log, full = false }) {
   const bytes = readFileSync(file)
   const hash = createHash('sha1').update(bytes).digest('hex').slice(0, 12)
   const { width, height } = await sharp(bytes).metadata()
@@ -147,6 +155,21 @@ async function processSource({ file, outDir, centre, previous, force, log }) {
       `  ${unchanged ? '=' : '✓'} ${publicPath(out)}  ${outWidth} × ${outHeight}  ${(size / 1024).toFixed(0)} KB`,
     )
     entry[kind] = { src: publicPath(out), width: outWidth, height: outHeight, crop: fraction }
+  }
+  if (full && !WEB_FORMATS.has(path.extname(file).toLowerCase())) {
+    const out = path.join(outDir, 'full.webp')
+    const unchanged = !force && existsSync(out) && previous?.source?.hash === hash && previous?.full
+    if (!unchanged) {
+      mkdirSync(path.dirname(out), { recursive: true })
+      await sharp(bytes)
+        .webp({ quality: FULL_QUALITY, effort: 6, smartSubsample: true })
+        .toFile(out)
+    }
+    const size = statSync(out).size
+    log(
+      `  ${unchanged ? '=' : '✓'} ${publicPath(out)}  ${width} × ${height}  ${(size / 1024).toFixed(0)} KB`,
+    )
+    entry.full = { src: publicPath(out), width, height }
   }
   return entry
 }
@@ -257,6 +280,7 @@ export async function optimizeScenes({ force = false, collection = null, log = c
         previous: previous[publicPath(file)],
         force,
         log,
+        full: true,
       })
       if (entry) photos[entry.source.src] = entry
     }

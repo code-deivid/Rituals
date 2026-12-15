@@ -4,27 +4,43 @@
  * Editor). The values are offsets over the scene's own pose, stored in the
  * composition's `staging` for the screen class being edited; the GLB is never
  * touched.
+ *
+ * On a pedestal (carousel photograph, or zones properties and closing of an
+ * experience) it also edits the photograph's framing, the contact point and
+ * the shadow (per screen class), and, in the experience zones, the light on
+ * the product (`lighting`, the same on every screen class).
  */
 import { computed } from 'vue'
+import { getExperience } from '@/data/experiences'
 import { rituals } from '@/data/rituals'
-import type { BackdropFraming, ProductTransform } from '@/experience/compositionSchema'
-import { LIMITS } from '@/experience/compositionSchema'
+import { sceneFraming } from '@/experience/choreography'
+import type {
+  BackdropFraming,
+  BackgroundLighting,
+  ProductTransform,
+} from '@/experience/compositionSchema'
+import { LIMITS, isPedestalZone } from '@/experience/compositionSchema'
 import { carouselFraming } from '@/three/carousel/carouselStage'
+import type { RitualId } from '@/types/ritual'
 import NumberField from './NumberField.vue'
 import {
   BREAKPOINT_LABELS,
   breakpoint,
   capabilities,
+  currentSceneLighting,
   currentStaging,
   editor,
+  hasSceneLighting,
   inheritStaging,
   realignProduct,
   resetBackdrop,
   resetProduct,
+  resetSceneLighting,
   round,
   stagingInheritance,
   updateBackdrop,
   updateProduct,
+  updateSceneLighting,
 } from './store'
 
 const emit = defineEmits<{ gizmo: [mode: 'translate' | 'rotate' | 'scale'] }>()
@@ -42,7 +58,20 @@ const unitHint = computed(() =>
 
 /** The photograph's own framing on this viewport: what `null` means. */
 const defaults = computed(() => {
-  // Carousel only: a zone background is framed in its own panel («Fondo»).
+  // A zone background without pedestal is framed in its own panel («Fondo»).
+  if (isPedestalZone(editor.zone)) {
+    const scene = getExperience(editor.collection as RitualId)?.scenes[editor.zone]
+    if (!scene || scene.pedestal === false || !can.value.pedestal) return null
+    const framing = sceneFraming(scene, editor.viewport)
+    return {
+      focusX: framing.focusX,
+      focusY: framing.focusY,
+      zoom: framing.zoom ?? 1,
+      contactX: framing.contactX,
+      contactY: framing.contactY,
+      shadow: 1,
+    }
+  }
   if (editor.zone !== 'carousel') return null
   const scene = rituals.find((ritual) => ritual.id === editor.collection)?.carouselScene
   if (!scene) return null
@@ -67,6 +96,28 @@ function backdropValue(key: keyof BackdropFraming): number {
 
 function setBackdrop(key: keyof BackdropFraming, value: number) {
   updateBackdrop({ [key]: round(value, 4) })
+}
+
+/** Contact point range: the carousel's pedestal is central, a scene's may be at the side. */
+const contactRange = computed(() =>
+  editor.zone === 'carousel'
+    ? { x: [0.3, 0.7] as const, y: [0.4, 0.8] as const }
+    : { x: [0, 1] as const, y: [0.4, 0.95] as const },
+)
+
+const lighting = computed(() => currentSceneLighting())
+const customLighting = computed(() => hasSceneLighting())
+
+function setLight(key: keyof BackgroundLighting, value: number | string) {
+  updateSceneLighting({ [key]: typeof value === 'number' ? round(value, 3) : value })
+}
+
+const COLOR = /^(?:#[0-9a-f]{3,8}|rgba?\([0-9 .,%/]+\))$/i
+function setColor(event: Event, apply: (value: string) => void) {
+  const input = event.target as HTMLInputElement
+  const value = input.value.trim()
+  if (COLOR.test(value)) apply(value)
+  else input.value = input.defaultValue
 }
 </script>
 
@@ -178,7 +229,7 @@ function setBackdrop(key: keyof BackdropFraming, value: number) {
       <button type="button" data-editor="product-reset" @click="resetProduct()">Restablecer</button>
     </p>
 
-    <template v-if="can.backdrop && defaults">
+    <template v-if="defaults">
       <h3>Fondo y apoyo</h3>
       <NumberField
         label="Encuadre X"
@@ -210,8 +261,8 @@ function setBackdrop(key: keyof BackdropFraming, value: number) {
         label="Apoyo X"
         hint="en la foto"
         :value="backdropValue('contactX')"
-        :min="0.3"
-        :max="0.7"
+        :min="contactRange.x[0]"
+        :max="contactRange.x[1]"
         :step="0.001"
         @update="setBackdrop('contactX', $event)"
       />
@@ -219,8 +270,8 @@ function setBackdrop(key: keyof BackdropFraming, value: number) {
         label="Apoyo Y"
         hint="superficie"
         :value="backdropValue('contactY')"
-        :min="0.4"
-        :max="0.8"
+        :min="contactRange.y[0]"
+        :max="contactRange.y[1]"
         :step="0.001"
         @update="setBackdrop('contactY', $event)"
       />
@@ -237,6 +288,73 @@ function setBackdrop(key: keyof BackdropFraming, value: number) {
       <p class="row row--buttons">
         <button type="button" data-editor="backdrop-reset" @click="resetBackdrop()">
           Encuadre original
+        </button>
+      </p>
+    </template>
+
+    <template v-if="lighting">
+      <h3>Iluminación del producto</h3>
+      <p class="panel__note">
+        {{
+          customLighting
+            ? 'Propia de esta zona (todas las pantallas).'
+            : 'La de los datos de la escena. El primer cambio la guarda en la composición.'
+        }}
+      </p>
+      <NumberField
+        label="Exposición"
+        :value="lighting.exposure"
+        :min="LIMITS.exposure[0]"
+        :max="1.6"
+        :step="0.01"
+        @update="setLight('exposure', $event)"
+      />
+      <NumberField
+        label="Luz principal"
+        :value="lighting.key"
+        :min="0"
+        :max="2"
+        :step="0.01"
+        @update="setLight('key', $event)"
+      />
+      <NumberField
+        label="Contraluces"
+        :value="lighting.rim"
+        :min="0"
+        :max="2"
+        :step="0.01"
+        @update="setLight('rim', $event)"
+      />
+      <NumberField
+        label="Acento"
+        hint="luz cerca de la base"
+        :value="lighting.accentIntensity"
+        :min="0"
+        :max="1"
+        :step="0.005"
+        @update="setLight('accentIntensity', $event)"
+      />
+      <label class="row">
+        <span>Color principal</span>
+        <input
+          :key="lighting.keyTint"
+          :value="lighting.keyTint"
+          data-editor="scene-key-tint"
+          @change="setColor($event, (value) => setLight('keyTint', value))"
+        />
+      </label>
+      <label class="row">
+        <span>Color contraluz</span>
+        <input
+          :key="lighting.rimTint"
+          :value="lighting.rimTint"
+          data-editor="scene-rim-tint"
+          @change="setColor($event, (value) => setLight('rimTint', value))"
+        />
+      </label>
+      <p v-if="customLighting" class="row row--buttons">
+        <button type="button" data-editor="scene-lighting-reset" @click="resetSceneLighting()">
+          Iluminación original
         </button>
       </p>
     </template>

@@ -14,7 +14,8 @@ npm run build       # typecheck + build de producción
 ```
 
 La web abre directamente en el carrusel de colecciones. Parámetros útiles en la URL:
-`#ritual/ayurveda`, `#ritual/sakura` y `#ritual/yozakura` abren cada experiencia; `?webgl=off` fuerza el fallback sin WebGL;
+`#ritual/<id>` abre la experiencia de cualquiera de las ocho colecciones (`ayurveda`, `sakura`,
+`yozakura`, `amsterdam`, `mehr`, `hammam`, `jing`, `karma`); `?webgl=off` fuerza el fallback sin WebGL;
 `?motion=reduce` fuerza el movimiento reducido.
 
 ## Estado por fases
@@ -35,8 +36,8 @@ La web abre directamente en el carrusel de colecciones. Parámetros útiles en l
 | 3.6  | Carrusel con escenas fotográficas por colección (Ayurveda y Yozakura), Scene Editor v2 (viewport escalado, paneles, producto 3D editable por zona)                                      | Hecha (2 de 8 fondos) |
 | 4    | Auditoría de rendimiento (`PERFORMANCE-AUDIT.md`), sin optimizaciones                                                                                                                   | Hecha                 |
 | 4.1  | Fotos en las 8 colecciones con calibración propia y variantes optimizadas, 3 productos en móvil, carga progresiva, experiencia sin zona de presentación (3 zonas)                       | Hecha                 |
-| 4.2  | Experiencias de las demás colecciones (Amsterdam incluida), recursos definitivos de ingredientes                                                                                        | Pendiente             |
 | 4.4b | Experiencias de Sakura y Yozakura: datos, escenas calibradas, composiciones por dispositivo, variantes de 1920 px de las fotos con pedestal                                             | Hecha                 |
+| 4.4c | Integración de las ocho colecciones: Amsterdam, Mehr, Hammam, Jing y Karma con sus tres zonas, calibración de pedestales, iluminación por zona editable (`COLLECTIONS-INTEGRATION.md`)  | Hecha                 |
 | 5    | Validación visual Playwright + revisión Impeccable finales                                                                                                                              | Pendiente             |
 
 Las escenas provisionales anteriores (hero, ingredientes, historia) y su máquina de estados se
@@ -178,8 +179,9 @@ los vértices oscurece la junta entre tapa y cuerpo, como en un packshot real.
 
 ## Experiencias de ritual
 
-Cada colección puede tener una experiencia individual. **Ayurveda, Sakura y Yozakura la tienen**;
-las otras cinco conservan el enlace «Ver colección» a rituals.com en el carrusel. Las tres usan el
+Cada colección tiene una experiencia individual: **las ocho** (Ayurveda, Sakura, Yozakura,
+Amsterdam, Mehr, Hammam, Jing y Karma; integración detallada en `COLLECTIONS-INTEGRATION.md`).
+Todas usan el
 mismo componente (`RitualScene`), la misma coreografía, el mismo motor de parallax y animación
 (`SceneMotion`, deriva WAAPI) y el mismo lienzo Three.js: solo cambian sus datos
 (`src/data/experiences/<id>.ts`), sus composiciones (`src/data/scenes/<id>/*.json`) y sus
@@ -650,22 +652,23 @@ y pasa `npm test`.
 `IngredientPortrait` carga la fotografía real (`image.src`, opcional `srcset`), la decodifica y
 la muestra con un fundido. Mientras `image` sea `null`, muestra un disco del tono del ingrediente
 con su inicial y la indicación «Fotografía pendiente», **sin hacer ninguna petición**. Si el
-archivo falla, vuelve a ese disco. Ayurveda ya tiene sus dos fotografías definitivas; Sakura y
-Yozakura aún no (`ASSETS.md`, 6.4). Qué
+archivo falla, vuelve a ese disco. Ayurveda ya tiene sus dos fotografías definitivas; las otras
+siete colecciones aún no (`ASSETS.md`, 6.4). Qué
 imágenes preparar para otras colecciones: `ASSETS.md`, sección 6.
 
 ### Añadir la experiencia de otra colección
 
-Sakura y Yozakura se añadieron exactamente así; las otras cinco colecciones siguen los mismos
-pasos:
+Las siete colecciones posteriores a Ayurveda se añadieron exactamente así:
 
 1. Verificar los textos en rituals.com/es-es (colección y producto) y anotarlos en `sources`.
 2. Poner los recursos en `public/images/scenes/<id>/`: `scene-wide-2.webp` (pedestal a la
    izquierda, zona 2), `scene-wide.webp` (pedestal centrado, zona 3), `ingredients.webp`
    (opcional, zona 1, sin pedestal) y los recortes WebP con alfa en `parallax/`.
-3. `npm run optimize:images` (variantes de 1920 px y manifiesto `src/data/sceneImages.json`).
+3. `npm run optimize:images` (variantes de 1920 px y manifiesto `src/data/sceneImages.json`). Si
+   la foto solo existe en PNG (Karma), el script genera además `generated/<foto>/full.webp` a
+   tamaño completo: la página nunca pide el PNG original.
 4. Crear `src/data/experiences/<id>.ts` con un `RitualExperience` (puede partir de
-   `sakura.ts`): color de interfaz, iluminación, textos, ingredientes (imagen o `null`),
+   `mehr.ts`, que usa `pedestalScene()` y `sharedPoses()` de `pedestalScene.ts`): color de interfaz, iluminación, textos, ingredientes (imagen o `null`),
    propiedades, cierre, escenas con el pedestal medido sobre la foto (centro, ancho, elipse,
    inclinación), `palette` y `scrim` según la luminosidad de la foto, poses y fuentes.
 5. Registrarla en `src/data/experiences/index.ts`.

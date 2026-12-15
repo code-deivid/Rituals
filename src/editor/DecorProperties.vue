@@ -263,12 +263,22 @@ const fileName = (src: string) =>
         @update="set({ shadow: { ...item.shadow!, opacity: round($event, 2) } }, `${item.id}:so`)"
       />
       <NumberField
-        label="Desplazamiento"
+        label="Desplazamiento X"
+        hint="+ derecha · − izquierda"
         :value="item.shadow.offsetX"
         :min="-0.5"
         :max="0.5"
         :disabled="item.locked"
         @update="set({ shadow: { ...item.shadow!, offsetX: round($event, 2) } }, `${item.id}:sx`)"
+      />
+      <NumberField
+        label="Desplazamiento Y"
+        hint="+ abajo · − arriba"
+        :value="item.shadow.offsetY ?? 0"
+        :min="-0.5"
+        :max="0.5"
+        :disabled="item.locked"
+        @update="set({ shadow: { ...item.shadow!, offsetY: round($event, 2) } }, `${item.id}:sy`)"
       />
     </template>
 

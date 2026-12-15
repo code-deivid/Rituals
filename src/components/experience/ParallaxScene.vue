@@ -67,6 +67,7 @@ function itemStyle(item: ResolvedDecor) {
           '--sh': shadow.height,
           '--so': shadow.opacity,
           '--sx': shadow.offsetX,
+          '--sy': shadow.offsetY,
         }
       : {}),
   }
@@ -129,12 +130,14 @@ function itemStyle(item: ResolvedDecor) {
   filter: var(--filter);
 }
 
-// Contact shadow on the table, under the base (the light comes from the back
-// right: it falls forward and left).
+// Contact shadow on the table, under the base, shifted away from the light:
+// `--sx` in fractions of the element's width (+ right), `--sy` of its height
+// (+ down). Both move with the element (parallax, slide): they are offsets
+// from its anchor, independent of where the element is placed.
 .decor__shadow {
   position: absolute;
   left: calc(var(--ax) * 100% + var(--sx) * 100%);
-  top: calc(var(--ay) * 100%);
+  top: calc(var(--ay) * 100% + var(--sy, 0) * 100%);
   width: calc(var(--sw) * 100%);
   aspect-ratio: calc(var(--sw) / var(--sh));
   transform: translate(-50%, -50%);

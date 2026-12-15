@@ -179,6 +179,8 @@ function sceneColors(kind: ZoneKind) {
     '--scene-muted': palette.muted,
     '--scene-accent': palette.accent,
     '--scene-halo': inkHalo(palette.text),
+    // «Fotografía pendiente» stays legible on bright photographs.
+    ...(isDarkInk(palette.text) ? { '--scene-pending': palette.muted } : {}),
   }
 }
 
@@ -864,7 +866,8 @@ onBeforeUnmount(() => {
   font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-ivory-faint);
+  // Dark ink on bright photographs (sceneColors); ivory everywhere else.
+  color: var(--scene-pending, var(--color-ivory-faint));
 }
 
 // ---------- 2 · Properties ----------

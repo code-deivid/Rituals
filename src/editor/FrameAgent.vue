@@ -137,14 +137,20 @@ function elementFor(id: string): HTMLElement | null {
   )
 }
 
-/** On-screen rectangle of the zone's photograph (decor and product offsets are fractions of it). */
+/**
+ * On-screen rectangle of the zone's photograph (decor and product offsets are fractions of it).
+ *
+ * Measured on the photograph's own frame (SceneBackdrop), which every zone
+ * draws, never on the decor layer: that one only exists once the scene has an
+ * element, so an empty composition could not receive its first one.
+ */
 function sceneRect(): DOMRect | null {
   if (!host) return null
   const { collection, zone } = host.target()
   const selector =
     zone === 'carousel'
       ? `.carousel-backdrop[data-collection="${CSS.escape(collection)}"] .carousel-backdrop__frame`
-      : `.ritual-backdrop[data-zone="${zone}"] .parallax`
+      : `.ritual-backdrop[data-zone="${zone}"] .backdrop__frame`
   return document.querySelector(selector)?.getBoundingClientRect() ?? null
 }
 

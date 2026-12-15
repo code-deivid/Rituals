@@ -344,6 +344,12 @@ onBeforeUnmount(() => {
   width: min(88vw, 560px);
   transform: translateX(-50%);
   display: grid;
+  // One column exactly as wide as the box, whatever is inside: an implicit
+  // `auto` column grew with its widest child (the one-line collection name, or
+  // the controls on a narrow phone) and overflowed to the right only, carrying
+  // the summary, the button and the arrows off the screen's centre. Now a wider
+  // child overflows evenly on both sides of the axis.
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: max(18px, calc(26 * var(--u)));
 }

@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "collection": "mehr",
+  "zone": "ingredients",
+  "breakpoints": {
+    "desktop": [],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/mehr/ingredients.webp",
+    "lighting": {
+      "exposure": 0.8,
+      "key": 1,
+      "keyTint": "#ffe2bf",
+      "rim": 0.95,
+      "rimTint": "#ffe6c8",
+      "accentIntensity": 0.2
+    },
+    "palette": {
+      "text": "#2e170a",
+      "muted": "#341a0b",
+      "accent": "#4a2008"
+    },
+    "scrim": 0.45,
+    "glow": 0
+  }
+}

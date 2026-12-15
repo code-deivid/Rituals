@@ -5,16 +5,12 @@ import { rituals } from '@/data/rituals'
 import { ZONES } from '@/types/experience'
 
 describe('ritual experiences', () => {
-  it('Ayurveda, Sakura and Yozakura have an experience; the rest link to rituals.com', () => {
-    expect(Object.keys(experiences)).toEqual(['ayurveda', 'sakura', 'yozakura'])
-    expect(hasExperience('ayurveda')).toBe(true)
-    expect(hasExperience('sakura')).toBe(true)
-    expect(hasExperience('yozakura')).toBe(true)
-    for (const id of ['mehr', 'karma', 'jing', 'hammam', 'amsterdam'] as const) {
-      expect(hasExperience(id)).toBe(false)
+  it('registers the eight collections, one experience each', () => {
+    expect(Object.keys(experiences).sort()).toEqual(rituals.map((ritual) => ritual.id).sort())
+    for (const ritual of rituals) {
+      expect(hasExperience(ritual.id)).toBe(true)
+      expect(getExperience(ritual.id)?.ritualId).toBe(ritual.id)
     }
-    expect(hasExperience('mehr')).toBe(false)
-    expect(getExperience('mehr')).toBeNull()
   })
 
   for (const experience of Object.values(experiences)) {
@@ -97,9 +93,13 @@ describe('ritual experiences', () => {
           if (narrow && narrow.src !== wide?.src) {
             expect(scene.framing.narrow.height).toBeGreaterThan(scene.framing.narrow.width)
           }
-          // Optimised variants (npm run optimize:images) of the same photograph.
+          // Optimised variants (npm run optimize:images) of the same photograph
+          // (a PNG master is drawn through its full-size WebP, never itself).
           if (scene.photo && scene.pedestal !== false) {
-            expect(scene.photo.source.src).toBe(scene.image.wide?.src)
+            const wide = scene.image.wide?.src ?? ''
+            if (wide.endsWith('.png')) {
+              expect(scene.photo.source.src).toMatch(/\/generated\/scene-wide(-2)?\/full\.webp$/)
+            } else expect(scene.photo.source.src).toBe(wide)
             expect(scene.photo.source.width).toBe(scene.framing.wide.width)
             expect(scene.photo.desktop?.src).toMatch(/\/generated\/scene-wide(-2)?\/desktop\.webp$/)
           }
@@ -122,7 +122,8 @@ describe('ritual experiences', () => {
     expect(ritualFromHash('#ritual/ayurveda')).toBe('ayurveda')
     expect(ritualFromHash('#ritual/sakura')).toBe('sakura')
     expect(ritualFromHash('#ritual/yozakura')).toBe('yozakura')
-    expect(ritualFromHash('#ritual/mehr')).toBeNull()
+    expect(ritualFromHash('#ritual/mehr')).toBe('mehr')
+    expect(ritualFromHash('#ritual/karma')).toBe('karma')
     expect(ritualFromHash('#ritual/unknown')).toBeNull()
     expect(ritualFromHash('')).toBeNull()
   })

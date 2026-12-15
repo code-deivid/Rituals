@@ -1,4 +1,9 @@
-import type { DecorDrift, DecorItem, DecorShadow } from './compositionSchema'
+import {
+  shadowOffsets,
+  type DecorDrift,
+  type DecorItem,
+  type DecorShadow,
+} from './compositionSchema'
 
 /**
  * Parallax of a scene's decorative layers: pure functions, so the layout and
@@ -33,7 +38,8 @@ export interface ResolvedDecor {
   layer: 'back' | 'front'
   order: number
   opacity: number
-  shadow: DecorShadow | null
+  /** Both shifts resolved: files from before the vertical one read it as 0. */
+  shadow: Required<DecorShadow> | null
   light: number
   blur: number
   drift: DecorDrift | null
@@ -84,7 +90,7 @@ export function resolveItems(
       layer: item.layer,
       order: item.order,
       opacity: item.opacity,
-      shadow: item.shadow,
+      shadow: item.shadow ? { ...item.shadow, offsetY: shadowOffsets(item.shadow).y } : null,
       light: item.light,
       blur: item.blur,
       drift: item.drift,

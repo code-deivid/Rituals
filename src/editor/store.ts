@@ -40,7 +40,9 @@ import {
   type SceneComposition,
   type Staging,
   type ZoneBackground,
+  type BackgroundLighting,
   isBackgroundZone,
+  isPedestalZone,
 } from '@/experience/compositionSchema'
 import { hashUnit } from '@/experience/parallax'
 import {
@@ -369,6 +371,43 @@ export async function scanBackgrounds() {
   }
 }
 
+// --- Light of a scene with a pedestal ---
+
+/** The light the current pedestal zone shows: the composition's, or the scene data's. */
+export function currentSceneLighting(): BackgroundLighting | null {
+  if (!isPedestalZone(editor.zone)) return null
+  const experience = getExperience(editor.collection as RitualId)
+  const scene = experience?.scenes[editor.zone]
+  if (!scene || scene.pedestal === false) return null
+  return currentDocument()?.composition.lighting ?? { ...scene.lighting }
+}
+
+/** Whether the composition overrides the scene's light. */
+export function hasSceneLighting(): boolean {
+  return Boolean(currentDocument()?.composition.lighting)
+}
+
+/**
+ * Changes the light of the pedestal scene. The first change writes the whole
+ * `lighting` (from the scene data), the same on every screen class.
+ */
+export function updateSceneLighting(patch: Partial<BackgroundLighting>, coalesce?: string) {
+  const document = currentDocument()
+  const base = currentSceneLighting()
+  if (!document || !base) return
+  record(document, coalesce ?? `lighting:${Object.keys(patch).join()}`)
+  document.composition.lighting = { ...base, ...patch }
+}
+
+/** Back to the light of the scene data. */
+export function resetSceneLighting() {
+  const document = currentDocument()
+  if (!document?.composition.lighting) return
+  record(document)
+  delete document.composition.lighting
+  notify('Iluminación restablecida: la de los datos de la escena.')
+}
+
 function savedComposition(key: string): SceneComposition | null {
   const file = savedCompositions().find(
     (entry) => compositionKey(entry.collection, entry.zone) === key,
@@ -539,6 +578,11 @@ function restore(document: Document, text: string) {
   const data = JSON.parse(text) as SceneComposition
   document.composition.breakpoints = data.breakpoints
   document.composition.staging = data.staging
+  // Optional parts: restored, or removed when the step had none.
+  if (data.background) document.composition.background = data.background
+  else delete document.composition.background
+  if (data.lighting) document.composition.lighting = data.lighting
+  else delete document.composition.lighting
 }
 
 /**
@@ -777,7 +821,13 @@ export const defaultDrift = (id: string) => ({
   seconds: 16,
   phase: Math.round(hashUnit(id) * 100) / 100,
 })
-export const defaultShadow = () => ({ width: 1.05, height: 0.16, opacity: 0.5, offsetX: -0.06 })
+export const defaultShadow = () => ({
+  width: 1.05,
+  height: 0.16,
+  opacity: 0.5,
+  offsetX: -0.06,
+  offsetY: 0,
+})
 
 export function round(value: number, digits = 4) {
   const factor = 10 ** digits
@@ -905,8 +955,8 @@ export async function importFile(file: File) {
   editor.collection = result.value.collection
   editor.zone = result.value.zone
   record(document)
-  document.composition.breakpoints = result.value.breakpoints
-  document.composition.staging = result.value.staging
+  // The whole composition: its background and lighting too, not only the layers.
+  restore(document, JSON.stringify(result.value))
   keepSelection()
   if (zoneChanged) travel()
   notify(`Importada la composición de ${key}. Revísala y guárdala en el proyecto.`, 'ok')

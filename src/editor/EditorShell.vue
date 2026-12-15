@@ -13,7 +13,16 @@
  * breakpoints and the saved composition are exactly those of that screen.
  * Hiding, collapsing or resizing the panels only changes the view.
  */
-import { computed, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import { compositionWarnings } from '@/experience/compositionAdvice'
 import type { CompositionZone } from '@/experience/compositionSchema'
 import BackgroundProperties from './BackgroundProperties.vue'
@@ -73,6 +82,7 @@ initEditor()
 
 const viewportEl = useTemplateRef<HTMLElement>('viewport')
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
+const library = useTemplateRef<HTMLElement>('library')
 const iframeSrc = ref(frameUrl())
 
 const scenes = computed(() => availableScenes())
@@ -247,6 +257,23 @@ function addFromLibrary(asset: LibraryAsset) {
   const x = (editor.viewport.width / 2 - rect.left) / rect.width
   const y = (editor.viewport.height / 2 - rect.top) / rect.height
   addAsset(asset, { x, y, size: Math.min(90 / rect.width, 0.2) })
+}
+
+/** The empty state's action: brings the collection's library into view, its first image focused. */
+async function showLibrary() {
+  if (!editor.left.open) togglePanel('left')
+  await nextTick()
+  const section = library.value
+  if (!section) return
+  section.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  const first = section.querySelector<HTMLButtonElement>('.library__item')
+  if (first) first.focus({ preventScroll: true })
+  else if (!editor.assetsError) {
+    notify(
+      `La biblioteca de ${editor.collection} está vacía: añade imágenes a su carpeta parallax/.`,
+      'error',
+    )
+  }
 }
 
 function chooseImport() {
@@ -679,7 +706,13 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
                 Volver a heredar
               </button>
             </p>
-            <div v-for="group in layers" :key="group.layer" class="tree">
+            <div v-if="!items.length" class="empty" data-editor="empty-layers">
+              <p class="panel__note">Esta escena todavía no tiene elementos decorativos.</p>
+              <button type="button" class="empty__add" data-editor="add-first" @click="showLibrary">
+                Añadir elemento
+              </button>
+            </div>
+            <div v-for="group in layers" v-else :key="group.layer" class="tree">
               <h3>{{ group.label }} · {{ group.items.length }}</h3>
               <ul>
                 <li
@@ -767,7 +800,7 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
           </p>
         </section>
 
-        <section v-if="can.decor" class="panel__section">
+        <section v-if="can.decor" ref="library" class="panel__section">
           <h2>Biblioteca</h2>
           <p v-if="editor.assetsError" class="panel__note is-error">{{ editor.assetsError }}</p>
           <div class="library">
@@ -1177,6 +1210,21 @@ html.scene-editor-page body {
 .scene-editor .panel__note {
   margin: 0 0 6px;
   color: var(--muted);
+}
+
+.scene-editor .empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+.scene-editor .empty .panel__note {
+  margin: 0;
+}
+
+.scene-editor .empty__add {
+  border-color: var(--accent);
 }
 
 .scene-editor .panel__note.is-error {

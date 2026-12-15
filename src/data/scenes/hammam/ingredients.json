@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "collection": "hammam",
+  "zone": "ingredients",
+  "breakpoints": {
+    "desktop": [],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/hammam/ingredients.webp",
+    "lighting": {
+      "exposure": 0.9,
+      "key": 1,
+      "keyTint": "#ffe8d0",
+      "rim": 1.1,
+      "rimTint": "#bfe4e0",
+      "accentIntensity": 0.25
+    },
+    "palette": {
+      "text": "#f8f5ee",
+      "muted": "rgb(248 245 238 / 88%)",
+      "accent": "#e2c48a"
+    },
+    "scrim": 0.35,
+    "glow": 0
+  }
+}

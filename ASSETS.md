@@ -227,26 +227,38 @@ página de la colección (enlaces en `sources`; citas exactas en el comentario d
   batida» / «Elegante textura batida» en la descripción. La experiencia usa «batida», como la
   descripción oficial y la etiqueta del GLB.
 
-### 6.4 Sakura y Yozakura: lo que falta
+### 6.4 Las otras siete colecciones: fotografías de ingredientes pendientes
 
-Textos verificados el 9 de diciembre de 2026 en rituals.com/es-es (`sources` de cada archivo de
+Textos verificados en rituals.com/es-es (Sakura y Yozakura el 9 de diciembre de 2026; Amsterdam,
+Mehr, Hammam, Jing y Karma el 15 de diciembre de 2026; `sources` de cada archivo de
 `src/data/experiences/`). Fotografías **pendientes** (hasta entonces, disco del tono con la
-inicial y «Fotografía pendiente», sin ninguna petición):
+inicial y «Fotografía pendiente», sin ninguna petición). Nombres sugeridos:
 
-| Colección | Ingrediente    | Archivo a preparar                                       |
-| --------- | -------------- | -------------------------------------------------------- |
-| Sakura    | Flor de cerezo | `public/images/ingredients/sakura/flor-de-cerezo.webp`   |
-| Sakura    | Leche de arroz | `public/images/ingredients/sakura/leche-de-arroz.webp`   |
-| Yozakura  | Cereza Yoshino | `public/images/ingredients/yozakura/cereza-yoshino.webp` |
-| Yozakura  | Arroz negro    | `public/images/ingredients/yozakura/arroz-negro.webp`    |
+| Colección | Ingrediente      | Archivo a preparar                                          |
+| --------- | ---------------- | ----------------------------------------------------------- |
+| Sakura    | Flor de cerezo   | `public/images/ingredients/sakura/flor-de-cerezo.webp`      |
+| Sakura    | Leche de arroz   | `public/images/ingredients/sakura/leche-de-arroz.webp`      |
+| Yozakura  | Cereza Yoshino   | `public/images/ingredients/yozakura/cereza-yoshino.webp`    |
+| Yozakura  | Arroz negro      | `public/images/ingredients/yozakura/arroz-negro.webp`       |
+| Amsterdam | Tulipán holandés | `public/images/ingredients/amsterdam/tulipan-holandes.webp` |
+| Amsterdam | Yuzu             | `public/images/ingredients/amsterdam/yuzu.webp`             |
+| Mehr      | Naranja dulce    | `public/images/ingredients/mehr/naranja-dulce.webp`         |
+| Mehr      | Madera de cedro  | `public/images/ingredients/mehr/madera-de-cedro.webp`       |
+| Hammam    | Eucalipto        | `public/images/ingredients/hammam/eucalipto.webp`           |
+| Hammam    | Aceite de argán  | `public/images/ingredients/hammam/aceite-de-argan.webp`     |
+| Jing      | Flor de loto     | `public/images/ingredients/jing/flor-de-loto.webp`          |
+| Jing      | Jinjolero        | `public/images/ingredients/jing/jinjolero.webp`             |
+| Karma     | Flor de loto     | `public/images/ingredients/karma/flor-de-loto.webp`         |
+| Karma     | Té blanco        | `public/images/ingredients/karma/te-blanco.webp`            |
 
 Mismo formato que las de Ayurveda (6.1). Al tenerlas, se rellena `image: { src, alt }` en el
 ingrediente.
 
-**Fondo de la zona 1 de Sakura:** no existe `public/images/scenes/sakura/ingredients.webp`; la
-zona usa el escenario negro (el respaldo de siempre). Para un fondo: 3840 × 2160, WebP, sin
-pedestal, con la mitad superior despejada para el título y los ingredientes, y después
-`npm run optimize:images`. Yozakura ya lo tiene (`ingredients.webp`, variantes de 51 KB y 20 KB).
+**Fondos de la zona 1:** las ocho colecciones tienen ya su `ingredients.*`. Karma solo lo tiene
+en PNG (como sus dos escenas con pedestal): `npm run optimize:images` genera sus variantes WebP,
+incluida `generated/<foto>/full.webp` a 3840 × 2160 (331–669 KB frente a 6,6–8,8 MB del PNG), y
+la página no pide nunca el PNG. Si más adelante se exporta `karma/*.webp`, el script lo preferirá
+automáticamente.
 
 ## 7. Escenas con pedestal (zonas 2 y 3: propiedades y cierre)
 

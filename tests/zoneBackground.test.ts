@@ -25,7 +25,14 @@ import {
 } from '@/experience/zoneBackground'
 import type { CarouselPhoto } from '@/types/carousel'
 
-const manifest = (imagesFile as { photos: Record<string, CarouselPhoto> }).photos
+const manifest = (
+  imagesFile as {
+    photos: Record<
+      string,
+      CarouselPhoto & { full?: { src: string; width: number; height: number } }
+    >
+  }
+).photos
 const experience = ayurvedaExperience
 
 function composition(zone: SceneComposition['zone'], background?: unknown): unknown {
@@ -233,7 +240,16 @@ describe('photograph variants', () => {
 
   it('describes every generated background as a crop of its source', () => {
     for (const [src, entry] of Object.entries(manifest)) {
-      expect(scenePhoto(src)?.source.src).toBe(src)
+      // A PNG master is replaced by its full-size WebP of the same size.
+      const source = scenePhoto(src)?.source
+      if (entry.full) {
+        expect(source?.src).toBe(entry.full.src)
+        expect(entry.full.src).toMatch(/\/generated\/[a-z0-9-]+\/full\.webp$/)
+        expect([entry.full.width, entry.full.height]).toEqual([
+          entry.source.width,
+          entry.source.height,
+        ])
+      } else expect(source?.src).toBe(src)
       for (const variant of [entry.desktop, entry.mobile]) {
         if (!variant) continue
         expect(variant.crop.left + variant.crop.width).toBeLessThanOrEqual(1.0001)

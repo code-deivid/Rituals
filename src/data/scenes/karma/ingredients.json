@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "collection": "karma",
+  "zone": "ingredients",
+  "breakpoints": {
+    "desktop": [],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": null,
+    "tablet": null,
+    "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/karma/ingredients.png",
+    "lighting": {
+      "exposure": 0.82,
+      "key": 1,
+      "keyTint": "#fff3e0",
+      "rim": 1,
+      "rimTint": "#c6efec",
+      "accentIntensity": 0.2
+    },
+    "palette": {
+      "text": "#103a3d",
+      "muted": "#124246",
+      "accent": "#155f62"
+    },
+    "scrim": 0.45,
+    "glow": 0
+  }
+}

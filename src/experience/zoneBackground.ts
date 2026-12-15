@@ -5,6 +5,7 @@ import { ZONES } from '@/types/experience'
 import {
   isBackgroundPath,
   isBackgroundZone,
+  isPedestalZone,
   type SceneComposition,
   type ZoneBackground,
 } from './compositionSchema'
@@ -33,13 +34,23 @@ import {
 
 interface ImageEntry {
   source: { src: string; width: number; height: number }
+  /**
+   * The whole picture as WebP at its native size, when the source is a PNG
+   * master (tools/optimize-images.mjs): drawn instead of the master, which is
+   * never requested.
+   */
+  full?: { src: string; width: number; height: number }
   desktop?: CarouselPhotoVariant
   mobile?: CarouselPhotoVariant
 }
 
 const photos = (imagesFile as { photos: Partial<Record<string, ImageEntry>> }).photos
 
-/** The photograph and its variants, if the file was found by the pipeline. */
+/**
+ * The photograph and its variants, if the file was found by the pipeline. A
+ * PNG master is replaced by its full-size WebP (`full`): the largest file the
+ * page may draw is always a web format.
+ */
 export function scenePhoto(src: string): CarouselPhoto | null {
   const entry = photos[src]
   if (!entry) return null
@@ -47,11 +58,22 @@ export function scenePhoto(src: string): CarouselPhoto | null {
     value
       ? { src: value.src, width: value.width, height: value.height, crop: { ...value.crop } }
       : null
+  const source = entry.full ?? entry.source
   return {
-    source: { src: entry.source.src, width: entry.source.width, height: entry.source.height },
+    source: { src: source.src, width: source.width, height: source.height },
     desktop: variant(entry.desktop),
     mobile: variant(entry.mobile),
   }
+}
+
+/**
+ * The `photo` of a pedestal scene in the experience data: the photograph with
+ * its optimised variants, or nothing when the pipeline has not found it (the
+ * scene then draws `image` as it is).
+ */
+export function photoFields(src: string): Pick<ExperienceScene, 'photo'> {
+  const photo = scenePhoto(src)
+  return photo ? { photo } : {}
 }
 
 /**
@@ -166,8 +188,9 @@ export function backgroundScene(
 
 /**
  * The scenes of an experience: its own (photographs with a pedestal, in the
- * experience data) and, in the zones without one, the background of the
- * zone's composition.
+ * experience data, with the light of the zone's composition when the Scene
+ * Editor set one) and, in the zones without one, the background of the zone's
+ * composition.
  */
 export function zoneScenes(
   experience: RitualExperience,
@@ -175,7 +198,13 @@ export function zoneScenes(
 ): Partial<Record<ZoneKind, ExperienceScene>> {
   const scenes: Partial<Record<ZoneKind, ExperienceScene>> = { ...experience.scenes }
   for (const zone of ZONES) {
-    if (scenes[zone]) continue
+    const own = scenes[zone]
+    if (own) {
+      // The Scene Editor's light for this pedestal scene, over the data's.
+      const lighting = isPedestalZone(zone) ? compositionOf(zone)?.lighting : undefined
+      if (lighting) scenes[zone] = { ...own, lighting: { ...lighting } }
+      continue
+    }
     const scene = backgroundScene(experience, zone, compositionOf(zone))
     if (scene) scenes[zone] = scene
   }

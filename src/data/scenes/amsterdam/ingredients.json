@@ -1,0 +1,452 @@
+{
+  "version": 2,
+  "collection": "amsterdam",
+  "zone": "ingredients",
+  "breakpoints": {
+    "desktop": [
+      {
+        "id": "14-conjunto-petalos-tulipan-caidos",
+        "name": "14_conjunto_petalos_tulipan_caidos",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
+          "width": 256,
+          "height": 177
+        },
+        "x": 0.9074,
+        "y": 0.8473,
+        "size": 0.0313,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.91,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "14-conjunto-petalos-tulipan-caidos-2",
+        "name": "14_conjunto_petalos_tulipan_caidos (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
+          "width": 256,
+          "height": 177
+        },
+        "x": 0.806,
+        "y": 0.9583,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "14-conjunto-petalos-tulipan-caidos-3",
+        "name": "14_conjunto_petalos_tulipan_caidos (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
+          "width": 256,
+          "height": 177
+        },
+        "x": 0.1081,
+        "y": 0.9103,
+        "size": 0.0368,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 3,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.91,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "14-conjunto-petalos-tulipan-caidos-4",
+        "name": "14_conjunto_petalos_tulipan_caidos (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
+          "width": 256,
+          "height": 177
+        },
+        "x": 0.8448,
+        "y": 0.8901,
+        "size": 0.0313,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 4,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.91,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "14-conjunto-petalos-tulipan-caidos-5",
+        "name": "14_conjunto_petalos_tulipan_caidos (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
+          "width": 256,
+          "height": 177
+        },
+        "x": 0.0545,
+        "y": 0.98,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "27-bandeja-madera-natural",
+        "name": "27_bandeja_madera_natural",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/27_bandeja_madera_natural.webp",
+          "width": 515,
+          "height": 358
+        },
+        "x": 0.2539,
+        "y": 0.8062,
+        "size": 0.0852,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.44
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "25-plato-decorativo-porcelana-azul-delft",
+        "name": "25_plato_decorativo_porcelana_azul_delft",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/25_plato_decorativo_porcelana_azul_delft.webp",
+          "width": 499,
+          "height": 497
+        },
+        "x": 0.2441,
+        "y": 0.8088,
+        "size": 0.0434,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "25-plato-decorativo-porcelana-azul-delft-2",
+        "name": "25_plato_decorativo_porcelana_azul_delft (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/25_plato_decorativo_porcelana_azul_delft.webp",
+          "width": 499,
+          "height": 497
+        },
+        "x": 0.2673,
+        "y": 0.8099,
+        "size": 0.0434,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "31-libro-antiguo-tapa-elegante",
+        "name": "31_libro_antiguo_tapa_elegante",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/31_libro_antiguo_tapa_elegante.webp",
+          "width": 500,
+          "height": 477
+        },
+        "x": 0.0186,
+        "y": 0.8305,
+        "size": 0.0469,
+        "rotate": 10,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "23-jarron-delft-vacio",
+        "name": "23_jarron_delft_vacio",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/23_jarron_delft_vacio.webp",
+          "width": 377,
+          "height": 497
+        },
+        "x": 0.9587,
+        "y": 0.8416,
+        "size": 0.0821,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.44
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "24-cuenco-porcelana-artesanal-azul-blanca",
+        "name": "24_cuenco_porcelana_artesanal_azul_blanca",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/24_cuenco_porcelana_artesanal_azul_blanca.webp",
+          "width": 509,
+          "height": 379
+        },
+        "x": 0.0971,
+        "y": 0.8115,
+        "size": 0.0565,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.87,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.42
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ],
+    "tablet": null,
+    "mobile": null
+  },
+  "staging": {
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 3.5,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
+    "tablet": null,
+    "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/amsterdam/ingredients.webp",
+    "lighting": {
+      "exposure": 0.82,
+      "key": 1,
+      "keyTint": "#ffe8cc",
+      "rim": 1.05,
+      "rimTint": "#cfdcf6",
+      "accentIntensity": 0.2
+    },
+    "palette": {
+      "text": "#1c2a4d",
+      "muted": "#203058",
+      "accent": "#1f3669"
+    },
+    "scrim": 0.45,
+    "glow": 0
+  }
+}
