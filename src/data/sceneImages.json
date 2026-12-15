@@ -31,6 +31,36 @@
         }
       }
     },
+    "/images/scenes/sakura/ingredients.webp": {
+      "source": {
+        "src": "/images/scenes/sakura/ingredients.webp",
+        "width": 3840,
+        "height": 2160,
+        "hash": "0972cc79a7b0"
+      },
+      "desktop": {
+        "src": "/images/scenes/sakura/generated/ingredients/desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 1,
+          "height": 1
+        }
+      },
+      "mobile": {
+        "src": "/images/scenes/sakura/generated/ingredients/mobile.webp",
+        "width": 1080,
+        "height": 1620,
+        "crop": {
+          "left": 0.3125,
+          "top": 0,
+          "width": 0.375,
+          "height": 1
+        }
+      }
+    },
     "/images/scenes/sakura/scene-wide-2.webp": {
       "source": {
         "src": "/images/scenes/sakura/scene-wide-2.webp",

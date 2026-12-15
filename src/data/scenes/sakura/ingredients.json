@@ -29,5 +29,23 @@
     },
     "tablet": null,
     "mobile": null
+  },
+  "background": {
+    "src": "/images/scenes/sakura/ingredients.webp",
+    "lighting": {
+      "exposure": 0.49,
+      "key": 1,
+      "keyTint": "#fff1e2",
+      "rim": 1.1,
+      "rimTint": "#ffe1ea",
+      "accentIntensity": 0.32
+    },
+    "palette": {
+      "text": "#fffaf3",
+      "muted": "rgb(255 248 238 / 88%)",
+      "accent": "#F0B9C6"
+    },
+    "scrim": 0.35,
+    "glow": 0
   }
 }

@@ -12,22 +12,22 @@
           "width": 562,
           "height": 556
         },
-        "x": 0.09,
-        "y": 0.6,
-        "size": 0.15,
+        "x": 0.0904,
+        "y": 0.7253,
+        "size": 0.1786,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.97
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 1,
+        "order": 2,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -49,8 +49,8 @@
           "width": 821,
           "height": 354
         },
-        "x": 0.06,
-        "y": 0.735,
+        "x": -0.011,
+        "y": 0.8533,
         "size": 0.15,
         "rotate": 4,
         "flip": false,
@@ -58,13 +58,13 @@
           "x": 0.5,
           "y": 0.9
         },
-        "depth": 4,
+        "depth": 1,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 2,
+        "order": 3,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -86,22 +86,22 @@
           "width": 468,
           "height": 197
         },
-        "x": 0.14,
-        "y": 0.655,
-        "size": 0.085,
+        "x": 0.0654,
+        "y": 0.7446,
+        "size": 0.0635,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.9
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 3,
+        "order": 1,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -123,26 +123,31 @@
           "width": 331,
           "height": 292
         },
-        "x": 0.145,
-        "y": 0.632,
-        "size": 0.042,
+        "x": 0.2148,
+        "y": 0.6152,
+        "size": 0.0335,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.94
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 4,
+        "order": 5,
         "opacity": 1,
         "blur": 0,
         "light": 1,
-        "shadow": null,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -164,13 +169,13 @@
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 5,
+        "order": 4,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -187,16 +192,16 @@
           "width": 441,
           "height": 255
         },
-        "x": 0.868,
-        "y": 0.655,
-        "size": 0.07,
+        "x": 0.7923,
+        "y": 0.7476,
+        "size": 0.0583,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.9
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -224,16 +229,16 @@
           "width": 287,
           "height": 349
         },
-        "x": 0.885,
-        "y": 0.615,
-        "size": 0.072,
+        "x": 0.8911,
+        "y": 0.6244,
+        "size": 0.0594,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.96
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -243,7 +248,12 @@
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
-        "shadow": null,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -256,16 +266,16 @@
           "width": 821,
           "height": 354
         },
-        "x": 0.955,
-        "y": 0.73,
+        "x": 1.001,
+        "y": 0.7735,
         "size": 0.14,
         "rotate": -4,
-        "flip": true,
+        "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.9
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -274,7 +284,7 @@
         "order": 8,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 1.32,
         "shadow": {
           "width": 0.9,
           "height": 0.15,
@@ -293,16 +303,16 @@
           "width": 290,
           "height": 204
         },
-        "x": 0.935,
-        "y": 0.665,
-        "size": 0.055,
+        "x": 0.6711,
+        "y": 0.6713,
+        "size": 0.0534,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -330,8 +340,8 @@
           "width": 207,
           "height": 113
         },
-        "x": 0.8,
-        "y": 0.72,
+        "x": 0.636,
+        "y": 0.672,
         "size": 0.035,
         "rotate": 0,
         "flip": false,
@@ -339,7 +349,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -349,7 +359,12 @@
         "opacity": 1,
         "blur": 0,
         "light": 1,
-        "shadow": null,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -451,7 +466,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 13,
+        "order": 32,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -488,7 +503,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 14,
+        "order": 13,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -525,7 +540,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 15,
+        "order": 14,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -562,7 +577,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 16,
+        "order": 15,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -599,7 +614,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 17,
+        "order": 16,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -636,7 +651,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 18,
+        "order": 17,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -658,8 +673,8 @@
           "width": 147,
           "height": 133
         },
-        "x": 0.04,
-        "y": 0.84,
+        "x": 0.141,
+        "y": 0.7357,
         "size": 0.014,
         "rotate": -40,
         "flip": false,
@@ -673,7 +688,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 19,
+        "order": 18,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -704,7 +719,7 @@
           "x": 0,
           "y": 0
         },
-        "depth": 58,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -733,16 +748,16 @@
           "width": 531,
           "height": 448
         },
-        "x": 1.015,
-        "y": -0.03,
+        "x": 1.1168,
+        "y": -0.0025,
         "size": 0.25,
         "rotate": 0,
-        "flip": false,
+        "flip": true,
         "anchor": {
           "x": 1,
           "y": 0
         },
-        "depth": 64,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -786,7 +801,7 @@
           "y": 1.0129
         },
         "layer": "back",
-        "order": 20,
+        "order": 19,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -824,7 +839,7 @@
           "y": 1.0688
         },
         "layer": "back",
-        "order": 21,
+        "order": 20,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -862,7 +877,7 @@
           "y": 0.9636
         },
         "layer": "back",
-        "order": 22,
+        "order": 21,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -900,7 +915,7 @@
           "y": 1.088
         },
         "layer": "back",
-        "order": 23,
+        "order": 22,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -938,7 +953,7 @@
           "y": 1.0899
         },
         "layer": "back",
-        "order": 24,
+        "order": 23,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -976,7 +991,7 @@
           "y": 1.1332
         },
         "layer": "back",
-        "order": 25,
+        "order": 24,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -1014,7 +1029,7 @@
           "y": 0.8848
         },
         "layer": "back",
-        "order": 26,
+        "order": 25,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1052,7 +1067,7 @@
           "y": 1.0452
         },
         "layer": "back",
-        "order": 27,
+        "order": 26,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1090,7 +1105,7 @@
           "y": 0.8895
         },
         "layer": "back",
-        "order": 28,
+        "order": 27,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1128,7 +1143,7 @@
           "y": 0.9429
         },
         "layer": "back",
-        "order": 29,
+        "order": 28,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1151,8 +1166,8 @@
           "width": 147,
           "height": 133
         },
-        "x": 0.05,
-        "y": 0.45,
+        "x": 0.0647,
+        "y": 0.407,
         "size": 0.0184,
         "rotate": 53,
         "flip": false,
@@ -1166,7 +1181,7 @@
           "y": 0.8663
         },
         "layer": "back",
-        "order": 30,
+        "order": 29,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1204,7 +1219,7 @@
           "y": 0.8651
         },
         "layer": "back",
-        "order": 31,
+        "order": 30,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -1350,7 +1365,7 @@
           "x": 0.5,
           "y": 0.7
         },
-        "depth": 94,
+        "depth": 11,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1388,7 +1403,7 @@
           "x": 0.5,
           "y": 0.7
         },
-        "depth": 90,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1482,6 +1497,38 @@
           "seconds": 17.4054,
           "phase": 0.6677
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-izquierda",
+        "name": "rama-cerezo-izquierda",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/rama-cerezo-izquierda.webp",
+          "width": 494,
+          "height": 457
+        },
+        "x": 0.2577,
+        "y": 0.946,
+        "size": 0.1435,
+        "rotate": -30.7,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -3125,7 +3172,25 @@
     ]
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0.0203,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 2.5,
+        "rotateZ": 0,
+        "scale": 1.235
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
     "mobile": null
   }

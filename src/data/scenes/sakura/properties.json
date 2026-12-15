@@ -14,14 +14,14 @@
         },
         "x": 0.468,
         "y": 0.765,
-        "size": 0.088,
+        "size": 0.1537,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.97
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -49,16 +49,16 @@
           "width": 531,
           "height": 157
         },
-        "x": 0.13,
-        "y": 0.905,
-        "size": 0.12,
+        "x": 0.5156,
+        "y": 0.7378,
+        "size": 0.0585,
         "rotate": -3,
-        "flip": false,
+        "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -67,7 +67,7 @@
         "order": 2,
         "opacity": 1,
         "blur": 0,
-        "light": 0.95,
+        "light": 0.9,
         "shadow": {
           "width": 0.85,
           "height": 0.22,
@@ -160,16 +160,16 @@
           "width": 466,
           "height": 225
         },
-        "x": 0.45,
-        "y": 1.007,
-        "size": 0.152,
+        "x": 0.803,
+        "y": 1.0157,
+        "size": 0.19,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.92
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -178,7 +178,7 @@
         "order": 5,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 0.81,
         "shadow": {
           "width": 0.95,
           "height": 0.18,
@@ -197,16 +197,16 @@
           "width": 555,
           "height": 174
         },
-        "x": 0.46,
-        "y": 0.967,
-        "size": 0.1425,
+        "x": 0.4765,
+        "y": 0.9327,
+        "size": 0.2107,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.88
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -234,16 +234,16 @@
           "width": 214,
           "height": 238
         },
-        "x": 0.503,
-        "y": 0.917,
-        "size": 0.0418,
+        "x": 0.5317,
+        "y": 0.8896,
+        "size": 0.0706,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -266,16 +266,16 @@
           "width": 255,
           "height": 190
         },
-        "x": 0.428,
-        "y": 0.947,
-        "size": 0.0523,
+        "x": 0.4385,
+        "y": 0.9009,
+        "size": 0.0623,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -303,16 +303,16 @@
           "width": 253,
           "height": 190
         },
-        "x": 0.482,
-        "y": 0.952,
-        "size": 0.0494,
+        "x": 0.4883,
+        "y": 0.9015,
+        "size": 0.0594,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -340,16 +340,16 @@
           "width": 213,
           "height": 159
         },
-        "x": 0.38,
-        "y": 0.987,
-        "size": 0.0361,
+        "x": 0.3719,
+        "y": 0.712,
+        "size": 0.0242,
         "rotate": 0,
-        "flip": false,
+        "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -875,7 +875,7 @@
           "x": 0.5,
           "y": 0.75
         },
-        "depth": 92,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -913,7 +913,7 @@
           "x": 0.5,
           "y": 0.7
         },
-        "depth": 84,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1007,6 +1007,257 @@
           "seconds": 16.4896,
           "phase": 0.5543
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "incensario",
+        "name": "incensario",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/incensario.webp",
+          "width": 190,
+          "height": 172
+        },
+        "x": 0.9687,
+        "y": 0.778,
+        "size": 0.0645,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedra",
+        "name": "piedra",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/piedra.webp",
+          "width": 350,
+          "height": 187
+        },
+        "x": 0.1042,
+        "y": 0.7084,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.69,
+          "height": 0.5,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-4",
+        "name": "Pétalo cercano (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/petalo-1.webp",
+          "width": 142,
+          "height": 155
+        },
+        "x": 0.8242,
+        "y": 0.1828,
+        "size": 0.028,
+        "rotate": 2,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 59,
+        "parallax": {
+          "x": 1.0886,
+          "y": 0.999
+        },
+        "layer": "front",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10.4891,
+          "rotate": -10.5986,
+          "seconds": 34.5,
+          "phase": 0.52
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-near-5",
+        "name": "Pétalo cercano (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/petalo-1.webp",
+          "width": 142,
+          "height": 155
+        },
+        "x": 0.8543,
+        "y": 0.4396,
+        "size": 0.0185,
+        "rotate": -86,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 59,
+        "parallax": {
+          "x": 1.0886,
+          "y": 0.999
+        },
+        "layer": "front",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10.4891,
+          "rotate": -10.5986,
+          "seconds": 34.5,
+          "phase": 0.52
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "floor-blossom-a-2",
+        "name": "Pétalo en el suelo (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flores-caidas.webp",
+          "width": 531,
+          "height": 157
+        },
+        "x": 0.145,
+        "y": 0.92,
+        "size": 0.12,
+        "rotate": -3,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 23,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rice-grains-2",
+        "name": "Granos de arroz (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/granos-arroz.webp",
+          "width": 213,
+          "height": 159
+        },
+        "x": 0.3698,
+        "y": 0.9428,
+        "size": 0.0361,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "floor-blossom-a-3",
+        "name": "Pétalo en el suelo (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flores-caidas.webp",
+          "width": 531,
+          "height": 157
+        },
+        "x": 0.8914,
+        "y": 0.8881,
+        "size": 0.1004,
+        "rotate": -3,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.9,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": null,
         "visible": true,
         "locked": false
       }

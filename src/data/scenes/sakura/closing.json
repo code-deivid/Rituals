@@ -21,7 +21,7 @@
           "x": 0.5,
           "y": 0.97
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -49,16 +49,16 @@
           "width": 239,
           "height": 296
         },
-        "x": 0.215,
-        "y": 0.83,
-        "size": 0.058,
+        "x": 0.8336,
+        "y": 0.7085,
+        "size": 0.0371,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.96
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -123,16 +123,16 @@
           "width": 190,
           "height": 172
         },
-        "x": 0.243,
-        "y": 0.95,
-        "size": 0.055,
+        "x": 0.2406,
+        "y": 0.8979,
+        "size": 0.0938,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.94
         },
-        "depth": 5,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -169,7 +169,7 @@
           "x": 0.5,
           "y": 0.92
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -206,7 +206,7 @@
           "x": 0.5,
           "y": 0.88
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -234,8 +234,8 @@
           "width": 214,
           "height": 238
         },
-        "x": 0.905,
-        "y": 0.835,
+        "x": 0.9193,
+        "y": 0.8596,
         "size": 0.066,
         "rotate": 0,
         "flip": false,
@@ -243,7 +243,7 @@
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -266,8 +266,8 @@
           "width": 255,
           "height": 190
         },
-        "x": 0.8,
-        "y": 0.893,
+        "x": 0.8098,
+        "y": 0.8677,
         "size": 0.08,
         "rotate": 0,
         "flip": false,
@@ -275,7 +275,7 @@
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -303,8 +303,8 @@
           "width": 253,
           "height": 190
         },
-        "x": 0.877,
-        "y": 0.9,
+        "x": 0.8717,
+        "y": 0.8761,
         "size": 0.074,
         "rotate": 0,
         "flip": false,
@@ -312,7 +312,7 @@
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -340,8 +340,8 @@
           "width": 213,
           "height": 159
         },
-        "x": 0.762,
-        "y": 0.955,
+        "x": 0.7209,
+        "y": 0.863,
         "size": 0.042,
         "rotate": 0,
         "flip": false,
@@ -349,7 +349,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -372,16 +372,16 @@
           "width": 531,
           "height": 157
         },
-        "x": 0.665,
-        "y": 0.955,
-        "size": 0.12,
+        "x": 0.6507,
+        "y": 0.698,
+        "size": 0.0873,
         "rotate": -4,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -390,7 +390,7 @@
         "order": 11,
         "opacity": 1,
         "blur": 0,
-        "light": 0.95,
+        "light": 1.02,
         "shadow": {
           "width": 0.85,
           "height": 0.22,
@@ -976,8 +976,8 @@
           "width": 142,
           "height": 155
         },
-        "x": 0.05,
-        "y": 0.2,
+        "x": 0.0683,
+        "y": 0.3021,
         "size": 0.0274,
         "rotate": 35,
         "flip": true,
@@ -985,7 +985,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 55,
+        "depth": 31,
         "parallax": {
           "x": 1.1001,
           "y": 0.8679
@@ -1023,7 +1023,7 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 60,
+        "depth": 7,
         "parallax": {
           "x": 0.8789,
           "y": 0.9094
@@ -1099,7 +1099,7 @@
           "x": 0.5,
           "y": 0.75
         },
-        "depth": 92,
+        "depth": 15,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1128,8 +1128,8 @@
           "width": 312,
           "height": 233
         },
-        "x": 0.972,
-        "y": 0.995,
+        "x": 1.0017,
+        "y": 1.0138,
         "size": 0.09,
         "rotate": -10,
         "flip": false,
@@ -1137,7 +1137,7 @@
           "x": 0.5,
           "y": 0.7
         },
-        "depth": 86,
+        "depth": 20,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1166,16 +1166,16 @@
           "width": 142,
           "height": 155
         },
-        "x": 0.56,
-        "y": 0.985,
+        "x": 0.2452,
+        "y": 1.0103,
         "size": 0.0555,
         "rotate": -52,
-        "flip": false,
+        "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 105,
+        "depth": 59,
         "parallax": {
           "x": 1.1252,
           "y": 0.9118
@@ -1204,8 +1204,8 @@
           "width": 130,
           "height": 116
         },
-        "x": 0.985,
-        "y": 0.3,
+        "x": 0.8677,
+        "y": 0.3746,
         "size": 0.0484,
         "rotate": -55,
         "flip": false,
@@ -1231,6 +1231,352 @@
           "seconds": 19.5073,
           "phase": 0.8267
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "lantern-2",
+        "name": "Farol japonés (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/farol-japones.webp",
+          "width": 239,
+          "height": 296
+        },
+        "x": 0.1864,
+        "y": 0.7076,
+        "size": 0.0371,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.96
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.14,
+          "opacity": 0.42,
+          "offsetX": -0.1
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-fore-3",
+        "name": "Pétalo primer plano (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/petalo-1.webp",
+          "width": 142,
+          "height": 155
+        },
+        "x": 0.575,
+        "y": 1,
+        "size": 0.0555,
+        "rotate": -52,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 105,
+        "parallax": {
+          "x": 1.1252,
+          "y": 0.9118
+        },
+        "layer": "front",
+        "order": 8,
+        "opacity": 1,
+        "blur": 1.9,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 14.9909,
+          "y": 13.6858,
+          "rotate": -11.6534,
+          "seconds": 17.7397,
+          "phase": 0.021
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flor-cerezo",
+        "name": "flor-cerezo",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flor-cerezo.webp",
+          "width": 247,
+          "height": 225
+        },
+        "x": 0.5939,
+        "y": 0.6926,
+        "size": 0.0362,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "front",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flor-cerezo-2",
+        "name": "flor-cerezo (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flor-cerezo.webp",
+          "width": 247,
+          "height": 225
+        },
+        "x": 0.4086,
+        "y": 0.6866,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "front",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.94,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "floor-blossom-c-2",
+        "name": "Pétalo en el suelo (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flores-caidas.webp",
+          "width": 531,
+          "height": 157
+        },
+        "x": 0.68,
+        "y": 0.97,
+        "size": 0.12,
+        "rotate": -4,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "floor-blossom-c-3",
+        "name": "Pétalo en el suelo (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flores-caidas.webp",
+          "width": 531,
+          "height": 157
+        },
+        "x": 0.3509,
+        "y": 0.6884,
+        "size": 0.0873,
+        "rotate": -4,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.94,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedra",
+        "name": "piedra",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/piedra.webp",
+          "width": 350,
+          "height": 187
+        },
+        "x": 0.0333,
+        "y": 0.7809,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 30,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.89,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rice-grains-2",
+        "name": "Granos de arroz (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/granos-arroz.webp",
+          "width": 213,
+          "height": 159
+        },
+        "x": 0.3079,
+        "y": 0.8679,
+        "size": 0.042,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.71,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-izquierda",
+        "name": "rama-cerezo-izquierda",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/rama-cerezo-izquierda.webp",
+          "width": 1018,
+          "height": 484
+        },
+        "x": 0.0161,
+        "y": 0.23,
+        "size": 0.3605,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 11,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 32,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-derecha",
+        "name": "rama-cerezo-derecha",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/rama-cerezo-derecha.webp",
+          "width": 1036,
+          "height": 481
+        },
+        "x": 0.9975,
+        "y": 0.3291,
+        "size": 0.4,
+        "rotate": 46,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 7,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 33,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -2697,7 +3043,25 @@
     ]
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 0,
+        "scale": 1.235
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
     "mobile": null
   }

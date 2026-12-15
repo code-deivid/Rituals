@@ -5,44 +5,6 @@
   "breakpoints": {
     "desktop": [
       {
-        "id": "window-branch",
-        "name": "Rama de cerezo",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/rama-cerezo.webp",
-          "width": 956,
-          "height": 243
-        },
-        "x": 0.215,
-        "y": 0.06,
-        "size": 0.26,
-        "rotate": 12,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 14,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 1,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.9,
-        "shadow": null,
-        "drift": {
-          "x": 1.5,
-          "y": 1.5,
-          "rotate": 0.8,
-          "seconds": 19,
-          "phase": 0.4
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "stone-lantern",
         "name": "Farol de piedra",
         "asset": {
@@ -50,16 +12,16 @@
           "width": 287,
           "height": 349
         },
-        "x": 0.503,
-        "y": 0.655,
-        "size": 0.052,
+        "x": 0.4024,
+        "y": 0.5852,
+        "size": 0.0323,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.96
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -68,7 +30,7 @@
         "order": 2,
         "opacity": 1,
         "blur": 0,
-        "light": 0.92,
+        "light": 0.68,
         "shadow": {
           "width": 0.9,
           "height": 0.16,
@@ -87,67 +49,30 @@
           "width": 562,
           "height": 556
         },
-        "x": 0.925,
-        "y": 0.665,
-        "size": 0.115,
+        "x": 0.0041,
+        "y": 0.8985,
+        "size": 0.1765,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.97
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 3,
+        "order": 30,
         "opacity": 1,
         "blur": 0,
         "light": 1,
         "shadow": {
-          "width": 0.42,
-          "height": 0.1,
+          "width": 0.41,
+          "height": 0.76,
           "opacity": 0.5,
           "offsetX": -0.14
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "tray",
-        "name": "Bandeja lacada",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/bandeja-madera.webp",
-          "width": 468,
-          "height": 197
-        },
-        "x": 0.895,
-        "y": 0.705,
-        "size": 0.085,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.9
-        },
-        "depth": 3,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 4,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.95,
-          "height": 0.18,
-          "opacity": 0.5,
-          "offsetX": -0.06
         },
         "drift": null,
         "visible": true,
@@ -161,25 +86,25 @@
           "width": 331,
           "height": 292
         },
-        "x": 0.89,
-        "y": 0.69,
-        "size": 0.042,
+        "x": 0.1345,
+        "y": 0.6669,
+        "size": 0.0652,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.94
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 5,
+        "order": 4,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 0.99,
         "shadow": null,
         "drift": null,
         "visible": true,
@@ -208,7 +133,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 6,
+        "order": 5,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -245,7 +170,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 7,
+        "order": 6,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -282,7 +207,7 @@
           "y": 0.15
         },
         "layer": "back",
-        "order": 8,
+        "order": 7,
         "opacity": 1,
         "blur": 0,
         "light": 0.95,
@@ -304,10 +229,47 @@
           "width": 170,
           "height": 111
         },
-        "x": 0.9,
-        "y": 0.9,
+        "x": 0.8177,
+        "y": 0.9138,
         "size": 0.018,
         "rotate": -50,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 2,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "floor-petal-l1",
+        "name": "Pétalo en el suelo",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-3.webp",
+          "width": 144,
+          "height": 128
+        },
+        "x": 0.0328,
+        "y": 0.8048,
+        "size": 0.014,
+        "rotate": 15,
         "flip": false,
         "anchor": {
           "x": 0.5,
@@ -334,17 +296,17 @@
         "locked": false
       },
       {
-        "id": "floor-petal-l1",
+        "id": "floor-petal-l2",
         "name": "Pétalo en el suelo",
         "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-3.webp",
-          "width": 144,
-          "height": 128
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
         },
-        "x": 0.045,
-        "y": 0.865,
+        "x": 0.4911,
+        "y": 0.8222,
         "size": 0.014,
-        "rotate": 15,
+        "rotate": -25,
         "flip": false,
         "anchor": {
           "x": 0.5,
@@ -371,17 +333,17 @@
         "locked": false
       },
       {
-        "id": "floor-petal-l2",
+        "id": "floor-petal-l3",
         "name": "Pétalo en el suelo",
         "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
-          "width": 165,
-          "height": 122
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
         },
-        "x": 0.47,
-        "y": 0.84,
-        "size": 0.014,
-        "rotate": -25,
+        "x": 0.3109,
+        "y": 0.9038,
+        "size": 0.013,
+        "rotate": 75,
         "flip": false,
         "anchor": {
           "x": 0.5,
@@ -408,23 +370,23 @@
         "locked": false
       },
       {
-        "id": "floor-petal-l3",
-        "name": "Pétalo en el suelo",
+        "id": "silk",
+        "name": "Seda burdeos",
         "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
-          "width": 154,
-          "height": 107
+          "src": "/images/scenes/yozakura/parallax/tela-seda.webp",
+          "width": 821,
+          "height": 354
         },
-        "x": 0.42,
-        "y": 0.885,
-        "size": 0.013,
-        "rotate": 75,
+        "x": 0.0597,
+        "y": 0.9908,
+        "size": 0.1798,
+        "rotate": -3.4,
         "flip": false,
         "anchor": {
           "x": 0.5,
-          "y": 0.5
+          "y": 0.9
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -433,49 +395,12 @@
         "order": 12,
         "opacity": 1,
         "blur": 0,
-        "light": 0.95,
-        "shadow": {
-          "width": 0.85,
-          "height": 0.22,
-          "opacity": 0.25,
-          "offsetX": 0
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "silk",
-        "name": "Seda burdeos",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/tela-seda.webp",
-          "width": 821,
-          "height": 354
-        },
-        "x": 0.15,
-        "y": 0.995,
-        "size": 0.2,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.9
-        },
-        "depth": 4,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 13,
-        "opacity": 1,
-        "blur": 0,
         "light": 1.05,
         "shadow": {
-          "width": 0.9,
-          "height": 0.15,
-          "opacity": 0.4,
-          "offsetX": -0.04
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
         },
         "drift": null,
         "visible": true,
@@ -489,22 +414,22 @@
           "width": 290,
           "height": 204
         },
-        "x": 0.14,
-        "y": 0.955,
-        "size": 0.068,
+        "x": 0.107,
+        "y": 0.9645,
+        "size": 0.0725,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.95
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 14,
+        "order": 36,
         "opacity": 1,
         "blur": 0,
         "light": 1.05,
@@ -526,8 +451,8 @@
           "width": 207,
           "height": 113
         },
-        "x": 0.215,
-        "y": 0.975,
+        "x": 0.1747,
+        "y": 0.9569,
         "size": 0.04,
         "rotate": 0,
         "flip": false,
@@ -535,13 +460,13 @@
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 4,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 15,
+        "order": 13,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -558,22 +483,22 @@
           "width": 255,
           "height": 177
         },
-        "x": 0.36,
-        "y": 0.955,
-        "size": 0.05,
-        "rotate": -18,
+        "x": 0.1729,
+        "y": 0.6023,
+        "size": 0.0374,
+        "rotate": 27.6,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 3,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 16,
+        "order": 14,
         "opacity": 1,
         "blur": 0,
         "light": 0.9,
@@ -610,7 +535,7 @@
           "y": 0.9067
         },
         "layer": "back",
-        "order": 17,
+        "order": 15,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -648,7 +573,7 @@
           "y": 0.9745
         },
         "layer": "back",
-        "order": 18,
+        "order": 16,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -686,7 +611,7 @@
           "y": 0.9778
         },
         "layer": "back",
-        "order": 19,
+        "order": 17,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -724,7 +649,7 @@
           "y": 0.8936
         },
         "layer": "back",
-        "order": 20,
+        "order": 18,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -762,7 +687,7 @@
           "y": 1.0646
         },
         "layer": "back",
-        "order": 21,
+        "order": 19,
         "opacity": 1,
         "blur": 0,
         "light": 0.8,
@@ -785,8 +710,8 @@
           "width": 170,
           "height": 111
         },
-        "x": 0.36,
-        "y": 0.42,
+        "x": 0.3972,
+        "y": 0.4524,
         "size": 0.0173,
         "rotate": 15,
         "flip": true,
@@ -799,7 +724,7 @@
           "x": 0.8648,
           "y": 1.0523
         },
-        "layer": "back",
+        "layer": "front",
         "order": 22,
         "opacity": 1,
         "blur": 0,
@@ -823,8 +748,8 @@
           "width": 154,
           "height": 107
         },
-        "x": 0.05,
-        "y": 0.6,
+        "x": 0.058,
+        "y": 0.5075,
         "size": 0.0165,
         "rotate": -63,
         "flip": false,
@@ -838,7 +763,7 @@
           "y": 0.9488
         },
         "layer": "back",
-        "order": 23,
+        "order": 20,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -876,7 +801,7 @@
           "y": 0.8865
         },
         "layer": "back",
-        "order": 24,
+        "order": 21,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -914,7 +839,7 @@
           "y": 1.0981
         },
         "layer": "back",
-        "order": 25,
+        "order": 23,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -937,8 +862,8 @@
           "width": 153,
           "height": 125
         },
-        "x": 0.3,
-        "y": 0.1,
+        "x": 0.0076,
+        "y": 0.3616,
         "size": 0.0297,
         "rotate": -42,
         "flip": true,
@@ -1013,8 +938,8 @@
           "width": 768,
           "height": 427
         },
-        "x": 0.985,
-        "y": 0.985,
+        "x": 0.9646,
+        "y": 0.3247,
         "size": 0.2,
         "rotate": -14,
         "flip": false,
@@ -1022,7 +947,7 @@
           "x": 0.5,
           "y": 0.7
         },
-        "depth": 92,
+        "depth": 14,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1116,6 +1041,476 @@
           "seconds": 20.3078,
           "phase": 0.0673
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedra",
+        "name": "piedra",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/piedra.webp",
+          "width": 441,
+          "height": 255
+        },
+        "x": 0.522,
+        "y": 0.9402,
+        "size": 0.07,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0.3,
+        "light": 0.74,
+        "shadow": {
+          "width": 0.5,
+          "height": 0,
+          "opacity": 0.57,
+          "offsetX": -0.38
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-5",
+        "name": "Pétalo medio (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-4.webp",
+          "width": 170,
+          "height": 111
+        },
+        "x": 0.1394,
+        "y": 0.4888,
+        "size": 0.0241,
+        "rotate": 15,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 28,
+        "parallax": {
+          "x": 0.8648,
+          "y": 1.0523
+        },
+        "layer": "front",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.88,
+        "shadow": null,
+        "drift": {
+          "x": 8.5033,
+          "y": 7.7803,
+          "rotate": -7.6392,
+          "seconds": 20.2164,
+          "phase": 0.1112
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-caidas",
+        "name": "flores-caidas",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/flores-caidas.webp",
+          "width": 350,
+          "height": 157
+        },
+        "x": 0.917,
+        "y": 0.896,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.84,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-japones",
+        "name": "farol-japones",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/farol-japones.webp",
+          "width": 241,
+          "height": 421
+        },
+        "x": -0.0021,
+        "y": 0.6108,
+        "size": 0.065,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 26,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedra-2",
+        "name": "piedra",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/piedra.webp",
+          "width": 441,
+          "height": 255
+        },
+        "x": 0.0948,
+        "y": 0.6759,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0.2,
+        "light": 1.31,
+        "shadow": {
+          "width": 1.23,
+          "height": 0.81,
+          "opacity": 0.5,
+          "offsetX": -0.08
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo",
+        "name": "rama-cerezo",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/rama-cerezo.webp",
+          "width": 956,
+          "height": 243
+        },
+        "x": 0.4149,
+        "y": 0.6845,
+        "size": 0.0958,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tray-2",
+        "name": "Bandeja lacada (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/bandeja-madera.webp",
+          "width": 468,
+          "height": 197
+        },
+        "x": 0.8766,
+        "y": 0.8769,
+        "size": 0.0881,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.9
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0.7,
+        "light": 0.72,
+        "shadow": {
+          "width": 0.16,
+          "height": 0.18,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "vase-2",
+        "name": "Jarrón lacado (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/jarron-cerezo.webp",
+          "width": 562,
+          "height": 556
+        },
+        "x": 0.9017,
+        "y": 0.8591,
+        "size": 0.1936,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.97
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 31,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": {
+          "width": 0.41,
+          "height": 0.76,
+          "opacity": 0.5,
+          "offsetX": -0.14
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-far-6",
+        "name": "Pétalo lejano (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.7413,
+        "y": 0.1422,
+        "size": 0.0112,
+        "rotate": -13,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 11,
+        "parallax": {
+          "x": 0.9197,
+          "y": 0.8936
+        },
+        "layer": "back",
+        "order": 32,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.8,
+        "shadow": null,
+        "drift": {
+          "x": 4.824,
+          "y": -5.0011,
+          "rotate": -4.1584,
+          "seconds": 22.7221,
+          "phase": 0.4919
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-6",
+        "name": "Pétalo medio (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.842,
+        "y": 0.0846,
+        "size": 0.0165,
+        "rotate": -12,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 32,
+        "parallax": {
+          "x": 0.9015,
+          "y": 1.0981
+        },
+        "layer": "back",
+        "order": 33,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.88,
+        "shadow": null,
+        "drift": {
+          "x": -8.7607,
+          "y": 7.0505,
+          "rotate": -6.9404,
+          "seconds": 17.7823,
+          "phase": 0.2008
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petal-mid-7",
+        "name": "Pétalo medio (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.8049,
+        "y": 0.45,
+        "size": 0.0165,
+        "rotate": -12,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 32,
+        "parallax": {
+          "x": 0.9015,
+          "y": 1.0981
+        },
+        "layer": "back",
+        "order": 34,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.88,
+        "shadow": null,
+        "drift": {
+          "x": -8.7607,
+          "y": 7.0505,
+          "rotate": -6.9404,
+          "seconds": 17.7823,
+          "phase": 0.2008
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-extracto-arroz",
+        "name": "cuenco-extracto-arroz",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/cuenco-extracto-arroz.webp",
+          "width": 260,
+          "height": 182
+        },
+        "x": 0.0562,
+        "y": 0.9007,
+        "size": 0.0464,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 35,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-derecha",
+        "name": "rama-cerezo-derecha",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/rama-cerezo-derecha.webp",
+          "width": 531,
+          "height": 448
+        },
+        "x": 0.0074,
+        "y": 0.2006,
+        "size": 0.1193,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 16,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 37,
+        "opacity": 1,
+        "blur": 1.5,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -2506,7 +2901,25 @@
     ]
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 0,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
     "mobile": null
   }

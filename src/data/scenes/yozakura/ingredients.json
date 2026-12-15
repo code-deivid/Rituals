@@ -5,118 +5,6 @@
   "breakpoints": {
     "desktop": [
       {
-        "id": "branch",
-        "name": "Rama de cerezo",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/rama-cerezo-izquierda.webp",
-          "width": 494,
-          "height": 457
-        },
-        "x": -0.01,
-        "y": -0.03,
-        "size": 0.22,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0,
-          "y": 0
-        },
-        "depth": 55,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "front",
-        "order": 1,
-        "opacity": 1,
-        "blur": 1,
-        "light": 0.8,
-        "shadow": null,
-        "drift": {
-          "x": 2,
-          "y": 2,
-          "rotate": 0.9,
-          "seconds": 18,
-          "phase": 0.2
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "floor-petal-1",
-        "name": "Pétalo en el suelo",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
-          "width": 154,
-          "height": 107
-        },
-        "x": 0.16,
-        "y": 0.8,
-        "size": 0.012,
-        "rotate": 20,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 2,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 1,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.95,
-        "shadow": {
-          "width": 0.85,
-          "height": 0.22,
-          "opacity": 0.25,
-          "offsetX": 0
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "floor-petal-2",
-        "name": "Pétalo en el suelo",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-5.webp",
-          "width": 147,
-          "height": 133
-        },
-        "x": 0.3,
-        "y": 0.9,
-        "size": 0.014,
-        "rotate": -40,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 2,
-        "parallax": {
-          "x": 1,
-          "y": 0.15
-        },
-        "layer": "back",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.95,
-        "shadow": {
-          "width": 0.85,
-          "height": 0.22,
-          "opacity": 0.25,
-          "offsetX": 0
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "floor-petal-3",
         "name": "Pétalo en el suelo",
         "asset": {
@@ -149,273 +37,1218 @@
           "opacity": 0.25,
           "offsetX": 0
         },
-        "drift": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0
+        },
         "visible": true,
         "locked": false
       },
       {
-        "id": "petal-far-1",
-        "name": "Pétalo lejano",
+        "id": "floor-petal-2",
+        "name": "Pétalo en el suelo (copia)",
         "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-3.webp",
-          "width": 144,
-          "height": 128
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
         },
-        "x": 0.12,
-        "y": 0.3,
-        "size": 0.0096,
-        "rotate": 75,
+        "x": 0.1712,
+        "y": 0.8763,
+        "size": 0.014,
+        "rotate": 60,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 11,
+        "depth": 2,
         "parallax": {
-          "x": 0.9949,
-          "y": 1.1191
+          "x": 1,
+          "y": 0.15
         },
         "layer": "back",
         "order": 4,
         "opacity": 1,
         "blur": 0,
-        "light": 0.75,
-        "shadow": null,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
         "drift": {
-          "x": -5.6815,
-          "y": 4.4941,
-          "rotate": 4.5654,
-          "seconds": 24.8485,
-          "phase": 0.1461
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0
         },
         "visible": true,
         "locked": false
       },
       {
-        "id": "petal-far-2",
-        "name": "Pétalo lejano",
+        "id": "floor-petal-4",
+        "name": "Pétalo en el suelo (copia) (copia)",
         "asset": {
           "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
           "width": 153,
           "height": 125
         },
-        "x": 0.2,
-        "y": 0.52,
-        "size": 0.0112,
-        "rotate": -48,
+        "x": 0.1388,
+        "y": 0.675,
+        "size": 0.014,
+        "rotate": 60,
         "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 11,
+        "depth": 2,
         "parallax": {
-          "x": 1.1094,
-          "y": 0.8831
+          "x": 1,
+          "y": 0.15
         },
         "layer": "back",
         "order": 5,
         "opacity": 1,
         "blur": 0,
-        "light": 0.75,
-        "shadow": null,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
         "drift": {
-          "x": 5.2189,
-          "y": 5.505,
-          "rotate": -5.6934,
-          "seconds": 23.0554,
-          "phase": 0.5066
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0
         },
         "visible": true,
         "locked": false
       },
       {
-        "id": "petal-far-3",
-        "name": "Pétalo lejano",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-5.webp",
-          "width": 147,
-          "height": 133
-        },
-        "x": 0.86,
-        "y": 0.3,
-        "size": 0.0112,
-        "rotate": 49,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 9,
-        "parallax": {
-          "x": 1.1073,
-          "y": 0.9494
-        },
-        "layer": "back",
-        "order": 6,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.75,
-        "shadow": null,
-        "drift": {
-          "x": 5.8344,
-          "y": 5.775,
-          "rotate": -4.5306,
-          "seconds": 23.8599,
-          "phase": 0.4121
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "petal-mid-1",
-        "name": "Pétalo medio",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
-          "width": 165,
-          "height": 122
-        },
-        "x": 0.08,
-        "y": 0.66,
-        "size": 0.018,
-        "rotate": 9,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 28,
-        "parallax": {
-          "x": 0.9941,
-          "y": 1.0023
-        },
-        "layer": "back",
-        "order": 7,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.8,
-        "shadow": null,
-        "drift": {
-          "x": 8.9235,
-          "y": 8.2903,
-          "rotate": 6.6436,
-          "seconds": 19.5718,
-          "phase": 0.1522
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "petal-mid-2",
-        "name": "Pétalo medio",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
-          "width": 154,
-          "height": 107
-        },
-        "x": 0.92,
-        "y": 0.6,
-        "size": 0.0165,
-        "rotate": 30,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 27,
-        "parallax": {
-          "x": 0.9506,
-          "y": 1.1152
-        },
-        "layer": "back",
-        "order": 8,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.8,
-        "shadow": null,
-        "drift": {
-          "x": 7.1245,
-          "y": 9.553,
-          "rotate": -7.2777,
-          "seconds": 17.0933,
-          "phase": 0.7112
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "petal-near-1",
-        "name": "Pétalo cercano",
-        "asset": {
-          "src": "/images/scenes/yozakura/parallax/petalo-4.webp",
-          "width": 170,
-          "height": 111
-        },
-        "x": 0.05,
-        "y": 0.42,
-        "size": 0.0283,
-        "rotate": 73,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 48,
-        "parallax": {
-          "x": 0.918,
-          "y": 0.9341
-        },
-        "layer": "front",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.85,
-        "shadow": null,
-        "drift": {
-          "x": 11.1239,
-          "y": -9.5057,
-          "rotate": -10.0335,
-          "seconds": 14.2562,
-          "phase": 0.6494
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "petal-fore-1",
-        "name": "Pétalo primer plano",
+        "id": "floor-petal-5",
+        "name": "Pétalo en el suelo (copia) (copia) (copia)",
         "asset": {
           "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
           "width": 153,
           "height": 125
         },
-        "x": 0.97,
-        "y": 0.9,
-        "size": 0.0474,
-        "rotate": -34,
+        "x": 0.1096,
+        "y": 0.7959,
+        "size": 0.014,
+        "rotate": 1,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 2,
+        "parallax": {
+          "x": 1,
+          "y": 0.15
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": {
+          "width": 0.85,
+          "height": 0.22,
+          "opacity": 0.25,
+          "offsetX": 0
+        },
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-2",
+        "name": "petalo-2",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.0466,
+        "y": 0.6418,
+        "size": 0.022,
+        "rotate": -110.5,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 80,
+        "depth": 0,
         "parallax": {
-          "x": 1.1262,
-          "y": 1.1008
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-3",
+        "name": "petalo-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.8683,
+        "y": 0.7643,
+        "size": 0.0187,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-4",
+        "name": "petalo-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.0863,
+        "y": 0.2847,
+        "size": 0.0129,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-5",
+        "name": "petalo-2 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.9139,
+        "y": 0.373,
+        "size": 0.022,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-6",
+        "name": "petalo-2 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.1501,
+        "y": 0.4144,
+        "size": 0.0134,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 11,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-7",
+        "name": "petalo-2 (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.2341,
+        "y": 0.9179,
+        "size": 0.037,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
         },
         "layer": "front",
-        "order": 3,
+        "order": 12,
         "opacity": 1,
-        "blur": 1.9,
+        "blur": 1.8,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-5-2",
+        "name": "petalo-5",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-5.webp",
+          "width": 147,
+          "height": 133
+        },
+        "x": 0.7537,
+        "y": 0.9245,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 1.8,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.94
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-caidas",
+        "name": "flores-caidas",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/flores-caidas.webp",
+          "width": 350,
+          "height": 157
+        },
+        "x": 0.0958,
+        "y": 0.9181,
+        "size": 0.0625,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-caidas-2",
+        "name": "flores-caidas (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/flores-caidas.webp",
+          "width": 350,
+          "height": 157
+        },
+        "x": 0.8721,
+        "y": 0.9132,
+        "size": 0.0625,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-5-3",
+        "name": "petalo-5 (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-5.webp",
+          "width": 147,
+          "height": 133
+        },
+        "x": 0.0324,
+        "y": 0.786,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 1.8,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.94
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-6-2",
+        "name": "petalo-6",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.0879,
+        "y": 0.4732,
+        "size": 0.0242,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 16,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0.07
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-6-3",
+        "name": "petalo-6 (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.8632,
+        "y": 0.4028,
+        "size": 0.0178,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 17,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0.07
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-8",
+        "name": "petalo-2 (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.9605,
+        "y": 0.9394,
+        "size": 0.037,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "front",
+        "order": 13,
+        "opacity": 1,
+        "blur": 1.8,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-6-4",
+        "name": "petalo-6 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-6.webp",
+          "width": 165,
+          "height": 122
+        },
+        "x": 0.9683,
+        "y": 0.5252,
+        "size": 0.0218,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 18,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.85,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 40,
+          "phase": 0.07
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-9",
+        "name": "petalo-2 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-2.webp",
+          "width": 154,
+          "height": 107
+        },
+        "x": 0.6912,
+        "y": 0.5116,
+        "size": 0.0129,
+        "rotate": -144,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 19,
+        "opacity": 1,
+        "blur": 0,
         "light": 0.8,
         "shadow": null,
         "drift": {
-          "x": -14.8762,
-          "y": 14.1732,
-          "rotate": 14.6342,
-          "seconds": 18.4964,
-          "phase": 0.5775
+          "x": 30,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.88
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-derecha",
+        "name": "rama-cerezo-derecha",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/rama-cerezo-derecha.webp",
+          "width": 531,
+          "height": 448
+        },
+        "x": 0.0277,
+        "y": 0.3278,
+        "size": 0.1695,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-derecha-2",
+        "name": "rama-cerezo-derecha (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/rama-cerezo-derecha.webp",
+          "width": 531,
+          "height": 448
+        },
+        "x": 1.022,
+        "y": 0.2986,
+        "size": 0.192,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.8,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "conjunto-flores",
+        "name": "conjunto-flores",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/conjunto-flores.webp",
+          "width": 350,
+          "height": 284
+        },
+        "x": 0.006,
+        "y": 0.9706,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.74,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-1",
+        "name": "petalo-1",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.8179,
+        "y": 0.7233,
+        "size": 0.0132,
+        "rotate": -32.5,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 23,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-11",
+        "name": "petalo-1 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.563,
+        "y": 0.4708,
+        "size": 0.024,
+        "rotate": 48,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-12",
+        "name": "petalo-1 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.7118,
+        "y": 0.7663,
+        "size": 0.0132,
+        "rotate": -122,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 26,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-13",
+        "name": "petalo-1 (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.4313,
+        "y": 0.5003,
+        "size": 0.0167,
+        "rotate": -122,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 27,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-14",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.3569,
+        "y": 0.3937,
+        "size": 0.0213,
+        "rotate": -122,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 28,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-15",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.2015,
+        "y": 0.2843,
+        "size": 0.0132,
+        "rotate": -122,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 29,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-16",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.8755,
+        "y": 0.2383,
+        "size": 0.0132,
+        "rotate": -122,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 30,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-18",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.0728,
+        "y": 0.7451,
+        "size": 0.0132,
+        "rotate": -122,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 32,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-19",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.2991,
+        "y": 0.8429,
+        "size": 0.012,
+        "rotate": -180,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 33,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-20",
+        "name": "petalo-1 (copia) (copia) (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/petalo-1.webp",
+          "width": 153,
+          "height": 125
+        },
+        "x": 0.9127,
+        "y": 0.6467,
+        "size": 0.0213,
+        "rotate": -122,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 34,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 30,
+          "seconds": 16,
+          "phase": 0.88
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "conjunto-flores-2",
+        "name": "conjunto-flores (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/conjunto-flores.webp",
+          "width": 350,
+          "height": 284
+        },
+        "x": 0.9937,
+        "y": 0.9738,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 35,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.61,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -790,19 +1623,19 @@
   "background": {
     "src": "/images/scenes/yozakura/ingredients.webp",
     "lighting": {
-      "exposure": 0.62,
-      "key": 0.55,
-      "keyTint": "#ffc993",
-      "rim": 1.3,
-      "rimTint": "#d8b8ff",
-      "accentIntensity": 0.45
+      "exposure": 0.2,
+      "key": 0.56,
+      "keyTint": "#fff1e2",
+      "rim": 2,
+      "rimTint": "#fff1e2",
+      "accentIntensity": 0
     },
     "palette": {
-      "text": "#f7edf3",
-      "muted": "rgb(247 237 243 / 84%)",
+      "text": "#fffaf3",
+      "muted": "rgb(255 248 238 / 88%)",
       "accent": "#DCB672"
     },
-    "scrim": 0.3,
-    "glow": 0.12
+    "scrim": 0.01,
+    "glow": 0
   }
 }
