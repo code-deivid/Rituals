@@ -938,12 +938,12 @@
     "mobile": {
       "product": {
         "x": 0,
-        "y": 0.0261,
+        "y": -0.0346,
         "z": 0,
         "rotateX": 0,
         "rotateY": 1.5,
         "rotateZ": 0,
-        "scale": 1.785
+        "scale": 1.17
       },
       "backdrop": {
         "focusX": null,
@@ -951,7 +951,7 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
     }
   }
