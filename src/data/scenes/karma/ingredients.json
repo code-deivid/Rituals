@@ -3,7 +3,84 @@
   "collection": "karma",
   "zone": "ingredients",
   "breakpoints": {
-    "desktop": [],
+    "desktop": [
+      {
+        "id": "farol-mediterraneo",
+        "name": "farol-mediterraneo",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/farol-mediterraneo.webp",
+          "width": 502,
+          "height": 768
+        },
+        "x": 0.2546,
+        "y": 0.7094,
+        "size": 0.0299,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.44
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-mediterraneo-2",
+        "name": "farol-mediterraneo (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/farol-mediterraneo.webp",
+          "width": 502,
+          "height": 768
+        },
+        "x": 0.8521,
+        "y": 0.7128,
+        "size": 0.0299,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.41
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ],
     "tablet": null,
     "mobile": null
   },

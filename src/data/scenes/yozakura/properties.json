@@ -395,7 +395,7 @@
         "order": 12,
         "opacity": 1,
         "blur": 0,
-        "light": 1.05,
+        "light": 0.72,
         "shadow": {
           "width": 1.05,
           "height": 0.16,
@@ -432,7 +432,7 @@
         "order": 36,
         "opacity": 1,
         "blur": 0,
-        "light": 1.05,
+        "light": 0.89,
         "shadow": {
           "width": 0.9,
           "height": 0.16,
@@ -1476,7 +1476,7 @@
         "order": 35,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 0.78,
         "shadow": null,
         "drift": null,
         "visible": true,
@@ -2921,6 +2921,24 @@
       }
     },
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": -0.0057,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": -7,
+        "rotateZ": 0,
+        "scale": 1.56
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": 2
+      }
+    }
   }
 }

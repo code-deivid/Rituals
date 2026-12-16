@@ -3192,6 +3192,24 @@
       }
     },
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": 0,
+        "y": 0.0203,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 1.5,
+        "rotateZ": 0,
+        "scale": 1.53
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    }
   }
 }

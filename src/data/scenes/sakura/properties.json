@@ -2503,6 +2503,24 @@
   "staging": {
     "desktop": null,
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": -6.5,
+        "rotateZ": 0,
+        "scale": 1.48
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    }
   }
 }

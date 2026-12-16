@@ -3,23 +3,118 @@
   "collection": "mehr",
   "zone": "ingredients",
   "breakpoints": {
-    "desktop": [],
+    "desktop": [
+      {
+        "id": "farol-laton",
+        "name": "farol-laton",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/farol-laton.webp",
+          "width": 138,
+          "height": 231
+        },
+        "x": 0.1382,
+        "y": 0.7256,
+        "size": 0.0279,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-laton-2",
+        "name": "farol-laton (copia)",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/farol-laton.webp",
+          "width": 138,
+          "height": 231
+        },
+        "x": 0.8601,
+        "y": 0.7244,
+        "size": 0.0279,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ],
     "tablet": null,
     "mobile": null
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 1.5,
+        "rotateZ": 0,
+        "scale": 1
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
     "mobile": null
   },
   "background": {
     "src": "/images/scenes/mehr/ingredients.webp",
     "lighting": {
-      "exposure": 0.8,
+      "exposure": 0.31,
       "key": 1,
-      "keyTint": "#ffe2bf",
-      "rim": 0.95,
-      "rimTint": "#ffe6c8",
+      "keyTint": "#F8DB98",
+      "rim": 1.69,
+      "rimTint": "#F8DB98",
       "accentIntensity": 0.2
     },
     "palette": {
@@ -27,7 +122,7 @@
       "muted": "#341a0b",
       "accent": "#4a2008"
     },
-    "scrim": 0.45,
+    "scrim": 0.06,
     "glow": 0
   }
 }

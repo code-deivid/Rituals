@@ -3,13 +3,956 @@
   "collection": "karma",
   "zone": "closing",
   "breakpoints": {
-    "desktop": [],
+    "desktop": [
+      {
+        "id": "cuenco-piedra-loto-flotante",
+        "name": "cuenco-piedra-loto-flotante",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/cuenco-piedra-loto-flotante.webp",
+          "width": 768,
+          "height": 492
+        },
+        "x": 0.8719,
+        "y": 0.8978,
+        "size": 0.1163,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 3,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.4
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "bandeja-travertino",
+        "name": "bandeja-travertino",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/bandeja-travertino.webp",
+          "width": 768,
+          "height": 344
+        },
+        "x": 0.8042,
+        "y": 0.7932,
+        "size": 0.0928,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.3
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tela-seda-turquesa",
+        "name": "tela-seda-turquesa",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/tela-seda-turquesa.webp",
+          "width": 768,
+          "height": 371
+        },
+        "x": 0.9092,
+        "y": 0.901,
+        "size": 0.211,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.31
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "jarron-turquesa",
+        "name": "jarron-turquesa",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/jarron-turquesa.webp",
+          "width": 764,
+          "height": 768
+        },
+        "x": 0.9213,
+        "y": 0.7654,
+        "size": 0.0861,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 0,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "jarron-blanco-loto",
+        "name": "jarron-blanco-loto",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/jarron-blanco-loto.webp",
+          "width": 768,
+          "height": 768
+        },
+        "x": 0.0837,
+        "y": 0.7051,
+        "size": 0.1439,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.41
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedras-redondeadas",
+        "name": "piedras-redondeadas",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/piedras-redondeadas.webp",
+          "width": 768,
+          "height": 429
+        },
+        "x": 0.3397,
+        "y": 0.7076,
+        "size": 0.0788,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.35
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-petalos-caidos",
+        "name": "flores-petalos-caidos",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/flores-petalos-caidos.webp",
+          "width": 768,
+          "height": 382
+        },
+        "x": 0.657,
+        "y": 0.7014,
+        "size": 0.0962,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.2
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tetera-porcelana",
+        "name": "tetera-porcelana",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/tetera-porcelana.webp",
+          "width": 768,
+          "height": 645
+        },
+        "x": 0.1388,
+        "y": 0.8791,
+        "size": 0.1172,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.95,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-04",
+        "name": "petalo-loto-04",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.0297,
+        "y": 0.8872,
+        "size": 0.0488,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 2.4,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-2",
+        "name": "petalo-loto-04 (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.7695,
+        "y": 0.904,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-3",
+        "name": "petalo-loto-04 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.7471,
+        "y": 0.3814,
+        "size": 0.0234,
+        "rotate": 20.5,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 24,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 11,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-4",
+        "name": "petalo-loto-04 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.8079,
+        "y": 0.476,
+        "size": 0.0143,
+        "rotate": -87.5,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 13,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "conjunto-loto-izquierda",
+        "name": "conjunto-loto-izquierda",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/conjunto-loto-izquierda.webp",
+          "width": 768,
+          "height": 514
+        },
+        "x": 0.2218,
+        "y": 0.7672,
+        "size": 0.0884,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.91,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.33
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-05",
+        "name": "petalo-loto-05",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-05.webp",
+          "width": 384,
+          "height": 512
+        },
+        "x": 0.163,
+        "y": 0.3409,
+        "size": 0.0178,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 11,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-5",
+        "name": "petalo-loto-05 (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-05.webp",
+          "width": 384,
+          "height": 512
+        },
+        "x": 0.2664,
+        "y": 0.3727,
+        "size": 0.0124,
+        "rotate": 48.5,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 11,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-6",
+        "name": "petalo-loto-05 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-05.webp",
+          "width": 384,
+          "height": 512
+        },
+        "x": 0.6618,
+        "y": 0.3796,
+        "size": 0.0124,
+        "rotate": 48.5,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 16,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 11,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-7",
+        "name": "petalo-loto-05 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-05.webp",
+          "width": 384,
+          "height": 512
+        },
+        "x": 0.7118,
+        "y": 0.604,
+        "size": 0.0124,
+        "rotate": 48.5,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 17,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 11,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-8",
+        "name": "petalo-loto-05 (copia) (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-05.webp",
+          "width": 384,
+          "height": 512
+        },
+        "x": 0.8131,
+        "y": 0.5239,
+        "size": 0.0086,
+        "rotate": -10,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 18,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 11,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-9",
+        "name": "petalo-loto-04 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.1979,
+        "y": 0.5114,
+        "size": 0.0234,
+        "rotate": 20.5,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 24,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-10",
+        "name": "petalo-loto-04 (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/petalo-loto-04.webp",
+          "width": 450,
+          "height": 512
+        },
+        "x": 0.2479,
+        "y": 0.9171,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 9.5,
+          "phase": 0.92
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tela-lino-blanco",
+        "name": "tela-lino-blanco",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/tela-lino-blanco.webp",
+          "width": 768,
+          "height": 396
+        },
+        "x": 0.649,
+        "y": 0.9974,
+        "size": 0.158,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0.8,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "velas-soporte-piedra",
+        "name": "velas-soporte-piedra",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/velas-soporte-piedra.webp",
+          "width": 768,
+          "height": 736
+        },
+        "x": 0.9569,
+        "y": 0.8928,
+        "size": 0.0863,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.42
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "conchas-marinas-2",
+        "name": "conchas-marinas (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/conchas-marinas.webp",
+          "width": 768,
+          "height": 386
+        },
+        "x": 0.8184,
+        "y": 0.787,
+        "size": 0.0325,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 24,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.2
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "conchas-marinas-3",
+        "name": "conchas-marinas (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/karma/parallax/conchas-marinas.webp",
+          "width": 768,
+          "height": 386
+        },
+        "x": 0.7878,
+        "y": 0.7883,
+        "size": 0.0325,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 25,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.2
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ],
     "tablet": null,
     "mobile": null
   },
   "staging": {
-    "desktop": null,
+    "desktop": {
+      "product": {
+        "x": 0,
+        "y": 0.0261,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 1.5,
+        "rotateZ": 0,
+        "scale": 1.415
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": 0,
+        "y": 0.0261,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 1.5,
+        "rotateZ": 0,
+        "scale": 1.785
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    }
   }
 }

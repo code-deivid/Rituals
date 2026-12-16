@@ -126,8 +126,8 @@
           "width": 452,
           "height": 434
         },
-        "x": 0.1901,
-        "y": 0.743,
+        "x": 0.1731,
+        "y": 0.7462,
         "size": 0.0469,
         "rotate": 0,
         "flip": false,
@@ -140,7 +140,7 @@
           "x": 1,
           "y": 1
         },
-        "layer": "front",
+        "layer": "back",
         "order": 4,
         "opacity": 1,
         "blur": 0,
@@ -735,38 +735,6 @@
         "locked": false
       },
       {
-        "id": "06-conjunto-tulipanes-inclinado-derecha",
-        "name": "06_conjunto_tulipanes_inclinado_derecha",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/06_conjunto_tulipanes_inclinado_derecha.webp",
-          "width": 426,
-          "height": 436
-        },
-        "x": 0.3631,
-        "y": 0.6295,
-        "size": 0.1103,
-        "rotate": 0,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 21,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "06-conjunto-tulipanes-inclinado-derecha-2",
         "name": "06_conjunto_tulipanes_inclinado_derecha (copia)",
         "asset": {
@@ -797,6 +765,44 @@
         "drift": null,
         "visible": true,
         "locked": false
+      },
+      {
+        "id": "10-petalo-tulipan-variante-03-2",
+        "name": "10_petalo_tulipan_variante_03",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/10_petalo_tulipan_variante_03.webp",
+          "width": 256,
+          "height": 204
+        },
+        "x": 0.35,
+        "y": 0.9018,
+        "size": 0.0469,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 8,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.51
+        },
+        "visible": true,
+        "locked": false
       }
     ],
     "tablet": null,
@@ -805,6 +811,24 @@
   "staging": {
     "desktop": null,
     "tablet": null,
-    "mobile": null
+    "mobile": {
+      "product": {
+        "x": 0,
+        "y": 0.0058,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": -5.5,
+        "rotateZ": 0,
+        "scale": 1.255
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": 2
+      }
+    }
   }
 }
