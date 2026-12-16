@@ -3,7 +3,638 @@
   "collection": "hammam",
   "zone": "ingredients",
   "breakpoints": {
-    "desktop": [],
+    "desktop": [
+      {
+        "id": "hoja-eucalipto-2",
+        "name": "hoja-eucalipto-2",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-2.webp",
+          "width": 99,
+          "height": 136
+        },
+        "x": 0.2722,
+        "y": 0.1303,
+        "size": 0.0253,
+        "rotate": -31.1,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.7,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.64
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-4",
+        "name": "hoja-eucalipto-4",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-4.webp",
+          "width": 114,
+          "height": 122
+        },
+        "x": 0.7123,
+        "y": 0.2565,
+        "size": 0.0218,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.65
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-3",
+        "name": "hoja-eucalipto-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-2.webp",
+          "width": 99,
+          "height": 136
+        },
+        "x": 0.9519,
+        "y": 0.7495,
+        "size": 0.0325,
+        "rotate": 7.4,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 3,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 0.78,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.64
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-5",
+        "name": "hoja-eucalipto-2 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-2.webp",
+          "width": 99,
+          "height": 136
+        },
+        "x": 0.0973,
+        "y": 0.829,
+        "size": 0.0448,
+        "rotate": 7.4,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 4,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 0.78,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.64
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-5-2",
+        "name": "hoja-eucalipto-5",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-5.webp",
+          "width": 103,
+          "height": 132
+        },
+        "x": 0.6532,
+        "y": 0.4413,
+        "size": 0.0186,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.84,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.38
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-5-3",
+        "name": "hoja-eucalipto-5 (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-5.webp",
+          "width": 103,
+          "height": 132
+        },
+        "x": 0.3134,
+        "y": 0.4057,
+        "size": 0.0268,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.83,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.38
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-6",
+        "name": "hoja-eucalipto-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-2.webp",
+          "width": 99,
+          "height": 136
+        },
+        "x": 0.115,
+        "y": 0.3366,
+        "size": 0.0253,
+        "rotate": -31.1,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.7,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.64
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-7",
+        "name": "hoja-eucalipto-4 (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-4.webp",
+          "width": 114,
+          "height": 122
+        },
+        "x": 0.8986,
+        "y": 0.3679,
+        "size": 0.0218,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.65
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-eucalipto-caidas",
+        "name": "hojas-eucalipto-caidas",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hojas-eucalipto-caidas.webp",
+          "width": 476,
+          "height": 233
+        },
+        "x": 0.0326,
+        "y": 0.97,
+        "size": 0.095,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.55,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-eucalipto-caidas-2",
+        "name": "hojas-eucalipto-caidas (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hojas-eucalipto-caidas.webp",
+          "width": 476,
+          "height": 233
+        },
+        "x": 0.1452,
+        "y": 0.9898,
+        "size": 0.095,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-eucalipto-caidas-3",
+        "name": "hojas-eucalipto-caidas (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hojas-eucalipto-caidas.webp",
+          "width": 476,
+          "height": 233
+        },
+        "x": 0.2288,
+        "y": 0.988,
+        "size": 0.095,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 11,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande",
+        "name": "rama-eucalipto-grande",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.9556,
+        "y": 0.9846,
+        "size": 0.1168,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande-2",
+        "name": "rama-eucalipto-grande (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.0992,
+        "y": 1.0116,
+        "size": 0.1168,
+        "rotate": 82.9,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande-3",
+        "name": "rama-eucalipto-grande (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.7497,
+        "y": 1.0178,
+        "size": 0.1168,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande-4",
+        "name": "rama-eucalipto-grande (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.8835,
+        "y": 1.0282,
+        "size": 0.1168,
+        "rotate": 82.9,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande-5",
+        "name": "rama-eucalipto-grande (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.8199,
+        "y": 1.0145,
+        "size": 0.1168,
+        "rotate": 82.9,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 16,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-eucalipto-grande-6",
+        "name": "rama-eucalipto-grande (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp",
+          "width": 495,
+          "height": 353
+        },
+        "x": 0.3064,
+        "y": 1.02,
+        "size": 0.1168,
+        "rotate": 82.9,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 17,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.81,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-eucalipto-8",
+        "name": "hoja-eucalipto-2 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-2.webp",
+          "width": 99,
+          "height": 136
+        },
+        "x": 0.7305,
+        "y": 0.8084,
+        "size": 0.042,
+        "rotate": 7.4,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 18,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 0.78,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": 30,
+          "rotate": 10,
+          "seconds": 40,
+          "phase": 0.64
+        },
+        "visible": true,
+        "locked": false
+      }
+    ],
     "tablet": null,
     "mobile": null
   },
@@ -15,19 +646,19 @@
   "background": {
     "src": "/images/scenes/hammam/ingredients.webp",
     "lighting": {
-      "exposure": 0.9,
-      "key": 1,
-      "keyTint": "#ffe8d0",
-      "rim": 1.1,
-      "rimTint": "#bfe4e0",
-      "accentIntensity": 0.25
+      "exposure": 0.57,
+      "key": 1.97,
+      "keyTint": "#17a2b8",
+      "rim": 1.38,
+      "rimTint": "#EFE1C0",
+      "accentIntensity": 0.69
     },
     "palette": {
       "text": "#f8f5ee",
       "muted": "rgb(248 245 238 / 88%)",
       "accent": "#e2c48a"
     },
-    "scrim": 0.35,
+    "scrim": 0.45,
     "glow": 0
   }
 }

@@ -3,7 +3,160 @@
   "collection": "jing",
   "zone": "ingredients",
   "breakpoints": {
-    "desktop": [],
+    "desktop": [
+      {
+        "id": "farol-chino",
+        "name": "farol-chino",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/farol-chino.webp",
+          "width": 623,
+          "height": 768
+        },
+        "x": 0.1605,
+        "y": 0.7353,
+        "size": 0.0539,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.84,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.45
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-chino-2",
+        "name": "farol-chino (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/farol-chino.webp",
+          "width": 623,
+          "height": 768
+        },
+        "x": 0.8744,
+        "y": 0.7373,
+        "size": 0.0539,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 2,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.84,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.45
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "neblina-2",
+        "name": "neblina-2",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/neblina-2.webp",
+          "width": 1024,
+          "height": 839
+        },
+        "x": 0.0794,
+        "y": 0.1569,
+        "size": 0.5648,
+        "rotate": 16.1,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 0.44,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": -30,
+          "rotate": 0,
+          "seconds": 16,
+          "phase": 0.41
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "neblina-3",
+        "name": "neblina-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/neblina-2.webp",
+          "width": 1024,
+          "height": 839
+        },
+        "x": 0.8044,
+        "y": 0.1421,
+        "size": 0.5648,
+        "rotate": 16.1,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 0.44,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 30,
+          "y": -30,
+          "rotate": 0,
+          "seconds": 16,
+          "phase": 0.41
+        },
+        "visible": true,
+        "locked": false
+      }
+    ],
     "tablet": null,
     "mobile": null
   },
@@ -15,11 +168,11 @@
   "background": {
     "src": "/images/scenes/jing/ingredients.webp",
     "lighting": {
-      "exposure": 0.9,
-      "key": 1,
+      "exposure": 0.29,
+      "key": 2,
       "keyTint": "#fff0dc",
-      "rim": 1.15,
-      "rimTint": "#e6f2dc",
+      "rim": 2,
+      "rimTint": "#F3E5D1",
       "accentIntensity": 0.22
     },
     "palette": {
