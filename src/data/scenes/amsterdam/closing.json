@@ -961,9 +961,9 @@
           "width": 466,
           "height": 528
         },
-        "x": 0.8608,
-        "y": 0.6537,
-        "size": 0.1164,
+        "x": 0.9266,
+        "y": 0.6024,
+        "size": 0.1729,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -999,9 +999,9 @@
           "width": 466,
           "height": 528
         },
-        "x": 0.5954,
-        "y": 0.8301,
-        "size": 0.1216,
+        "x": 0.9309,
+        "y": 0.8771,
+        "size": 0.3841,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1017,13 +1017,13 @@
         "order": 2,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 0.91,
         "shadow": {
           "width": 1.05,
           "height": 0.16,
           "opacity": 0.5,
           "offsetX": -0.04,
-          "offsetY": 0.44
+          "offsetY": 0.45
         },
         "drift": null,
         "visible": true,
@@ -1037,9 +1037,47 @@
           "width": 377,
           "height": 497
         },
-        "x": 0.376,
+        "x": 0.1693,
         "y": 0.6186,
-        "size": 0.0355,
+        "size": 0.1121,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 4,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.9,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": 0,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "23-jarron-delft-vacio-2",
+        "name": "23_jarron_delft_vacio (copia)",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/23_jarron_delft_vacio.webp",
+          "width": 377,
+          "height": 497
+        },
+        "x": 0.1038,
+        "y": 0.6271,
+        "size": 0.083,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1075,9 +1113,9 @@
           "width": 499,
           "height": 497
         },
-        "x": 0.679,
-        "y": 0.2821,
-        "size": 0.0469,
+        "x": 0.7201,
+        "y": 0.7036,
+        "size": 0.101,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -1090,8 +1128,8 @@
           "y": 1
         },
         "layer": "back",
-        "order": 4,
-        "opacity": 0.73,
+        "order": 5,
+        "opacity": 1,
         "blur": 0,
         "light": 1,
         "shadow": null,
@@ -1107,9 +1145,9 @@
           "width": 499,
           "height": 497
         },
-        "x": 0.3249,
-        "y": 0.2823,
-        "size": 0.0469,
+        "x": 0.2873,
+        "y": 0.7036,
+        "size": 0.101,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1117,70 +1155,6 @@
           "y": 0.5
         },
         "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 5,
-        "opacity": 0.73,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "05-conjunto-tulipanes-inclinado-izquierda",
-        "name": "05_conjunto_tulipanes_inclinado_izquierda",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/05_conjunto_tulipanes_inclinado_izquierda.webp",
-          "width": 392,
-          "height": 432
-        },
-        "x": 0.9412,
-        "y": 0.874,
-        "size": 0.165,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 6,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 75,
-        "opacity": 1,
-        "blur": 1.4,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "04-ramo-tulipanes-blancos-y-amarillos",
-        "name": "04_ramo_tulipanes_blancos_y_amarillos",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/04_ramo_tulipanes_blancos_y_amarillos.webp",
-          "width": 431,
-          "height": 438
-        },
-        "x": 0.0473,
-        "y": 0.9914,
-        "size": 0.244,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 15,
         "parallax": {
           "x": 1,
           "y": 1
@@ -1188,47 +1162,9 @@
         "layer": "back",
         "order": 6,
         "opacity": 1,
-        "blur": 1.4,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "31-libro-antiguo-tapa-elegante",
-        "name": "31_libro_antiguo_tapa_elegante",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/31_libro_antiguo_tapa_elegante.webp",
-          "width": 500,
-          "height": 477
-        },
-        "x": 0.92,
-        "y": 0.758,
-        "size": 0.0389,
-        "rotate": 12.5,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 4,
-        "opacity": 1,
         "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": 0,
-          "offsetY": 0.42
-        },
+        "light": 0.82,
+        "shadow": null,
         "drift": null,
         "visible": true,
         "locked": false
@@ -1241,9 +1177,9 @@
           "width": 525,
           "height": 493
         },
-        "x": 0.2032,
+        "x": -0.2915,
         "y": 0.7179,
-        "size": 0.0625,
+        "size": 0.1974,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1279,9 +1215,9 @@
           "width": 508,
           "height": 477
         },
-        "x": 0.9653,
+        "x": 1.023,
         "y": 0.234,
-        "size": 0.1136,
+        "size": 0.3588,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1311,9 +1247,9 @@
           "width": 256,
           "height": 204
         },
-        "x": 0.3445,
-        "y": 0.6919,
-        "size": 0.0291,
+        "x": 0.1375,
+        "y": 0.7458,
+        "size": 0.0329,
         "rotate": 14,
         "flip": false,
         "anchor": {
@@ -1349,9 +1285,9 @@
           "width": 244,
           "height": 256
         },
-        "x": 0.3898,
-        "y": 0.7099,
-        "size": 0.0276,
+        "x": 0.1662,
+        "y": 0.7264,
+        "size": 0.0356,
         "rotate": 31,
         "flip": false,
         "anchor": {
@@ -1387,9 +1323,9 @@
           "width": 256,
           "height": 177
         },
-        "x": 0.6255,
+        "x": 0.8347,
         "y": 0.687,
-        "size": 0.0312,
+        "size": 0.0468,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1425,9 +1361,9 @@
           "width": 256,
           "height": 232
         },
-        "x": 0.206,
-        "y": 0.8846,
-        "size": 0.0531,
+        "x": 0.8223,
+        "y": 0.9529,
+        "size": 0.1026,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1463,9 +1399,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.2613,
+        "x": 0.065,
         "y": 0.5951,
-        "size": 0.0288,
+        "size": 0.0317,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1501,9 +1437,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.7398,
+        "x": 1.1395,
         "y": 0.5866,
-        "size": 0.0288,
+        "size": 0.091,
         "rotate": -20,
         "flip": true,
         "anchor": {
@@ -1539,9 +1475,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.7284,
+        "x": 1.1091,
         "y": 0.7547,
-        "size": 0.0187,
+        "size": 0.0591,
         "rotate": -20,
         "flip": true,
         "anchor": {
@@ -1577,9 +1513,9 @@
           "width": 256,
           "height": 252
         },
-        "x": 0.4,
+        "x": 0.2333,
         "y": 0.8809,
-        "size": 0.0436,
+        "size": 0.1377,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1615,9 +1551,9 @@
           "width": 508,
           "height": 406
         },
-        "x": 0.3592,
-        "y": 0.9061,
-        "size": 0.0469,
+        "x": 0.1103,
+        "y": 0.9515,
+        "size": 0.1481,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1653,9 +1589,9 @@
           "width": 452,
           "height": 434
         },
-        "x": 0.3335,
-        "y": 0.8981,
-        "size": 0.0346,
+        "x": 0.0702,
+        "y": 0.9344,
+        "size": 0.1093,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1678,82 +1614,6 @@
         "locked": false
       },
       {
-        "id": "14-conjunto-petalos-tulipan-caidos-2",
-        "name": "14_conjunto_petalos_tulipan_caidos",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/14_conjunto_petalos_tulipan_caidos.webp",
-          "width": 256,
-          "height": 177
-        },
-        "x": 0.0491,
-        "y": 0.5888,
-        "size": 0.0313,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 20,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 21,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": {
-          "x": 8,
-          "y": 10,
-          "rotate": 10,
-          "seconds": 16,
-          "phase": 0.87
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "10-petalo-tulipan-variante-2",
-        "name": "10_petalo_tulipan_variante_03 (copia)",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/10_petalo_tulipan_variante_03.webp",
-          "width": 256,
-          "height": 204
-        },
-        "x": 0.7116,
-        "y": 0.886,
-        "size": 0.0218,
-        "rotate": 14,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 76,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1.13,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.39
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "10-petalo-tulipan-variante-3",
         "name": "10_petalo_tulipan_variante_03 (copia)",
         "asset": {
@@ -1761,9 +1621,9 @@
           "width": 256,
           "height": 204
         },
-        "x": 0.5119,
+        "x": 0.5317,
         "y": 0.9464,
-        "size": 0.0209,
+        "size": 0.066,
         "rotate": 14,
         "flip": false,
         "anchor": {
@@ -1776,83 +1636,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 77,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.39
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "10-petalo-tulipan-variante-4",
-        "name": "10_petalo_tulipan_variante_03 (copia) (copia)",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/10_petalo_tulipan_variante_03.webp",
-          "width": 256,
-          "height": 204
-        },
-        "x": 0.7977,
-        "y": 0.7818,
-        "size": 0.0122,
-        "rotate": 14,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 78,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.39
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "10-petalo-tulipan-variante-5",
-        "name": "10_petalo_tulipan_variante_03 (copia) (copia) (copia)",
-        "asset": {
-          "src": "/images/scenes/amsterdam/parallax/10_petalo_tulipan_variante_03.webp",
-          "width": 256,
-          "height": 204
-        },
-        "x": 0.8481,
-        "y": 0.8764,
-        "size": 0.0122,
-        "rotate": 14,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 79,
+        "order": 24,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -1875,9 +1659,9 @@
           "width": 509,
           "height": 379
         },
-        "x": 0.759,
-        "y": 0.7271,
-        "size": 0.0486,
+        "x": 0.0925,
+        "y": 0.7255,
+        "size": 0.1241,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1890,7 +1674,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 80,
+        "order": 27,
         "opacity": 1,
         "blur": 0,
         "light": 0.89,
@@ -1913,9 +1697,9 @@
           "width": 256,
           "height": 252
         },
-        "x": 0.6393,
+        "x": 0.8715,
         "y": 0.5643,
-        "size": 0.0436,
+        "size": 0.1377,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1928,7 +1712,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 81,
+        "order": 28,
         "opacity": 1,
         "blur": 1.4,
         "light": 1,
@@ -1951,9 +1735,9 @@
           "width": 256,
           "height": 232
         },
-        "x": 0.3686,
+        "x": 0.1496,
         "y": 0.3838,
-        "size": 0.0185,
+        "size": 0.0584,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1966,7 +1750,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 82,
+        "order": 29,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -1989,9 +1773,9 @@
           "width": 256,
           "height": 232
         },
-        "x": 0.5927,
+        "x": 0.7472,
         "y": 0.533,
-        "size": 0.0132,
+        "size": 0.027,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2004,7 +1788,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 83,
+        "order": 30,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2027,9 +1811,9 @@
           "width": 256,
           "height": 232
         },
-        "x": 0.4225,
+        "x": 0.2933,
         "y": 0.6915,
-        "size": 0.0185,
+        "size": 0.0264,
         "rotate": 37,
         "flip": true,
         "anchor": {
@@ -2042,7 +1826,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 84,
+        "order": 31,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2065,9 +1849,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.3884,
+        "x": 0.2024,
         "y": 0.7933,
-        "size": 0.0123,
+        "size": 0.0389,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2080,7 +1864,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 85,
+        "order": 32,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2103,9 +1887,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.5654,
+        "x": 0.6744,
         "y": 0.6439,
-        "size": 0.0123,
+        "size": 0.0271,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2118,7 +1902,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 86,
+        "order": 33,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2141,9 +1925,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.4222,
+        "x": 0.2925,
         "y": 0.5669,
-        "size": 0.0123,
+        "size": 0.0389,
         "rotate": -50.1,
         "flip": true,
         "anchor": {
@@ -2156,7 +1940,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 87,
+        "order": 34,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2179,9 +1963,9 @@
           "width": 249,
           "height": 256
         },
-        "x": 0.5754,
+        "x": 0.7011,
         "y": 0.5618,
-        "size": 0.0123,
+        "size": 0.0273,
         "rotate": -50.1,
         "flip": true,
         "anchor": {
@@ -2194,7 +1978,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 88,
+        "order": 35,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2217,9 +2001,9 @@
           "width": 256,
           "height": 232
         },
-        "x": 0.6245,
+        "x": 0.832,
         "y": 0.3458,
-        "size": 0.0185,
+        "size": 0.0493,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2232,7 +2016,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 89,
+        "order": 36,
         "opacity": 1,
         "blur": 0,
         "light": 0.83,
@@ -2244,6 +2028,44 @@
           "seconds": 16,
           "phase": 0.79
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "26-coleccion-azulejos-historicos-neerlandeses",
+        "name": "26_coleccion_azulejos_historicos_neerlandeses",
+        "asset": {
+          "src": "/images/scenes/amsterdam/parallax/26_coleccion_azulejos_historicos_neerlandeses.webp",
+          "width": 467,
+          "height": 456
+        },
+        "x": 0.5,
+        "y": 0.6922,
+        "size": 0.0922,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 37,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -2288,6 +2110,16 @@
         "contactY": null,
         "shadow": null
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

@@ -1376,7 +1376,1378 @@
       }
     ],
     "tablet": null,
-    "mobile": null
+    "mobile": [
+      {
+        "id": "piedras-meditacion",
+        "name": "piedras-meditacion",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/piedras-meditacion.webp",
+          "width": 768,
+          "height": 656
+        },
+        "x": 1.6752,
+        "y": 0.8307,
+        "size": 0.1992,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 1,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.37,
+          "opacity": 0.69,
+          "offsetX": 0.01,
+          "offsetY": 0.42
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-rosa",
+        "name": "loto-rosa",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-rosa.webp",
+          "width": 768,
+          "height": 574
+        },
+        "x": -0.2757,
+        "y": 0.9482,
+        "size": 0.1875,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 60,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.92,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.36
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-blanco",
+        "name": "loto-blanco",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-blanco.webp",
+          "width": 768,
+          "height": 595
+        },
+        "x": 0.3896,
+        "y": 0.9006,
+        "size": 0.0976,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.86,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.27
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "incensario-bronce",
+        "name": "incensario-bronce",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/incensario-bronce.webp",
+          "width": 768,
+          "height": 638
+        },
+        "x": 0.0756,
+        "y": 0.8034,
+        "size": 0.3121,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 55,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.37
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "humo-incienso",
+        "name": "humo-incienso",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/humo-incienso.webp",
+          "width": 399,
+          "height": 768
+        },
+        "x": 1.5917,
+        "y": 0.7058,
+        "size": 0.1251,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 32,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.82
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "jarron-jade",
+        "name": "jarron-jade",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/jarron-jade.webp",
+          "width": 611,
+          "height": 768
+        },
+        "x": 0.7115,
+        "y": 0.6649,
+        "size": 0.2003,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.41
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tazas-chinas",
+        "name": "tazas-chinas",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/tazas-chinas.webp",
+          "width": 768,
+          "height": 493
+        },
+        "x": 0.2717,
+        "y": 0.9051,
+        "size": 0.1947,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.79,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.3
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-jinjolero",
+        "name": "hojas-jinjolero",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hojas-jinjolero.webp",
+          "width": 768,
+          "height": 676
+        },
+        "x": -0.7909,
+        "y": 0.5094,
+        "size": 0.2176,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 20,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "bandeja-madera",
+        "name": "bandeja-madera",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/bandeja-madera.webp",
+          "width": 768,
+          "height": 398
+        },
+        "x": 0.3224,
+        "y": 0.9354,
+        "size": 0.4304,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 3,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.93,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.25
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "esterilla-bambu",
+        "name": "esterilla-bambu",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/esterilla-bambu.webp",
+          "width": 768,
+          "height": 515
+        },
+        "x": -0.5888,
+        "y": 0.9434,
+        "size": 0.3245,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.84,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.34
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-chino",
+        "name": "farol-chino",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/farol-chino.webp",
+          "width": 623,
+          "height": 768
+        },
+        "x": 1.6461,
+        "y": 0.6769,
+        "size": 0.1381,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 11,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.76,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "roca-ornamental",
+        "name": "roca-ornamental",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/roca-ornamental.webp",
+          "width": 768,
+          "height": 768
+        },
+        "x": 1.5952,
+        "y": 0.9499,
+        "size": 0.1307,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.45
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tetera-yixing",
+        "name": "tetera-yixing",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/tetera-yixing.webp",
+          "width": 768,
+          "height": 592
+        },
+        "x": 1.4293,
+        "y": 0.8169,
+        "size": 0.4053,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.76,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.38
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-blanco-2",
+        "name": "loto-blanco (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-blanco.webp",
+          "width": 768,
+          "height": 595
+        },
+        "x": -0.4931,
+        "y": 0.7438,
+        "size": 0.1821,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.27
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-piedra-loto",
+        "name": "cuenco-piedra-loto",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/cuenco-piedra-loto.webp",
+          "width": 768,
+          "height": 474
+        },
+        "x": 0.5455,
+        "y": 0.7656,
+        "size": 0.208,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 33,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "lotos-abundantes",
+        "name": "lotos-abundantes",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/lotos-abundantes.webp",
+          "width": 1024,
+          "height": 834
+        },
+        "x": -0.7835,
+        "y": 0.9679,
+        "size": 0.2032,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 34,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-bambu-caidas",
+        "name": "hojas-bambu-caidas",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hojas-bambu-caidas.webp",
+          "width": 768,
+          "height": 327
+        },
+        "x": 0.4547,
+        "y": 0.8321,
+        "size": 0.1544,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 35,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.7,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-2",
+        "name": "hoja-bambu-2",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-2.webp",
+          "width": 768,
+          "height": 681
+        },
+        "x": 1.4736,
+        "y": 0.5599,
+        "size": 0.1251,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 36,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.59,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.7
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-3",
+        "name": "hoja-bambu-2 (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-2.webp",
+          "width": 768,
+          "height": 681
+        },
+        "x": 1.6243,
+        "y": 0.346,
+        "size": 0.1251,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 37,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.7
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-5",
+        "name": "hoja-bambu-5",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": 0.1469,
+        "y": 0.2862,
+        "size": 0.0613,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 38,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-4",
+        "name": "hoja-bambu-5 (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": 0.6147,
+        "y": 0.4796,
+        "size": 0.0888,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 39,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-6",
+        "name": "hoja-bambu-5 (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": 0.2376,
+        "y": 0.377,
+        "size": 0.0613,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 40,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-7",
+        "name": "hoja-bambu-5 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": -0.5683,
+        "y": 0.3942,
+        "size": 0.0613,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 41,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-8",
+        "name": "hoja-bambu-5 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": -0.6075,
+        "y": 0.5096,
+        "size": 0.0613,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 42,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "vela-piedra",
+        "name": "vela-piedra",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/vela-piedra.webp",
+          "width": 762,
+          "height": 768
+        },
+        "x": 1.7552,
+        "y": 0.869,
+        "size": 0.1632,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 43,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-celadon",
+        "name": "cuenco-celadon",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/cuenco-celadon.webp",
+          "width": 768,
+          "height": 483
+        },
+        "x": 1.1965,
+        "y": 0.9361,
+        "size": 0.2717,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 44,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.78,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.34
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-blanco-3",
+        "name": "loto-blanco (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-blanco.webp",
+          "width": 768,
+          "height": 595
+        },
+        "x": 0.2824,
+        "y": 0.9272,
+        "size": 0.0976,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 45,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1.01,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.27
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-rosa-2",
+        "name": "loto-rosa (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-rosa.webp",
+          "width": 768,
+          "height": 574
+        },
+        "x": 0.2573,
+        "y": 0.9358,
+        "size": 0.0963,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 46,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.93,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.36
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-rosa-3",
+        "name": "loto-rosa (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-rosa.webp",
+          "width": 768,
+          "height": 574
+        },
+        "x": 0.3517,
+        "y": 0.9226,
+        "size": 0.0963,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 47,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.79,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.36
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "lino-beige",
+        "name": "lino-beige",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/lino-beige.webp",
+          "width": 768,
+          "height": 578
+        },
+        "x": -0.2939,
+        "y": 0.8682,
+        "size": 0.4027,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 48,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "composicion-jing",
+        "name": "composicion-jing",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/composicion-jing.webp",
+          "width": 1024,
+          "height": 903
+        },
+        "x": 0.0999,
+        "y": 0.7218,
+        "size": 0.2299,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 0,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.68,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.34
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-9",
+        "name": "hoja-bambu-5 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-5.webp",
+          "width": 768,
+          "height": 571
+        },
+        "x": -0.3875,
+        "y": 0.3386,
+        "size": 0.0888,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 61,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.68
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-10",
+        "name": "hoja-bambu-2 (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-2.webp",
+          "width": 768,
+          "height": 681
+        },
+        "x": 1.3221,
+        "y": 0.0621,
+        "size": 0.1251,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 62,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.7
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hoja-bambu-11",
+        "name": "hoja-bambu-2 (copia) (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/hoja-bambu-2.webp",
+          "width": 768,
+          "height": 681
+        },
+        "x": 0.5203,
+        "y": 0.0348,
+        "size": 0.1251,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 63,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.66,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.7
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "petalo-loto-1",
+        "name": "petalo-loto-1",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/petalo-loto-1.webp",
+          "width": 768,
+          "height": 546
+        },
+        "x": 1.5235,
+        "y": 0.1259,
+        "size": 0.0864,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 64,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.65,
+        "shadow": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.86
+        },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "jarron-jade-2",
+        "name": "jarron-jade (copia)",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/jarron-jade.webp",
+          "width": 611,
+          "height": 768
+        },
+        "x": -0.7925,
+        "y": 0.7981,
+        "size": 0.2861,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 5,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "loto-rosa-4",
+        "name": "loto-rosa",
+        "asset": {
+          "src": "/images/scenes/jing/parallax/loto-rosa.webp",
+          "width": 768,
+          "height": 574
+        },
+        "x": -0.7957,
+        "y": 0.9153,
+        "size": 0.168,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 22,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.85,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ]
   },
   "staging": {
     "desktop": {
@@ -1401,22 +2772,40 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": 0,
-        "y": -0.0007,
+        "x": 0.4376,
+        "y": -0.1012,
         "z": 0,
         "rotateX": 0,
-        "rotateY": -7,
+        "rotateY": -6,
         "rotateZ": 0,
-        "scale": 1.57
+        "scale": 0.965
       },
       "backdrop": {
         "focusX": null,
         "focusY": null,
-        "zoom": null,
+        "zoom": 1,
         "contactX": null,
         "contactY": null,
         "shadow": null
+      },
+      "look": {
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1.34,
+        "temperature": 0.07,
+        "veil": 0,
+        "veilColor": "#000000"
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 1080,
+    "height": 1620,
+    "crop": {
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

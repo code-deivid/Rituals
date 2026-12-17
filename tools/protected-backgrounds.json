@@ -71,12 +71,27 @@
       "since": "2026-12-16",
       "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
     },
+    "/images/scenes/hammam/generated/scene-wide-2/mobile.webp": {
+      "hash": "d293c8792900",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "el script no lo generó (añadido a mano)"
+    },
     "/images/scenes/hammam/generated/scene-wide/mobile.webp": {
       "hash": "29ea9a6e3914",
       "width": 941,
       "height": 1672,
       "since": "2026-12-16",
       "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/jing/generated/scene-wide-2/mobile.webp": {
+      "hash": "39b1c508e189",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "el script no lo generó (añadido a mano)",
+      "updated": "2026-12-17"
     },
     "/images/scenes/jing/generated/scene-wide/mobile.webp": {
       "hash": "e98a0bea4767",
@@ -112,6 +127,20 @@
       "height": 1672,
       "since": "2026-12-16",
       "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/sakura/generated/scene-wide-2/mobile.webp": {
+      "hash": "82d5770ff6a1",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "su contenido no es el que generó el script"
+    },
+    "/images/scenes/sakura/generated/scene-wide/mobile.webp": {
+      "hash": "6e714c4f903a",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "su contenido no es el que generó el script"
     }
   },
   "generated": {
@@ -145,9 +174,7 @@
     "/images/scenes/sakura/generated/ingredients/desktop.webp": "f1ca004e6c33",
     "/images/scenes/sakura/generated/ingredients/mobile.webp": "1a3439e4a871",
     "/images/scenes/sakura/generated/scene-wide-2/desktop.webp": "0ebfd635daef",
-    "/images/scenes/sakura/generated/scene-wide-2/mobile.webp": "30ab14c01804",
     "/images/scenes/sakura/generated/scene-wide/desktop.webp": "5b9340469335",
-    "/images/scenes/sakura/generated/scene-wide/mobile.webp": "ef71cb134658",
     "/images/scenes/yozakura/generated/ingredients/desktop.webp": "1e3857c01c15",
     "/images/scenes/yozakura/generated/ingredients/mobile.webp": "b3de740d79be",
     "/images/scenes/yozakura/generated/scene-wide-2/desktop.webp": "21d567bc7190",

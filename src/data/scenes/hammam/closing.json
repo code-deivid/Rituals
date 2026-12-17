@@ -1157,9 +1157,9 @@
           "width": 200,
           "height": 127
         },
-        "x": 0.2186,
-        "y": 0.7949,
-        "size": 0.094,
+        "x": 0.1545,
+        "y": 0.9392,
+        "size": 0.2738,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1195,9 +1195,9 @@
           "width": 114,
           "height": 189
         },
-        "x": 0.6898,
-        "y": 0.8474,
-        "size": 0.0447,
+        "x": 0.922,
+        "y": 0.8584,
+        "size": 0.1412,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1233,9 +1233,9 @@
           "width": 263,
           "height": 159
         },
-        "x": 0.785,
+        "x": 1.26,
         "y": 0.8164,
-        "size": 0.1133,
+        "size": 0.3579,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1271,9 +1271,9 @@
           "width": 151,
           "height": 215
         },
-        "x": 0.8533,
+        "x": 1.4421,
         "y": 0.7806,
-        "size": 0.0815,
+        "size": 0.2574,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1309,9 +1309,9 @@
           "width": 131,
           "height": 166
         },
-        "x": 0.8046,
-        "y": 0.7196,
-        "size": 0.1053,
+        "x": 0.9244,
+        "y": 0.6527,
+        "size": 0.108,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1334,102 +1334,6 @@
         "locked": false
       },
       {
-        "id": "rama-eucalipto-derecha",
-        "name": "rama-eucalipto-derecha",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/rama-eucalipto-derecha.webp",
-          "width": 513,
-          "height": 344
-        },
-        "x": 0.8162,
-        "y": 0.582,
-        "size": 0.0823,
-        "rotate": -37,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.63,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "rama-eucalipto-derecha-2",
-        "name": "rama-eucalipto-derecha (copia)",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/rama-eucalipto-derecha.webp",
-          "width": 513,
-          "height": 344
-        },
-        "x": 0.8259,
-        "y": 0.6008,
-        "size": 0.0823,
-        "rotate": -37,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 3,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "rama-eucalipto-derecha-3",
-        "name": "rama-eucalipto-derecha (copia)",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/rama-eucalipto-derecha.webp",
-          "width": 513,
-          "height": 344
-        },
-        "x": 0.806,
-        "y": 0.597,
-        "size": 0.0823,
-        "rotate": -71.8,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 3,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "jarra-vidrio-aceite-argan",
         "name": "jarra-vidrio-aceite-argan",
         "asset": {
@@ -1437,9 +1341,9 @@
           "width": 125,
           "height": 210
         },
-        "x": 0.1468,
+        "x": -0.4419,
         "y": 0.7655,
-        "size": 0.0515,
+        "size": 0.1627,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -1475,9 +1379,9 @@
           "width": 476,
           "height": 233
         },
-        "x": 0.8084,
-        "y": 0.9284,
-        "size": 0.0746,
+        "x": 0.0573,
+        "y": 0.8828,
+        "size": 0.0696,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1493,7 +1397,7 @@
         "order": 21,
         "opacity": 1,
         "blur": 0,
-        "light": 0.78,
+        "light": 0.72,
         "shadow": {
           "width": 1.05,
           "height": 0.16,
@@ -1513,9 +1417,9 @@
           "width": 200,
           "height": 149
         },
-        "x": 0.3586,
-        "y": 0.6765,
-        "size": 0.0725,
+        "x": 0.1393,
+        "y": 0.7048,
+        "size": 0.1598,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1551,9 +1455,9 @@
           "width": 201,
           "height": 191
         },
-        "x": 0.4917,
+        "x": 0.4779,
         "y": 0.7798,
-        "size": 0.0339,
+        "size": 0.1071,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1583,9 +1487,9 @@
           "width": 176,
           "height": 113
         },
-        "x": 0.6391,
-        "y": 0.6995,
-        "size": 0.02,
+        "x": 0.8042,
+        "y": 0.7191,
+        "size": 0.0632,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1621,9 +1525,9 @@
           "width": 173,
           "height": 134
         },
-        "x": 0.2061,
-        "y": 0.8971,
-        "size": 0.0469,
+        "x": 0.7964,
+        "y": 0.6968,
+        "size": 0.0627,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1645,7 +1549,7 @@
           "height": 0.16,
           "opacity": 0.5,
           "offsetX": -0.06,
-          "offsetY": 0.4
+          "offsetY": 0.34
         },
         "drift": null,
         "visible": true,
@@ -1659,9 +1563,9 @@
           "width": 264,
           "height": 235
         },
-        "x": 0.043,
-        "y": 0.8004,
-        "size": 0.181,
+        "x": 0.9801,
+        "y": 0.6648,
+        "size": 0.1473,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1697,9 +1601,9 @@
           "width": 506,
           "height": 241
         },
-        "x": 0.2319,
-        "y": 0.6738,
-        "size": 0.1253,
+        "x": 0.7604,
+        "y": 0.9247,
+        "size": 0.5097,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1715,91 +1619,15 @@
         "order": 26,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
+        "light": 0.86,
         "shadow": {
           "width": 1.05,
           "height": 0.16,
           "opacity": 0.5,
           "offsetX": -0.06,
-          "offsetY": 0.4
+          "offsetY": 0.3
         },
         "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "hoja-eucalipto-1",
-        "name": "hoja-eucalipto-1",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-1.webp",
-          "width": 125,
-          "height": 118
-        },
-        "x": 0.9327,
-        "y": 0.899,
-        "size": 0.0431,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 20,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 143,
-        "opacity": 1,
-        "blur": 1.4,
-        "light": 1,
-        "shadow": null,
-        "drift": {
-          "x": 8,
-          "y": 10,
-          "rotate": 10,
-          "seconds": 16,
-          "phase": 0.63
-        },
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "hoja-eucalipto-2",
-        "name": "hoja-eucalipto-1 (copia)",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/hoja-eucalipto-1.webp",
-          "width": 125,
-          "height": 118
-        },
-        "x": 0.113,
-        "y": 0.914,
-        "size": 0.0431,
-        "rotate": 0,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 20,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 28,
-        "opacity": 1,
-        "blur": 1.4,
-        "light": 1,
-        "shadow": null,
-        "drift": {
-          "x": 8,
-          "y": 10,
-          "rotate": 10,
-          "seconds": 16,
-          "phase": 0.63
-        },
         "visible": true,
         "locked": false
       },
@@ -1811,9 +1639,9 @@
           "width": 116,
           "height": 215
         },
-        "x": 0.0624,
-        "y": 0.6572,
-        "size": 0.0333,
+        "x": 0.0343,
+        "y": 0.6659,
+        "size": 0.0501,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1842,82 +1670,6 @@
         "locked": false
       },
       {
-        "id": "farol-marroqui-2",
-        "name": "farol-marroqui (copia)",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/farol-marroqui.webp",
-          "width": 116,
-          "height": 215
-        },
-        "x": 0.9396,
-        "y": 0.6543,
-        "size": 0.0333,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 30,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.88,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.47
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-cobre-martillado",
-        "name": "cuenco-cobre-martillado",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/cuenco-cobre-martillado.webp",
-          "width": 249,
-          "height": 151
-        },
-        "x": 0.8838,
-        "y": 0.8753,
-        "size": 0.0756,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 31,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.85,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.43
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "frutos-argan",
         "name": "frutos-argan",
         "asset": {
@@ -1925,9 +1677,9 @@
           "width": 189,
           "height": 122
         },
-        "x": 0.6639,
-        "y": 0.693,
-        "size": 0.0285,
+        "x": 0.8807,
+        "y": 0.7092,
+        "size": 0.09,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1956,76 +1708,6 @@
         "locked": false
       },
       {
-        "id": "ramo-eucalipto-fresco",
-        "name": "ramo-eucalipto-fresco",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/ramo-eucalipto-fresco.webp",
-          "width": 376,
-          "height": 361
-        },
-        "x": 0.8134,
-        "y": 0.5847,
-        "size": 0.0935,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 1,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-piedra-sales",
-        "name": "cuenco-piedra-sales",
-        "asset": {
-          "src": "/images/scenes/hammam/parallax/cuenco-piedra-sales.webp",
-          "width": 195,
-          "height": 154
-        },
-        "x": 0.7246,
-        "y": 0.8947,
-        "size": 0.0418,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 33,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.43
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "vapor-2",
         "name": "vapor-2",
         "asset": {
@@ -2033,9 +1715,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.7102,
+        "x": 1.0605,
         "y": 0.5661,
-        "size": 0.1858,
+        "size": 0.5869,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2071,9 +1753,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.2461,
+        "x": -0.1771,
         "y": 0.5775,
-        "size": 0.1358,
+        "size": 0.429,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2109,9 +1791,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.3938,
+        "x": 0.2168,
         "y": 0.589,
-        "size": 0.1858,
+        "size": 0.5869,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2147,9 +1829,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.2602,
+        "x": -0.1395,
         "y": 0.5307,
-        "size": 0.2283,
+        "size": 0.7212,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2185,9 +1867,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.6604,
+        "x": 0.9277,
         "y": 0.4702,
-        "size": 0.1858,
+        "size": 0.5869,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2223,9 +1905,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.3776,
+        "x": 0.1736,
         "y": 0.4882,
-        "size": 0.1858,
+        "size": 0.5869,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2261,9 +1943,9 @@
           "width": 346,
           "height": 179
         },
-        "x": 0.673,
+        "x": 0.9613,
         "y": 0.5457,
-        "size": 0.2283,
+        "size": 0.7212,
         "rotate": 0,
         "flip": true,
         "anchor": {
@@ -2316,8 +1998,8 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": 0,
-        "y": 0,
+        "x": -0.0144,
+        "y": 0.0214,
         "z": 0,
         "rotateX": 0,
         "rotateY": 1,
@@ -2341,5 +2023,15 @@
     "rim": 1.59,
     "rimTint": "#bfe4e0",
     "accentIntensity": 0
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
+    }
   }
 }

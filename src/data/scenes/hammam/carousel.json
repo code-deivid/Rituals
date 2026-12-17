@@ -30,13 +30,13 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": -0.0022,
+        "x": -0.0059,
         "y": -0.0636,
         "z": 0,
         "rotateX": 0,
         "rotateY": 1.5,
         "rotateZ": 0,
-        "scale": 1.005
+        "scale": 0.895
       },
       "backdrop": {
         "focusX": null,
@@ -46,6 +46,16 @@
         "contactY": null,
         "shadow": 0
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.2995,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

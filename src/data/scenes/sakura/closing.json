@@ -2557,9 +2557,9 @@
           "width": 531,
           "height": 157
         },
-        "x": 0.6,
+        "x": 0.7667,
         "y": 0.935,
-        "size": 0.075,
+        "size": 0.2369,
         "rotate": -4,
         "flip": false,
         "anchor": {
@@ -2594,9 +2594,9 @@
           "width": 117,
           "height": 89
         },
-        "x": 0.4,
+        "x": 0.2333,
         "y": 0.91,
-        "size": 0.014,
+        "size": 0.0442,
         "rotate": 24,
         "flip": false,
         "anchor": {
@@ -2631,9 +2631,9 @@
           "width": 87,
           "height": 98
         },
-        "x": 0.47,
+        "x": 0.42,
         "y": 0.965,
-        "size": 0.015,
+        "size": 0.0474,
         "rotate": 70,
         "flip": false,
         "anchor": {
@@ -2668,9 +2668,9 @@
           "width": 118,
           "height": 103
         },
-        "x": 0.4,
+        "x": 0.2333,
         "y": 0.09,
-        "size": 0.0096,
+        "size": 0.0303,
         "rotate": -17,
         "flip": false,
         "anchor": {
@@ -2706,16 +2706,16 @@
           "width": 142,
           "height": 155
         },
-        "x": 0.6,
+        "x": 0.7667,
         "y": 0.12,
-        "size": 0.0099,
+        "size": 0.0313,
         "rotate": 35,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 9,
+        "depth": 0,
         "parallax": {
           "x": 1.0616,
           "y": 1.0673
@@ -2744,9 +2744,9 @@
           "width": 87,
           "height": 98
         },
-        "x": 0.39,
+        "x": 0.2067,
         "y": 0.46,
-        "size": 0.0097,
+        "size": 0.0306,
         "rotate": 40,
         "flip": false,
         "anchor": {
@@ -2782,16 +2782,16 @@
           "width": 120,
           "height": 84
         },
-        "x": 0.61,
+        "x": 0.7933,
         "y": 0.4,
-        "size": 0.0176,
+        "size": 0.0556,
         "rotate": 62,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 32,
+        "depth": 0,
         "parallax": {
           "x": 1.1112,
           "y": 0.9364
@@ -2820,16 +2820,16 @@
           "width": 117,
           "height": 89
         },
-        "x": 0.39,
+        "x": 0.2067,
         "y": 0.7,
-        "size": 0.0186,
+        "size": 0.0588,
         "rotate": 49,
         "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 27,
+        "depth": 0,
         "parallax": {
           "x": 0.8854,
           "y": 1.0519
@@ -2858,22 +2858,22 @@
           "width": 142,
           "height": 155
         },
-        "x": 0.62,
+        "x": 0.82,
         "y": 0.76,
-        "size": 0.0173,
+        "size": 0.0546,
         "rotate": 40,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 27,
+        "depth": 0,
         "parallax": {
           "x": 1.0615,
           "y": 0.8718
         },
         "layer": "back",
-        "order": 9,
+        "order": 11,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -2896,16 +2896,16 @@
           "width": 142,
           "height": 155
         },
-        "x": 0.38,
+        "x": 0.18,
         "y": 0.28,
-        "size": 0.0285,
+        "size": 0.09,
         "rotate": 50,
         "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 61,
+        "depth": 0,
         "parallax": {
           "x": 1.1338,
           "y": 0.9808
@@ -2934,16 +2934,16 @@
           "width": 120,
           "height": 84
         },
-        "x": 0.615,
+        "x": 0.8067,
         "y": 0.6,
-        "size": 0.0257,
+        "size": 0.0812,
         "rotate": -75,
         "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 49,
+        "depth": 0,
         "parallax": {
           "x": 1.0772,
           "y": 0.9472
@@ -2972,16 +2972,16 @@
           "width": 415,
           "height": 188
         },
-        "x": 0.39,
+        "x": 0.2067,
         "y": 0.995,
-        "size": 0.095,
+        "size": 0.3001,
         "rotate": 6,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.75
         },
-        "depth": 70,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
@@ -3010,16 +3010,16 @@
           "width": 130,
           "height": 116
         },
-        "x": 0.62,
+        "x": 0.82,
         "y": 0.97,
-        "size": 0.0355,
+        "size": 0.1121,
         "rotate": 3,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 101,
+        "depth": 0,
         "parallax": {
           "x": 1.0141,
           "y": 1.0624
@@ -3037,6 +3037,298 @@
           "seconds": 16.2907,
           "phase": 0.1026
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-japones",
+        "name": "farol-japones",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/farol-japones.webp",
+          "width": 239,
+          "height": 296
+        },
+        "x": 0.0876,
+        "y": 0.6149,
+        "size": 0.091,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.39
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-japones-2",
+        "name": "farol-japones (copia)",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/farol-japones.webp",
+          "width": 239,
+          "height": 296
+        },
+        "x": 0.9131,
+        "y": 0.6149,
+        "size": 0.091,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.39
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-arroz",
+        "name": "cuenco-arroz",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/cuenco-arroz.webp",
+          "width": 255,
+          "height": 190
+        },
+        "x": 0.8743,
+        "y": 0.799,
+        "size": 0.1591,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flor-cerezo",
+        "name": "flor-cerezo",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flor-cerezo.webp",
+          "width": 247,
+          "height": 225
+        },
+        "x": 0.7461,
+        "y": 0.6413,
+        "size": 0.0593,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-primer-plano",
+        "name": "flores-primer-plano",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/flores-primer-plano.webp",
+          "width": 415,
+          "height": 188
+        },
+        "x": 0.2478,
+        "y": 0.638,
+        "size": 0.101,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "jarra-leche-arroz",
+        "name": "jarra-leche-arroz",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/jarra-leche-arroz.webp",
+          "width": 214,
+          "height": 238
+        },
+        "x": 0.0776,
+        "y": 0.8284,
+        "size": 0.214,
+        "rotate": 0,
+        "flip": true,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-derecha",
+        "name": "rama-cerezo-derecha",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/rama-cerezo-derecha.webp",
+          "width": 1036,
+          "height": 481
+        },
+        "x": -0.0527,
+        "y": 0.3321,
+        "size": 0.7136,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "rama-cerezo-izquierda",
+        "name": "rama-cerezo-izquierda",
+        "asset": {
+          "src": "/images/scenes/sakura/parallax/rama-cerezo-izquierda.webp",
+          "width": 1018,
+          "height": 484
+        },
+        "x": 1.0066,
+        "y": 0.2917,
+        "size": 0.59,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 16,
+        "opacity": 1,
+        "blur": 1.4,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -3065,13 +3357,13 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": 0,
-        "y": 0,
+        "x": 0.001,
+        "y": -0.0496,
         "z": 0,
         "rotateX": 0,
         "rotateY": 1,
         "rotateZ": 0,
-        "scale": 1.695
+        "scale": 1.13
       },
       "backdrop": {
         "focusX": null,
@@ -3079,8 +3371,18 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

@@ -170,6 +170,18 @@
           "width": 1,
           "height": 1
         }
+      },
+      "mobile": {
+        "src": "/images/scenes/hammam/generated/scene-wide-2/mobile.webp",
+        "width": 941,
+        "height": 1672,
+        "crop": {
+          "left": 0.3125,
+          "top": 0,
+          "width": 0.375,
+          "height": 1
+        },
+        "custom": true
       }
     },
     "/images/scenes/hammam/scene-wide.webp": {
@@ -250,6 +262,18 @@
           "width": 1,
           "height": 1
         }
+      },
+      "mobile": {
+        "src": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+        "width": 941,
+        "height": 1672,
+        "crop": {
+          "left": 0.3125,
+          "top": 0,
+          "width": 0.375,
+          "height": 1
+        },
+        "custom": true
       }
     },
     "/images/scenes/jing/scene-wide.webp": {
@@ -525,14 +549,15 @@
       },
       "mobile": {
         "src": "/images/scenes/sakura/generated/scene-wide-2/mobile.webp",
-        "width": 1080,
-        "height": 1620,
+        "width": 941,
+        "height": 1672,
         "crop": {
           "left": 0.3125,
           "top": 0,
           "width": 0.375,
           "height": 1
-        }
+        },
+        "custom": true
       }
     },
     "/images/scenes/sakura/scene-wide.webp": {
@@ -555,14 +580,15 @@
       },
       "mobile": {
         "src": "/images/scenes/sakura/generated/scene-wide/mobile.webp",
-        "width": 1080,
-        "height": 1620,
+        "width": 941,
+        "height": 1672,
         "crop": {
           "left": 0.3125,
           "top": 0,
           "width": 0.375,
           "height": 1
-        }
+        },
+        "custom": true
       }
     },
     "/images/scenes/yozakura/ingredients.webp": {
