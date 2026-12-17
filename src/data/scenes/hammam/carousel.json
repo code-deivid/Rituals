@@ -36,12 +36,12 @@
         "rotateX": 0,
         "rotateY": 1.5,
         "rotateZ": 0,
-        "scale": 0.895
+        "scale": 1.11
       },
       "backdrop": {
-        "focusX": null,
-        "focusY": null,
-        "zoom": null,
+        "focusX": 0.42,
+        "focusY": 0.435,
+        "zoom": 1.2,
         "contactX": null,
         "contactY": null,
         "shadow": 0

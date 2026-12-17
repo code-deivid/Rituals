@@ -31,21 +31,31 @@
     "mobile": {
       "product": {
         "x": 0,
-        "y": -0.0546,
+        "y": -0.0609,
         "z": 0,
         "rotateX": 0,
         "rotateY": 1.5,
         "rotateZ": 0,
-        "scale": 0.955
+        "scale": 1.05
       },
       "backdrop": {
         "focusX": null,
-        "focusY": null,
+        "focusY": 0.34,
         "zoom": null,
         "contactX": null,
         "contactY": null,
         "shadow": 0
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.3047,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

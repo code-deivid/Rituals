@@ -31,17 +31,17 @@
     "mobile": {
       "product": {
         "x": -0.0067,
-        "y": -0.011,
+        "y": -0.009,
         "z": 0,
         "rotateX": 0,
         "rotateY": 2.5,
         "rotateZ": 0,
-        "scale": 0.865
+        "scale": 0.955
       },
       "backdrop": {
         "focusX": null,
-        "focusY": null,
-        "zoom": null,
+        "focusY": 0.83,
+        "zoom": 1.165,
         "contactX": null,
         "contactY": null,
         "shadow": 0
