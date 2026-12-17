@@ -82,13 +82,19 @@ export const hammamExperience: RitualExperience = {
     {
       name: 'Eucalipto',
       text: 'Un árbol aromático cuyo aceite es famoso por su aroma fresco y revitalizante.',
-      image: null,
+      image: {
+        src: '/images/ingredients/hammam/eucalipto.webp',
+        alt: 'Eucalipto',
+      },
       tone: '#7FA89A',
     },
     {
       name: 'Aceite de argán',
       text: 'Procede de uno de los árboles más antiguos del mundo, que solo crece en el suroeste de Marruecos. Es rico en vitamina E.',
-      image: null,
+      image: {
+        src: '/images/ingredients/hammam/aceite-de-argan.webp',
+        alt: 'Aceite de argan',
+      },
       tone: '#C99A4E',
     },
   ],

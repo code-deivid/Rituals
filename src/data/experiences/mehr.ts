@@ -84,13 +84,19 @@ export const mehrExperience: RitualExperience = {
     {
       name: 'Naranja dulce',
       text: 'Su olor dulce, fresco, aromático y chispeante estimula la energía y el buen humor.',
-      image: null,
+      image: {
+        src: '/images/ingredients/mehr/naranja-dulce.webp',
+        alt: 'Naranja dulce',
+      },
       tone: '#E8873A',
     },
     {
       name: 'Madera de cedro',
       text: 'El aceite del majestuoso cedro es conocido por calmar el cuerpo y la mente; su fragancia amaderada ayuda a iluminar y revitalizar el alma.',
-      image: null,
+      image: {
+        src: '/images/ingredients/mehr/madera-de-cedro.webp',
+        alt: 'Madera de cedro',
+      },
       tone: '#9A6A44',
     },
   ],

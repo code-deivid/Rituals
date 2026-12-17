@@ -88,13 +88,19 @@ export const amsterdamExperience: RitualExperience = {
     {
       name: 'Tulipán holandés',
       text: 'Se une al yuzu en una perfumada fusión de culturas, con un inolvidable aroma especiado y cítrico.',
-      image: null,
+      image: {
+        src: '/images/ingredients/amsterdam/tulipan-holandes.webp',
+        alt: 'Tulipan holandes',
+      },
       tone: '#EADBC0',
     },
     {
       name: 'Yuzu',
       text: 'Procedente del este de Asia, es muy popular por sus propiedades nutritivas; su zumo también ayuda a relajarse.',
-      image: null,
+      image: {
+        src: '/images/ingredients/amsterdam/yuzu.webp',
+        alt: 'Yuzu',
+      },
       tone: '#E6C44E',
     },
   ],

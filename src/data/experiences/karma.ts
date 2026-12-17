@@ -91,13 +91,19 @@ export const karmaExperience: RitualExperience = {
     {
       name: 'Flor de loto',
       text: 'Símbolo de la pureza, la belleza y la sabiduría, conocida por sus propiedades calmantes y nutritivas.',
-      image: null,
+      image: {
+        src: '/images/ingredients/karma/flor-de-loto-blanca.webp',
+        alt: 'Flor de loto',
+      },
       tone: '#F0E2DC',
     },
     {
       name: 'Té blanco',
       text: 'Un té no oxidado que aporta una fragancia herbácea, fresca y limpia, con un acorde ligeramente floral.',
-      image: null,
+      image: {
+        src: '/images/ingredients/karma/te-blanco.webp',
+        alt: 'Te blanco',
+      },
       tone: '#D9D3B8',
     },
   ],

@@ -81,13 +81,19 @@ export const yozakuraExperience: RitualExperience = {
     {
       name: 'Cereza Yoshino',
       text: 'La flor del hanami nocturno: aporta el aroma etéreo, floral y ambarino de la colección.',
-      image: null,
+      image: {
+        src: '/images/ingredients/yozakura/cereza-yoshino.webp',
+        alt: 'Cereza Yoshino',
+      },
       tone: '#D98BB4',
     },
     {
       name: 'Arroz negro',
       text: 'Conocido por sus propiedades antioxidantes, acompaña a la cereza Yoshino.',
-      image: null,
+      image: {
+        src: '/images/ingredients/yozakura/arroz-negro.webp',
+        alt: 'Arroz negro',
+      },
       tone: '#4A2A3E',
     },
   ],

@@ -92,13 +92,19 @@ export const sakuraExperience: RitualExperience = {
     {
       name: 'Flor de cerezo',
       text: 'La delicada flor de cerezo ayuda a calmar y homogeneizar el tono de la piel.',
-      image: null,
+      image: {
+        src: '/images/ingredients/sakura/flor-de-cerezo.webp',
+        alt: 'Flor de cerezo',
+      },
       tone: '#E9A5B8',
     },
     {
       name: 'Leche de arroz',
       text: 'En toda Asia, el extracto de leche de arroz se usa en el cuidado de la piel para suavizarla y aportarle un sano brillo.',
-      image: null,
+      image: {
+        src: '/images/ingredients/sakura/leche-de-arroz.webp',
+        alt: 'Leche de arroz',
+      },
       tone: '#E8DCCB',
     },
   ],

@@ -91,13 +91,19 @@ export const jingExperience: RitualExperience = {
     {
       name: 'Flor de loto',
       text: 'Símbolo de la pureza, la belleza y la sabiduría, conocida por sus propiedades calmantes y nutritivas.',
-      image: null,
+      image: {
+        src: '/images/ingredients/jing/flor-de-loto-rosa.webp',
+        alt: 'Flor de loto',
+      },
       tone: '#E8BFC8',
     },
     {
       name: 'Jinjolero',
       text: 'Su fruto, el jínjol, se emplea en la medicina tradicional china para reducir el estrés y producir un estado mental de calma.',
-      image: null,
+      image: {
+        src: '/images/ingredients/jing/jinjolero.webp',
+        alt: 'Jinjolero',
+      },
       tone: '#9C3B2E',
     },
   ],
