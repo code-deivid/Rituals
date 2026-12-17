@@ -26,10 +26,13 @@ import {
 import type { CarouselPhoto } from '@/types/carousel'
 
 const manifest = (
-  imagesFile as {
+  imagesFile as unknown as {
     photos: Record<
       string,
-      CarouselPhoto & { full?: { src: string; width: number; height: number } }
+      CarouselPhoto & {
+        source: { missing?: boolean }
+        full?: { src: string; width: number; height: number }
+      }
     >
   }
 ).photos
@@ -249,9 +252,14 @@ describe('photograph variants', () => {
           entry.source.width,
           entry.source.height,
         ])
+      } else if (entry.source.missing) {
+        // Deleted by the user after its variants were made: never requested.
+        expect(source?.src).toBe(entry.desktop?.src)
       } else expect(source?.src).toBe(src)
       for (const variant of [entry.desktop, entry.mobile]) {
         if (!variant) continue
+        // The user's own mobile picture is no crop: it only stands in for one.
+        if (variant.custom) continue
         expect(variant.crop.left + variant.crop.width).toBeLessThanOrEqual(1.0001)
         expect(variant.crop.top + variant.crop.height).toBeLessThanOrEqual(1.0001)
         expect(variant.width).toBeLessThanOrEqual(entry.source.width * variant.crop.width + 1)

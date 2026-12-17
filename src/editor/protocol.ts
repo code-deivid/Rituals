@@ -91,6 +91,11 @@ export interface FrameApi {
   setGizmo(mode: 'translate' | 'rotate' | 'scale'): void
   /** Picture rectangle and size of the current scene, for placing new decor. */
   sceneRect(): { left: number; top: number; width: number; height: number } | null
+  /**
+   * The file the current scene's background draws right now (the one the
+   * browser chose: `desktop.webp`, `mobile.webp`…), as a public path.
+   */
+  photoFile(): string | null
 }
 
 declare global {

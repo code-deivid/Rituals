@@ -18,6 +18,8 @@ export interface PhotoFile {
   height: number
   /** Position of the file inside the source rectangle, in CSS percentages. */
   box: { left: string; top: string; width: string; height: string }
+  /** The last-resort file (`photo.fallback`): covers the rectangle, never stretched. */
+  fit?: 'cover'
 }
 
 export interface Rect {
@@ -57,7 +59,9 @@ export function choosePhotoFile(
     crop.top + crop.height >= visible.bottom - 0.002
   const { source, mobile, desktop } = photo
   const candidates: PhotoFile[] = []
-  if (narrow && mobile && covers(mobile.crop)) {
+  // A custom mobile picture is no crop of the source: it is only drawn as a
+  // picture of its own (experience/devicePicture.ts), never over `crop`.
+  if (narrow && mobile && !mobile.custom && covers(mobile.crop)) {
     candidates.push({
       src: mobile.src,
       width: mobile.width,
@@ -73,14 +77,19 @@ export function choosePhotoFile(
   if (desktop) {
     candidates.push({
       src: desktop.src,
-      srcset: failed.has(source.src)
-        ? undefined
-        : `${desktop.src} ${String(desktop.width)}w, ${source.src} ${String(source.width)}w`,
+      srcset:
+        failed.has(source.src) || source.src === desktop.src
+          ? undefined
+          : `${desktop.src} ${String(desktop.width)}w, ${source.src} ${String(source.width)}w`,
       width: desktop.width,
       height: desktop.height,
       box: WHOLE,
     })
   }
   candidates.push({ src: source.src, width: source.width, height: source.height, box: WHOLE })
+  if (photo.fallback) {
+    const { src, width, height } = photo.fallback
+    candidates.push({ src, width, height, box: WHOLE, fit: 'cover' })
+  }
   return candidates.find((file) => !failed.has(file.src)) ?? null
 }

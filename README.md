@@ -413,6 +413,8 @@ foto solo sustituye al escenario negro.
   ninguna, la zona mantiene el fondo negro.
 - **Variantes:** `npm run optimize:images` (o «Buscar fotografías» en el editor) genera
   `generated/<archivo>/desktop.webp` y `mobile.webp`, y el manifiesto `src/data/sceneImages.json`.
+  - Un `mobile.webp` personalizado está protegido (`tools/protected-backgrounds.json`): nunca se
+    regenera y se usa entero en móviles (véase `SCENE-EDITOR-IMPROVEMENTS.md`).
   - Un archivo que no está en el manifiesto nunca se pide.
   - Si una variante falla, se usa el original.
   - La foto se pide al abrir la experiencia, nunca en la carga del carrusel.

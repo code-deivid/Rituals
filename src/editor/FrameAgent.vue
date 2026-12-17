@@ -32,6 +32,7 @@ import { worldPerPixel } from '@/three/core/screenSpace'
 import { ZONES } from '@/types/experience'
 import type { RitualId } from '@/types/ritual'
 import { PRODUCT_ID, type FrameApi, type FrameState, type HostApi, type Tool } from './protocol'
+import { pointInBox, stagePick } from './stageHit'
 
 const host: HostApi | undefined =
   window.parent === window ? undefined : window.parent.__sceneEditorHost
@@ -154,22 +155,19 @@ function sceneRect(): DOMRect | null {
   return document.querySelector(selector)?.getBoundingClientRect() ?? null
 }
 
+/** The element's on-screen area under (x, y), or 0 (its image turns about its centre). */
+function hitArea(item: DecorItem, x: number, y: number): number {
+  if (!item.visible) return 0
+  const rect = elementFor(item.id)?.getBoundingClientRect()
+  if (!rect || !pointInBox(rect, item.rotate, x, y)) return 0
+  return rect.width * rect.height
+}
+
 function decorAt(x: number, y: number): DecorItem | null {
   let best: { item: DecorItem; area: number } | null = null
   for (const item of items()) {
-    if (!item.visible) continue
-    const element = elementFor(item.id)
-    if (!element) continue
-    const rect = element.getBoundingClientRect()
-    // Into the element's own axes (its image is rotated around the centre).
-    const angle = (-item.rotate * Math.PI) / 180
-    const dx = x - (rect.left + rect.width / 2)
-    const dy = y - (rect.top + rect.height / 2)
-    const lx = dx * Math.cos(angle) - dy * Math.sin(angle)
-    const ly = dx * Math.sin(angle) + dy * Math.cos(angle)
-    if (Math.abs(lx) > rect.width / 2 || Math.abs(ly) > rect.height / 2) continue
-    const area = rect.width * rect.height
-    if (!best || area < best.area) best = { item, area }
+    const area = hitArea(item, x, y)
+    if (area && (!best || area < best.area)) best = { item, area }
   }
   return best?.item ?? null
 }
@@ -443,6 +441,8 @@ function start(tool: Tool, modal: boolean, event?: PointerEvent): boolean {
   }
   host.setTool(tool)
   layer.value?.classList.add('is-tool')
+  // The cursor parallax keeps its place: the element follows the pointer 1:1.
+  if (devScene) devScene.held.value = true
   return true
 }
 
@@ -507,6 +507,7 @@ function finish(commit: boolean) {
   gesture = null
   host.setTool(null)
   layer.value?.classList.remove('is-tool')
+  if (devScene) devScene.held.value = false
 }
 
 // --- Pointer ---
@@ -527,11 +528,14 @@ function handleDown(event: PointerEvent) {
   if (gesture?.modal || event.button !== 0) return
   // The gizmo takes the pointer when one of its handles is under it.
   if (gizmo?.attached && gizmo.controls.axis !== null) return
-  const decor = decorAt(event.clientX, event.clientY)
-  const onProduct = productHit(event.clientX, event.clientY)
-  // Decor in front of the product wins; the product wins over decor behind it.
-  const pick =
-    decor && (decor.layer === 'front' || !onProduct) ? decor.id : onProduct ? PRODUCT_ID : null
+  // The selected element keeps the press when it is under the pointer (even
+  // behind the product or under other elements); else the usual hit order.
+  const selected = selectedItem()
+  const pick = stagePick({
+    selected: selected && hitArea(selected, event.clientX, event.clientY) ? selected : null,
+    decor: decorAt(event.clientX, event.clientY),
+    onProduct: productHit(event.clientX, event.clientY),
+  })
   host.select(pick)
   if (!pick) return
   if (pick === PRODUCT_ID) {
@@ -556,6 +560,8 @@ function handleHandle(tool: Tool, event: PointerEvent) {
 let hovered: string | null = null
 
 function handleMove(event: PointerEvent) {
+  // A pan whose release never reached the frame stops (no button held).
+  if (panning && event.buttons === 0) panning = null
   if (panning) {
     host?.pan(event.clientX - panning.x, event.clientY - panning.y)
     // The frame moves with the pan: the pointer keeps its logical place.
@@ -564,6 +570,11 @@ function handleMove(event: PointerEvent) {
   pointer.x = event.clientX
   pointer.y = event.clientY
   if (gesture) {
+    // A button drag whose release never reached the frame ends where it is.
+    if (!gesture.modal && (event.buttons & 1) === 0) {
+      finish(true)
+      return
+    }
     apply(event.clientX, event.clientY, event.shiftKey)
     return
   }
@@ -578,6 +589,15 @@ function handleMove(event: PointerEvent) {
 function handleUp() {
   panning = null
   if (gesture && !gesture.modal) finish(true)
+}
+
+/**
+ * The window lost the keyboard (another window, the editor's own panels):
+ * its keyup never arrives here, so Space must not stay «held» or every later
+ * drag would pan the view instead of moving the element.
+ */
+function handleBlur() {
+  spaceHeld = false
 }
 
 /** While G/S/R is active a click anywhere confirms; a right click cancels. */
@@ -644,6 +664,9 @@ function handleKeyup(event: KeyboardEvent) {
 
 // --- Outline, once per frame (direct DOM writes, no Vue state) ---
 
+/** Below this size (logical px at 100 %) the handles would cover the element. */
+const COMPACT_PX = 48
+
 function placeDecor(target: HTMLElement | null, item: DecorItem | null) {
   if (!target) return
   const element = item && elementFor(item.id)
@@ -659,6 +682,9 @@ function placeDecor(target: HTMLElement | null, item: DecorItem | null) {
   target.style.setProperty('--ax', `${item.anchor.x * 100}%`)
   target.style.setProperty('--ay', `${item.anchor.y * 100}%`)
   target.classList.toggle('is-locked', item.locked)
+  // Small on screen: the handles go outside the box, so a press on the element
+  // itself always moves it (a handle over its centre would scale it instead).
+  target.classList.toggle('is-compact', Math.min(rect.width, rect.height) < COMPACT_PX * uiScale)
 }
 
 function placeProduct(show: boolean, selected: boolean) {
@@ -746,6 +772,18 @@ const api: FrameApi = {
     const rect = sceneRect()
     return rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height } : null
   },
+  photoFile() {
+    if (!host) return null
+    const { collection, zone } = host.target()
+    const selector =
+      zone === 'carousel'
+        ? `.carousel-backdrop[data-collection="${CSS.escape(collection)}"] img`
+        : `.ritual-backdrop[data-zone="${zone}"] .backdrop__frame img`
+    const image = document.querySelector<HTMLImageElement>(selector)
+    if (!image) return null
+    const url = image.currentSrc || image.src
+    return url ? new URL(url, location.href).pathname : null
+  },
 }
 
 onMounted(() => {
@@ -756,6 +794,7 @@ onMounted(() => {
   window.addEventListener('wheel', handleWheel, { capture: true, passive: false })
   window.addEventListener('keydown', handleKeydown, { capture: true })
   window.addEventListener('keyup', handleKeyup, { capture: true })
+  window.addEventListener('blur', handleBlur)
   document.documentElement.classList.add('scene-editor-frame')
   raf = requestAnimationFrame(loop)
   host?.ready(api)
@@ -773,6 +812,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('wheel', handleWheel, { capture: true })
   window.removeEventListener('keydown', handleKeydown, { capture: true })
   window.removeEventListener('keyup', handleKeyup, { capture: true })
+  window.removeEventListener('blur', handleBlur)
   delete window.__sceneFrame
 })
 </script>
@@ -892,6 +932,10 @@ html.scene-editor-preview .frame-agent {
   bottom: 0;
   translate: 50% 50%;
   cursor: nwse-resize;
+}
+
+.outline.is-compact .outline__handle--scale {
+  translate: calc(100% + 4px * var(--editor-ui)) calc(100% + 4px * var(--editor-ui));
 }
 
 .outline__handle--rotate {

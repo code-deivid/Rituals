@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import imagesFile from '@/data/sceneImages.json'
 import { experiences } from '@/data/experiences'
@@ -98,7 +99,12 @@ describe.each(IDS)('%s', (id: RitualId) => {
       const src = scene.image.wide?.src ?? ''
       expect(src.startsWith(`/images/scenes/${id}/`)).toBe(true)
       expect(src).toMatch(zone === 'properties' ? /\/scene-wide-2\./ : /\/scene-wide\./)
-      expect(sceneFiles).toContain(src)
+      // A master the user deleted once its variants existed (Karma's PNGs) is
+      // kept in the manifest as `missing` and never requested: its variant is.
+      const entry = photos[src] as { source?: { missing?: boolean } } | undefined
+      if (entry?.source?.missing) {
+        expect(existsSync(`public${scene.photo?.desktop?.src ?? '-'}`)).toBe(true)
+      } else expect(sceneFiles).toContain(src)
       // Larger than the desktop variant: optimised variants in its own folder
       // (Ayurveda's 1672 px photographs are drawn as they are).
       if ((scene.image.wide?.width ?? 0) > 1920) {
@@ -177,6 +183,9 @@ describe('independent compositions', () => {
   it('a change in one collection never reaches another', () => {
     const hammam = structuredClone(getComposition('hammam', 'properties')) as SceneComposition
     const before = serializeComposition(getComposition('karma', 'properties') as SceneComposition)
+    const hammamBefore = serializeComposition(
+      getComposition('hammam', 'properties') as SceneComposition,
+    )
     hammam.breakpoints.desktop.push({
       id: 'probe',
       name: 'Probe',
@@ -202,7 +211,10 @@ describe('independent compositions', () => {
     expect(serializeComposition(getComposition('karma', 'properties') as SceneComposition)).toBe(
       before,
     )
-    expect(getComposition('hammam', 'properties')?.breakpoints.desktop).toEqual([])
+    // The saved file is untouched by a change to a copy (the user decorates it).
+    expect(serializeComposition(getComposition('hammam', 'properties') as SceneComposition)).toBe(
+      hammamBefore,
+    )
   })
 
   it('refuses another collection’s decor', () => {

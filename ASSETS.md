@@ -423,6 +423,14 @@ Funcionamiento:
 - Nunca amplía una imagen.
 - Solo regenera una variante si cambian el original o el recorte (`-- --force` regenera todas).
 - Una colección sin calibración recibe un recorte centrado y un aviso.
+- **Fondos móviles personalizados:** un `mobile.webp` hecho a mano (composición vertical propia)
+  no se sobrescribe, recorta ni regenera nunca, ni siquiera con `--force`. Queda registrado en
+  `tools/protected-backgrounds.json`, marcado `custom` en el manifiesto y se dibuja en móvil
+  como imagen propia, sin deformarla. `-- --dry-run` comprueba sin escribir. Un `mobile.webp`
+  que el registro no conoce es tuyo, sea cual sea su tamaño. Si el producto no cae sobre su
+  pedestal, se calibra midiendo el pedestal de la imagen en `src/data/mobilePictures.json` (o
+  con «Apoyo en el pedestal» del editor, en Móvil). Detalles y cómo sustituir uno:
+  `SCENE-EDITOR-IMPROVEMENTS.md`.
 
 En la página:
 

@@ -41,7 +41,8 @@ interface Calibration {
 }
 
 interface ImageEntry {
-  source: { src: string; width: number; height: number }
+  /** `missing`: removed by the user after its variants were made (never requested). */
+  source: { src: string; width: number; height: number; missing?: boolean }
   desktop?: CarouselPhotoVariant
   mobile?: CarouselPhotoVariant
 }
@@ -53,10 +54,17 @@ const images = (imagesFile as { collections: Partial<Record<string, ImageEntry>>
 export function carouselPhoto(entry: ImageEntry): CarouselPhoto {
   const variant = (value: CarouselPhotoVariant | undefined) =>
     value
-      ? { src: value.src, width: value.width, height: value.height, crop: { ...value.crop } }
+      ? {
+          src: value.src,
+          width: value.width,
+          height: value.height,
+          crop: { ...value.crop },
+          ...(value.custom ? { custom: true } : {}),
+        }
       : null
+  const source = entry.source.missing && entry.desktop ? entry.desktop : entry.source
   return {
-    source: { src: entry.source.src, width: entry.source.width, height: entry.source.height },
+    source: { src: source.src, width: source.width, height: source.height },
     desktop: variant(entry.desktop),
     mobile: variant(entry.mobile),
   }

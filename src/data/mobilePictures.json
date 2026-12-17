@@ -1,0 +1,20 @@
+{
+  "$comment": "Optional calibration of custom mobile backgrounds (your own mobile.webp): where the pedestal's top surface is on the picture, in fractions of it (centre x, y and width), and the picture's size it was measured on. With it, the product stands on that pedestal and older compositions (measured on the desktop photograph) are placed around it. Without it, the crop recorded in the image manifest is used. Read by src/experience/devicePicture.ts; never written by scripts. If you replace a picture with one of another size, its entry is ignored until you measure it again. See SCENE-EDITOR-IMPROVEMENTS.md («Calibrar un fondo móvil»).",
+  "pictures": {
+    "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp": {
+      "width": 941,
+      "height": 1672,
+      "pedestal": { "x": 0.36, "y": 0.698, "width": 0.586 }
+    },
+    "/images/scenes/karma/generated/scene-wide-2/mobile.webp": {
+      "width": 941,
+      "height": 1672,
+      "pedestal": { "x": 0.25, "y": 0.649, "width": 0.424 }
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/mobile.webp": {
+      "width": 941,
+      "height": 1672,
+      "pedestal": { "x": 0.2675, "y": 0.642, "width": 0.445 }
+    }
+  }
+}

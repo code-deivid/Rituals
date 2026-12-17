@@ -2,6 +2,7 @@
 import { computed, useTemplateRef } from 'vue'
 import { useSceneMotionLayer } from '@/composables/useSceneMotion'
 import type { CoverRect } from '@/experience/choreography'
+import { DEFAULT_SHADOW_COLOR } from '@/experience/compositionSchema'
 import type { ResolvedDecor } from '@/experience/parallax'
 import type { ExperienceScene } from '@/types/experience'
 
@@ -40,6 +41,12 @@ const frameStyle = computed(() => ({
   height: `${props.rect.height}px`,
 }))
 
+/** A shadow with its own colour or softness (Scene Editor). */
+function customShadow(item: ResolvedDecor) {
+  const shadow = item.shadow
+  return Boolean(shadow && (shadow.color !== DEFAULT_SHADOW_COLOR || shadow.blur > 0))
+}
+
 function itemStyle(item: ResolvedDecor) {
   const { placement, anchor, shadow } = item
   const tone = props.tone ?? { brightness: 1, saturate: 1, warmth: 0 }
@@ -68,6 +75,10 @@ function itemStyle(item: ResolvedDecor) {
           '--so': shadow.opacity,
           '--sx': shadow.offsetX,
           '--sy': shadow.offsetY,
+          // Colour and softness only when set: older shadows keep their exact gradient.
+          ...(customShadow(item)
+            ? { '--sc': shadow.color, '--sm': `${(55 - 35 * shadow.blur).toFixed(1)}%` }
+            : {}),
         }
       : {}),
   }
@@ -84,7 +95,11 @@ function itemStyle(item: ResolvedDecor) {
       :data-decor="item.id"
       :style="itemStyle(item)"
     >
-      <span v-if="item.shadow" class="decor__shadow" />
+      <span
+        v-if="item.shadow"
+        class="decor__shadow"
+        :class="{ 'decor__shadow--custom': customShadow(item) }"
+      />
       <div class="decor__body">
         <img
           class="decor__image"
@@ -149,6 +164,16 @@ function itemStyle(item: ResolvedDecor) {
     transparent
   );
   mix-blend-mode: multiply;
+}
+
+// Own colour (`--sc`) and softness (`--sm`: where the falloff starts).
+.decor__shadow--custom {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sc) calc(var(--so) * 100%), transparent),
+    color-mix(in srgb, var(--sc) calc(var(--so) * 45%), transparent) var(--sm),
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

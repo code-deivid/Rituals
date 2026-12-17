@@ -4,8 +4,8 @@ import {
   isNarrowViewport,
   type CoverRect,
 } from '@/experience/choreography'
-import { IDENTITY_TRANSFORM, type Staging } from '@/experience/compositionSchema'
-import type { CarouselFraming, CarouselScene } from '@/types/carousel'
+import { IDENTITY_TRANSFORM, type BackdropLook, type Staging } from '@/experience/compositionSchema'
+import type { CarouselFraming, CarouselPhoto, CarouselScene } from '@/types/carousel'
 import { clamp, lerp } from '@/utils/math'
 import type { Viewport } from '../core/screenSpace'
 import type { ProductPose } from './carouselLayout'
@@ -46,6 +46,12 @@ export interface CarouselStage {
   surfaceRatio: number
   /** Multiplier of the contact shadow's darkness. */
   shadowAmount: number
+  /**
+   * The photograph this screen class draws (the scene's custom mobile picture
+   * on phones, experience/devicePicture.ts), and its look (Scene Editor).
+   */
+  photo: CarouselPhoto
+  look: BackdropLook | null
 }
 
 /** Framing of a setting for a viewport (portrait screens use `narrow`). */
@@ -81,6 +87,8 @@ export function carouselStage(
     lift: Math.max(-dy, 0),
     surfaceRatio: framing.surfaceRatio,
     shadowAmount: staging?.backdrop.shadow ?? 1,
+    photo: scene.photo,
+    look: staging?.look ?? null,
   }
 }
 

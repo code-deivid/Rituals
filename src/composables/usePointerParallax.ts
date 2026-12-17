@@ -19,6 +19,8 @@ export function usePointerParallax(options: {
   onChange: (fast: { x: number; y: number }, slow: { x: number; y: number }) => void
   /** Parallax allowed now (scene visible, no reduced motion…). */
   enabled: WatchSource<boolean>
+  /** While true the cursor is not followed and the layers keep their place. */
+  held?: () => boolean
 }) {
   const finePointer =
     typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -51,6 +53,8 @@ export function usePointerParallax(options: {
   }
 
   function tick(_time: number, deltaMs: number) {
+    // Held: the layers stay exactly where they are (they glide on afterwards).
+    if (options.held?.()) return
     const seconds = Math.min(deltaMs, 100) / 1000
     fast.x = damp(fast.x, target.x, seconds)
     fast.y = damp(fast.y, target.y, seconds)
@@ -80,7 +84,7 @@ export function usePointerParallax(options: {
   }
 
   function handleMove(event: PointerEvent) {
-    if (!allowed || event.pointerType !== 'mouse') return
+    if (!allowed || event.pointerType !== 'mouse' || options.held?.()) return
     const point = pointerToParallax(event.clientX, event.clientY, {
       width: window.innerWidth,
       height: window.innerHeight,

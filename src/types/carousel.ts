@@ -22,6 +22,13 @@ export interface PhotoSize {
  */
 export interface CarouselPhotoVariant extends PhotoSize {
   crop: { left: number; top: number; width: number; height: number }
+  /**
+   * Mobile only: the user's own vertical composition (not a crop of the
+   * source). It is drawn as a picture of its own on phones, never stretched
+   * over `crop`; `crop` is the part of the source it stands in for (see
+   * experience/devicePicture.ts). Protected from `npm run optimize:images`.
+   */
+  custom?: boolean
 }
 
 /**
@@ -34,8 +41,14 @@ export interface CarouselPhoto {
   source: PhotoSize
   /** ≈ 1920 × 1080, the whole picture. */
   desktop: CarouselPhotoVariant | null
-  /** ≈ 1080 × 1620, a portrait crop around the pedestal. */
+  /** ≈ 1080 × 1620, a portrait crop around the pedestal, or the user's own picture (`custom`). */
   mobile: CarouselPhotoVariant | null
+  /**
+   * Last resort when every file above fails (a scene drawn on its custom
+   * mobile picture keeps the desktop variant here): drawn as a cover of the
+   * same rectangle, never stretched.
+   */
+  fallback?: PhotoSize | null
 }
 
 /**

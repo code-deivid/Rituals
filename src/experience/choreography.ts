@@ -454,6 +454,8 @@ export function applyBackdrop<
   if (!backdrop) return framing
   return {
     ...framing,
+    // A focus chosen in the editor is obeyed: it replaces the pedestal centring.
+    ...(backdrop.focusX !== null && 'centerPedestal' in framing ? { centerPedestal: false } : {}),
     focusX: backdrop.focusX ?? framing.focusX,
     focusY: backdrop.focusY ?? framing.focusY,
     zoom: backdrop.zoom ?? framing.zoom,

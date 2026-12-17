@@ -24,7 +24,7 @@ import {
   watch,
 } from 'vue'
 import { compositionWarnings } from '@/experience/compositionAdvice'
-import type { CompositionZone } from '@/experience/compositionSchema'
+import { BREAKPOINTS, type CompositionZone, type DecorItem } from '@/experience/compositionSchema'
 import BackgroundProperties from './BackgroundProperties.vue'
 import DecorProperties from './DecorProperties.vue'
 import ProductProperties from './ProductProperties.vue'
@@ -53,8 +53,10 @@ import {
   frameApi,
   frameUrl,
   importFile,
-  inheritBreakpoint,
+  clearBreakpoint,
+  copyBreakpointFrom,
   inheritance,
+  moveLayer,
   initEditor,
   isDirty,
   notify,
@@ -93,14 +95,21 @@ const can = computed(() => capabilities())
 const item = computed(() => selectedItem())
 const productSelected = computed(() => editor.selectedId === PRODUCT_ID)
 const backgroundSelected = computed(
-  () => editor.selectedId === BACKGROUND_ID && can.value.background,
+  () => editor.selectedId === BACKGROUND_ID && (can.value.background || can.value.backdrop),
 )
+const otherBreakpoints = computed(() => BREAKPOINTS.filter((entry) => entry !== breakpoint()))
 const items = computed(() => currentItems())
 const layers = computed(() =>
   (['front', 'back'] as const).map((layer) => ({
     layer,
     label: layer === 'front' ? 'Delante del producto' : 'Detrás del producto',
-    items: items.value.filter((entry) => entry.layer === layer).sort((a, b) => b.order - a.order),
+    // Top first, as the page draws them: the higher order, then (same order)
+    // the later in the file, which the page draws on top (moveLayer agrees).
+    items: items.value
+      .map((entry, position) => ({ entry, position }))
+      .filter(({ entry }) => entry.layer === layer)
+      .sort((a, b) => b.entry.order - a.entry.order || b.position - a.position)
+      .map(({ entry }) => entry),
   })),
 )
 const inherits = computed(() => inheritance())
@@ -259,6 +268,83 @@ function addFromLibrary(asset: LibraryAsset) {
   addAsset(asset, { x, y, size: Math.min(90 / rect.width, 0.2) })
 }
 
+// --- Layers: drag and drop (the ▲ ▼ buttons stay as the keyboard alternative) ---
+
+/**
+ * The element being dragged by its handle, and where it would land: a layer
+ * and an index in that layer's list as shown (0 = top, nearest the viewer).
+ */
+const drag = reactive<{
+  armed: string | null
+  id: string | null
+  layer: DecorItem['layer'] | null
+  index: number
+}>({ armed: null, id: null, layer: null, index: 0 })
+
+function armDrag(id: string) {
+  drag.armed = id
+}
+
+function startDrag(event: DragEvent, entry: DecorItem) {
+  if (drag.armed !== entry.id || entry.locked) {
+    event.preventDefault()
+    return
+  }
+  drag.id = entry.id
+  drag.layer = entry.layer
+  event.dataTransfer?.setData('text/plain', entry.id)
+  if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move'
+}
+
+/** Over a row: before it in its upper half, after it in its lower half. */
+function overRow(event: DragEvent, layer: DecorItem['layer'], index: number) {
+  if (!drag.id) return
+  event.preventDefault()
+  if (event.dataTransfer) event.dataTransfer.dropEffect = 'move'
+  const row = event.currentTarget as HTMLElement
+  const box = row.getBoundingClientRect()
+  drag.layer = layer
+  drag.index = event.clientY > box.top + box.height / 2 ? index + 1 : index
+}
+
+/** Over an empty layer group (or its heading): at its top. */
+function overGroup(event: DragEvent, layer: DecorItem['layer'], count: number) {
+  if (!drag.id) return
+  event.preventDefault()
+  if (event.target !== event.currentTarget) return
+  drag.layer = layer
+  drag.index = count === 0 ? 0 : drag.index
+}
+
+function dropLayer(event: DragEvent) {
+  event.preventDefault()
+  const id = drag.id
+  const layer = drag.layer
+  if (id && layer) {
+    // The index as shown counts the element itself when it moves within its group.
+    const group = layers.value.find((entry) => entry.layer === layer)?.items ?? []
+    const from = group.findIndex((entry) => entry.id === id)
+    const index = from >= 0 && from < drag.index ? drag.index - 1 : drag.index
+    moveLayer(id, layer, index)
+  }
+  endDrag()
+}
+
+function endDrag() {
+  drag.armed = null
+  drag.id = null
+  drag.layer = null
+  drag.index = 0
+}
+
+/** Where the drop line is drawn: above this row, or below the last one. */
+function dropMark(layer: DecorItem['layer'], index: number, count: number) {
+  if (!drag.id || drag.layer !== layer) return ''
+  if (drag.index === index) return 'is-drop-before'
+  if (index === count - 1 && drag.index === count) return 'is-drop-after'
+  return ''
+}
+
 /** The empty state's action: brings the collection's library into view, its first image focused. */
 async function showLibrary() {
   if (!editor.left.open) togglePanel('left')
@@ -290,6 +376,17 @@ function handleImport(event: Event) {
 function confirmReset() {
   if (window.confirm('¿Descartar los cambios y volver a la composición guardada en el proyecto?')) {
     resetToSaved()
+  }
+}
+
+function confirmClear() {
+  const label = BREAKPOINT_LABELS[breakpoint()]
+  if (
+    window.confirm(
+      `¿Quitar los ${String(items.value.length)} elementos de ${label}? Los demás dispositivos no cambian (Ctrl+Z lo deshace).`,
+    )
+  ) {
+    clearBreakpoint()
   }
 }
 
@@ -683,7 +780,7 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
               >
             </li>
             <li
-              v-if="can.background"
+              v-if="can.background || can.backdrop"
               class="tree__row tree__row--product"
               :class="{ 'is-selected': backgroundSelected }"
               data-editor-item="@background"
@@ -691,19 +788,40 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
             >
               <span class="icon" aria-hidden="true">▣</span>
               <span class="tree__name">Fondo</span>
-              <small class="tree__depth" :title="can.decor ? 'Con fotografía' : 'Fondo negro'">{{
-                can.decor ? 'foto' : 'negro'
+              <small class="tree__depth" :title="can.backdrop ? 'Con fotografía' : 'Fondo negro'">{{
+                can.backdrop ? 'foto' : 'negro'
               }}</small>
             </li>
           </ul>
           <template v-if="can.decor">
-            <p v-if="inherits" class="panel__note">
-              Hereda de {{ BREAKPOINT_LABELS[inherits] }}. El primer cambio crea una versión propia.
+            <p v-if="inherits" class="panel__note" data-editor="device-note">
+              Muestra la composición de {{ BREAKPOINT_LABELS[inherits] }} hasta que edites. Al
+              editar crea la suya propia: los cambios nunca pasan de un dispositivo a otro.
             </p>
-            <p v-else-if="breakpoint() !== 'desktop'" class="panel__note">
-              Versión propia.
-              <button type="button" class="link" @click="inheritBreakpoint()">
-                Volver a heredar
+            <p v-else class="panel__note" data-editor="device-note">
+              Composición propia de {{ BREAKPOINT_LABELS[breakpoint()] }}: independiente de los
+              demás dispositivos.
+            </p>
+            <p class="row row--buttons device-actions">
+              <button
+                v-for="source in otherBreakpoints"
+                :key="source"
+                type="button"
+                :data-editor="`copy-items-${source}`"
+                :title="`Sustituye los elementos de ${BREAKPOINT_LABELS[breakpoint()]} por una copia de los de ${BREAKPOINT_LABELS[source]}`"
+                @click="copyBreakpointFrom(source)"
+              >
+                Copiar elementos de {{ BREAKPOINT_LABELS[source] }}
+              </button>
+              <button
+                type="button"
+                :disabled="!items.length"
+                class="is-danger"
+                data-editor="clear-breakpoint"
+                :title="`Deja ${BREAKPOINT_LABELS[breakpoint()]} sin elementos (los demás dispositivos no cambian; Ctrl+Z lo deshace)`"
+                @click="confirmClear()"
+              >
+                Vaciar
               </button>
             </p>
             <div v-if="!items.length" class="empty" data-editor="empty-layers">
@@ -712,20 +830,54 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
                 Añadir elemento
               </button>
             </div>
-            <div v-for="group in layers" v-else :key="group.layer" class="tree">
+            <div
+              v-for="group in layers"
+              v-else
+              :key="group.layer"
+              class="tree"
+              :data-editor-layer="group.layer"
+              @dragover="overGroup($event, group.layer, group.items.length)"
+              @drop="dropLayer"
+            >
               <h3>{{ group.label }} · {{ group.items.length }}</h3>
+              <p
+                v-if="!group.items.length"
+                class="tree__dropzone"
+                :class="{ 'is-active': drag.id && drag.layer === group.layer }"
+              >
+                {{ drag.id ? 'Suelta aquí' : 'Arrastra aquí desde ⠿' }}
+              </p>
               <ul>
                 <li
-                  v-for="entry in group.items"
+                  v-for="(entry, index) in group.items"
                   :key="entry.id"
                   class="tree__row"
-                  :class="{
-                    'is-selected': entry.id === editor.selectedId,
-                    'is-hidden': !entry.visible,
-                  }"
+                  :class="[
+                    {
+                      'is-selected': entry.id === editor.selectedId,
+                      'is-hidden': !entry.visible,
+                      'is-dragging': entry.id === drag.id,
+                    },
+                    dropMark(group.layer, index, group.items.length),
+                  ]"
                   :data-editor-item="entry.id"
+                  :draggable="drag.armed === entry.id"
                   @click="editor.selectedId = entry.id"
+                  @dragstart="startDrag($event, entry)"
+                  @dragover.stop="overRow($event, group.layer, index)"
+                  @drop.stop="dropLayer"
+                  @dragend="endDrag"
                 >
+                  <span
+                    class="tree__handle"
+                    :class="{ 'is-locked': entry.locked }"
+                    :title="entry.locked ? 'Bloqueado' : 'Arrastra para cambiar el orden de capas'"
+                    aria-hidden="true"
+                    data-editor="drag-handle"
+                    @pointerdown="armDrag(entry.id)"
+                    @pointerup="drag.id || (drag.armed = null)"
+                    >⠿</span
+                  >
                   <button
                     type="button"
                     class="icon"
@@ -772,7 +924,9 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
                   <button
                     type="button"
                     class="icon"
-                    title="Subir en el orden"
+                    title="Subir en el orden (hacia el primer plano)"
+                    :aria-label="`Subir ${entry.name} en el orden de capas`"
+                    :disabled="index === 0"
                     @click.stop="reorder(entry.id, 1)"
                   >
                     ▲
@@ -780,7 +934,9 @@ const percent = (value: number) => `${Math.round(value * 100)} %`
                   <button
                     type="button"
                     class="icon"
-                    title="Bajar en el orden"
+                    title="Bajar en el orden (hacia el fondo)"
+                    :aria-label="`Bajar ${entry.name} en el orden de capas`"
+                    :disabled="index === group.items.length - 1"
                     @click.stop="reorder(entry.id, -1)"
                   >
                     ▼
@@ -974,7 +1130,7 @@ html.scene-editor-page body {
   --panel-2: #232323;
   --line: #161616;
   --text: #dcdcdc;
-  --muted: #8d8d8d;
+  --muted: #9a9a9a;
   --accent: #ff9f1c;
 
   position: fixed;
@@ -1239,8 +1395,9 @@ html.scene-editor-page body {
 }
 
 .scene-editor .tree__row {
+  position: relative;
   display: grid;
-  grid-template-columns: 18px 18px 1fr auto 18px 18px;
+  grid-template-columns: 16px 18px 18px 1fr auto 18px 18px;
   gap: 2px;
   align-items: center;
   padding: 1px 2px;
@@ -1254,12 +1411,104 @@ html.scene-editor-page body {
   color: #9fd8f5;
 }
 
+.scene-editor .tree__handle {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  color: #7d7d7d;
+  font-size: 12px;
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+}
+
+.scene-editor .tree__row:hover .tree__handle {
+  color: #b5b5b5;
+}
+
+.scene-editor .tree__handle:hover {
+  color: var(--text);
+}
+
+.scene-editor .tree__handle.is-locked {
+  visibility: hidden;
+}
+
+.scene-editor .tree__row.is-dragging {
+  opacity: 0.45;
+}
+
+/* Where the dragged layer will land: a line above (or below the last row). */
+.scene-editor .tree__row.is-drop-before::before,
+.scene-editor .tree__row.is-drop-after::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.scene-editor .tree__row.is-drop-before::before {
+  top: -1px;
+}
+
+.scene-editor .tree__row.is-drop-after::after {
+  bottom: -1px;
+}
+
+.scene-editor .tree__dropzone {
+  overflow: hidden;
+  margin: 0 0 4px;
+  padding: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 1px dashed #444;
+  border-radius: 3px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.scene-editor .tree__dropzone.is-active {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.scene-editor .device-actions button {
+  font-size: 11px;
+}
+
+.scene-editor .row__pair {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.scene-editor .row__pair > input:not(.swatch) {
+  flex: 1;
+}
+
+.scene-editor .swatch {
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #444;
+  background: none;
+}
+
 .scene-editor .tree__row:hover {
   background: #333;
 }
 
 .scene-editor .tree__row.is-selected {
   background: #5a4220;
+}
+
+.scene-editor .tree__row.is-selected .tree__depth {
+  color: #e0cdb2;
 }
 
 .scene-editor .tree__row.is-hidden .tree__name {

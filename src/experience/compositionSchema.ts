@@ -71,7 +71,20 @@ export interface DecorShadow {
    * drawn, and left out when the file is written again.
    */
   offsetY?: number
+  /**
+   * Colour of the shadow (`#hex` or `rgb()`). Absent: the warm dark brown it
+   * always had (`DEFAULT_SHADOW_COLOR`); left out of the file when absent.
+   */
+  color?: string
+  /**
+   * Softness of its edge (0 = the original falloff, 1 = very diffuse). Drawn
+   * with the gradient itself, never a CSS blur filter. Absent = 0.
+   */
+  blur?: number
 }
+
+/** The colour decor shadows were always drawn with (`DecorShadow.color` absent). */
+export const DEFAULT_SHADOW_COLOR = '#1c0803'
 
 /** A decor shadow with both shifts resolved (`offsetY` absent = 0). */
 export function shadowOffsets(shadow: DecorShadow): { x: number; y: number } {
@@ -163,9 +176,63 @@ export interface BackdropFraming {
   shadow: number | null
 }
 
+/**
+ * Non-destructive look of the background photograph only (never the 3D
+ * product, the decor or the texts), per screen class. Every value neutral =
+ * the picture exactly as it is; the whole object is absent from files that
+ * never set it.
+ */
+export interface BackdropLook {
+  /** CSS filter multipliers (1 = unchanged). */
+  brightness: number
+  contrast: number
+  saturation: number
+  /** −1 (cooler, blue) … 0 (as shot) … 1 (warmer, amber): a static tinted overlay. */
+  temperature: number
+  /** A plain veil over the picture: its strength (0–1) and colour. */
+  veil: number
+  veilColor: string
+}
+
+export const NEUTRAL_LOOK: Readonly<BackdropLook> = Object.freeze({
+  brightness: 1,
+  contrast: 1,
+  saturation: 1,
+  temperature: 0,
+  veil: 0,
+  veilColor: '#000000',
+})
+
+export function isNeutralLook(look: BackdropLook | null | undefined): boolean {
+  if (!look) return true
+  return (
+    look.brightness === 1 &&
+    look.contrast === 1 &&
+    look.saturation === 1 &&
+    look.temperature === 0 &&
+    look.veil === 0
+  )
+}
+
 export interface Staging {
   product: ProductTransform
   backdrop: BackdropFraming
+  /** Look of the photograph on this screen class. Absent: neutral (files written before it). */
+  look?: BackdropLook
+}
+
+/**
+ * The scene's own mobile picture (a custom `mobile.webp`, an independent
+ * vertical composition) that the mobile composition was measured on: its size
+ * and the crop of the main photograph it stands in for (fractions of it).
+ * With it, the mobile decor and staging are fractions of that picture;
+ * without it (every file written before), fractions of the main photograph.
+ * See experience/devicePicture.ts.
+ */
+export interface MobileFrame {
+  width: number
+  height: number
+  crop: { left: number; top: number; width: number; height: number }
 }
 
 /**
@@ -252,6 +319,11 @@ export interface SceneComposition {
    * Absent: the data's light. Written by the Scene Editor's «Iluminación».
    */
   lighting?: BackgroundLighting
+  /**
+   * Present when the mobile composition is measured on the scene's own mobile
+   * picture (`MobileFrame`). Absent: on the main photograph, as before.
+   */
+  mobileFrame?: MobileFrame
 }
 
 export const IDENTITY_TRANSFORM: Readonly<ProductTransform> = Object.freeze({
@@ -283,8 +355,10 @@ export function emptyStagingSet(): SceneComposition['staging'] {
 
 /** Limits of every numeric property (the editor's sliders use them too). */
 export const LIMITS = {
-  position: [-0.5, 1.5],
-  size: [0.002, 1],
+  // Wide enough for elements measured on another picture (a custom mobile
+  // picture covers only part of the main photograph): far outside it, never drawn.
+  position: [-4, 5],
+  size: [0.002, 4],
   rotate: [-360, 360],
   anchor: [-1, 2],
   depth: [0, 200],
@@ -312,6 +386,13 @@ export const LIMITS = {
   lightAmount: [0, 4],
   scrim: [0, 1],
   glow: [0, 1],
+  shadowBlur: [0, 1],
+  lookFilter: [0, 2],
+  temperature: [-1, 1],
+  veil: [0, 1],
+  frameSide: [1, 16384],
+  // A calibrated mobile picture may stand in for more than the photograph.
+  cropFraction: [-4, 5],
 } as const satisfies Record<string, readonly [number, number]>
 
 export const MAX_ITEMS = 200
@@ -360,7 +441,13 @@ export function compositionFile(collection: unknown, zone: unknown): string | nu
   return `${collection}/${zone as CompositionZone}.json`
 }
 
-/** The items drawn on a screen class, following the inheritance. */
+/**
+ * The items drawn on a screen class. A list of its own (even an empty one) is
+ * always used as it is; `null` is the legacy «same as the next larger screen»
+ * of files written before the screen classes became independent: read the
+ * same way so they keep their look, and replaced by a copy of its own by the
+ * Scene Editor as soon as any screen class of that scene is edited.
+ */
 export function itemsFor(composition: SceneComposition, breakpoint: Breakpoint): DecorItem[] {
   const { desktop, tablet, mobile } = composition.breakpoints
   if (breakpoint === 'mobile') return mobile ?? tablet ?? desktop
@@ -495,6 +582,11 @@ export function validateComposition(input: unknown): ValidationResult {
     lighting = readLighting(input.lighting, 'lighting', fail)
   }
 
+  let mobileFrame: MobileFrame | undefined
+  if (input.mobileFrame !== undefined) {
+    mobileFrame = readMobileFrame(input.mobileFrame, fail)
+  }
+
   if (errors.length > 0) return { ok: false, errors }
   const value: SceneComposition = {
     version: COMPOSITION_VERSION,
@@ -510,7 +602,66 @@ export function validateComposition(input: unknown): ValidationResult {
   // Only written when set: files without it stay exactly as they were.
   if (background) value.background = background
   if (lighting) value.lighting = lighting
+  if (mobileFrame) value.mobileFrame = mobileFrame
   return { ok: true, value }
+}
+
+function readMobileFrame(raw: unknown, fail: Fail): MobileFrame {
+  const path = 'mobileFrame'
+  if (!isObject(raw)) fail(path, 'debe ser un objeto')
+  const value = isObject(raw) ? raw : {}
+  const crop = isObject(value.crop) ? value.crop : {}
+  if (!isObject(value.crop)) fail(`${path}.crop`, 'debe ser un objeto')
+  const num = (input: unknown, key: string, [min, max]: readonly [number, number]) => {
+    if (typeof input !== 'number' || !Number.isFinite(input)) {
+      fail(`${path}.${key}`, 'debe ser un número')
+      return 1
+    }
+    if (input < min || input > max) fail(`${path}.${key}`, `fuera de rango (${min} a ${max})`)
+    return input
+  }
+  const frame: MobileFrame = {
+    width: num(value.width, 'width', LIMITS.frameSide),
+    height: num(value.height, 'height', LIMITS.frameSide),
+    crop: {
+      left: num(crop.left, 'crop.left', LIMITS.cropFraction),
+      top: num(crop.top, 'crop.top', LIMITS.cropFraction),
+      width: num(crop.width, 'crop.width', LIMITS.cropFraction),
+      height: num(crop.height, 'crop.height', LIMITS.cropFraction),
+    },
+  }
+  if (frame.crop.width <= 0 || frame.crop.height <= 0) fail(`${path}.crop`, 'tamaño no válido')
+  return frame
+}
+
+function readLook(raw: unknown, path: string, fail: Fail): BackdropLook {
+  if (!isObject(raw)) fail(path, 'debe ser un objeto')
+  const value = isObject(raw) ? raw : {}
+  const num = (input: unknown, key: string, range: readonly [number, number], fallback: number) => {
+    if (input === undefined) return fallback
+    if (typeof input !== 'number' || !Number.isFinite(input)) {
+      fail(`${path}.${key}`, 'debe ser un número')
+      return fallback
+    }
+    if (input < range[0] || input > range[1]) {
+      fail(`${path}.${key}`, `fuera de rango (${range[0]} a ${range[1]})`)
+    }
+    return input
+  }
+  let veilColor = NEUTRAL_LOOK.veilColor
+  if (value.veilColor !== undefined) {
+    if (typeof value.veilColor !== 'string' || !COLOR.test(value.veilColor.trim())) {
+      fail(`${path}.veilColor`, 'debe ser un color (#hex o rgb())')
+    } else veilColor = value.veilColor.trim()
+  }
+  return {
+    brightness: num(value.brightness, 'brightness', LIMITS.lookFilter, 1),
+    contrast: num(value.contrast, 'contrast', LIMITS.lookFilter, 1),
+    saturation: num(value.saturation, 'saturation', LIMITS.lookFilter, 1),
+    temperature: num(value.temperature, 'temperature', LIMITS.temperature, 0),
+    veil: num(value.veil, 'veil', LIMITS.veil, 0),
+    veilColor,
+  }
 }
 
 /** Light values (a background's or a pedestal scene's), checked against `LIMITS`. */
@@ -600,7 +751,7 @@ function readStaging(raw: unknown, path: string, fail: Fail): Staging {
   }
   const optional = (input: unknown, key: string, range: readonly [number, number]) =>
     input === null || input === undefined ? null : num(input, `backdrop.${key}`, range)
-  return {
+  const staging: Staging = {
     product: {
       x: num(product.x, 'product.x', LIMITS.productOffset),
       y: num(product.y, 'product.y', LIMITS.productOffset),
@@ -619,6 +770,9 @@ function readStaging(raw: unknown, path: string, fail: Fail): Staging {
       shadow: optional(backdrop.shadow, 'shadow', LIMITS.shadowAmount),
     },
   }
+  // Only kept when the file has it: older files stay byte for byte as they were.
+  if (value.look !== undefined) staging.look = readLook(value.look, `${path}.look`, fail)
+  return staging
 }
 
 type Fail = (path: string, message: string) => void
@@ -670,6 +824,12 @@ function readItem(raw: unknown, path: string, collection: string, fail: Fail): D
     if (raw.offsetY !== undefined) {
       shadow.offsetY = num(raw.offsetY, 'shadow.offsetY', LIMITS.shadowOffset)
     }
+    if (raw.color !== undefined) {
+      if (typeof raw.color !== 'string' || !COLOR.test(raw.color.trim())) {
+        fail(`${path}.shadow.color`, 'debe ser un color (#hex o rgb())')
+      } else shadow.color = raw.color.trim()
+    }
+    if (raw.blur !== undefined) shadow.blur = num(raw.blur, 'shadow.blur', LIMITS.shadowBlur)
   }
   let drift: DecorDrift | null = null
   if (item.drift !== null) {

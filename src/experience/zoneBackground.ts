@@ -33,7 +33,12 @@ import {
  */
 
 interface ImageEntry {
-  source: { src: string; width: number; height: number }
+  /**
+   * `missing`: the user removed the source after its variants were made
+   * (tools/optimize-images.mjs keeps the entry): it is never requested, the
+   * desktop variant takes its place.
+   */
+  source: { src: string; width: number; height: number; missing?: boolean }
   /**
    * The whole picture as WebP at its native size, when the source is a PNG
    * master (tools/optimize-images.mjs): drawn instead of the master, which is
@@ -56,9 +61,16 @@ export function scenePhoto(src: string): CarouselPhoto | null {
   if (!entry) return null
   const variant = (value: CarouselPhotoVariant | undefined) =>
     value
-      ? { src: value.src, width: value.width, height: value.height, crop: { ...value.crop } }
+      ? {
+          src: value.src,
+          width: value.width,
+          height: value.height,
+          crop: { ...value.crop },
+          ...(value.custom ? { custom: true } : {}),
+        }
       : null
-  const source = entry.full ?? entry.source
+  const source =
+    entry.full ?? (entry.source.missing && entry.desktop ? entry.desktop : entry.source)
   return {
     source: { src: source.src, width: source.width, height: source.height },
     desktop: variant(entry.desktop),

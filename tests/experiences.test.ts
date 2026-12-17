@@ -98,9 +98,15 @@ describe('ritual experiences', () => {
           if (scene.photo && scene.pedestal !== false) {
             const wide = scene.image.wide?.src ?? ''
             if (wide.endsWith('.png')) {
-              expect(scene.photo.source.src).toMatch(/\/generated\/scene-wide(-2)?\/full\.webp$/)
+              // Its full-size WebP, or (master deleted by the user) its desktop variant.
+              expect(scene.photo.source.src).toMatch(
+                /\/generated\/scene-wide(-2)?\/(?:full|desktop)\.webp$/,
+              )
             } else expect(scene.photo.source.src).toBe(wide)
-            expect(scene.photo.source.width).toBe(scene.framing.wide.width)
+            expect(scene.photo.source.width / scene.photo.source.height).toBeCloseTo(
+              scene.framing.wide.width / scene.framing.wide.height,
+              2,
+            )
             expect(scene.photo.desktop?.src).toMatch(/\/generated\/scene-wide(-2)?\/desktop\.webp$/)
           }
           expect(scene.shadow.opacity).toBeGreaterThan(0)

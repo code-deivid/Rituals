@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { CoverRect, SceneAnchor } from '@/experience/choreography'
+import { lookLayers } from '@/experience/backdropLook'
+import type { BackdropLook } from '@/experience/compositionSchema'
 import { contactShadow, type ShadowBox } from '@/experience/contactShadow'
 import { choosePhotoFile } from '@/experience/photoVariants'
 import { isDarkInk } from '@/experience/sceneInk'
@@ -44,7 +46,12 @@ const props = defineProps<{
   productWidth: number
   viewport: { width: number; height: number }
   narrow: boolean
+  /** Look of the photograph only (Scene Editor, per screen class): neutral when absent. */
+  look?: BackdropLook | null
 }>()
+
+/** Filter and overlays of the photograph's look (none when neutral). */
+const layers = computed(() => lookLayers(props.look))
 
 const hasPedestal = computed(() => props.scene.pedestal !== false)
 
@@ -140,7 +147,7 @@ const frameStyle = computed(() => ({
       :sizes="file.srcset ? `${Math.round(rect.width)}px` : undefined"
       :width="file.width"
       :height="file.height"
-      :style="file.box"
+      :style="{ ...file.box, objectFit: file.fit, filter: layers.filter }"
       :data-file="file.src"
       alt=""
       decoding="async"
@@ -150,6 +157,7 @@ const frameStyle = computed(() => ({
     <img
       v-else-if="image && !scene.photo"
       class="backdrop__photo"
+      :style="{ filter: layers.filter }"
       :src="image.src"
       :srcset="image.srcset"
       :width="image.width"
@@ -164,6 +172,19 @@ const frameStyle = computed(() => ({
       <div class="backdrop__vignette" />
     </template>
     <div v-if="drawPedestal && !image && hasPedestal" class="backdrop__pedestal" />
+    <!-- The look of the photograph (temperature, veil): inside its frame, under everything else. -->
+    <div
+      v-if="layers.temperature"
+      class="backdrop__tint"
+      data-look="temperature"
+      :style="{ background: layers.temperature.color, opacity: layers.temperature.opacity }"
+    />
+    <div
+      v-if="layers.veil"
+      class="backdrop__veil"
+      data-look="veil"
+      :style="{ background: layers.veil.color, opacity: layers.veil.opacity }"
+    />
   </div>
   <!-- Legibility of the texts over a background: darker at the top, where they sit. -->
   <div
@@ -205,6 +226,17 @@ const frameStyle = computed(() => ({
   &.is-loaded {
     opacity: 1;
   }
+}
+
+.backdrop__tint,
+.backdrop__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop__tint {
+  mix-blend-mode: soft-light;
 }
 
 .backdrop__scrim {

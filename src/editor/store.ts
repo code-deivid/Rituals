@@ -12,8 +12,15 @@
  *   (version 1 compositions) are read and migrated.
  * - «Guardar» sends the composition to the dev server, which validates it and
  *   rewrites src/data/scenes/<collection>/<zone>.json.
- * - The product's transform and the photograph's framing are the composition's
- *   `staging`, per screen class, with the same inheritance as the decor.
+ * - The product's transform and the photograph's framing and look are the
+ *   composition's `staging`, per screen class.
+ * - Screen classes are independent: a change on one never reaches another.
+ *   Files written before kept `null` for «same as the larger screen»; such a
+ *   screen class keeps showing what it inherited, and gets a copy of its own
+ *   as soon as it or a larger screen class of that scene is edited.
+ * - On phones, a scene with a custom mobile picture (the user's own
+ *   `mobile.webp`) is edited on that picture (experience/devicePicture.ts):
+ *   its mobile decor and staging are fractions of it (`mobileFrame`).
  * - Zone ingredients may have a photographic background without pedestal
  *   (`background`: photograph, light, text colours), for every screen class.
  */
@@ -41,9 +48,28 @@ import {
   type Staging,
   type ZoneBackground,
   type BackgroundLighting,
+  type BackdropLook,
+  NEUTRAL_LOOK,
   isBackgroundZone,
+  isNeutralLook,
   isPedestalZone,
 } from '@/experience/compositionSchema'
+import {
+  compositionOnDevice,
+  customMobilePicture,
+  devicePicture,
+  frameMap,
+  frameOf,
+  itemFromPicture,
+  itemToPicture,
+  pictureMap,
+  sceneOnPicture,
+  stagingFromPicture,
+  stagingToPicture,
+  type DevicePicture,
+} from '@/experience/devicePicture'
+import { sceneFraming } from '@/experience/choreography'
+import { carouselFraming } from '@/three/carousel/carouselStage'
 import { hashUnit } from '@/experience/parallax'
 import {
   breakpointOf,
@@ -113,7 +139,23 @@ const ZONE_ORDER: readonly CompositionZone[] = [
   ...COMPOSITION_ZONES.filter((zone) => zone !== 'carousel'),
 ]
 
-const clone = <T>(value: T): T => structuredClone(toRaw(value))
+/**
+ * The raw data under reactive proxies, at every depth. A list derived from the
+ * working copy (an inherited list converted to the phone's own picture) is a
+ * new array of new objects that still hold reactive objects inside (asset,
+ * anchor, shadow…): `toRaw` on the top alone leaves them, and structuredClone
+ * cannot copy a proxy.
+ */
+function rawDeep(value: unknown): unknown {
+  const raw: unknown = toRaw(value)
+  if (Array.isArray(raw)) return raw.map(rawDeep)
+  if (raw && typeof raw === 'object') {
+    return Object.fromEntries(Object.entries(raw).map(([key, entry]) => [key, rawDeep(entry)]))
+  }
+  return raw
+}
+
+const clone = <T>(value: T): T => structuredClone(rawDeep(value)) as T
 
 export interface PanelState {
   width: number
@@ -283,8 +325,8 @@ export function capabilities(collection = editor.collection, zone = editor.zone)
   const pedestal = standsOnPedestal(scene)
   return {
     decor: Boolean(scene),
-    // The framing of a background without pedestal is edited like the carousel's.
-    backdrop: Boolean(scene) && !pedestal,
+    // Every photograph can be framed and adjusted («Fondo»).
+    backdrop: Boolean(scene),
     product: true,
     /** The product stands on a pedestal (realign, contact point, shadow). */
     pedestal,
@@ -424,8 +466,12 @@ export function ensureDocument(key: string): Document | null {
   if (existing) return existing
   const saved = savedComposition(key)
   if (!saved) return null
-  const savedText = serializeComposition(saved)
-  const composition = readDraft(key) ?? clone(saved)
+  // Measured on the scene's custom mobile picture when it has one: the same
+  // look as the file (experience/devicePicture.ts), so not a change.
+  const normalized = normalizeMobile(saved)
+  const savedText = serializeComposition(normalized)
+  const draft = readDraft(key)
+  const composition = draft ? normalizeMobile(draft) : clone(normalized)
   editor.documents[key] = { composition, savedText, past: [], future: [], lastRecord: null }
   return editor.documents[key]
 }
@@ -443,10 +489,18 @@ export function dirtyKeys(): string[] {
   return Object.keys(editor.documents).filter((key) => isDirty(key))
 }
 
-/** Items drawn for the breakpoint being edited (inherited ones included). */
+/**
+ * Items drawn for the breakpoint being edited (inherited ones included), in
+ * the coordinates of the picture it draws (on phones, the custom mobile
+ * picture if the scene has one).
+ */
 export function currentItems(): DecorItem[] {
   const document = currentDocument()
-  return document ? itemsFor(document.composition, breakpoint()) : []
+  if (!document) return []
+  const target = breakpoint()
+  if (target !== 'mobile') return itemsFor(document.composition, target)
+  const { picture, aspect } = mobilePictureOf(document.composition)
+  return compositionOnDevice(document.composition, 'mobile', picture, aspect).items
 }
 
 export function inheritance(): Breakpoint | null {
@@ -463,18 +517,184 @@ export function productSelected(): boolean {
 }
 
 /**
- * The list this breakpoint edits. A breakpoint that inherits gets its own copy
- * at the first change, so tablet and mobile can be tuned on their own.
+ * The list this breakpoint edits. Editing one screen class never changes
+ * another: the smaller screen classes that still inherit from it get their own
+ * copy first, and a breakpoint that inherits gets its own copy at the first change.
  */
 function editableItems(document: Document): DecorItem[] {
   const target = breakpoint()
-  const lists = document.composition.breakpoints
+  detachSmaller(document, target, 'items')
+  return ownItems(document, target)
+}
+
+const SMALLER: Record<Breakpoint, Breakpoint[]> = {
+  desktop: ['tablet', 'mobile'],
+  tablet: ['mobile'],
+  mobile: [],
+}
+
+/** The list of a screen class, materialised from what it shows if it inherited. */
+function ownItems(document: Document, target: Breakpoint): DecorItem[] {
+  const composition = document.composition
+  const lists = composition.breakpoints
   if (target === 'desktop') return lists.desktop
   const own = lists[target]
   if (own) return own
-  const copy = clone(itemsFor(document.composition, target))
+  let copy: DecorItem[]
+  if (target === 'mobile') {
+    const { picture, aspect } = mobilePictureOf(composition)
+    copy = clone(compositionOnDevice(composition, 'mobile', picture, aspect).items)
+    if (picture && !composition.mobileFrame) composition.mobileFrame = frameOf(picture)
+  } else copy = clone(itemsFor(composition, target))
   lists[target] = copy
   return lists[target] ?? copy
+}
+
+/** The staging of a screen class, materialised from what it shows if it inherited. */
+function ownStaging(document: Document, target: Breakpoint): Staging {
+  const composition = document.composition
+  const set = composition.staging
+  const own = set[target]
+  if (own) return own
+  let copy: Staging
+  if (target === 'mobile') {
+    const { picture, aspect } = mobilePictureOf(composition)
+    copy = clone(
+      compositionOnDevice(composition, 'mobile', picture, aspect).staging ?? defaultStaging(),
+    )
+    if (picture && !composition.mobileFrame) composition.mobileFrame = frameOf(picture)
+  } else copy = clone(stagingFor(composition, target) ?? defaultStaging())
+  set[target] = copy
+  return set[target] ?? copy
+}
+
+/**
+ * Before a screen class changes, the smaller ones that inherit from it take a
+ * copy of what they show now: the change stays on the screen class edited.
+ */
+function detachSmaller(document: Document, target: Breakpoint, part: 'items' | 'staging') {
+  const { breakpoints, staging } = document.composition
+  for (const smaller of SMALLER[target]) {
+    if (part === 'items' && breakpoints[smaller] === null) ownItems(document, smaller)
+    // A staging that inherits nothing yet is the scene's own (identity): it
+    // becomes explicit, so a change on the larger screen does not reach it.
+    if (part === 'staging' && staging[smaller] === null) ownStaging(document, smaller)
+  }
+}
+
+// --- The custom mobile picture of the scene being edited ---
+
+/**
+ * The scene's custom mobile picture (the user's own `mobile.webp`, found by
+ * the image pipeline) and the aspect of its main photograph.
+ */
+function mobilePictureOf(composition: SceneComposition): {
+  picture: DevicePicture | null
+  aspect: number
+} {
+  const { collection, zone } = composition
+  const ritual = rituals.find((entry) => entry.id === collection)
+  const mobile = { width: 390, height: 844 }
+  if (zone === 'carousel') {
+    const scene = ritual?.carouselScene
+    if (!scene) return { picture: null, aspect: 1 }
+    const framing = carouselFraming(scene, mobile)
+    return {
+      picture: customMobilePicture(scene.photo, scene.framing.narrow),
+      aspect: framing.width / framing.height,
+    }
+  }
+  const experience = ritual ? getExperience(ritual.id) : null
+  if (!experience) return { picture: null, aspect: 1 }
+  const scene = zoneScenes(experience, (kind) =>
+    kind === zone ? composition : getComposition(collection, kind),
+  )[zone]
+  if (!scene) return { picture: null, aspect: 1 }
+  const framing = sceneFraming(scene, mobile)
+  return {
+    picture: customMobilePicture(scene.photo, scene.framing.narrow),
+    aspect: framing.width / framing.height,
+  }
+}
+
+/**
+ * The framing the scene being edited has on the editor's viewport, before
+ * the editor's own changes (what `null` means in `staging[…].backdrop`), in
+ * the coordinates of the picture it draws: the same functions as the page.
+ */
+export function currentFramingDefaults(): {
+  focusX: number
+  focusY: number
+  zoom: number
+  contactX: number
+  contactY: number
+} | null {
+  const document = currentDocument()
+  if (!document) return null
+  const viewport = editor.viewport
+  const target = breakpoint()
+  const ritual = rituals.find((entry) => entry.id === editor.collection)
+  let framing: { focusX: number; focusY: number; zoom?: number; contactX: number; contactY: number }
+  if (editor.zone === 'carousel') {
+    const scene = ritual?.carouselScene
+    if (!scene) return null
+    const picture = devicePicture(scene.photo, target, scene.framing.narrow)
+    framing = carouselFraming(picture ? sceneOnPicture(scene, picture, viewport) : scene, viewport)
+  } else {
+    const experience = ritual ? getExperience(ritual.id) : null
+    if (!experience) return null
+    const zone = editor.zone
+    const scene = zoneScenes(experience, (kind) =>
+      kind === zone ? document.composition : getComposition(editor.collection, kind),
+    )[zone]
+    if (!scene) return null
+    const picture = devicePicture(scene.photo, target, scene.framing.narrow)
+    framing = sceneFraming(picture ? sceneOnPicture(scene, picture, viewport) : scene, viewport)
+  }
+  return {
+    focusX: framing.focusX,
+    focusY: framing.focusY,
+    zoom: framing.zoom ?? 1,
+    contactX: framing.contactX,
+    contactY: framing.contactY,
+  }
+}
+
+/** The custom mobile picture of the scene being edited, if any. */
+export function currentMobilePicture(): DevicePicture | null {
+  const document = currentDocument()
+  return document ? mobilePictureOf(document.composition).picture : null
+}
+
+/**
+ * The composition with its own mobile decor and staging measured on what
+ * phones draw: moved onto the custom mobile picture (and `mobileFrame`
+ * written) when the scene has one, back onto the main photograph when it no
+ * longer has. The look is the same as the file's (the site converts the same
+ * way when it draws it); only «Guardar» writes it.
+ */
+export function normalizeMobile(input: SceneComposition): SceneComposition {
+  const composition = clone(input)
+  const { picture, aspect } = mobilePictureOf(composition)
+  const frame = composition.mobileFrame
+  const { mobile } = composition.breakpoints
+  const staging = composition.staging.mobile
+  if (picture && !frame) {
+    if (mobile === null && staging === null) return composition
+    const map = pictureMap(picture, aspect)
+    if (mobile) composition.breakpoints.mobile = mobile.map((item) => itemToPicture(item, map))
+    if (staging) composition.staging.mobile = stagingToPicture(staging, map)
+    composition.mobileFrame = frameOf(picture)
+  } else if (!picture && frame) {
+    const map = frameMap(frame, aspect)
+    if (mobile) composition.breakpoints.mobile = mobile.map((item) => itemFromPicture(item, map))
+    if (staging) composition.staging.mobile = stagingFromPicture(staging, map)
+    delete composition.mobileFrame
+  } else if (picture && frame && JSON.stringify(frameOf(picture)) !== JSON.stringify(frame)) {
+    // The user replaced the picture: positions stay fractions of it.
+    composition.mobileFrame = frameOf(picture)
+  }
+  return composition
 }
 
 // --- Staging: the product and the photograph's framing ---
@@ -482,8 +702,13 @@ function editableItems(document: Document): DecorItem[] {
 /** Staging on the breakpoint being edited (identity when nothing was changed). */
 export function currentStaging(): Staging {
   const document = currentDocument()
-  const staging = document ? stagingFor(document.composition, breakpoint()) : null
-  return staging ?? defaultStaging()
+  if (!document) return defaultStaging()
+  const target = breakpoint()
+  if (target !== 'mobile') return stagingFor(document.composition, target) ?? defaultStaging()
+  const { picture, aspect } = mobilePictureOf(document.composition)
+  return (
+    compositionOnDevice(document.composition, 'mobile', picture, aspect).staging ?? defaultStaging()
+  )
 }
 
 export function stagingInheritance(): Breakpoint | null {
@@ -491,14 +716,11 @@ export function stagingInheritance(): Breakpoint | null {
   return document ? stagingInheritedFrom(document.composition, breakpoint()) : null
 }
 
-/** The staging this breakpoint edits, created from what it inherits on first change. */
+/** The staging this breakpoint edits, created from what it shows on first change. */
 function editableStaging(document: Document): Staging {
   const target = breakpoint()
-  const set = document.composition.staging
-  const own = set[target]
-  if (own) return own
-  set[target] = clone(stagingFor(document.composition, target) ?? defaultStaging())
-  return set[target] ?? defaultStaging()
+  detachSmaller(document, target, 'staging')
+  return ownStaging(document, target)
 }
 
 function mutateStaging(change: (staging: Staging) => void, coalesce?: string) {
@@ -549,13 +771,57 @@ export function resetBackdrop() {
   updateBackdrop({ ...EMPTY_BACKDROP }, 'backdrop:reset')
 }
 
-/** Back to inheriting the staging from the larger screen. */
-export function inheritStaging() {
+/**
+ * A one-off copy of another screen class's staging (product, framing and
+ * look) into this one. Never a link: later changes stay where they are made.
+ */
+export function copyStagingFrom(source: Breakpoint) {
   const document = currentDocument()
   const target = breakpoint()
-  if (!document || target === 'desktop') return
+  if (!document || source === target) return
   record(document)
-  document.composition.staging[target] = null
+  detachSmaller(document, target, 'staging')
+  const from = stagingFor(document.composition, source)
+  let copy = clone(from ?? defaultStaging())
+  if (target === 'mobile' || source === 'mobile') {
+    const { picture, aspect } = mobilePictureOf(document.composition)
+    const frame = document.composition.mobileFrame
+    if (source === 'mobile' && frame && document.composition.staging.mobile) {
+      copy = stagingFromPicture(copy, frameMap(frame, aspect))
+    }
+    if (target === 'mobile' && picture) {
+      copy = stagingToPicture(copy, pictureMap(picture, aspect))
+      document.composition.mobileFrame ??= frameOf(picture)
+    }
+  }
+  document.composition.staging[target] = copy
+  notify(`Encuadre y producto copiados de ${BREAKPOINT_LABELS[source]}.`)
+}
+
+// --- Look of the photograph («Ajustes visuales del fondo»), per screen class ---
+
+/** The look on the breakpoint being edited (neutral when never set). */
+export function currentLook(): BackdropLook {
+  return { ...NEUTRAL_LOOK, ...currentStaging().look }
+}
+
+export function updateLook(patch: Partial<BackdropLook>, coalesce?: string) {
+  mutateStaging(
+    (staging) => {
+      const look = { ...NEUTRAL_LOOK, ...staging.look, ...patch }
+      // A neutral look is not written: the file stays as it was.
+      if (isNeutralLook(look) && look.veilColor === NEUTRAL_LOOK.veilColor) delete staging.look
+      else staging.look = look
+    },
+    coalesce ?? `look:${Object.keys(patch).join()}`,
+  )
+}
+
+export function resetLook() {
+  mutateStaging((staging) => {
+    delete staging.look
+  }, 'look:reset')
+  notify('Ajustes visuales del fondo restablecidos (neutros).')
 }
 
 function roundTransform(transform: ProductTransform): ProductTransform {
@@ -583,6 +849,8 @@ function restore(document: Document, text: string) {
   else delete document.composition.background
   if (data.lighting) document.composition.lighting = data.lighting
   else delete document.composition.lighting
+  if (data.mobileFrame) document.composition.mobileFrame = data.mobileFrame
+  else delete document.composition.mobileFrame
 }
 
 /**
@@ -700,6 +968,35 @@ function uniqueId(base: string, items: DecorItem[], numbered = false): string {
 const topOrder = (items: DecorItem[], layer: DecorItem['layer']) =>
   Math.max(0, ...items.filter((item) => item.layer === layer).map((item) => item.order))
 
+/**
+ * What an element added from the library starts with: on the wall's plane
+ * (depth 0: it neither follows the cursor nor travels further than the
+ * photograph when the scene slides), no ambient animation, and a soft
+ * contact shadow. The parallax shares stay at 100 % so that raising the depth
+ * later moves it as usual. Elements already placed and duplicates keep their
+ * own values.
+ */
+export const NEW_ITEM_DEFAULTS = Object.freeze({
+  depth: 0,
+  parallax: Object.freeze({ x: 1, y: 1 }),
+})
+
+/**
+ * The soft, discreet contact shadow of a new element: an ellipse under the
+ * base of its silhouette (never a rectangle around the image), slightly
+ * narrower than the element, drawn under it.
+ */
+export function newItemShadow(anchor: { x: number; y: number }) {
+  return {
+    width: 0.9,
+    height: 0.14,
+    opacity: 0.35,
+    offsetX: 0,
+    // Centred just above the bottom of the element's box, whatever its anchor.
+    offsetY: round(0.96 - anchor.y, 2),
+  }
+}
+
 /** New instance of a library image, centred in what is on screen. */
 export function addAsset(asset: LibraryAsset, at: { x: number; y: number; size: number }) {
   if (!capabilities().decor) {
@@ -725,14 +1022,14 @@ export function addAsset(asset: LibraryAsset, at: { x: number; y: number; size: 
       rotate: 0,
       flip: false,
       anchor: { x: 0.5, y: 0.5 },
-      depth: 20,
-      parallax: { x: 1, y: 1 },
+      ...NEW_ITEM_DEFAULTS,
+      parallax: { ...NEW_ITEM_DEFAULTS.parallax },
       layer: 'back',
       order: topOrder(items, 'back') + 1,
       opacity: 1,
       blur: 0,
       light: 1,
-      shadow: null,
+      shadow: newItemShadow({ x: 0.5, y: 0.5 }),
       drift: null,
       visible: true,
       locked: false,
@@ -751,15 +1048,17 @@ export function duplicate(id = editor.selectedId) {
   if (!source) return
   let created = ''
   mutate((items) => {
+    // Every value kept (position, order, depth, shadow, animation…): only
+    // the id and the name are new, and the copy is unlocked so it can be
+    // moved. Right after the original in the file with the same order, it is
+    // drawn just above it (moveLayer and the layer list agree).
     const copy = clone(source)
     copy.id = uniqueId(source.id.replace(/-\d+$/, ''), items, true)
     copy.name = `${source.name} (copia)`.slice(0, 80)
-    copy.x = round(source.x + 0.015)
-    copy.y = round(source.y + 0.015)
     copy.locked = false
-    copy.order = topOrder(items, copy.layer) + 1
     created = copy.id
-    items.push(copy)
+    const index = items.findIndex((item) => item.id === source.id)
+    items.splice(index + 1, 0, copy)
   })
   editor.selectedId = created
   notify(`Duplicado como «${created}».`)
@@ -804,14 +1103,99 @@ export function reorder(id: string, direction: 1 | -1) {
   })
 }
 
-/** Back to inheriting from the larger screen (drops this breakpoint's own list). */
-export function inheritBreakpoint() {
+/**
+ * Moves an element to a place in the layer list (drag and drop), as the list
+ * shows it: `index` counts from the top, the element nearest the viewer. The
+ * layer may change (in front of / behind the product). Only the drawing order
+ * changes: position, scale, rotation, depth, parallax, shadow and animation
+ * stay as they are. The other elements keep their relative order.
+ */
+export function moveLayer(id: string, layer: DecorItem['layer'], index: number) {
+  const moving = currentItems().find((entry) => entry.id === id)
+  if (!moving) return
+  if (moving.locked) {
+    notify('El elemento está bloqueado.', 'error')
+    return
+  }
+  // The list as shown: top first (highest order), the array order breaking ties.
+  const shown = (items: DecorItem[], which: DecorItem['layer']) =>
+    items
+      .map((item, position) => ({ item, position }))
+      .filter((entry) => entry.item.layer === which)
+      .sort((a, b) => b.item.order - a.item.order || b.position - a.position)
+      .map((entry) => entry.item.id)
+  const before = shown(currentItems(), layer).filter((entry) => entry !== id)
+  const target = Math.min(Math.max(Math.round(index), 0), before.length)
+  const after = [...before.slice(0, target), id, ...before.slice(target)]
+  const current = shown(currentItems(), moving.layer)
+  if (moving.layer === layer && current.join() === after.join()) return
+  mutate((items) => {
+    const byId = new Map(items.map((item) => [item.id, item]))
+    const element = byId.get(id)
+    if (!element) return
+    element.layer = layer
+    // Renumbered bottom to top (1…n): the same drawing order for the others.
+    after.forEach((entry, position) => {
+      const item = byId.get(entry)
+      if (item) item.order = after.length - position
+    })
+  })
+  notify(`«${moving.name}» movido en el orden de capas.`)
+}
+
+/**
+ * A one-off copy of another screen class's elements into this one (replacing
+ * its list). Never a link: later changes stay where they are made.
+ */
+export function copyBreakpointFrom(source: Breakpoint) {
   const document = currentDocument()
   const target = breakpoint()
-  if (!document || target === 'desktop') return
+  if (!document || source === target) return
   record(document)
-  document.composition.breakpoints[target] = null
+  detachSmaller(document, target, 'items')
+  const composition = document.composition
+  const { picture, aspect } = mobilePictureOf(composition)
+  // What the source shows, on the main photograph.
+  let items = clone(itemsFor(composition, source))
+  if (source === 'mobile' && composition.mobileFrame && composition.breakpoints.mobile) {
+    const map = frameMap(composition.mobileFrame, aspect)
+    items = items.map((item) => itemFromPicture(item, map))
+  }
+  if (target === 'mobile' && picture) {
+    const map = pictureMap(picture, aspect)
+    items = items.map((item) => itemToPicture(item, map))
+    if (!composition.mobileFrame) {
+      // Its own staging, if any, moves onto the picture with it.
+      const staging = composition.staging.mobile
+      if (staging) composition.staging.mobile = stagingToPicture(staging, map)
+      composition.mobileFrame = frameOf(picture)
+    }
+  }
+  composition.breakpoints[target] = items
   keepSelection()
+  notify(`Elementos copiados de ${BREAKPOINT_LABELS[source]} (${items.length}).`)
+}
+
+/** An empty composition for this screen class (valid: nothing inherited). */
+export function clearBreakpoint() {
+  const document = currentDocument()
+  const target = breakpoint()
+  if (!document) return
+  record(document)
+  detachSmaller(document, target, 'items')
+  const composition = document.composition
+  if (target === 'mobile' && !composition.mobileFrame) {
+    const { picture, aspect } = mobilePictureOf(composition)
+    if (picture) {
+      const staging = composition.staging.mobile
+      if (staging)
+        composition.staging.mobile = stagingToPicture(staging, pictureMap(picture, aspect))
+      composition.mobileFrame = frameOf(picture)
+    }
+  }
+  document.composition.breakpoints[target] = []
+  editor.selectedId = null
+  notify(`Composición de ${BREAKPOINT_LABELS[target]} vaciada.`)
 }
 
 export const defaultDrift = (id: string) => ({

@@ -55,8 +55,8 @@ const fileName = (src: string) =>
     <NumberField
       label="Posición X"
       :value="item.x"
-      :min="LIMITS.position[0]"
-      :max="LIMITS.position[1]"
+      :min="-1"
+      :max="2"
       :step="0.001"
       :disabled="item.locked"
       @update="set({ x: round($event) })"
@@ -64,8 +64,8 @@ const fileName = (src: string) =>
     <NumberField
       label="Posición Y"
       :value="item.y"
-      :min="LIMITS.position[0]"
-      :max="LIMITS.position[1]"
+      :min="-1"
+      :max="2"
       :step="0.001"
       :disabled="item.locked"
       @update="set({ y: round($event) })"

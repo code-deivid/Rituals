@@ -29,7 +29,14 @@ import type { RitualExperience } from '@/types/experience'
  * src/data/scenes/ayurveda/*.json (editable with the Scene Editor).
  */
 const sceneWide = { src: '/images/scenes/ayurveda/scene-wide.webp', width: 1672, height: 941 }
-const sceneWide2 = { src: '/images/scenes/ayurveda/scene-wide-2.webp', width: 1672, height: 941 }
+/**
+ * scene-wide-2.webp is 1586 × 992 (the file replaced on 8 December 2026); its
+ * framing was measured as 1672 × 941, which drew it 11 % wider than it is.
+ * Positions are fractions of the picture, so they did not change with the
+ * size; only the ellipse ratio, measured in pixels, was converted
+ * (0.109 × (1672 / 941) / (1586 / 992) = 0.121). See SCENE-EDITOR-IMPROVEMENTS.md.
+ */
+const sceneWide2 = { src: '/images/scenes/ayurveda/scene-wide-2.webp', width: 1586, height: 992 }
 
 /**
  * What both Ayurveda scenes share: the same set, a dark warm wall lit low from
@@ -133,27 +140,28 @@ export const ayurvedaExperience: RitualExperience = {
       ...warmSet,
       image: { wide: sceneWide2, narrow: sceneWide2 },
       framing: {
-        // Measured on scene-wide-2.webp (1672 × 941): top of the pedestal from
-        // x 114 to 739 px (37.4 % of the width, centre 0.255), back rim at
-        // y 700, front rim at 768 (centre 0.780); its ellipse is 0.109 times
-        // as tall as it is wide. Seen from slightly above (≈ 6°).
+        // Measured on scene-wide-2.webp, drawn then as 1672 × 941: top of the
+        // pedestal from 6.8 % to 44.2 % of the width (37.4 %, centre 0.255),
+        // centre at 78 % of the height; seen from slightly above (≈ 6°). Its
+        // ellipse is 0.121 times as tall as it is wide on the real file
+        // (1586 × 992; 0.109 on the stretched one).
         wide: {
-          width: 1672,
-          height: 941,
+          width: 1586,
+          height: 992,
           focusX: 0.5,
           focusY: 0.62,
           contactX: 0.2554,
           contactY: 0.78,
           pedestalWidth: 0.3738,
           productScale: 0.58,
-          surfaceRatio: 0.109,
+          surfaceRatio: 0.121,
           tilt: 0.1,
           horizon: 0.8,
         },
         // Portrait: same picture, cropped so the pedestal is centred.
         narrow: {
-          width: 1672,
-          height: 941,
+          width: 1586,
+          height: 992,
           focusX: 0.2,
           focusY: 0.6,
           centerPedestal: true,
@@ -161,7 +169,7 @@ export const ayurvedaExperience: RitualExperience = {
           contactY: 0.78,
           pedestalWidth: 0.3738,
           productScale: 0.4,
-          surfaceRatio: 0.109,
+          surfaceRatio: 0.121,
           tilt: 0.1,
           horizon: 0.8,
         },

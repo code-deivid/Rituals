@@ -1,4 +1,5 @@
 import {
+  DEFAULT_SHADOW_COLOR,
   shadowOffsets,
   type DecorDrift,
   type DecorItem,
@@ -69,6 +70,34 @@ export function hashUnit(text: string): number {
   return (hash >>> 0) / 0xffffffff
 }
 
+/**
+ * Whether an element can ever be seen on this screen, horizontally: its box,
+ * turned any way, with its shadow, its blur, its whole parallax travel and its
+ * ambient drift, overlaps the screen's width. An element entirely to the left
+ * or the right of the screen (elements of a wider composition, or measured on
+ * another picture) is not mounted, so it is never downloaded nor animated.
+ * Vertically nothing is skipped: the zones slide up and down as page sections.
+ */
+export function withinScreenWidth(
+  item: DecorItem,
+  rect: { left: number; width: number },
+  screenWidth: number,
+): boolean {
+  const width = item.size * rect.width
+  const height = (width * item.asset.height) / Math.max(item.asset.width, 1)
+  const centre = rect.left + item.x * rect.width + (0.5 - item.anchor.x) * width
+  const shadow = item.shadow
+    ? item.shadow.width + Math.abs(item.shadow.offsetX) + Math.abs(item.shadow.offsetY ?? 0)
+    : 0
+  const reach =
+    (Math.hypot(width, height) / 2) * (1 + shadow) +
+    item.depth * Math.max(item.parallax.x, 1) * (1 + SLIDE_DEPTH) +
+    (item.drift ? Math.abs(item.drift.x) + Math.abs(item.drift.y) : 0) +
+    item.blur * 3 +
+    48
+  return centre + reach > 0 && centre - reach < screenWidth
+}
+
 /** The visible elements of one layer, in drawing order. */
 export function resolveItems(
   items: readonly DecorItem[],
@@ -90,7 +119,14 @@ export function resolveItems(
       layer: item.layer,
       order: item.order,
       opacity: item.opacity,
-      shadow: item.shadow ? { ...item.shadow, offsetY: shadowOffsets(item.shadow).y } : null,
+      shadow: item.shadow
+        ? {
+            ...item.shadow,
+            offsetY: shadowOffsets(item.shadow).y,
+            color: item.shadow.color ?? DEFAULT_SHADOW_COLOR,
+            blur: item.shadow.blur ?? 0,
+          }
+        : null,
       light: item.light,
       blur: item.blur,
       drift: item.drift,

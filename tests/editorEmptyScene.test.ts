@@ -107,10 +107,19 @@ describe('Scene Editor: empty compositions', () => {
     }
   }
 
-  it('a scene emptied again is not dirty and leaves no draft', () => {
+  it('a scene emptied again is empty on every screen, and undo leaves no draft', () => {
     openEmpty('karma', 'properties')
     addAsset(libraryAsset('karma'), AT)
     remove()
+    // The other screen classes got their own (empty) list when desktop changed:
+    // nothing reaches them, nothing is inherited.
+    const scene = workingComposition()
+    for (const target of ['desktop', 'tablet', 'mobile'] as const) {
+      expect(itemsFor(scene, target)).toEqual([])
+    }
+    expect(validateComposition(scene).ok).toBe(true)
+    undo()
+    undo()
     writeDrafts()
     expect(isDirty()).toBe(false)
     expect(localStorage.getItem('rituals.sceneEditor.v1.draft.karma/properties')).toBeNull()

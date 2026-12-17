@@ -45,6 +45,11 @@ export const devScene = import.meta.env.DEV
       breakpoint: shallowRef<Breakpoint | null>(null),
       /** «Congelado»: the scenes keep still (no cursor parallax, no drift) while edited. */
       frozen: shallowRef(false),
+      /**
+       * An element is being moved on the editor's stage: the cursor parallax
+       * keeps its target, so the element follows the pointer 1:1 (frozen or not).
+       */
+      held: shallowRef(false),
       /** The open ritual experience, so the editor can move between its zones. */
       ritual: shallowRef<{
         collection: string

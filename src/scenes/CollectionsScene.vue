@@ -9,10 +9,15 @@ import { useProductCarousel } from '@/composables/useProductCarousel'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { INITIAL_RITUAL_ID, getRitualAt, getRitualIndex, rituals } from '@/data/rituals'
 import { collectionTransition } from '@/experience/collectionTransition'
-import { stagingFor } from '@/experience/compositionSchema'
+import { compositionOnDevice, devicePicture, sceneOnPicture } from '@/experience/devicePicture'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { computeProductPose } from '@/three/carousel/carouselLayout'
-import { applyStage, carouselStage, poseBase } from '@/three/carousel/carouselStage'
+import {
+  applyStage,
+  carouselFraming,
+  carouselStage,
+  poseBase,
+} from '@/three/carousel/carouselStage'
 
 /**
  * The home of the experience: the collections carousel. It is never unmounted.
@@ -49,8 +54,15 @@ watchEffect(() => {
     const scene = item.carouselScene
     if (!scene) return null
     const composition = getComposition(item.id, 'carousel')
-    const staging = composition ? stagingFor(composition, breakpoint) : null
-    return carouselStage(scene, viewport, activeHeight, staging)
+    // Phones draw the collection's custom mobile picture, if the user made one.
+    const picture = devicePicture(scene.photo, breakpoint, scene.framing.narrow)
+    const framing = carouselFraming(scene, viewport)
+    const staging = composition
+      ? compositionOnDevice(composition, breakpoint, picture, framing.width / framing.height)
+          .staging
+      : null
+    const shown = picture ? sceneOnPicture(scene, picture, viewport) : scene
+    return carouselStage(shown, viewport, activeHeight, staging)
   })
 })
 

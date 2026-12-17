@@ -1,0 +1,158 @@
+{
+  "$comment": "Custom backgrounds that `npm run optimize:images` must never overwrite, crop or regenerate (protected), and the hash of every file it wrote (generated). See SCENE-EDITOR-IMPROVEMENTS.md.",
+  "protected": {
+    "/images/carousel/generated/amsterdam/mobile.webp": {
+      "hash": "22f112a77c30",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/ayurveda/mobile.webp": {
+      "hash": "3a350b655c90",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/hammam/mobile.webp": {
+      "hash": "c54627431d4a",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/jing/mobile.webp": {
+      "hash": "e3f0f0c40810",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/karma/mobile.webp": {
+      "hash": "39868f18566a",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/mehr/mobile.webp": {
+      "hash": "016a010e088f",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/sakura/mobile.webp": {
+      "hash": "2c22d9cd78d9",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/carousel/generated/yozakura/mobile.webp": {
+      "hash": "3e86da16215c",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp": {
+      "hash": "022dc38601ab",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/amsterdam/generated/scene-wide/mobile.webp": {
+      "hash": "ff74602adc7f",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/hammam/generated/scene-wide/mobile.webp": {
+      "hash": "29ea9a6e3914",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/jing/generated/scene-wide/mobile.webp": {
+      "hash": "e98a0bea4767",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/karma/generated/scene-wide-2/mobile.webp": {
+      "hash": "e4d2251f886b",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/karma/generated/scene-wide/mobile.webp": {
+      "hash": "9dcbaa0645a7",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/mobile.webp": {
+      "hash": "142e19d875da",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    },
+    "/images/scenes/mehr/generated/scene-wide/mobile.webp": {
+      "hash": "e6611cdd9e66",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-16",
+      "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
+    }
+  },
+  "generated": {
+    "/images/carousel/generated/amsterdam/desktop.webp": "8d8c015bcfe5",
+    "/images/carousel/generated/ayurveda/desktop.webp": "9152dd4fbb7c",
+    "/images/carousel/generated/hammam/desktop.webp": "7cd04bac131b",
+    "/images/carousel/generated/jing/desktop.webp": "caf6b712a4f2",
+    "/images/carousel/generated/karma/desktop.webp": "483e2928e734",
+    "/images/carousel/generated/mehr/desktop.webp": "b5d48cf8f1b7",
+    "/images/carousel/generated/sakura/desktop.webp": "b9891aee97ea",
+    "/images/carousel/generated/yozakura/desktop.webp": "0031b69dbc61",
+    "/images/scenes/amsterdam/generated/ingredients/desktop.webp": "ff2d8c506a48",
+    "/images/scenes/amsterdam/generated/ingredients/mobile.webp": "04a6921fe180",
+    "/images/scenes/amsterdam/generated/scene-wide-2/desktop.webp": "2fac1d80110d",
+    "/images/scenes/amsterdam/generated/scene-wide/desktop.webp": "e77c92d39be3",
+    "/images/scenes/ayurveda/generated/ingredients/desktop.webp": "dbeaa82ab8a6",
+    "/images/scenes/ayurveda/generated/ingredients/mobile.webp": "7c28f2938d08",
+    "/images/scenes/hammam/generated/ingredients/desktop.webp": "fd1eca0eb7e7",
+    "/images/scenes/hammam/generated/ingredients/mobile.webp": "100108fd770c",
+    "/images/scenes/hammam/generated/scene-wide-2/desktop.webp": "f78d7529e9fc",
+    "/images/scenes/hammam/generated/scene-wide/desktop.webp": "acd7e7c2fc55",
+    "/images/scenes/jing/generated/ingredients/desktop.webp": "806bddcad814",
+    "/images/scenes/jing/generated/ingredients/mobile.webp": "a1fb11e1a01a",
+    "/images/scenes/jing/generated/scene-wide-2/desktop.webp": "3710a9b3a95e",
+    "/images/scenes/jing/generated/scene-wide/desktop.webp": "f75e3ff5dadb",
+    "/images/scenes/karma/generated/ingredients/mobile.webp": "66d69b85e784",
+    "/images/scenes/mehr/generated/ingredients/desktop.webp": "2c8720e568ab",
+    "/images/scenes/mehr/generated/ingredients/mobile.webp": "524f593eec57",
+    "/images/scenes/mehr/generated/scene-wide-2/desktop.webp": "9117949cc034",
+    "/images/scenes/mehr/generated/scene-wide/desktop.webp": "49941275ddc9",
+    "/images/scenes/sakura/generated/ingredients/desktop.webp": "f1ca004e6c33",
+    "/images/scenes/sakura/generated/ingredients/mobile.webp": "1a3439e4a871",
+    "/images/scenes/sakura/generated/scene-wide-2/desktop.webp": "0ebfd635daef",
+    "/images/scenes/sakura/generated/scene-wide-2/mobile.webp": "30ab14c01804",
+    "/images/scenes/sakura/generated/scene-wide/desktop.webp": "5b9340469335",
+    "/images/scenes/sakura/generated/scene-wide/mobile.webp": "ef71cb134658",
+    "/images/scenes/yozakura/generated/ingredients/desktop.webp": "1e3857c01c15",
+    "/images/scenes/yozakura/generated/ingredients/mobile.webp": "b3de740d79be",
+    "/images/scenes/yozakura/generated/scene-wide-2/desktop.webp": "21d567bc7190",
+    "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp": "a264fd6f6f28",
+    "/images/scenes/yozakura/generated/scene-wide/desktop.webp": "3e11439cb893",
+    "/images/scenes/yozakura/generated/scene-wide/mobile.webp": "c47bec8043cd"
+  }
+}

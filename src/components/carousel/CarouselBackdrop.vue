@@ -42,6 +42,7 @@ import {
   stageWeight,
   type CarouselStage,
 } from '@/three/carousel/carouselStage'
+import { lookLayers } from '@/experience/backdropLook'
 import { isNarrowViewport } from '@/experience/choreography'
 import { choosePhotoFile, type PhotoFile, type Rect } from '@/experience/photoVariants'
 import type { CarouselPhoto } from '@/types/carousel'
@@ -125,8 +126,10 @@ const layers = computed(() =>
     const stage = props.stages[index]
     if (!ritual || !scene || !stage) return []
     const { rect } = stage
-    const file = photoFile(scene.photo, rect)
+    // The stage's photograph: the custom mobile picture on phones, if any.
+    const file = photoFile(stage.photo, rect)
     if (!file) return []
+    const look = lookLayers(stage.look)
     return [
       {
         index,
@@ -142,6 +145,8 @@ const layers = computed(() =>
         sizes: `${Math.ceil(rect.width)}px`,
         priority: index === initialIndex ? HIGH : LOW,
         scrim: scene.palette.scrim,
+        look,
+        photoStyle: { ...file.box, objectFit: file.fit, filter: look.filter },
       },
     ]
   }),
@@ -171,8 +176,8 @@ async function handleLoad(index: number, event: Event) {
 function handleError(index: number, src: string) {
   prime()
   failed.value = new Set(failed.value).add(src)
-  const scene = props.rituals[index]?.carouselScene
-  if (scene && failed.value.has(scene.photo.source.src)) {
+  const stage = props.stages[index]
+  if (stage && !photoFile(stage.photo, stage.rect)) {
     // Nothing left to try: this collection shows the black studio.
     lost.value = new Set(lost.value).add(index)
     settle(index)
@@ -368,7 +373,7 @@ onBeforeUnmount(() => {
             :sizes="layer.file.srcset ? layer.sizes : undefined"
             :width="layer.file.width"
             :height="layer.file.height"
-            :style="layer.file.box"
+            :style="layer.photoStyle"
             :fetchpriority="layer.priority"
             :data-file="layer.file.src"
             decoding="async"
@@ -376,6 +381,22 @@ onBeforeUnmount(() => {
             alt=""
             @load="handleLoad(layer.index, $event)"
             @error="handleError(layer.index, layer.file.src)"
+          />
+          <!-- The look of the photograph only (Scene Editor): temperature and veil. -->
+          <div
+            v-if="layer.look.temperature"
+            class="carousel-backdrop__tint"
+            data-look="temperature"
+            :style="{
+              background: layer.look.temperature.color,
+              opacity: layer.look.temperature.opacity,
+            }"
+          />
+          <div
+            v-if="layer.look.veil"
+            class="carousel-backdrop__veil"
+            data-look="veil"
+            :style="{ background: layer.look.veil.color, opacity: layer.look.veil.opacity }"
           />
         </div>
         <div class="carousel-backdrop__scrim" />
@@ -433,6 +454,16 @@ onBeforeUnmount(() => {
 
 // A soft darkening behind the title and the caption, so the words read on a
 // light photograph without boxes. A static gradient: no filter, no blur.
+.carousel-backdrop__tint,
+.carousel-backdrop__veil {
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-backdrop__tint {
+  mix-blend-mode: soft-light;
+}
+
 .carousel-backdrop__scrim {
   position: absolute;
   inset: 0;

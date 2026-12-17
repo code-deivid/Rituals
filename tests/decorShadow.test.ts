@@ -14,6 +14,7 @@ import ParallaxScene from '@/components/experience/ParallaxScene.vue'
 import DecorProperties from '@/editor/DecorProperties.vue'
 import {
   addAsset,
+  copyBreakpointFrom,
   currentItems,
   defaultShadow,
   duplicate,
@@ -283,9 +284,14 @@ describe('decor shadows: Scene Editor', () => {
     open('jing', 'closing', 'desktop-1440')
     const item = shadowedElement()
     update(item.id, { shadow: { ...defaultShadow(), offsetY: 0.1 } })
+    // Screen classes are independent: the element reaches tablet and mobile
+    // only through an explicit copy, never by inheritance.
     open('jing', 'closing', 'tablet')
+    expect(currentItems().some((entry) => entry.id === item.id)).toBe(false)
+    copyBreakpointFrom('desktop')
     update(item.id, { shadow: { ...defaultShadow(), offsetY: -0.1 } })
     open('jing', 'closing', 'mobile-390')
+    copyBreakpointFrom('desktop')
     update(item.id, { shadow: { ...defaultShadow(), offsetX: 0.2, offsetY: 0.3 } })
     const scene = composition()
     expect(itemsFor(scene, 'desktop')[0]?.shadow?.offsetY).toBe(0.1)

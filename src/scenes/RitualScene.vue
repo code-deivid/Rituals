@@ -26,19 +26,32 @@ import {
   productPoseAt,
   referenceSize,
   resolvePoses,
+  sceneFraming,
   sceneAmountAt,
   stageScene,
+  type CoverRect,
   type LayerVisibility,
   type SceneAmount,
   type TrackFrame,
 } from '@/experience/choreography'
-import { itemsFor, stagingFor } from '@/experience/compositionSchema'
-import { resolveItems } from '@/experience/parallax'
+import type { DecorItem, Staging } from '@/experience/compositionSchema'
+import {
+  compositionOnDevice,
+  devicePicture,
+  sceneOnPicture,
+  type DevicePicture,
+} from '@/experience/devicePicture'
+import { resolveItems, withinScreenWidth } from '@/experience/parallax'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { inkHalo, isDarkInk } from '@/experience/sceneInk'
 import { standsOnPedestal, zoneScenes } from '@/experience/zoneBackground'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
-import { ZONES, type RitualExperience, type ZoneKind } from '@/types/experience'
+import {
+  ZONES,
+  type ExperienceScene,
+  type RitualExperience,
+  type ZoneKind,
+} from '@/types/experience'
 import type { Ritual } from '@/types/ritual'
 
 /**
@@ -86,34 +99,92 @@ const breakpoint = computed(() =>
     : breakpointOf(viewport.value),
 )
 
-/** Visible decor of a scene, for this screen class (src/data/scenes/<collection>/<zone>.json). */
-function sceneDecor(kind: ZoneKind) {
-  const composition = getComposition(props.experience.ritualId, kind)
-  const items = composition ? itemsFor(composition, breakpoint.value) : []
-  return { back: resolveItems(items, 'back'), front: resolveItems(items, 'front') }
-}
-
-/**
- * Staging of each zone for this screen class (Scene Editor): the product's
- * transform and the photograph's framing. Empty when nothing was edited.
- */
-const staging = computed(() =>
-  Object.fromEntries(
-    ZONES.map((kind) => {
-      const composition = getComposition(props.experience.ritualId, kind)
-      return [kind, composition ? stagingFor(composition, breakpoint.value) : null]
-    }),
-  ),
-)
-
 /**
  * The scene of each zone: the experience's own (photographs with a pedestal)
  * and, in zone ingredients, the background of its composition (a photograph
  * without pedestal, see experience/zoneBackground.ts). Zones without either
  * keep the black stage.
  */
-const scenes = computed(() =>
+const baseScenes = computed(() =>
   zoneScenes(props.experience, (kind) => getComposition(props.experience.ritualId, kind)),
+)
+
+interface DeviceScene {
+  scene: ExperienceScene
+  picture: DevicePicture | null
+  /** Aspect of the main photograph (what older compositions were measured on). */
+  sourceAspect: number
+}
+
+/**
+ * The scenes as this screen class draws them: on phones, a scene whose
+ * photograph has a custom mobile picture (the user's own `mobile.webp`) is
+ * drawn on that picture, whole and never stretched (experience/devicePicture.ts).
+ * Desktop and tablet draw the main photograph, as before.
+ */
+const devices = computed(() => {
+  const result: Partial<Record<ZoneKind, DeviceScene>> = {}
+  for (const kind of ZONES) {
+    const scene = baseScenes.value[kind]
+    if (!scene) continue
+    const framing = sceneFraming(scene, viewport.value)
+    const picture = devicePicture(scene.photo, breakpoint.value, scene.framing.narrow)
+    result[kind] = {
+      scene: picture ? sceneOnPicture(scene, picture, viewport.value) : scene,
+      picture,
+      sourceAspect: framing.width / framing.height,
+    }
+  }
+  return result
+})
+const scenes = computed(() => {
+  const result: Partial<Record<ZoneKind, ExperienceScene>> = {}
+  for (const kind of ZONES) {
+    const device = devices.value[kind]
+    if (device) result[kind] = device.scene
+  }
+  return result
+})
+
+/**
+ * Decor and staging of each zone for this screen class (src/data/scenes/
+ * <collection>/<zone>.json, Scene Editor), in the coordinates of the picture
+ * it draws. Only this screen class's elements exist in the page: another
+ * screen class's elements are never mounted, requested or animated.
+ */
+const placed = computed(() => {
+  const result = {} as Record<ZoneKind, { items: DecorItem[]; staging: Staging | null }>
+  for (const kind of ZONES) {
+    const composition = getComposition(props.experience.ritualId, kind)
+    const device = devices.value[kind]
+    result[kind] = composition
+      ? compositionOnDevice(
+          composition,
+          breakpoint.value,
+          device?.picture ?? null,
+          device?.sourceAspect ?? 1,
+        )
+      : { items: [], staging: null }
+  }
+  return result
+})
+
+/**
+ * Visible decor of a scene, for this screen class. Elements that can never
+ * enter the screen's width are not mounted (withinScreenWidth).
+ */
+function sceneDecor(kind: ZoneKind, rect: CoverRect) {
+  const width = viewport.value.width
+  const items = placed.value[kind].items.filter((item) => withinScreenWidth(item, rect, width))
+  return { back: resolveItems(items, 'back'), front: resolveItems(items, 'front') }
+}
+
+/**
+ * Staging of each zone for this screen class (Scene Editor): the product's
+ * transform and the photograph's framing (and look). Empty when nothing was edited.
+ */
+const staging = computed(() =>
+  Object.fromEntries(ZONES.map((kind) => [kind, placed.value[kind].staging])),
 )
 
 /** The zones that have a photographic scene, with their layout for this viewport. */
@@ -127,7 +198,7 @@ const sceneZones = computed(() =>
       props.experience.productAspect,
       staging.value[kind],
     )
-    const decor = sceneDecor(kind)
+    const decor = sceneDecor(kind, rect)
     return [
       {
         kind,
@@ -137,6 +208,8 @@ const sceneZones = computed(() =>
         image: narrow.value ? scene.image.narrow : scene.image.wide,
         rect,
         anchor,
+        // Look of the photograph only (brightness, veil…), per screen class.
+        look: staging.value[kind]?.look ?? null,
         // Decorative layers: behind the product, and in front of it.
         decorBack: decor.back,
         decorFront: decor.front,
@@ -361,6 +434,8 @@ usePointerParallax({
     stage.value === 'shown' &&
     !reducedMotion.value &&
     sceneZones.value.some((entry) => Math.abs(entry.index - zone.value) <= 1),
+  // Development only: an element dragged in the Scene Editor follows the pointer 1:1.
+  held: () => Boolean(import.meta.env.DEV && devScene?.held.value),
 })
 
 watch(
@@ -539,6 +614,7 @@ onBeforeUnmount(() => {
           :product-width="entry.anchor.productWidth"
           :viewport="viewport"
           :narrow="narrow"
+          :look="entry.look"
         />
         <ParallaxScene
           v-if="entry.decorBack.length"
