@@ -3372,8 +3372,24 @@
         "contactX": null,
         "contactY": null,
         "shadow": 0
+      },
+      "look": {
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1.24,
+        "temperature": 0.37,
+        "veil": 0,
+        "veilColor": "#000000"
       }
     }
+  },
+  "lighting": {
+    "exposure": 0.94,
+    "key": 0.93,
+    "keyTint": "#ffe4d8",
+    "rim": 0.75,
+    "rimTint": "#ffd0dc",
+    "accentIntensity": 0
   },
   "mobileFrame": {
     "width": 941,

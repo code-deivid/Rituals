@@ -139,7 +139,7 @@ export const sakuraExperience: RitualExperience = {
     properties: {
       ...springSet,
       // Portrait: the words sit over the blossoming branch; an ivory veil lifts them.
-      scrim: { wide: 0, narrow: 0.62 },
+      scrim: { wide: 0, narrow: 0.20 },
       image: { wide: sceneWide2, narrow: sceneWide2 },
       ...photoOf(sceneWide2.src),
       framing: {
@@ -179,7 +179,7 @@ export const sakuraExperience: RitualExperience = {
     closing: {
       ...springSet,
       // The words over the garden and the hanging blossom: a soft ivory veil.
-      scrim: { wide: 0.28, narrow: 0.5 },
+      scrim: { wide: 0.28, narrow: 0.2 },
       image: { wide: sceneWide, narrow: sceneWide },
       ...photoOf(sceneWide.src),
       framing: {

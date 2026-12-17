@@ -1210,6 +1210,120 @@
         "drift": null,
         "visible": true,
         "locked": false
+      },
+      {
+        "id": "cuenco-piedra-aceite-argan",
+        "name": "cuenco-piedra-aceite-argan",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/cuenco-piedra-aceite-argan.webp",
+          "width": 200,
+          "height": 127
+        },
+        "x": 0.1996,
+        "y": 0.8994,
+        "size": 0.3758,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 19,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.39
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-laton-ornamental",
+        "name": "cuenco-laton-ornamental",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/cuenco-laton-ornamental.webp",
+          "width": 235,
+          "height": 160
+        },
+        "x": 0.4887,
+        "y": 0.8285,
+        "size": 0.2262,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 20,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.88,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.4
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "tela-lino-blanco",
+        "name": "tela-lino-blanco",
+        "asset": {
+          "src": "/images/scenes/hammam/parallax/tela-lino-blanco.webp",
+          "width": 235,
+          "height": 163
+        },
+        "x": 0.781,
+        "y": 0.8589,
+        "size": 0.2,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 21,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.89,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.31
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
       }
     ]
   },
