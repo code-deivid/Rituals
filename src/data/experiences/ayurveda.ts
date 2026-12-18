@@ -1,3 +1,4 @@
+import { photoFields } from '@/experience/zoneBackground'
 import type { RitualExperience } from '@/types/experience'
 
 /**
@@ -139,6 +140,7 @@ export const ayurvedaExperience: RitualExperience = {
     properties: {
       ...warmSet,
       image: { wide: sceneWide2, narrow: sceneWide2 },
+      ...photoFields(sceneWide2.src),
       framing: {
         // Measured on scene-wide-2.webp, drawn then as 1672 × 941: top of the
         // pedestal from 6.8 % to 44.2 % of the width (37.4 %, centre 0.255),
@@ -179,6 +181,7 @@ export const ayurvedaExperience: RitualExperience = {
     closing: {
       ...warmSet,
       image: { wide: sceneWide, narrow: sceneWide },
+      ...photoFields(sceneWide.src),
       framing: {
         // Measured on scene-wide.webp (1672 × 941): top of the pedestal from
         // x 510 to 1160 px (38.9 %, centre 0.499), back rim at y 709.5, front

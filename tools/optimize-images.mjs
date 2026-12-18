@@ -1,4 +1,4 @@
-// npm run optimize:images [-- --force]
+// npm run optimize:images [-- --force | --collection=ayurveda]
 //
 // Optimised variants of the photographs the page draws. The sources stay
 // untouched; for each one this writes a landscape and a portrait variant and a
@@ -21,12 +21,13 @@
 //    crop: centred.
 //
 // 3. Photographs of the experience scenes with a pedestal (zones properties
-//    and closing), when they are larger than the desktop variant:
+//    and closing), regardless of the resolution of the original:
 //      public/images/scenes/<collection>/scene-wide[-2].(webp|…)
 //      → public/images/scenes/<collection>/generated/<file>/{desktop,mobile}.webp
 //      → src/data/sceneImages.json (same manifest)
-//    The experience data uses them through `scenePhoto()`; a photograph at
-//    or below 1920 px (Ayurveda's) is drawn as it is and gets no variants.
+//    The experience data uses them through `scenePhoto()`. Smaller originals
+//    are never upscaled. Existing desktop/mobile pairs can also be registered
+//    without an original, including Ayurveda.
 //
 //   desktop.webp  ≈ 1920 × 1080, the whole picture
 //   mobile.webp   ≈ 1080 × 1620, a 2:3 crop
@@ -53,7 +54,9 @@
 // - A folder with other `mobile*` files (mobile.png, mobile-old.webp…) is
 //   being prepared by hand: no mobile.webp is generated there.
 // - A source you deleted after its variants exist keeps its manifest entry
-//   (`source.missing`): the page never requests it.
+//   (`source.missing`): the page never requests it. Scene pairs not yet in the
+//   manifest are discovered in generated/<file>/ too.
+// - --collection=<id>: refresh only that collection’s interior scene pictures.
 // - --dry-run: checks and reports everything, writes nothing.
 // - --unprotect=<public path>: removes one file from the protected list (delete
 //   or rename the file too if you want the script to generate it again).
@@ -135,8 +138,8 @@ export function readRegistry() {
   return {
     protected: { ...(data.protected ?? {}) },
     generated: { ...(data.generated ?? {}) },
-    // Since the registry exists, every mobile.webp this script writes is in
-    // `generated`: one that is not was put there by the user.
+    // Since the registry exists, every output this script writes is in
+    // `generated`: an output that is not was put there by the user.
     complete: existsSync(REGISTRY),
     changed: false,
   }
@@ -165,7 +168,7 @@ export function writeRegistry(registry, { dryRun = false } = {}) {
  * Who made an existing output file: `null` (it does not exist), 'generated'
  * (this script, unchanged since) or 'custom' (the user: listed as protected,
  * changed since the script wrote it, a mobile.webp the registry does not know
- * — whatever its size — or, files from before the registry, not the size the
+ * (or any untracked output) — whatever its size — or, files from before the registry, not the size the
  * script would make). A custom file is protected from now on.
  */
 export async function classifyOutput(registry, out, expected, log) {
@@ -189,7 +192,7 @@ export async function classifyOutput(registry, out, expected, log) {
   if (written) {
     custom = written !== hash
     reason = 'su contenido no es el que generó el script'
-  } else if (registry.complete && path.basename(out).toLowerCase() === 'mobile.webp') {
+  } else if (registry.complete) {
     custom = true
     reason = 'el script no lo generó (añadido a mano)'
   } else {
@@ -367,6 +370,69 @@ async function orphanEntry(previous, registry, log) {
   return entry
 }
 
+/**
+ * Register a scene whose source is no longer on disk. A desktop.webp is the
+ * whole picture, so it can also establish the source rectangle the first time.
+ * If a source was previously registered, keep its original coordinate system.
+ * Never regenerate or replace a photograph here: both files may be handmade.
+ */
+async function existingSceneEntry(src, outDir, before, registry, log) {
+  const desktopPath = path.join(outDir, 'desktop.webp')
+  if (!existsSync(desktopPath)) return null
+  const desktopBytes = readFileSync(desktopPath)
+  const { width, height } = await sharp(desktopBytes).metadata()
+  if (!width || !height) return null
+  const source = before?.source ?? { src, width, height, hash: fileHash(desktopBytes) }
+  const whole = { left: 0, top: 0, width: 1, height: 1 }
+  const entry = {
+    source: { ...source, missing: true },
+    desktop: { src: publicPath(desktopPath), width, height, crop: whole },
+  }
+  await classifyOutput(registry, desktopPath, { width, height }, log)
+
+  const mobilePath = path.join(outDir, 'mobile.webp')
+  if (existsSync(mobilePath)) {
+    const crop = cropAround(
+      source.width,
+      source.height,
+      VARIANTS.mobile.width / VARIANTS.mobile.height,
+      { x: 0.5, y: 0.5 },
+    )
+    const fraction = {
+      left: round(crop.left / source.width),
+      top: round(crop.top / source.height),
+      width: round(crop.width / source.width),
+      height: round(crop.height / source.height),
+    }
+    const scale = Math.min(
+      1,
+      VARIANTS.mobile.width / crop.width,
+      VARIANTS.mobile.height / crop.height,
+    )
+    const existing = await classifyOutput(
+      registry,
+      mobilePath,
+      {
+        width: Math.round(crop.width * scale),
+        height: Math.round(crop.height * scale),
+      },
+      log,
+    )
+    if (existing?.width && existing?.height) {
+      entry.mobile = {
+        src: publicPath(mobilePath),
+        width: existing.width,
+        height: existing.height,
+        crop: before?.mobile?.crop ?? fraction,
+        ...(existing.kind === 'custom' ? { custom: true } : {}),
+      }
+    }
+  }
+  if (before?.full && existsSync(path.join(PUBLIC, before.full.src))) entry.full = before.full
+  log(`  ✓ ${src}: fuente ausente; se usan los fondos existentes de generated/.`)
+  return entry
+}
+
 function writeManifest(file, comment, key, value, dryRun = false) {
   if (dryRun) return
   const text = JSON.stringify({ $comment: comment, [key]: value }, null, 2) + '\n'
@@ -442,14 +508,8 @@ function byFormat(names) {
   return [...names].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
 }
 
-/** Whether a pedestal photograph is worth a variant (wider than the desktop one). */
-async function largerThanDesktop(file) {
-  const { width = 0 } = await sharp(file).metadata()
-  return width > VARIANTS.desktop.width
-}
-
 /**
- * Backgrounds of the zones without pedestal, for every collection (or one:
+ * Backgrounds of all interior zones, for every collection (or one:
  * `collection`, as the Scene Editor asks). Entries of other collections are
  * kept as they were.
  */
@@ -463,7 +523,14 @@ export async function optimizeScenes({
   const registry = shared ?? readRegistry()
   if (collection !== null && !SLUG.test(collection)) throw new Error('Colección no válida.')
   const previous = readJson(SCENES_MANIFEST, { photos: {} }).photos ?? {}
-  const photos = {}
+  const photos =
+    collection === null
+      ? {}
+      : Object.fromEntries(
+          Object.entries(previous).filter(
+            ([src]) => !src.startsWith(`/images/scenes/${collection}/`),
+          ),
+        )
   const folders = existsSync(SCENES_DIR)
     ? readdirSync(SCENES_DIR, { withFileTypes: true })
         .filter((entry) => entry.isDirectory() && SLUG.test(entry.name))
@@ -471,12 +538,7 @@ export async function optimizeScenes({
         .sort()
     : []
   for (const id of folders) {
-    if (collection !== null && id !== collection) {
-      for (const [src, entry] of Object.entries(previous)) {
-        if (src.startsWith(`/images/scenes/${id}/`)) photos[src] = entry
-      }
-      continue
-    }
+    if (collection !== null && id !== collection) continue
     const folder = path.join(SCENES_DIR, id)
     const names = new Set()
     for (const name of byFormat(imagesIn(folder))) {
@@ -489,7 +551,6 @@ export async function optimizeScenes({
       }
       names.add(base)
       const file = path.join(folder, name)
-      if (pedestal && !(await largerThanDesktop(file))) continue
       const entry = await processSource({
         file,
         outDir: path.join(folder, 'generated', base),
@@ -503,16 +564,36 @@ export async function optimizeScenes({
       })
       if (entry) photos[entry.source.src] = entry
     }
-    // Photographs of this collection whose source the user removed.
-    for (const [src, before] of Object.entries(previous)) {
-      if (!src.startsWith(`/images/scenes/${id}/`) || photos[src]) continue
-      const entry = await orphanEntry(before, registry, log)
+    // Sources removed after generating variants, and pairs created manually
+    // before ever running the optimiser (e.g. the small Ayurveda photographs).
+    const generated = path.join(folder, 'generated')
+    const variantFolders = existsSync(generated)
+      ? readdirSync(generated, { withFileTypes: true })
+          .filter((entry) => entry.isDirectory())
+          .map((entry) => entry.name)
+          .sort()
+      : []
+    for (const base of variantFolders) {
+      if (names.has(base) || (!PEDESTAL_NAME.test(base) && !BACKGROUND_NAME.test(base))) continue
+      const prefix = `/images/scenes/${id}/`
+      const oldSrc = Object.keys(previous).find(
+        (src) =>
+          src.startsWith(prefix) && src.slice(prefix.length).replace(/\.[^.]+$/, '') === base,
+      )
+      const src = oldSrc ?? `${prefix}${base}.webp`
+      const entry = await existingSceneEntry(
+        src,
+        path.join(generated, base),
+        previous[src],
+        registry,
+        log,
+      )
       if (entry) photos[src] = entry
     }
   }
   writeManifest(
     SCENES_MANIFEST,
-    'Generated by `npm run optimize:images` (tools/optimize-images.mjs) or the Scene Editor. Do not edit: put the photograph in public/images/scenes/<collection>/ (ingredients.webp, ingredients-<name>.webp, scene-wide.webp or scene-wide-2.webp) and run the command again.',
+    'Generated by `npm run optimize:images` (tools/optimize-images.mjs) or the Scene Editor. Do not edit: put the photograph in public/images/scenes/<collection>/ (ingredients.webp, ingredients-<name>.webp, scene-wide.webp or scene-wide-2.webp) or its desktop.webp/mobile.webp pair in generated/<name>/ and run the command again.',
     'photos',
     photos,
     dryRun,
@@ -526,6 +607,17 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv
 if (isMain) {
   const args = process.argv.slice(2)
   const force = args.includes('--force')
+  const collection =
+    args.find((arg) => arg.startsWith('--collection='))?.slice('--collection='.length) ?? null
+  if (collection !== null && !SLUG.test(collection)) throw new Error('Colección no válida.')
+  if (
+    !existsSync(SCENES_DIR) ||
+    (collection !== null && !existsSync(path.join(SCENES_DIR, collection)))
+  ) {
+    throw new Error(
+      'No se encuentra la carpeta de imágenes de las escenas. Conserva la carpeta public del proyecto.',
+    )
+  }
   const dryRun = args.includes('--dry-run') || args.includes('--check')
   const registry = readRegistry()
   const unprotect = args.filter((arg) => arg.startsWith('--unprotect=')).map((arg) => arg.slice(12))
@@ -542,9 +634,11 @@ if (isMain) {
   )
   for (const key of Object.keys(registry.protected).sort()) console.log(`  🔒 ${key}`)
   console.log('')
-  await optimizeCarousel({ force, dryRun, registry })
-  console.log('')
-  await optimizeScenes({ force, dryRun, registry })
+  if (collection === null) {
+    await optimizeCarousel({ force, dryRun, registry })
+    console.log('')
+  }
+  await optimizeScenes({ force, dryRun, registry, collection })
   writeRegistry(registry, { dryRun })
   const after = Object.keys(registry.protected).length
   console.log('')

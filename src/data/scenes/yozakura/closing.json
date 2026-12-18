@@ -2686,16 +2686,16 @@
           "width": 170,
           "height": 111
         },
-        "x": 0.6,
+        "x": 0.7667,
         "y": 0.88,
-        "size": 0.012,
+        "size": 0.0379,
         "rotate": -15,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -2723,16 +2723,16 @@
           "width": 165,
           "height": 122
         },
-        "x": 0.42,
+        "x": 0.2867,
         "y": 0.9,
-        "size": 0.012,
+        "size": 0.0379,
         "rotate": 80,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -2760,16 +2760,16 @@
           "width": 153,
           "height": 125
         },
-        "x": 0.39,
+        "x": 0.2067,
         "y": 0.82,
-        "size": 0.011,
+        "size": 0.0347,
         "rotate": 55,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 2,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
@@ -2797,16 +2797,16 @@
           "width": 494,
           "height": 457
         },
-        "x": 0.36,
+        "x": -0.0794,
         "y": -0.02,
-        "size": 0.15,
+        "size": 0.4738,
         "rotate": 0,
         "flip": false,
         "anchor": {
           "x": 0,
           "y": 0
         },
-        "depth": 40,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 1
@@ -2835,9 +2835,9 @@
           "width": 144,
           "height": 128
         },
-        "x": 0.4,
+        "x": 0.2333,
         "y": 0.2,
-        "size": 0.0096,
+        "size": 0.0303,
         "rotate": 25,
         "flip": true,
         "anchor": {
@@ -2873,16 +2873,16 @@
           "width": 153,
           "height": 125
         },
-        "x": 0.6,
+        "x": 0.7667,
         "y": 0.15,
-        "size": 0.0102,
+        "size": 0.0322,
         "rotate": 65,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 10,
+        "depth": 0,
         "parallax": {
           "x": 0.8759,
           "y": 0.976
@@ -2911,9 +2911,9 @@
           "width": 147,
           "height": 133
         },
-        "x": 0.39,
-        "y": 0.48,
-        "size": 0.0109,
+        "x": 0.1031,
+        "y": 0.4846,
+        "size": 0.0344,
         "rotate": 47,
         "flip": false,
         "anchor": {
@@ -2949,22 +2949,22 @@
           "width": 165,
           "height": 122
         },
-        "x": 0.61,
-        "y": 0.42,
-        "size": 0.0173,
+        "x": 0.1822,
+        "y": 0.3992,
+        "size": 0.0546,
         "rotate": -77,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 31,
+        "depth": 0,
         "parallax": {
           "x": 0.9055,
           "y": 1.0452
         },
-        "layer": "back",
-        "order": 7,
+        "layer": "front",
+        "order": 2,
         "opacity": 1,
         "blur": 0,
         "light": 0.88,
@@ -2987,16 +2987,16 @@
           "width": 154,
           "height": 107
         },
-        "x": 0.385,
+        "x": 0.1933,
         "y": 0.7,
-        "size": 0.0169,
+        "size": 0.0534,
         "rotate": 34,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 31,
+        "depth": 0,
         "parallax": {
           "x": 0.9375,
           "y": 1.1026
@@ -3025,16 +3025,16 @@
           "width": 153,
           "height": 125
         },
-        "x": 0.62,
+        "x": 0.82,
         "y": 0.68,
-        "size": 0.0174,
+        "size": 0.055,
         "rotate": -62,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 22,
+        "depth": 0,
         "parallax": {
           "x": 1.1147,
           "y": 1.0336
@@ -3063,22 +3063,22 @@
           "width": 153,
           "height": 125
         },
-        "x": 0.6,
+        "x": 0.7667,
         "y": 0.27,
-        "size": 0.0271,
+        "size": 0.0856,
         "rotate": 79,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 62,
+        "depth": 0,
         "parallax": {
           "x": 1.1277,
           "y": 1.1328
         },
         "layer": "front",
-        "order": 2,
+        "order": 3,
         "opacity": 1,
         "blur": 0,
         "light": 0.9,
@@ -3101,22 +3101,22 @@
           "width": 165,
           "height": 122
         },
-        "x": 0.38,
-        "y": 0.6,
-        "size": 0.0296,
+        "x": 0.0744,
+        "y": 0.6058,
+        "size": 0.0935,
         "rotate": 24,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 65,
+        "depth": 0,
         "parallax": {
           "x": 0.934,
           "y": 0.9845
         },
         "layer": "front",
-        "order": 3,
+        "order": 4,
         "opacity": 1,
         "blur": 0,
         "light": 0.9,
@@ -3139,22 +3139,22 @@
           "width": 170,
           "height": 111
         },
-        "x": 0.62,
-        "y": 0.97,
-        "size": 0.0366,
+        "x": 0.5821,
+        "y": 0.9134,
+        "size": 0.1156,
         "rotate": -56,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 88,
+        "depth": 0,
         "parallax": {
           "x": 1.1235,
           "y": 0.9252
         },
         "layer": "front",
-        "order": 4,
+        "order": 5,
         "opacity": 1,
         "blur": 1.9,
         "light": 0.85,
@@ -3166,6 +3166,272 @@
           "seconds": 16.7072,
           "phase": 0.4954
         },
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-piedra",
+        "name": "farol-piedra",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/farol-piedra.webp",
+          "width": 287,
+          "height": 349
+        },
+        "x": 0.9122,
+        "y": 0.5854,
+        "size": 0.1079,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.47
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "farol-piedra-2",
+        "name": "farol-piedra (copia)",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/farol-piedra.webp",
+          "width": 287,
+          "height": 349
+        },
+        "x": 0.0744,
+        "y": 0.5854,
+        "size": 0.1079,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 10,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.47
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "incensario",
+        "name": "incensario",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/incensario.webp",
+          "width": 331,
+          "height": 292
+        },
+        "x": 0.1421,
+        "y": 0.8024,
+        "size": 0.228,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 11,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.77,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.47
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "cuenco-extracto-arroz",
+        "name": "cuenco-extracto-arroz",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/cuenco-extracto-arroz.webp",
+          "width": 260,
+          "height": 182
+        },
+        "x": 0.8619,
+        "y": 0.8093,
+        "size": 0.2023,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.98,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.49
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flores-primer-plano",
+        "name": "flores-primer-plano",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/flores-primer-plano.webp",
+          "width": 768,
+          "height": 427
+        },
+        "x": 0.4077,
+        "y": 0.7758,
+        "size": 0.1509,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 13,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.87,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "piedra",
+        "name": "piedra",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/piedra.webp",
+          "width": 441,
+          "height": 255
+        },
+        "x": 0.2047,
+        "y": 0.8595,
+        "size": 0.1735,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 14,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.5
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "granos-arroz-negro",
+        "name": "granos-arroz-negro",
+        "asset": {
+          "src": "/images/scenes/yozakura/parallax/granos-arroz-negro.webp",
+          "width": 207,
+          "height": 113
+        },
+        "x": 0.6312,
+        "y": 0.859,
+        "size": 0.0921,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 15,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 0.9,
+          "height": 0.14,
+          "opacity": 0.35,
+          "offsetX": 0,
+          "offsetY": 0.46
+        },
+        "drift": null,
         "visible": true,
         "locked": false
       }
@@ -3195,12 +3461,12 @@
     "mobile": {
       "product": {
         "x": 0,
-        "y": 0.0203,
+        "y": -0.0005,
         "z": 0,
         "rotateX": 0,
-        "rotateY": 1.5,
+        "rotateY": 1,
         "rotateZ": 0,
-        "scale": 1.53
+        "scale": 1.285
       },
       "backdrop": {
         "focusX": null,
@@ -3208,8 +3474,18 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

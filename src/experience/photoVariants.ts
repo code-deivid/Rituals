@@ -78,7 +78,7 @@ export function choosePhotoFile(
     candidates.push({
       src: desktop.src,
       srcset:
-        failed.has(source.src) || source.src === desktop.src
+        failed.has(source.src) || source.src === desktop.src || source.width <= desktop.width
           ? undefined
           : `${desktop.src} ${String(desktop.width)}w, ${source.src} ${String(source.width)}w`,
       width: desktop.width,

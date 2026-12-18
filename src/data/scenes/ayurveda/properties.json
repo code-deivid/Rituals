@@ -1323,6 +1323,38 @@
         "drift": null,
         "visible": true,
         "locked": false
+      },
+      {
+        "id": "05-almendras-sueltas-3",
+        "name": "05-almendras-sueltas (copia) (copia)",
+        "asset": {
+          "src": "/images/scenes/ayurveda/parallax/05-almendras-sueltas.webp",
+          "width": 338,
+          "height": 217
+        },
+        "x": 0.3737,
+        "y": 0.9361,
+        "size": 0.044,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 46,
+        "opacity": 1,
+        "blur": 0.4,
+        "light": 1.19,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
       }
     ],
     "tablet": [
@@ -1942,9 +1974,9 @@
           "width": 556,
           "height": 414
         },
-        "x": 0.1582,
+        "x": -0.3208,
         "y": 0.9597,
-        "size": 0.1445,
+        "size": 0.4105,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -1956,8 +1988,8 @@
           "x": 1,
           "y": 0.15
         },
-        "layer": "front",
-        "order": 5,
+        "layer": "back",
+        "order": 16,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -1979,22 +2011,22 @@
           "width": 200,
           "height": 86
         },
-        "x": 0.33,
-        "y": 0.955,
-        "size": 0.024,
+        "x": 0.2155,
+        "y": 0.9285,
+        "size": 0.0682,
         "rotate": 14,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 12,
+        "depth": 0,
         "parallax": {
           "x": 1,
           "y": 0.15
         },
         "layer": "back",
-        "order": 7,
+        "order": 1,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2016,9 +2048,9 @@
           "width": 191,
           "height": 120
         },
-        "x": 0.14,
+        "x": -0.3644,
         "y": 0.05,
-        "size": 0.0101,
+        "size": 0.0287,
         "rotate": -2,
         "flip": false,
         "anchor": {
@@ -2031,7 +2063,7 @@
           "y": 0.8928
         },
         "layer": "back",
-        "order": 20,
+        "order": 2,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -2054,9 +2086,9 @@
           "width": 191,
           "height": 120
         },
-        "x": 0.37,
+        "x": 0.1874,
         "y": 0.07,
-        "size": 0.01,
+        "size": 0.0284,
         "rotate": 9,
         "flip": true,
         "anchor": {
@@ -2069,7 +2101,7 @@
           "y": 0.9408
         },
         "layer": "back",
-        "order": 21,
+        "order": 3,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -2092,9 +2124,9 @@
           "width": 200,
           "height": 147
         },
-        "x": 0.135,
+        "x": -0.3764,
         "y": 0.45,
-        "size": 0.0111,
+        "size": 0.0315,
         "rotate": -24,
         "flip": false,
         "anchor": {
@@ -2107,7 +2139,7 @@
           "y": 1.1199
         },
         "layer": "back",
-        "order": 22,
+        "order": 4,
         "opacity": 1,
         "blur": 0,
         "light": 0.72,
@@ -2130,22 +2162,22 @@
           "width": 200,
           "height": 147
         },
-        "x": 0.37,
+        "x": 0.1874,
         "y": 0.4,
-        "size": 0.0162,
+        "size": 0.046,
         "rotate": 67,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 38,
+        "depth": 0,
         "parallax": {
           "x": 0.9518,
           "y": 0.9968
         },
         "layer": "back",
-        "order": 23,
+        "order": 5,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -2168,9 +2200,9 @@
           "width": 200,
           "height": 121
         },
-        "x": 0.15,
+        "x": -0.3405,
         "y": 0.86,
-        "size": 0.0199,
+        "size": 0.0565,
         "rotate": -28,
         "flip": false,
         "anchor": {
@@ -2183,7 +2215,7 @@
           "y": 0.8891
         },
         "layer": "back",
-        "order": 24,
+        "order": 6,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -2206,22 +2238,22 @@
           "width": 200,
           "height": 174
         },
-        "x": 0.3604,
-        "y": 0.9232,
-        "size": 0.0196,
+        "x": 0.1458,
+        "y": 0.8753,
+        "size": 0.0557,
         "rotate": -2,
         "flip": true,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 28,
+        "depth": 0,
         "parallax": {
           "x": 1.1071,
           "y": 1.1205
         },
         "layer": "back",
-        "order": 25,
+        "order": 13,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -2244,9 +2276,9 @@
           "width": 191,
           "height": 120
         },
-        "x": 0.24,
+        "x": -0.1245,
         "y": 0.975,
-        "size": 0.0182,
+        "size": 0.0517,
         "rotate": 68,
         "flip": false,
         "anchor": {
@@ -2259,7 +2291,7 @@
           "y": 0.9152
         },
         "layer": "back",
-        "order": 26,
+        "order": 7,
         "opacity": 1,
         "blur": 0,
         "light": 0.82,
@@ -2282,22 +2314,22 @@
           "width": 200,
           "height": 145
         },
-        "x": 0.37,
-        "y": 0.7,
-        "size": 0.0314,
+        "x": 0.4355,
+        "y": 0.8789,
+        "size": 0.0892,
         "rotate": -16,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 72,
+        "depth": 0,
         "parallax": {
           "x": 0.9295,
           "y": 1.1208
         },
         "layer": "back",
-        "order": 27,
+        "order": 8,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -2320,9 +2352,9 @@
           "width": 191,
           "height": 120
         },
-        "x": 0.13,
+        "x": -0.3884,
         "y": 0.66,
-        "size": 0.0279,
+        "size": 0.0793,
         "rotate": 50,
         "flip": false,
         "anchor": {
@@ -2334,8 +2366,8 @@
           "x": 1.1112,
           "y": 0.8529
         },
-        "layer": "front",
-        "order": 28,
+        "layer": "back",
+        "order": 14,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -2358,22 +2390,22 @@
           "width": 200,
           "height": 145
         },
-        "x": 0.36,
-        "y": 0.985,
-        "size": 0.0278,
+        "x": 0.6269,
+        "y": 0.8332,
+        "size": 0.079,
         "rotate": 79,
         "flip": false,
         "anchor": {
           "x": 0.5,
           "y": 0.5
         },
-        "depth": 77,
+        "depth": 0,
         "parallax": {
           "x": 0.9234,
           "y": 1.0272
         },
-        "layer": "front",
-        "order": 29,
+        "layer": "back",
+        "order": 15,
         "opacity": 1,
         "blur": 0,
         "light": 0.92,
@@ -2389,38 +2421,6 @@
         "locked": false
       },
       {
-        "id": "07-jarron-rosas",
-        "name": "07-jarron-rosas",
-        "asset": {
-          "src": "/images/scenes/ayurveda/parallax/07-jarron-rosas.webp",
-          "width": 439,
-          "height": 535
-        },
-        "x": 0.5159,
-        "y": 0.6459,
-        "size": 0.1465,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 20,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "front",
-        "order": 47,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
         "id": "04-cuenco-almendras",
         "name": "04-cuenco-almendras",
         "asset": {
@@ -2428,9 +2428,9 @@
           "width": 365,
           "height": 276
         },
-        "x": 0.3691,
-        "y": 0.9291,
-        "size": 0.0894,
+        "x": 0.0888,
+        "y": 0.8466,
+        "size": 0.254,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2442,8 +2442,8 @@
           "x": 1,
           "y": 1
         },
-        "layer": "front",
-        "order": -3,
+        "layer": "back",
+        "order": 12,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2451,7 +2451,8 @@
           "width": 1.05,
           "height": 0.16,
           "opacity": 0.5,
-          "offsetX": -0.06
+          "offsetX": -0.06,
+          "offsetY": 0.38
         },
         "drift": null,
         "visible": true,
@@ -2465,9 +2466,9 @@
           "width": 640,
           "height": 986
         },
-        "x": 0.3867,
-        "y": 0.8776,
-        "size": 0.0638,
+        "x": 0.9074,
+        "y": 0.8025,
+        "size": 0.1311,
         "rotate": 0,
         "flip": false,
         "anchor": {
@@ -2479,12 +2480,18 @@
           "x": 1,
           "y": 1
         },
-        "layer": "front",
-        "order": -50,
+        "layer": "back",
+        "order": 11,
         "opacity": 1,
         "blur": 0,
-        "light": 1,
-        "shadow": null,
+        "light": 1.23,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.43
+        },
         "drift": null,
         "visible": true,
         "locked": false
@@ -2497,9 +2504,9 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.4022,
-        "y": 0.5443,
-        "size": 0.1371,
+        "x": 0.9455,
+        "y": 0.2581,
+        "size": 0.3895,
         "rotate": 27.8,
         "flip": true,
         "anchor": {
@@ -2512,12 +2519,18 @@
           "y": 1
         },
         "layer": "back",
-        "order": 48,
+        "order": 9,
         "opacity": 1,
-        "blur": 0,
+        "blur": 1.4,
         "light": 1,
         "shadow": null,
-        "drift": null,
+        "drift": {
+          "x": 8,
+          "y": 10,
+          "rotate": 10,
+          "seconds": 16,
+          "phase": 0.8
+        },
         "visible": true,
         "locked": false
       },
@@ -2529,9 +2542,9 @@
           "width": 741,
           "height": 464
         },
-        "x": 0.1029,
+        "x": -0.4535,
         "y": 0.7065,
-        "size": 0.1371,
+        "size": 0.3895,
         "rotate": -26.5,
         "flip": false,
         "anchor": {
@@ -2544,7 +2557,7 @@
           "y": 1
         },
         "layer": "back",
-        "order": 49,
+        "order": 10,
         "opacity": 1,
         "blur": 0,
         "light": 1,
@@ -2578,8 +2591,8 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": 0.0045,
-        "y": 0,
+        "x": 0.4652,
+        "y": -0.0248,
         "z": 0,
         "rotateX": 0,
         "rotateY": -5.5,
@@ -2592,8 +2605,18 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
+    }
+  },
+  "mobileFrame": {
+    "width": 941,
+    "height": 1672,
+    "crop": {
+      "left": 0.2919,
+      "top": 0,
+      "width": 0.4168,
+      "height": 1
     }
   }
 }

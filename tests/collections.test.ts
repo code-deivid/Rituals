@@ -105,12 +105,11 @@ describe.each(IDS)('%s', (id: RitualId) => {
       if (entry?.source?.missing) {
         expect(existsSync(`public${scene.photo?.desktop?.src ?? '-'}`)).toBe(true)
       } else expect(sceneFiles).toContain(src)
-      // Larger than the desktop variant: optimised variants in its own folder
-      // (Ayurveda's 1672 px photographs are drawn as they are).
-      if ((scene.image.wide?.width ?? 0) > 1920) {
-        expect(photos[src], src).toBeDefined()
-        expect(scene.photo?.desktop?.src.startsWith(`/images/scenes/${id}/generated/`)).toBe(true)
-      } else expect(scene.photo).toBeUndefined()
+      // All pedestal photographs use variants, even small sources (Ayurveda).
+      expect(photos[src], src).toBeDefined()
+      expect(scene.photo?.desktop?.src).toBe(
+        `/images/scenes/${id}/generated/${zone === 'properties' ? 'scene-wide-2' : 'scene-wide'}/desktop.webp`,
+      )
     }
     const background = backgroundScene(experience, 'ingredients', getComposition(id, 'ingredients'))
     if (background?.photo) {

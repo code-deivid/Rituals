@@ -397,10 +397,13 @@ fotos de 3840 × 2160 medidas sobre el original:
   vertical en propiedades (0,62) y suave en el cierre; Yozakura: en el cierre (las letras van
   sobre los cerezos del jardín) y en vertical en propiedades. Ayurveda no tiene velo: no cambia.
 - **Fotos optimizadas.** `npm run optimize:images` genera también variantes de 1920 px (y un
-  recorte vertical) de `scene-wide.webp` y `scene-wide-2.webp` cuando la fuente es mayor que
-  1920 px; la experiencia las usa con `scenePhoto()` y deja la fuente de 4K solo en `srcset`
-  para pantallas grandes o densas. Las fotos de Ayurveda (1672 px) no generan variantes. Cuando
-  hay PNG y WebP de la misma foto, la fuente es siempre el WebP.
+  recorte vertical) de `scene-wide.webp` y `scene-wide-2.webp` en todas las colecciones,
+  incluida Ayurveda, sin ampliar las imágenes pequeñas. La experiencia las usa con
+  `scenePhoto()`. Si el original ya no existe, registra también la pareja existente
+  `generated/<nombre>/{desktop,mobile}.webp` sin modificar los archivos. Para actualizar
+  exclusivamente Ayurveda, ejecuta `npm run optimize:images -- --collection=ayurveda`.
+  En el editor revisa el encuadre y el apoyo del producto si el fondo móvil es una
+  composición nueva. Cuando hay PNG y WebP de la misma foto, la fuente es siempre el WebP.
 
 ### Fondo fotográfico de la zona de ingredientes
 

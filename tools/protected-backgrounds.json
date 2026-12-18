@@ -71,6 +71,34 @@
       "since": "2026-12-16",
       "reason": "mide 941 × 1672 (el script genera 1080 × 1620)"
     },
+    "/images/scenes/ayurveda/generated/scene-wide-2/desktop.webp": {
+      "hash": "77c125c8ea6a",
+      "width": 1586,
+      "height": 992,
+      "since": "2026-12-18",
+      "reason": "el script no lo generó (añadido a mano)"
+    },
+    "/images/scenes/ayurveda/generated/scene-wide-2/mobile.webp": {
+      "hash": "2ddbbbb6c95f",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-18",
+      "reason": "el script no lo generó (añadido a mano)"
+    },
+    "/images/scenes/ayurveda/generated/scene-wide/desktop.webp": {
+      "hash": "4893e832a0f7",
+      "width": 1672,
+      "height": 941,
+      "since": "2026-12-18",
+      "reason": "el script no lo generó (añadido a mano)"
+    },
+    "/images/scenes/ayurveda/generated/scene-wide/mobile.webp": {
+      "hash": "1c842fb4a08e",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-18",
+      "reason": "el script no lo generó (añadido a mano)"
+    },
     "/images/scenes/hammam/generated/scene-wide-2/mobile.webp": {
       "hash": "d293c8792900",
       "width": 941,
@@ -141,6 +169,20 @@
       "height": 1672,
       "since": "2026-12-17",
       "reason": "su contenido no es el que generó el script"
+    },
+    "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp": {
+      "hash": "89d83aa6b606",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "su contenido no es el que generó el script"
+    },
+    "/images/scenes/yozakura/generated/scene-wide/mobile.webp": {
+      "hash": "735ec448d85f",
+      "width": 941,
+      "height": 1672,
+      "since": "2026-12-17",
+      "reason": "su contenido no es el que generó el script"
     }
   },
   "generated": {
@@ -178,8 +220,6 @@
     "/images/scenes/yozakura/generated/ingredients/desktop.webp": "1e3857c01c15",
     "/images/scenes/yozakura/generated/ingredients/mobile.webp": "b3de740d79be",
     "/images/scenes/yozakura/generated/scene-wide-2/desktop.webp": "21d567bc7190",
-    "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp": "a264fd6f6f28",
-    "/images/scenes/yozakura/generated/scene-wide/desktop.webp": "3e11439cb893",
-    "/images/scenes/yozakura/generated/scene-wide/mobile.webp": "c47bec8043cd"
+    "/images/scenes/yozakura/generated/scene-wide/desktop.webp": "3e11439cb893"
   }
 }
