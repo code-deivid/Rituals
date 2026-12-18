@@ -95,13 +95,32 @@ beforeEach(() => {
 describe('decor shadows: backwards compatibility', () => {
   const files = projectFiles()
 
-  it('the compositions written before offsetY existed have shadows without it', () => {
-    // Ayurveda, Sakura and Yozakura were composed with the horizontal shift only.
-    const legacy = files
-      .filter(({ path }) => /\/(ayurveda|sakura|yozakura)\//.test(path))
-      .flatMap(({ text }) => shadowedItems(JSON.parse(text) as SceneComposition))
-    expect(legacy.length).toBeGreaterThan(0)
-    for (const item of legacy) expect(item.shadow).not.toHaveProperty('offsetY')
+  it('a file written before offsetY existed keeps having shadows without it', () => {
+    // The user has since added vertical shifts to their own files (an artistic
+    // choice), so the older format is rebuilt from them: every `offsetY`
+    // removed, as files were written before it existed.
+    const sources = files.filter(({ text }) => text.includes('"offsetY"'))
+    expect(sources.length).toBeGreaterThan(0)
+    for (const { path, text } of sources) {
+      const legacyText = text.replace(/,\s*"offsetY": -?[\d.e-]+/g, '')
+      expect(legacyText, path).not.toContain('offsetY')
+      const result = validateComposition(JSON.parse(legacyText))
+      expect(result.ok, path).toBe(true)
+      if (!result.ok) continue
+      const items = shadowedItems(result.value)
+      expect(items.length, path).toBeGreaterThan(0)
+      for (const item of items) expect(item.shadow).not.toHaveProperty('offsetY')
+      // Written back byte for byte, still without the field.
+      expect(serializeComposition(result.value), path).toBe(legacyText)
+      // Drawn with a vertical shift of 0, as it always was.
+      for (const breakpoint of BREAKPOINTS) {
+        for (const layer of ['back', 'front'] as const) {
+          for (const resolved of resolveItems(itemsFor(result.value, breakpoint), layer)) {
+            if (resolved.shadow) expect(resolved.shadow.offsetY).toBe(0)
+          }
+        }
+      }
+    }
   })
 
   it('every composition file is read and written back byte for byte', () => {

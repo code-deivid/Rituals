@@ -1,0 +1,3877 @@
+[
+ {
+  "build": "before",
+  "round": 0,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "cold",
+  "result": {
+   "firstScene": 2704,
+   "load": {
+    "requests": 42,
+    "transferKB": 4919,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 603,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2265
+    },
+    {
+     "requests": 8,
+     "transferKB": 1733,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 527,
+      "slow": []
+     },
+     "ms": 2243
+    },
+    {
+     "requests": 1,
+     "transferKB": 156,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 156,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 156KB"
+     ],
+     "frames": {
+      "frames": 534,
+      "slow": []
+     },
+     "ms": 2248
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 3139,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 3115,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB",
+     "/images/scenes/jing/generated/scene-wide/mobile.webp 1201KB",
+     "/images/scenes/jing/generated/scene-wide-2/mobile.webp 1360KB"
+    ],
+    "frames": {
+     "frames": 73,
+     "slow": [
+      137
+     ]
+    },
+    "ms": 471,
+    "ingredientsReadyMs": 442,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 971,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 796,
+     "slow": []
+    },
+    "ms": 3474,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 579,
+     "slow": []
+    },
+    "ms": 2516,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 12875,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 3980,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 0,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "cold",
+  "result": {
+   "firstScene": 2716,
+   "load": {
+    "requests": 42,
+    "transferKB": 4924,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 603,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 525,
+      "slow": []
+     },
+     "ms": 2257
+    },
+    {
+     "requests": 8,
+     "transferKB": 1733,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 528,
+      "slow": []
+     },
+     "ms": 2240
+    },
+    {
+     "requests": 1,
+     "transferKB": 156,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 156,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 156KB"
+     ],
+     "frames": {
+      "frames": 533,
+      "slow": []
+     },
+     "ms": 2239
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1118,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1094,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 452KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 409KB"
+    ],
+    "frames": {
+     "frames": 73,
+     "slow": [
+      129
+     ]
+    },
+    "ms": 472,
+    "ingredientsReadyMs": 6,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 971,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 798,
+     "slow": []
+    },
+    "ms": 3488,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 579,
+     "slow": []
+    },
+    "ms": 2515,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 10858,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 1959,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 0,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "warm",
+  "result": {
+   "firstScene": 761,
+   "load": {
+    "requests": 42,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 0KB",
+     "/images/carousel/generated/mehr/mobile.webp 0KB",
+     "/images/carousel/generated/yozakura/mobile.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 528,
+      "slow": []
+     },
+     "ms": 2253
+    },
+    {
+     "requests": 8,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 524,
+      "slow": []
+     },
+     "ms": 2239
+    },
+    {
+     "requests": 11,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 514,
+      "slow": []
+     },
+     "ms": 2247
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 0KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide-2/mobile.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide/mobile.webp 0KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 0KB",
+     "/images/ingredients/jing/jinjolero.webp 0KB"
+    ],
+    "frames": {
+     "frames": 69,
+     "slow": [
+      54
+     ]
+    },
+    "ms": 386,
+    "ingredientsReadyMs": 0,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 971,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 800,
+     "slow": []
+    },
+    "ms": 3478,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 580,
+     "slow": []
+    },
+    "ms": 2515,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 5,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 2,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 0,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "warm",
+  "result": {
+   "firstScene": 760,
+   "load": {
+    "requests": 42,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 0KB",
+     "/images/carousel/generated/mehr/mobile.webp 0KB",
+     "/images/carousel/generated/yozakura/mobile.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 528,
+      "slow": []
+     },
+     "ms": 2256
+    },
+    {
+     "requests": 8,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 524,
+      "slow": []
+     },
+     "ms": 2239
+    },
+    {
+     "requests": 11,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 513,
+      "slow": []
+     },
+     "ms": 2243
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 0KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 0KB"
+    ],
+    "frames": {
+     "frames": 68,
+     "slow": [
+      54
+     ]
+    },
+    "ms": 395,
+    "ingredientsReadyMs": 4,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 970,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 793,
+     "slow": []
+    },
+    "ms": 3478,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 566,
+     "slow": []
+    },
+    "ms": 2511,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 5,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 2,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 0,
+  "profile": "mobile",
+  "network": "slow",
+  "cache": "cold",
+  "result": {
+   "firstScene": 12170,
+   "load": {
+    "requests": 31,
+    "transferKB": 3575,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 0,
+     "transferKB": 0,
+     "imageRequests": 0,
+     "imageNetwork": 0,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2249
+    },
+    {
+     "requests": 1,
+     "transferKB": 125,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 534,
+      "slow": []
+     },
+     "ms": 2232
+    },
+    {
+     "requests": 2,
+     "transferKB": 560,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 536,
+      "slow": []
+     },
+     "ms": 2239
+    }
+   ],
+   "enter": {
+    "requests": 9,
+    "transferKB": 578,
+    "imageRequests": 7,
+    "imageNetwork": 7,
+    "imageKB": 554,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB"
+    ],
+    "frames": {
+     "frames": 81,
+     "slow": [
+      129
+     ]
+    },
+    "ms": 469,
+    "ingredientsReadyMs": 4414,
+    "decoded": {
+     "images": 26,
+     "decodedMB": 74
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 968,
+   "properties": {
+    "requests": 2,
+    "transferKB": 478,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 801,
+     "slow": []
+    },
+    "ms": 3473,
+    "state": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 565,
+     "slow": []
+    },
+    "ms": 2512,
+    "state": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 26,
+     "decodedMB": 74
+    }
+   },
+   "total": {
+    "requests": 55,
+    "transferKB": 6346,
+    "imageRequests": 13,
+    "imageNetwork": 13,
+    "imageKB": 1419,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 0,
+  "profile": "mobile",
+  "network": "slow",
+  "cache": "cold",
+  "result": {
+   "firstScene": 12201,
+   "load": {
+    "requests": 31,
+    "transferKB": 3580,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 0,
+     "transferKB": 0,
+     "imageRequests": 0,
+     "imageNetwork": 0,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [],
+     "frames": {
+      "frames": 537,
+      "slow": []
+     },
+     "ms": 2263
+    },
+    {
+     "requests": 1,
+     "transferKB": 125,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2225
+    },
+    {
+     "requests": 2,
+     "transferKB": 560,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 535,
+      "slow": []
+     },
+     "ms": 2236
+    }
+   ],
+   "enter": {
+    "requests": 8,
+    "transferKB": 248,
+    "imageRequests": 6,
+    "imageNetwork": 6,
+    "imageKB": 224,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB"
+    ],
+    "frames": {
+     "frames": 83,
+     "slow": [
+      129
+     ]
+    },
+    "ms": 478,
+    "ingredientsReadyMs": 1749,
+    "decoded": {
+     "images": 19,
+     "decodedMB": 35
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": false,
+     "photoReady": false,
+     "file": null,
+     "decor": 0,
+     "decorReady": 0
+    }
+   },
+   "propertiesActiveMs": 2479,
+   "properties": {
+    "requests": 6,
+    "transferKB": 938,
+    "imageRequests": 2,
+    "imageNetwork": 2,
+    "imageKB": 460,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 452KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB"
+    ],
+    "frames": {
+     "frames": 1146,
+     "slow": []
+    },
+    "ms": 4988,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 1,
+    "transferKB": 409,
+    "imageRequests": 1,
+    "imageNetwork": 1,
+    "imageKB": 409,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 409KB"
+    ],
+    "frames": {
+     "frames": 596,
+     "slow": []
+    },
+    "ms": 2510,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 57,
+    "transferKB": 6890,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 1959,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 0,
+  "profile": "desktop",
+  "network": null,
+  "cache": "cold",
+  "result": {
+   "firstScene": 244,
+   "load": {
+    "requests": 63,
+    "transferKB": 9379,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 508,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 184KB",
+     "/images/carousel/generated/mehr/desktop.webp 192KB",
+     "/images/carousel/generated/yozakura/desktop.webp 132KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 119,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 119,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 119KB"
+     ],
+     "frames": {
+      "frames": 535,
+      "slow": []
+     },
+     "ms": 2232
+    },
+    {
+     "requests": 1,
+     "transferKB": 109,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 109,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 109KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2212
+    },
+    {
+     "requests": 1,
+     "transferKB": 157,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 157,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 157KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2222
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5030,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 5006,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 96KB",
+     "/images/scenes/jing/parallax/farol-chino.webp 71KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/scenes/jing/generated/scene-wide-2/desktop.webp 981KB",
+     "/images/scenes/jing/parallax/composicion-jing.webp 170KB",
+     "/images/scenes/jing/parallax/piedras-meditacion.webp 74KB",
+     "/images/scenes/jing/parallax/bandeja-madera.webp 50KB",
+     "/images/scenes/jing/parallax/jarron-jade.webp 69KB",
+     "/images/scenes/jing/parallax/tazas-chinas.webp 62KB",
+     "/images/scenes/jing/parallax/hojas-jinjolero.webp 86KB",
+     "/images/scenes/jing/parallax/esterilla-bambu.webp 83KB",
+     "/images/scenes/jing/parallax/roca-ornamental.webp 94KB",
+     "/images/scenes/jing/parallax/loto-blanco.webp 69KB",
+     "/images/scenes/jing/parallax/tetera-yixing.webp 75KB",
+     "/images/scenes/jing/parallax/loto-rosa.webp 71KB",
+     "/images/scenes/jing/parallax/humo-incienso.webp 53KB",
+     "/images/scenes/jing/parallax/cuenco-piedra-loto.webp 64KB",
+     "/images/scenes/jing/parallax/lotos-abundantes.webp 156KB",
+     "/images/scenes/jing/parallax/hojas-bambu-caidas.webp 72KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/vela-piedra.webp 78KB",
+     "/images/scenes/jing/parallax/cuenco-celadon.webp 53KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/lino-beige.webp 67KB",
+     "/images/scenes/jing/parallax/incensario-bronce.webp 88KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/scenes/jing/parallax/loto-con-hojas.webp 96KB",
+     "/images/scenes/jing/generated/scene-wide/desktop.webp 1210KB",
+     "/images/scenes/jing/parallax/hoja-loto-grande.webp 71KB",
+     "/images/scenes/jing/parallax/azufaifo-cortado.webp 77KB",
+     "/images/scenes/jing/parallax/lotos-conjunto.webp 104KB",
+     "/images/scenes/jing/parallax/lotos-petalos-caidos.webp 82KB",
+     "/images/scenes/jing/parallax/hoja-loto-gotas.webp 75KB",
+     "/images/scenes/jing/parallax/jinjolero-izquierda.webp 80KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB"
+    ],
+    "frames": {
+     "frames": 33,
+     "slow": [
+      96,
+      67
+     ]
+    },
+    "ms": 363,
+    "ingredientsReadyMs": 1,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 954,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 826,
+     "slow": []
+    },
+    "ms": 3456,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 596,
+     "slow": []
+    },
+    "ms": 2505,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 14794,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5899,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 0,
+  "profile": "desktop",
+  "network": null,
+  "cache": "cold",
+  "result": {
+   "firstScene": 259,
+   "load": {
+    "requests": 63,
+    "transferKB": 9383,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 508,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 184KB",
+     "/images/carousel/generated/mehr/desktop.webp 192KB",
+     "/images/carousel/generated/yozakura/desktop.webp 132KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 119,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 119,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 119KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2218
+    },
+    {
+     "requests": 1,
+     "transferKB": 109,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 109,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 109KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2221
+    },
+    {
+     "requests": 1,
+     "transferKB": 157,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 157,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 157KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2219
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 1214,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 1191,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 96KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/scenes/jing/parallax/farol-chino-256.webp 15KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/sizes/scenes/jing/parallax/composicion-jing-256.webp 17KB",
+     "/images/sizes/scenes/jing/parallax/piedras-meditacion-256.webp 11KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp 261KB",
+     "/images/sizes/scenes/jing/parallax/bandeja-madera-384.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/jarron-jade-256.webp 14KB",
+     "/images/sizes/scenes/jing/parallax/tazas-chinas-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/hojas-jinjolero-256.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/esterilla-bambu-256.webp 13KB",
+     "/images/sizes/scenes/jing/parallax/roca-ornamental-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/loto-blanco-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/tetera-yixing-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/loto-rosa-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/humo-incienso-256.webp 14KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-piedra-loto-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/hojas-bambu-caidas-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/lotos-abundantes-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/vela-piedra-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/lino-beige-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-celadon-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/incensario-bronce-256.webp 13KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB",
+     "/images/sizes/scenes/jing/parallax/loto-con-hojas-256.webp 13KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp 308KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-grande-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/lotos-conjunto-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/azufaifo-cortado-256.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/lotos-petalos-caidos-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-gotas-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/jinjolero-izquierda-256.webp 12KB"
+    ],
+    "frames": {
+     "frames": 39,
+     "slow": [
+      158
+     ]
+    },
+    "ms": 357,
+    "ingredientsReadyMs": 2,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 954,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 829,
+     "slow": []
+    },
+    "ms": 3466,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 601,
+     "slow": []
+    },
+    "ms": 2505,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 10983,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 2084,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 0,
+  "profile": "desktop",
+  "network": null,
+  "cache": "warm",
+  "result": {
+   "firstScene": 208,
+   "load": {
+    "requests": 63,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 0KB",
+     "/images/carousel/generated/mehr/desktop.webp 0KB",
+     "/images/carousel/generated/yozakura/desktop.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2218
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2222
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2214
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 4,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/farol-chino.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide-2/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/composicion-jing.webp 0KB",
+     "/images/scenes/jing/parallax/piedras-meditacion.webp 0KB",
+     "/images/scenes/jing/parallax/jarron-jade.webp 0KB",
+     "/images/scenes/jing/parallax/tazas-chinas.webp 0KB",
+     "/images/scenes/jing/parallax/bandeja-madera.webp 0KB",
+     "/images/scenes/jing/parallax/hojas-jinjolero.webp 0KB",
+     "/images/scenes/jing/parallax/esterilla-bambu.webp 0KB",
+     "/images/scenes/jing/parallax/roca-ornamental.webp 0KB",
+     "/images/scenes/jing/parallax/loto-blanco.webp 0KB",
+     "/images/scenes/jing/parallax/tetera-yixing.webp 0KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/humo-incienso.webp 0KB",
+     "/images/scenes/jing/parallax/cuenco-piedra-loto.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-abundantes.webp 0KB",
+     "/images/scenes/jing/parallax/hojas-bambu-caidas.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 0KB",
+     "/images/scenes/jing/parallax/vela-piedra.webp 0KB",
+     "/images/scenes/jing/parallax/cuenco-celadon.webp 0KB",
+     "/images/scenes/jing/parallax/lino-beige.webp 0KB",
+     "/images/scenes/jing/parallax/incensario-bronce.webp 0KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 0KB",
+     "/images/scenes/jing/parallax/loto-con-hojas.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-loto-grande.webp 0KB",
+     "/images/scenes/jing/parallax/azufaifo-cortado.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-conjunto.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-petalos-caidos.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-loto-gotas.webp 0KB",
+     "/images/scenes/jing/parallax/jinjolero-izquierda.webp 0KB",
+     "/images/ingredients/jing/jinjolero.webp 0KB"
+    ],
+    "frames": {
+     "frames": 55,
+     "slow": [
+      54
+     ]
+    },
+    "ms": 344,
+    "ingredientsReadyMs": 0,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 957,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 831,
+     "slow": []
+    },
+    "ms": 3472,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 602,
+     "slow": []
+    },
+    "ms": 2513,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 8,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 0,
+  "profile": "desktop",
+  "network": null,
+  "cache": "warm",
+  "result": {
+   "firstScene": 214,
+   "load": {
+    "requests": 63,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 0KB",
+     "/images/carousel/generated/mehr/desktop.webp 0KB",
+     "/images/carousel/generated/yozakura/desktop.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2225
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 533,
+      "slow": []
+     },
+     "ms": 2227
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2220
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 4,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/farol-chino-256.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 0KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/composicion-jing-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/piedras-meditacion-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/bandeja-madera-384.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/tazas-chinas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/jarron-jade-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hojas-jinjolero-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/esterilla-bambu-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-blanco-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/tetera-yixing-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-rosa-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/roca-ornamental-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/humo-incienso-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-piedra-loto-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-abundantes-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hojas-bambu-caidas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lino-beige-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/incensario-bronce-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-celadon-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/vela-piedra-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-con-hojas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-grande-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/azufaifo-cortado-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-conjunto-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-petalos-caidos-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-gotas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/jinjolero-izquierda-256.webp 0KB"
+    ],
+    "frames": {
+     "frames": 78,
+     "slow": []
+    },
+    "ms": 342,
+    "ingredientsReadyMs": 0,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 958,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 830,
+     "slow": []
+    },
+    "ms": 3468,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 600,
+     "slow": []
+    },
+    "ms": 2508,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 8,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 1,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "cold",
+  "result": {
+   "firstScene": 2705,
+   "load": {
+    "requests": 42,
+    "transferKB": 4924,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 603,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 529,
+      "slow": []
+     },
+     "ms": 2254
+    },
+    {
+     "requests": 8,
+     "transferKB": 1733,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 529,
+      "slow": []
+     },
+     "ms": 2249
+    },
+    {
+     "requests": 1,
+     "transferKB": 156,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 156,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 156KB"
+     ],
+     "frames": {
+      "frames": 533,
+      "slow": []
+     },
+     "ms": 2247
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1118,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1094,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 452KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 409KB"
+    ],
+    "frames": {
+     "frames": 70,
+     "slow": [
+      138
+     ]
+    },
+    "ms": 468,
+    "ingredientsReadyMs": 1,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 971,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 796,
+     "slow": []
+    },
+    "ms": 3474,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 585,
+     "slow": []
+    },
+    "ms": 2511,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 10858,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 1959,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 1,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "cold",
+  "result": {
+   "firstScene": 2708,
+   "load": {
+    "requests": 42,
+    "transferKB": 4919,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 603,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2262
+    },
+    {
+     "requests": 8,
+     "transferKB": 1733,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2248
+    },
+    {
+     "requests": 1,
+     "transferKB": 156,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 156,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 156KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2237
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 3139,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 3115,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB",
+     "/images/scenes/jing/generated/scene-wide/mobile.webp 1201KB",
+     "/images/scenes/jing/generated/scene-wide-2/mobile.webp 1360KB"
+    ],
+    "frames": {
+     "frames": 79,
+     "slow": [
+      129
+     ]
+    },
+    "ms": 475,
+    "ingredientsReadyMs": 443,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 970,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 794,
+     "slow": []
+    },
+    "ms": 3479,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 577,
+     "slow": []
+    },
+    "ms": 2518,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 12875,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 3980,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 1,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "warm",
+  "result": {
+   "firstScene": 789,
+   "load": {
+    "requests": 42,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 0KB",
+     "/images/carousel/generated/mehr/mobile.webp 0KB",
+     "/images/carousel/generated/yozakura/mobile.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2249
+    },
+    {
+     "requests": 8,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 517,
+      "slow": []
+     },
+     "ms": 2238
+    },
+    {
+     "requests": 11,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 509,
+      "slow": []
+     },
+     "ms": 2245
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 0KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 0KB"
+    ],
+    "frames": {
+     "frames": 69,
+     "slow": []
+    },
+    "ms": 387,
+    "ingredientsReadyMs": 4,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 973,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 797,
+     "slow": []
+    },
+    "ms": 3492,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 578,
+     "slow": []
+    },
+    "ms": 2514,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 5,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 2,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 1,
+  "profile": "mobile",
+  "network": "fast",
+  "cache": "warm",
+  "result": {
+   "firstScene": 777,
+   "load": {
+    "requests": 42,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 0KB",
+     "/images/carousel/generated/mehr/mobile.webp 0KB",
+     "/images/carousel/generated/yozakura/mobile.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 5,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 521,
+      "slow": []
+     },
+     "ms": 2248
+    },
+    {
+     "requests": 8,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 525,
+      "slow": []
+     },
+     "ms": 2249
+    },
+    {
+     "requests": 11,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/mobile.webp 0KB"
+     ],
+     "frames": {
+      "frames": 511,
+      "slow": []
+     },
+     "ms": 2239
+    }
+   ],
+   "enter": {
+    "requests": 11,
+    "transferKB": 1,
+    "imageRequests": 9,
+    "imageNetwork": 9,
+    "imageKB": 1,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide-2/mobile.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide/mobile.webp 0KB",
+     "/images/ingredients/jing/jinjolero.webp 0KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 0KB"
+    ],
+    "frames": {
+     "frames": 72,
+     "slow": []
+    },
+    "ms": 392,
+    "ingredientsReadyMs": 2,
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 969,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 802,
+     "slow": []
+    },
+    "ms": 3473,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 563,
+     "slow": []
+    },
+    "ms": 2514,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 138
+    }
+   },
+   "total": {
+    "requests": 77,
+    "transferKB": 5,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 2,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 1,
+  "profile": "mobile",
+  "network": "slow",
+  "cache": "cold",
+  "result": {
+   "firstScene": 12162,
+   "load": {
+    "requests": 31,
+    "transferKB": 3580,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 0,
+     "transferKB": 0,
+     "imageRequests": 0,
+     "imageNetwork": 0,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [],
+     "frames": {
+      "frames": 535,
+      "slow": []
+     },
+     "ms": 2254
+    },
+    {
+     "requests": 1,
+     "transferKB": 125,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 534,
+      "slow": []
+     },
+     "ms": 2235
+    },
+    {
+     "requests": 2,
+     "transferKB": 560,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 535,
+      "slow": []
+     },
+     "ms": 2232
+    }
+   ],
+   "enter": {
+    "requests": 8,
+    "transferKB": 248,
+    "imageRequests": 6,
+    "imageNetwork": 6,
+    "imageKB": 224,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB"
+    ],
+    "frames": {
+     "frames": 80,
+     "slow": [
+      133
+     ]
+    },
+    "ms": 472,
+    "ingredientsReadyMs": 1728,
+    "decoded": {
+     "images": 19,
+     "decodedMB": 35
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": false,
+     "photoReady": false,
+     "file": null,
+     "decor": 0,
+     "decorReady": 0
+    }
+   },
+   "propertiesActiveMs": 2486,
+   "properties": {
+    "requests": 6,
+    "transferKB": 938,
+    "imageRequests": 2,
+    "imageNetwork": 2,
+    "imageKB": 460,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp 452KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB"
+    ],
+    "frames": {
+     "frames": 1156,
+     "slow": []
+    },
+    "ms": 5000,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 1,
+    "transferKB": 409,
+    "imageRequests": 1,
+    "imageNetwork": 1,
+    "imageKB": 409,
+    "duplicates": [],
+    "files": [
+     "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp 409KB"
+    ],
+    "frames": {
+     "frames": 592,
+     "slow": []
+    },
+    "ms": 2507,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 28,
+     "decodedMB": 38
+    }
+   },
+   "total": {
+    "requests": 57,
+    "transferKB": 6890,
+    "imageRequests": 15,
+    "imageNetwork": 15,
+    "imageKB": 1959,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 1,
+  "profile": "mobile",
+  "network": "slow",
+  "cache": "cold",
+  "result": {
+   "firstScene": 12185,
+   "load": {
+    "requests": 31,
+    "transferKB": 3575,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 495,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/mobile.webp 172KB",
+     "/images/carousel/generated/yozakura/mobile.webp 141KB",
+     "/images/carousel/generated/mehr/mobile.webp 181KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 18
+    }
+   },
+   "collections": [
+    {
+     "requests": 0,
+     "transferKB": 0,
+     "imageRequests": 0,
+     "imageNetwork": 0,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [],
+     "frames": {
+      "frames": 536,
+      "slow": []
+     },
+     "ms": 2258
+    },
+    {
+     "requests": 1,
+     "transferKB": 125,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 125,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/mobile.webp 125KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2228
+    },
+    {
+     "requests": 2,
+     "transferKB": 560,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 90,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/mobile.webp 90KB"
+     ],
+     "frames": {
+      "frames": 534,
+      "slow": []
+     },
+     "ms": 2240
+    }
+   ],
+   "enter": {
+    "requests": 9,
+    "transferKB": 578,
+    "imageRequests": 7,
+    "imageNetwork": 7,
+    "imageKB": 554,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/mobile.webp 27KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB"
+    ],
+    "frames": {
+     "frames": 80,
+     "slow": [
+      129
+     ]
+    },
+    "ms": 469,
+    "ingredientsReadyMs": 4416,
+    "decoded": {
+     "images": 26,
+     "decodedMB": 74
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "propertiesActiveMs": 965,
+   "properties": {
+    "requests": 4,
+    "transferKB": 478,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 793,
+     "slow": []
+    },
+    "ms": 3476,
+    "state": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+     "decor": 10,
+     "decorReady": 10
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 578,
+     "slow": []
+    },
+    "ms": 2509,
+    "state": {
+     "photoMounted": true,
+     "photoReady": false,
+     "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+     "decor": 7,
+     "decorReady": 7
+    },
+    "decoded": {
+     "images": 26,
+     "decodedMB": 74
+    }
+   },
+   "total": {
+    "requests": 55,
+    "transferKB": 6346,
+    "imageRequests": 13,
+    "imageNetwork": 13,
+    "imageKB": 1419,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 1,
+  "profile": "desktop",
+  "network": null,
+  "cache": "cold",
+  "result": {
+   "firstScene": 264,
+   "load": {
+    "requests": 63,
+    "transferKB": 9383,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 508,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 184KB",
+     "/images/carousel/generated/yozakura/desktop.webp 132KB",
+     "/images/carousel/generated/mehr/desktop.webp 192KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 119,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 119,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 119KB"
+     ],
+     "frames": {
+      "frames": 533,
+      "slow": []
+     },
+     "ms": 2224
+    },
+    {
+     "requests": 1,
+     "transferKB": 109,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 109,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 109KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2216
+    },
+    {
+     "requests": 1,
+     "transferKB": 157,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 157,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 157KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2219
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 1214,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 1191,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 96KB",
+     "/images/sizes/scenes/jing/parallax/farol-chino-256.webp 15KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 10KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 13KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp 261KB",
+     "/images/sizes/scenes/jing/parallax/composicion-jing-256.webp 17KB",
+     "/images/sizes/scenes/jing/parallax/piedras-meditacion-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/bandeja-madera-384.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/tazas-chinas-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/jarron-jade-256.webp 14KB",
+     "/images/sizes/scenes/jing/parallax/hojas-jinjolero-256.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/esterilla-bambu-256.webp 13KB",
+     "/images/sizes/scenes/jing/parallax/roca-ornamental-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/loto-blanco-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/tetera-yixing-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/loto-rosa-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/humo-incienso-256.webp 14KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-piedra-loto-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/lotos-abundantes-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/hojas-bambu-caidas-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/vela-piedra-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-celadon-256.webp 7KB",
+     "/images/sizes/scenes/jing/parallax/lino-beige-256.webp 9KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 8KB",
+     "/images/sizes/scenes/jing/parallax/incensario-bronce-256.webp 13KB",
+     "/images/sizes/scenes/jing/parallax/loto-con-hojas-256.webp 13KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp 308KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-grande-256.webp 10KB",
+     "/images/sizes/scenes/jing/parallax/azufaifo-cortado-256.webp 12KB",
+     "/images/sizes/scenes/jing/parallax/lotos-conjunto-256.webp 15KB",
+     "/images/sizes/scenes/jing/parallax/lotos-petalos-caidos-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-gotas-256.webp 11KB",
+     "/images/sizes/scenes/jing/parallax/jinjolero-izquierda-256.webp 12KB"
+    ],
+    "frames": {
+     "frames": 79,
+     "slow": []
+    },
+    "ms": 356,
+    "ingredientsReadyMs": 0,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 953,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 829,
+     "slow": []
+    },
+    "ms": 3461,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 601,
+     "slow": []
+    },
+    "ms": 2508,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 10983,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 2084,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 1,
+  "profile": "desktop",
+  "network": null,
+  "cache": "cold",
+  "result": {
+   "firstScene": 279,
+   "load": {
+    "requests": 63,
+    "transferKB": 9379,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 508,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 184KB",
+     "/images/carousel/generated/mehr/desktop.webp 192KB",
+     "/images/carousel/generated/yozakura/desktop.webp 132KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 119,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 119,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 119KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2216
+    },
+    {
+     "requests": 1,
+     "transferKB": 109,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 109,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 109KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2222
+    },
+    {
+     "requests": 1,
+     "transferKB": 157,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 157,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 157KB"
+     ],
+     "frames": {
+      "frames": 532,
+      "slow": []
+     },
+     "ms": 2221
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5030,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 5006,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 96KB",
+     "/images/scenes/jing/parallax/farol-chino.webp 71KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 158KB",
+     "/images/scenes/jing/generated/scene-wide-2/desktop.webp 981KB",
+     "/images/scenes/jing/parallax/composicion-jing.webp 170KB",
+     "/images/scenes/jing/parallax/piedras-meditacion.webp 74KB",
+     "/images/scenes/jing/parallax/jarron-jade.webp 69KB",
+     "/images/scenes/jing/parallax/bandeja-madera.webp 50KB",
+     "/images/scenes/jing/parallax/tazas-chinas.webp 62KB",
+     "/images/scenes/jing/parallax/hojas-jinjolero.webp 86KB",
+     "/images/scenes/jing/parallax/esterilla-bambu.webp 83KB",
+     "/images/scenes/jing/parallax/loto-blanco.webp 69KB",
+     "/images/scenes/jing/parallax/roca-ornamental.webp 94KB",
+     "/images/scenes/jing/parallax/tetera-yixing.webp 75KB",
+     "/images/scenes/jing/parallax/loto-rosa.webp 71KB",
+     "/images/scenes/jing/parallax/humo-incienso.webp 53KB",
+     "/images/scenes/jing/parallax/cuenco-piedra-loto.webp 64KB",
+     "/images/scenes/jing/parallax/lotos-abundantes.webp 156KB",
+     "/images/scenes/jing/parallax/hojas-bambu-caidas.webp 72KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 64KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 56KB",
+     "/images/scenes/jing/parallax/vela-piedra.webp 78KB",
+     "/images/scenes/jing/parallax/cuenco-celadon.webp 53KB",
+     "/images/scenes/jing/parallax/lino-beige.webp 67KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 55KB",
+     "/images/scenes/jing/parallax/incensario-bronce.webp 88KB",
+     "/images/scenes/jing/parallax/loto-con-hojas.webp 96KB",
+     "/images/scenes/jing/parallax/hoja-loto-grande.webp 71KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 63KB",
+     "/images/scenes/jing/parallax/azufaifo-cortado.webp 77KB",
+     "/images/scenes/jing/parallax/lotos-conjunto.webp 104KB",
+     "/images/scenes/jing/parallax/lotos-petalos-caidos.webp 82KB",
+     "/images/scenes/jing/parallax/hoja-loto-gotas.webp 75KB",
+     "/images/scenes/jing/generated/scene-wide/desktop.webp 1210KB",
+     "/images/scenes/jing/parallax/jinjolero-izquierda.webp 80KB",
+     "/images/ingredients/jing/jinjolero.webp 131KB"
+    ],
+    "frames": {
+     "frames": 80,
+     "slow": []
+    },
+    "ms": 376,
+    "ingredientsReadyMs": 2,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 955,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 830,
+     "slow": []
+    },
+    "ms": 3471,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 602,
+     "slow": []
+    },
+    "ms": 2516,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 14794,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5899,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "after",
+  "round": 1,
+  "profile": "desktop",
+  "network": null,
+  "cache": "warm",
+  "result": {
+   "firstScene": 214,
+   "load": {
+    "requests": 63,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 0KB",
+     "/images/carousel/generated/mehr/desktop.webp 0KB",
+     "/images/carousel/generated/yozakura/desktop.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2217
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2215
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2216
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 4,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/farol-chino-256.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/sizes/ingredients/jing/flor-de-loto-rosa-320.webp 0KB",
+     "/images/sizes/ingredients/jing/jinjolero-320.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/composicion-jing-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/piedras-meditacion-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/bandeja-madera-384.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/jarron-jade-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/tazas-chinas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hojas-jinjolero-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/roca-ornamental-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-blanco-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/esterilla-bambu-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/tetera-yixing-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-rosa-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/humo-incienso-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-piedra-loto-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-abundantes-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hojas-bambu-caidas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-2-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-bambu-5-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/vela-piedra-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/cuenco-celadon-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lino-beige-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/incensario-bronce-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/petalo-loto-1-256.webp 0KB",
+     "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/loto-con-hojas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-grande-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/azufaifo-cortado-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-conjunto-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/lotos-petalos-caidos-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/hoja-loto-gotas-256.webp 0KB",
+     "/images/sizes/scenes/jing/parallax/jinjolero-izquierda-256.webp 0KB"
+    ],
+    "frames": {
+     "frames": 78,
+     "slow": []
+    },
+    "ms": 338,
+    "ingredientsReadyMs": 0,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 956,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 830,
+     "slow": []
+    },
+    "ms": 3465,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 601,
+     "slow": []
+    },
+    "ms": 2507,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 49
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 8,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5,
+    "duplicates": []
+   }
+  }
+ },
+ {
+  "build": "before",
+  "round": 1,
+  "profile": "desktop",
+  "network": null,
+  "cache": "warm",
+  "result": {
+   "firstScene": 215,
+   "load": {
+    "requests": 63,
+    "transferKB": 3,
+    "imageRequests": 3,
+    "imageNetwork": 3,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [
+     "/images/carousel/generated/ayurveda/desktop.webp 0KB",
+     "/images/carousel/generated/mehr/desktop.webp 0KB",
+     "/images/carousel/generated/yozakura/desktop.webp 0KB"
+    ],
+    "decoded": {
+     "images": 3,
+     "decodedMB": 16
+    }
+   },
+   "collections": [
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/karma/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 531,
+      "slow": []
+     },
+     "ms": 2217
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/jing/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2214
+    },
+    {
+     "requests": 1,
+     "transferKB": 0,
+     "imageRequests": 1,
+     "imageNetwork": 1,
+     "imageKB": 0,
+     "duplicates": [],
+     "files": [
+      "/images/carousel/generated/hammam/desktop.webp 0KB"
+     ],
+     "frames": {
+      "frames": 530,
+      "slow": []
+     },
+     "ms": 2217
+    }
+   ],
+   "enter": {
+    "requests": 38,
+    "transferKB": 5,
+    "imageRequests": 36,
+    "imageNetwork": 36,
+    "imageKB": 4,
+    "duplicates": [],
+    "files": [
+     "/images/scenes/jing/generated/ingredients/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/farol-chino.webp 0KB",
+     "/images/scenes/jing/parallax/neblina-2.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide-2/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/composicion-jing.webp 0KB",
+     "/images/scenes/jing/parallax/piedras-meditacion.webp 0KB",
+     "/images/scenes/jing/parallax/jarron-jade.webp 0KB",
+     "/images/scenes/jing/parallax/bandeja-madera.webp 0KB",
+     "/images/scenes/jing/parallax/tazas-chinas.webp 0KB",
+     "/images/scenes/jing/parallax/hojas-jinjolero.webp 0KB",
+     "/images/scenes/jing/parallax/esterilla-bambu.webp 0KB",
+     "/images/scenes/jing/parallax/roca-ornamental.webp 0KB",
+     "/images/scenes/jing/parallax/loto-blanco.webp 0KB",
+     "/images/scenes/jing/parallax/tetera-yixing.webp 0KB",
+     "/images/scenes/jing/parallax/loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/humo-incienso.webp 0KB",
+     "/images/scenes/jing/parallax/cuenco-piedra-loto.webp 0KB",
+     "/images/ingredients/jing/flor-de-loto-rosa.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-abundantes.webp 0KB",
+     "/images/scenes/jing/parallax/hojas-bambu-caidas.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-2.webp 0KB",
+     "/images/scenes/jing/generated/scene-wide/desktop.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-bambu-5.webp 0KB",
+     "/images/scenes/jing/parallax/vela-piedra.webp 0KB",
+     "/images/scenes/jing/parallax/cuenco-celadon.webp 0KB",
+     "/images/scenes/jing/parallax/lino-beige.webp 0KB",
+     "/images/scenes/jing/parallax/incensario-bronce.webp 0KB",
+     "/images/scenes/jing/parallax/petalo-loto-1.webp 0KB",
+     "/images/scenes/jing/parallax/loto-con-hojas.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-loto-grande.webp 0KB",
+     "/images/scenes/jing/parallax/azufaifo-cortado.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-conjunto.webp 0KB",
+     "/images/scenes/jing/parallax/lotos-petalos-caidos.webp 0KB",
+     "/images/scenes/jing/parallax/hoja-loto-gotas.webp 0KB",
+     "/images/scenes/jing/parallax/jinjolero-izquierda.webp 0KB",
+     "/images/ingredients/jing/jinjolero.webp 0KB"
+    ],
+    "frames": {
+     "frames": 77,
+     "slow": []
+    },
+    "ms": 342,
+    "ingredientsReadyMs": 1,
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    },
+    "propertiesBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "propertiesActiveMs": 958,
+   "properties": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 829,
+     "slow": []
+    },
+    "ms": 3470,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+     "decor": 37,
+     "decorReady": 37
+    },
+    "closingBeforeMove": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    }
+   },
+   "closing": {
+    "requests": 0,
+    "transferKB": 0,
+    "imageRequests": 0,
+    "imageNetwork": 0,
+    "imageKB": 0,
+    "duplicates": [],
+    "files": [],
+    "frames": {
+     "frames": 601,
+     "slow": []
+    },
+    "ms": 2514,
+    "state": {
+     "photoMounted": true,
+     "photoReady": true,
+     "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+     "decor": 54,
+     "decorReady": 54
+    },
+    "decoded": {
+     "images": 104,
+     "decodedMB": 272
+    }
+   },
+   "total": {
+    "requests": 104,
+    "transferKB": 8,
+    "imageRequests": 42,
+    "imageNetwork": 42,
+    "imageKB": 5,
+    "duplicates": []
+   }
+  }
+ }
+]

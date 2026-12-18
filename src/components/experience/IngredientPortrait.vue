@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { measured, srcsetOf } from '@/experience/imageSizes'
 import type { ExperienceIngredient } from '@/types/experience'
 
 /**
@@ -9,14 +10,40 @@ import type { ExperienceIngredient } from '@/types/experience'
  * fades in once it is decoded, so it never appears half-drawn. Without one (or
  * if the file fails), a plain toned disc with the ingredient's initial stands
  * in: it requests nothing and is labelled as pending by the experience.
+ *
+ * Phase 4.5: the photograph offers its smaller copies (experience/
+ * imageSizes.ts) for the circle's width, and `ready` tells the ritual when it
+ * is decoded (or failed, or there is none), so the next zones load after it.
  */
 const props = defineProps<{ ingredient: ExperienceIngredient }>()
+const emit = defineEmits<{ ready: [] }>()
 
 const img = useTemplateRef<HTMLImageElement>('img')
 const loaded = ref(false)
 const failed = ref(false)
 
 const showImage = computed(() => props.ingredient.image !== null && !failed.value)
+
+/**
+ * The photograph's own `srcset` if it has one, else its smaller copies. The
+ * circle is at most 150 CSS px wide (RitualScene `--circle`).
+ */
+const sources = computed(() => {
+  const image = props.ingredient.image
+  if (!image) return {}
+  if (image.srcset) return { srcset: image.srcset }
+  const original = measured(image.src)
+  const srcset = original ? srcsetOf([original]) : undefined
+  return srcset ? { srcset, sizes: 'min(25vw, 150px)' } : {}
+})
+
+watch(
+  () => loaded.value || !showImage.value,
+  (ready) => {
+    if (ready) emit('ready')
+  },
+  { immediate: true },
+)
 const initial = computed(() => props.ingredient.name.trim().charAt(0))
 
 async function handleLoad() {
@@ -50,7 +77,7 @@ watch(
       class="portrait__image"
       :class="{ 'is-loaded': loaded }"
       :src="ingredient.image.src"
-      :srcset="ingredient.image.srcset"
+      v-bind="sources"
       :alt="ingredient.image.alt"
       width="800"
       height="800"

@@ -1,4 +1,5 @@
 import type { CarouselPhoto } from '@/types/carousel'
+import { srcsetOf } from './imageSizes'
 
 /**
  * Which file of a photograph to draw (home carousel and experience scenes).
@@ -29,6 +30,13 @@ export interface Rect {
   height: number
 }
 
+/**
+ * Widest file a phone downloads for a portrait background (Phase 4.5.1): even
+ * a 3× phone (430 × 932 draws ~1575 px) gets the 1440 px copy, never the
+ * 2160 × 3840 original. Desktop and tablet (landscape files) are not capped.
+ */
+export const PHONE_BACKGROUND_MAX_WIDTH = 1440
+
 const percent = (value: number) => `${(value * 100).toFixed(4)}%`
 const WHOLE = { left: '0%', top: '0%', width: '100%', height: '100%' }
 
@@ -38,6 +46,11 @@ const WHOLE = { left: '0%', top: '0%', width: '100%', height: '100%' }
  * otherwise the landscape variant (with the source in `srcset` for large or
  * dense screens), then the source. Files that failed are skipped: `null` only
  * when every file failed.
+ *
+ * Phase 4.5: the landscape variant and the source (also a custom mobile
+ * picture drawn as `source`) carry their smaller copies (experience/
+ * imageSizes.ts) in `srcset`, so the browser takes the smallest file with the
+ * pixels this screen draws. A copy that failed is left out of the next try.
  */
 export function choosePhotoFile(
   photo: CarouselPhoto,
@@ -77,16 +90,28 @@ export function choosePhotoFile(
   if (desktop) {
     candidates.push({
       src: desktop.src,
-      srcset:
+      srcset: srcsetOf(
         failed.has(source.src) || source.src === desktop.src || source.width <= desktop.width
-          ? undefined
-          : `${desktop.src} ${String(desktop.width)}w, ${source.src} ${String(source.width)}w`,
+          ? [desktop]
+          : [desktop, source],
+        failed,
+      ),
       width: desktop.width,
       height: desktop.height,
       box: WHOLE,
     })
   }
-  candidates.push({ src: source.src, width: source.width, height: source.height, box: WHOLE })
+  candidates.push({
+    src: source.src,
+    srcset: srcsetOf(
+      [source],
+      failed,
+      narrow && source.height > source.width ? PHONE_BACKGROUND_MAX_WIDTH : Infinity,
+    ),
+    width: source.width,
+    height: source.height,
+    box: WHOLE,
+  })
   if (photo.fallback) {
     const { src, width, height } = photo.fallback
     candidates.push({ src, width, height, box: WHOLE, fit: 'cover' })

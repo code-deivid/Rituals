@@ -55,7 +55,12 @@ watchEffect(() => {
     if (!scene) return null
     const composition = getComposition(item.id, 'carousel')
     // Phones draw the collection's custom mobile picture, if the user made one.
-    const picture = devicePicture(scene.photo, breakpoint, scene.framing.narrow)
+    const picture = devicePicture(
+      scene.photo,
+      breakpoint,
+      scene.framing.narrow,
+      composition?.mobileFrame,
+    )
     const framing = carouselFraming(scene, viewport)
     const staging = composition
       ? compositionOnDevice(composition, breakpoint, picture, framing.width / framing.height)

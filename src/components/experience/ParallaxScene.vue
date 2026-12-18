@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 import { useSceneMotionLayer } from '@/composables/useSceneMotion'
 import type { CoverRect } from '@/experience/choreography'
 import { DEFAULT_SHADOW_COLOR } from '@/experience/compositionSchema'
+import { srcsetOf } from '@/experience/imageSizes'
 import type { ResolvedDecor } from '@/experience/parallax'
 import type { ExperienceScene } from '@/types/experience'
 
@@ -19,16 +20,33 @@ import type { ExperienceScene } from '@/types/experience'
  * the scene is out of sight or the tab is hidden, off with reduced motion).
  *
  * The cut-outs of later zones download at low priority: the first zone's
- * photograph and decor come first.
+ * photograph and decor come first. The ritual may hold them back altogether
+ * (`load` false) until the zones before are ready (Phase 4.5): the elements
+ * stay in place, only their pictures wait.
+ *
+ * Each cut-out offers its smaller copies (experience/imageSizes.ts) with the
+ * width it is drawn at (`sizes`): the browser picks the smallest file with
+ * the pixels this screen draws. `ready` is emitted once every picture is
+ * decoded (or failed), so the zone is never shown while they still pop in.
  *
  * Purely decorative: hidden from assistive tech, never catches the pointer.
  */
-const props = defineProps<{
-  items: readonly ResolvedDecor[]
-  rect: CoverRect
-  tone?: ExperienceScene['decorTone']
-  /** Index of the zone the layer belongs to (its slide and its visibility). */
-  zone: number
+const props = withDefaults(
+  defineProps<{
+    items: readonly ResolvedDecor[]
+    rect: CoverRect
+    tone?: ExperienceScene['decorTone']
+    /** Index of the zone the layer belongs to (its slide and its visibility). */
+    zone: number
+    /** Whether the pictures may be requested now. Absent: at once. */
+    load?: boolean
+  }>(),
+  { load: true, tone: undefined },
+)
+
+const emit = defineEmits<{
+  /** Every picture of the layer is decoded (or failed). */
+  ready: []
 }>()
 
 const root = useTemplateRef<HTMLElement>('root')
@@ -45,6 +63,70 @@ const frameStyle = computed(() => ({
 function customShadow(item: ResolvedDecor) {
   const shadow = item.shadow
   return Boolean(shadow && (shadow.color !== DEFAULT_SHADOW_COLOR || shadow.blur > 0))
+}
+
+/** Smaller copies of each cut-out, for the width it is drawn at. */
+function itemSources(item: ResolvedDecor) {
+  const srcset = srcsetOf([item])
+  return srcset
+    ? {
+        srcset,
+        sizes: `${String(Math.max(1, Math.ceil(item.placement.width * props.rect.width)))}px`,
+      }
+    : {}
+}
+
+const loading = computed(() => props.load)
+
+// --- Readiness: every picture decoded (decode() keeps it off the main thread). ---
+let generation = 0
+async function checkReady() {
+  const run = ++generation
+  await nextTick()
+  const images = [...(root.value?.querySelectorAll<HTMLImageElement>('img.decor__image') ?? [])]
+  await Promise.all(
+    images.map(async (image) => {
+      if (!image.complete) {
+        await new Promise<void>((resolve) => {
+          image.addEventListener(
+            'load',
+            () => {
+              resolve()
+            },
+            { once: true },
+          )
+          image.addEventListener(
+            'error',
+            () => {
+              resolve()
+            },
+            { once: true },
+          )
+        })
+      }
+      if (image.naturalWidth > 0) await image.decode().catch(() => undefined)
+    }),
+  )
+  if (run === generation) emit('ready')
+}
+watch(
+  () => (loading.value ? props.items.map((item) => item.src).join('|') : null),
+  (key) => {
+    if (key !== null) void checkReady()
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => {
+  generation++
+})
+
+/**
+ * A cut-out that arrives after its zone is on screen (a move that could not
+ * wait for it) fades in instead of popping in (Phase 4.5.1). One already in
+ * the cache shows at once: its load event fires before the zone is seen.
+ */
+function showLoaded(event: Event) {
+  ;(event.target as HTMLElement).classList.add('is-loaded')
 }
 
 function itemStyle(item: ResolvedDecor) {
@@ -102,7 +184,9 @@ function itemStyle(item: ResolvedDecor) {
       />
       <div class="decor__body">
         <img
+          v-if="loading"
           class="decor__image"
+          v-bind="itemSources(item)"
           :src="item.src"
           :width="item.width"
           :height="item.height"
@@ -110,6 +194,7 @@ function itemStyle(item: ResolvedDecor) {
           decoding="async"
           :fetchpriority="zone === 0 ? undefined : 'low'"
           draggable="false"
+          @load="showLoaded"
         />
       </div>
     </div>
@@ -143,6 +228,12 @@ function itemStyle(item: ResolvedDecor) {
 .decor__image {
   transform: rotate(var(--rotate)) scaleX(var(--flip));
   filter: var(--filter);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-fade);
+
+  &.is-loaded {
+    opacity: 1;
+  }
 }
 
 // Contact shadow on the table, under the base, shifted away from the light:

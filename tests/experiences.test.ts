@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ritualFromHash } from '@/composables/useExperienceNavigation'
 import { experiences, getExperience, hasExperience } from '@/data/experiences'
 import { rituals } from '@/data/rituals'
+import sceneImages from '@/data/sceneImages.json'
 import { ZONES } from '@/types/experience'
 
 describe('ritual experiences', () => {
@@ -102,7 +103,18 @@ describe('ritual experiences', () => {
               expect(scene.photo.source.src).toMatch(
                 /\/generated\/scene-wide(-2)?\/(?:full|desktop)\.webp$/,
               )
-            } else expect(scene.photo.source.src).toBe(wide)
+            } else {
+              // A master the user deleted after its variants were made (manifest
+              // `missing`) is never requested: its desktop variant stands in for it.
+              const manifest = (
+                sceneImages as {
+                  photos: Record<string, { source: { missing?: boolean } } | undefined>
+                }
+              ).photos[wide]
+              expect(scene.photo.source.src).toBe(
+                manifest?.source.missing ? scene.photo.desktop?.src : wide,
+              )
+            }
             expect(scene.photo.source.width / scene.photo.source.height).toBeCloseTo(
               scene.framing.wide.width / scene.framing.wide.height,
               2,

@@ -1,0 +1,172 @@
+{
+  "$comment": "Phase 4.5.1 measurements (tools/perf/images451.js, Playwright emulation on a desktop; no physical phone). 'before' = Phase 4.5 build, 'after' = Phase 4.5.1 build. KB = transferred bytes, cold cache.",
+  "files": {
+    "$comment": "Image KB downloaded per ritual (three zones, carousel entry included) and width of the background file drawn in properties/closing.",
+    "430x932@3": {
+      "before": {
+        "sakura": 4016,
+        "yozakura": 1824,
+        "ayurveda": 1355,
+        "mehr": 3812,
+        "karma": 3565,
+        "jing": 3675,
+        "hammam": 4052,
+        "amsterdam": 5593,
+        "total": 27892,
+        "sceneFileWidth": "2160 (941 Yozakura/Ayurveda)"
+      },
+      "after": {
+        "sakura": 2334,
+        "yozakura": 1854,
+        "ayurveda": 1385,
+        "mehr": 1986,
+        "karma": 1911,
+        "jing": 2045,
+        "hammam": 2307,
+        "amsterdam": 3828,
+        "total": 17650,
+        "sceneFileWidth": "1440 (941 Yozakura/Ayurveda)"
+      }
+    },
+    "390x844@3": {
+      "after": {
+        "sakura": 2324,
+        "yozakura": 1833,
+        "ayurveda": 1175,
+        "mehr": 1961,
+        "karma": 1892,
+        "jing": 2028,
+        "hammam": 2292,
+        "amsterdam": 3527,
+        "total": 17032,
+        "sceneFileWidth": "1440 (941 Yozakura/Ayurveda)"
+      }
+    },
+    "430x932@2": {
+      "after": {
+        "sakura": 2057,
+        "yozakura": 1738,
+        "ayurveda": 1122,
+        "mehr": 1698,
+        "karma": 1676,
+        "jing": 1815,
+        "hammam": 2059,
+        "amsterdam": 2954,
+        "total": 15119,
+        "sceneFileWidth": "1080 (941 Yozakura/Ayurveda)"
+      }
+    },
+    "390x844@2": {
+      "after": {
+        "sakura": 2044,
+        "yozakura": 1738,
+        "ayurveda": 1068,
+        "mehr": 1698,
+        "karma": 1676,
+        "jing": 1815,
+        "hammam": 2039,
+        "amsterdam": 2812,
+        "total": 14890,
+        "sceneFileWidth": "1080 (941 Yozakura/Ayurveda)"
+      }
+    },
+    "sceneBackgroundKB430x932@3": {
+      "before": {
+        "sakura": [1337, 1316],
+        "mehr": [1355, 1587],
+        "karma": [1169, 1437],
+        "jing": [1360, 1201],
+        "hammam": [1349, 1463],
+        "amsterdam": [1239, 1627]
+      },
+      "after": {
+        "sakura": [451, 439],
+        "mehr": [467, 568],
+        "karma": [399, 486],
+        "jing": [452, 409],
+        "hammam": [454, 533],
+        "amsterdam": [415, 602]
+      }
+    },
+    "problems": "none (no HTTP >= 400, no console errors) in any profile"
+  },
+  "visual430x932@3": {
+    "$comment": "Mean absolute grey difference (0-255) between the 4.5 and 4.5.1 screenshots, and share of pixels differing by more than 40.",
+    "amsterdam-properties": [11.64, "10.38%", "calibration fixed (intended)"],
+    "otherSceneZonesWith1440Copy": ["1.21-1.59", "0.00%"],
+    "unchangedZones": ["0.00-0.03", "0.00%"]
+  },
+  "moves": {
+    "$comment": "Slow mobile network (1.6 Mbit/s, 150 ms, CPU 4x), cold cache, direct entry to the ritual, key pressed as soon as the first zone is ready. Two rounds, builds interleaved; values of both rounds.",
+    "mehr End -> closing (390x844@3)": {
+      "before": {
+        "keyToActiveMs": [4665, 4606],
+        "shownWhenActive": "nothing",
+        "blackMs": [1100, 1150],
+        "photoMs": [6086, 6086]
+      },
+      "after": {
+        "keyToActiveMs": [3719, 3700],
+        "shownWhenActive": "preview",
+        "blackMs": [0, 0],
+        "photoMs": [6063, 6099]
+      }
+    },
+    "hammam End -> closing (430x932@3)": {
+      "before": {
+        "keyToActiveMs": [4610, 4608],
+        "shownWhenActive": "nothing",
+        "blackMs": [7500, 7500],
+        "photoMs": ["> 14000", "> 14000"]
+      },
+      "after": {
+        "keyToActiveMs": [3733, 3701],
+        "shownWhenActive": "preview",
+        "blackMs": [0, 0],
+        "photoMs": [5974, 5942]
+      }
+    },
+    "jing PageDown -> properties (390x844@3)": {
+      "before": { "keyToActiveMs": [992, 1002], "shownWhenActive": "photo", "blackMs": [0, 0] },
+      "after": { "keyToActiveMs": [986, 977], "shownWhenActive": "photo", "blackMs": [0, 0] }
+    },
+    "amsterdam PageDown -> properties (430x932@3)": {
+      "before": { "keyToActiveMs": [1015, 1004], "shownWhenActive": "photo", "blackMs": [0, 0] },
+      "after": { "keyToActiveMs": [1007, 992], "shownWhenActive": "photo", "blackMs": [0, 0] }
+    },
+    "earlierRunCarouselEntry": {
+      "$comment": "First run (entering through the carousel, which lagged on the slow network: same collection in both builds, labels unreliable). PageDown as soon as the first zone was ready.",
+      "PageDown": {
+        "before": { "keyToActiveMs": "2483-2519", "blackMs": "1800-5150" },
+        "after": { "keyToActiveMs": "1569-1617", "blackMs": 0 }
+      },
+      "End": {
+        "before": { "keyToActiveMs": "4600-4642", "blackMs": "2650-3500" },
+        "after": { "keyToActiveMs": "3707-5059", "blackMs": 0 }
+      }
+    }
+  },
+  "size": {
+    "publicImagesMB": 93.3,
+    "originalsMB": 60.9,
+    "copiesMB": 31.3,
+    "copiesFiles": 530,
+    "previewsFiles": 33,
+    "previewsMB": 1.1,
+    "byKind": {
+      "background": { "originals": 37, "originalsMB": 35.3, "copies": 65, "copiesMB": 21.9 },
+      "ingredient": { "originals": 16, "originalsMB": 1.6, "copies": 32, "copiesMB": 0.5 },
+      "decor": { "originals": 181, "originalsMB": 14.6, "copies": 433, "copiesMB": 8.9 }
+    },
+    "distMB": 106.7,
+    "bundleGzipBytes": { "phase4.5": 307250, "phase4.5.1": 307985 },
+    "decorCopiesEstimate": {
+      "$comment": "Analytic estimate (tools: scratchpad redundant.mjs): candidate a browser would pick per composition item on 13 representative screens.",
+      "copiesOfCutoutsInNoComposition": 168,
+      "copiesOfCutoutsInNoCompositionMB": 3.5,
+      "copiesNeverPickedOfPlacedCutouts": 97,
+      "copiesNeverPickedMB": 2.4,
+      "pickedByWidth": { "256": "102/181", "384": "47/140", "512": "15/102", "768": "4/10" }
+    }
+  }
+}

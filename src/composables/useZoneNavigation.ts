@@ -48,6 +48,13 @@ export function useZoneNavigation(
      * - `fixed`: it stays put (it stands on a scene's pedestal).
      */
     productAnchor?: (index: number) => 'top' | 'bottom' | 'fixed'
+    /**
+     * Phase 4.5: called before a move to zone `index` from zone `from`. A
+     * promise means the pictures on the way are not decoded yet: the move
+     * starts when it resolves (the caller bounds the wait), so they never
+     * arrive during it. `null`: start now. The move itself is unchanged.
+     */
+    prepare?: (index: number, from: number) => Promise<void> | null
   },
 ) {
   const zone = ref(0)
@@ -100,11 +107,31 @@ export function useZoneNavigation(
     options.onFrame(frame)
   }
 
+  /** A move waiting for its pictures (`prepare`): the last one asked for wins. */
+  let pending: number | null = null
+
   /** Plays the choreography from where it is to zone `index`. */
   function goTo(index: number) {
     if (frozen) return
     const destination = Math.min(Math.max(index, 0), last)
     if (destination === target && tween) return
+    if (pending !== null && destination === pending) return
+    pending = null
+    if (destination === state.progress) return
+    const wait = tween ? null : (options.prepare?.(destination, Math.round(state.progress)) ?? null)
+    if (wait) {
+      pending = destination
+      void wait.then(() => {
+        if (pending !== destination || frozen) return
+        pending = null
+        play(destination)
+      })
+      return
+    }
+    play(destination)
+  }
+
+  function play(destination: number) {
     if (destination === state.progress) return
     const interrupted = tween !== null
     target = destination
@@ -124,12 +151,14 @@ export function useZoneNavigation(
 
   function step(direction: 1 | -1) {
     if (frozen || !options.enabled()) return
-    goTo(nextZone(state.progress, target, direction, tween !== null))
+    // A step while a move waits for its pictures counts from that move.
+    const from = pending ?? target
+    goTo(nextZone(state.progress, from, direction, tween !== null || pending !== null))
   }
 
   /** True when the current zone can still scroll natively in `direction`. */
   function scrollsInside(direction: number, top?: number): boolean {
-    if (tween) return false
+    if (tween || pending !== null) return false
     const layer = layers.value[target]
     if (!layer || layer.scrollHeight - layer.clientHeight <= EDGE) return false
     const position = top ?? layer.scrollTop
@@ -236,6 +265,7 @@ export function useZoneNavigation(
   /** Stops the choreography where it is and ignores any further input or frame. */
   function freeze() {
     frozen = true
+    pending = null
     tween?.kill()
     tween = null
   }

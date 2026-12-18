@@ -1,0 +1,2624 @@
+[
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 9,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 12,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 15,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 6,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 10,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 30,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone",
+  "problems": []
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 9,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 15,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 10,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 5,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide/mobile.webp",
+   "natural": "2160×3840",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 30,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "phone-small",
+  "problems": []
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 25,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 29,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 33,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 41,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 41,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/desktop.webp",
+   "natural": "1586×992",
+   "drawnDevicePx": 1440,
+   "loaded": true
+  },
+  "decor": 37,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/desktop.webp",
+   "natural": "1672×941",
+   "drawnDevicePx": 1599,
+   "loaded": true
+  },
+  "decor": 46,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 5,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 28,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 37,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 54,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 18,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 6,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide-2/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 22,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/scene-wide/desktop.webp",
+   "natural": "3840×2160",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 26,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "before",
+  "profile": "desktop",
+  "problems": []
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 9,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 4,
+  "decorUpscaled": 4
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 12,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 15,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 2
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 6,
+  "decorMissing": 0,
+  "decorCopies": 4,
+  "decorUpscaled": 4
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 10,
+  "decorMissing": 0,
+  "decorCopies": 10,
+  "decorUpscaled": 10
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 7,
+  "decorUpscaled": 7
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1689,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide-2/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 10,
+  "decorUpscaled": 10
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide/mobile-1440.webp",
+   "natural": "475×844",
+   "drawnDevicePx": 1425,
+   "loaded": true
+  },
+  "decor": 30,
+  "decorMissing": 0,
+  "decorCopies": 10,
+  "decorUpscaled": 10
+ },
+ {
+  "build": "after",
+  "profile": "phone",
+  "problems": []
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 2
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 3,
+  "decorUpscaled": 3
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 9,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 3,
+  "decorUpscaled": 3
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 5,
+  "decorUpscaled": 5
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 4,
+  "decorUpscaled": 4
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/mobile.webp",
+   "natural": "941×1672",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 15,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 2
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 6,
+  "decorUpscaled": 6
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 10,
+  "decorMissing": 0,
+  "decorCopies": 10,
+  "decorUpscaled": 10
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 7,
+  "decorMissing": 0,
+  "decorCopies": 7,
+  "decorUpscaled": 7
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 5,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 14,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/mobile.webp",
+   "natural": "1080×1620",
+   "drawnDevicePx": 1040,
+   "loaded": true
+  },
+  "decor": 1,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide-2/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 20,
+  "decorMissing": 0,
+  "decorCopies": 11,
+  "decorUpscaled": 11
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide/mobile-1080.webp",
+   "natural": "439×780",
+   "drawnDevicePx": 878,
+   "loaded": true
+  },
+  "decor": 30,
+  "decorMissing": 0,
+  "decorCopies": 12,
+  "decorUpscaled": 12
+ },
+ {
+  "build": "after",
+  "profile": "phone-small",
+  "problems": []
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/sakura/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 25,
+  "decorMissing": 0,
+  "decorCopies": 4,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "sakura",
+  "ritual": "sakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/sakura/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 29,
+  "decorMissing": 0,
+  "decorCopies": 5,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 33,
+  "decorMissing": 0,
+  "decorCopies": 6,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide-2/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 41,
+  "decorMissing": 0,
+  "decorCopies": 13,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "yozakura",
+  "ritual": "yozakura",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/yozakura/generated/scene-wide/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 41,
+  "decorMissing": 0,
+  "decorCopies": 11,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide-2/desktop.webp",
+   "natural": "1586×992",
+   "drawnDevicePx": 1440,
+   "loaded": true
+  },
+  "decor": 37,
+  "decorMissing": 0,
+  "decorCopies": 8,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "ayurveda",
+  "ritual": "ayurveda",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/ayurveda/generated/scene-wide/desktop.webp",
+   "natural": "1672×941",
+   "drawnDevicePx": 1599,
+   "loaded": true
+  },
+  "decor": 46,
+  "decorMissing": 0,
+  "decorCopies": 5,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/mehr/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 5,
+  "decorMissing": 0,
+  "decorCopies": 1,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "mehr",
+  "ritual": "mehr",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/mehr/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 28,
+  "decorMissing": 0,
+  "decorCopies": 4,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/karma/generated/ingredients/desktop.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 2,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 0,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "karma",
+  "ritual": "karma",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/karma/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 13,
+  "decorMissing": 0,
+  "decorCopies": 13,
+  "decorUpscaled": 1
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/jing/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 4,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 37,
+  "decorMissing": 0,
+  "decorCopies": 37,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "jing",
+  "ritual": "jing",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/jing/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 54,
+  "decorMissing": 0,
+  "decorCopies": 54,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/hammam/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 18,
+  "decorMissing": 0,
+  "decorCopies": 9,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 6,
+  "decorMissing": 0,
+  "decorCopies": 0,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "hammam",
+  "ritual": "hammam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/hammam/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 16,
+  "decorMissing": 0,
+  "decorCopies": 2,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "ingredients",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/scenes/amsterdam/generated/ingredients/desktop.webp",
+   "natural": "1920×1080",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 11,
+  "decorMissing": 0,
+  "decorCopies": 6,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "properties",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide-2/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 22,
+  "decorMissing": 0,
+  "decorCopies": 14,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "id": "amsterdam",
+  "ritual": "amsterdam",
+  "zone": "closing",
+  "hasScene": true,
+  "photo": {
+   "file": "/images/sizes/scenes/amsterdam/generated/scene-wide/desktop-1920.webp",
+   "natural": "1600×900",
+   "drawnDevicePx": 1600,
+   "loaded": true
+  },
+  "decor": 26,
+  "decorMissing": 0,
+  "decorCopies": 11,
+  "decorUpscaled": 0
+ },
+ {
+  "build": "after",
+  "profile": "desktop",
+  "problems": []
+ }
+]

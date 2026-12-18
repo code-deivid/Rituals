@@ -45,6 +45,7 @@ import { resolveItems, withinScreenWidth } from '@/experience/parallax'
 import { breakpointOf, devScene, getComposition } from '@/experience/sceneComposition'
 import { inkHalo, isDarkInk } from '@/experience/sceneInk'
 import { standsOnPedestal, zoneScenes } from '@/experience/zoneBackground'
+import { createZoneLoading, idleSchedule } from '@/experience/zoneLoading'
 import { RitualDirector } from '@/three/ritual/RitualDirector'
 import {
   ZONES,
@@ -128,7 +129,9 @@ const devices = computed(() => {
     const scene = baseScenes.value[kind]
     if (!scene) continue
     const framing = sceneFraming(scene, viewport.value)
-    const picture = devicePicture(scene.photo, breakpoint.value, scene.framing.narrow)
+    // On the crop its composition was made on, when it has one (pictureForFrame).
+    const frame = getComposition(props.experience.ritualId, kind)?.mobileFrame
+    const picture = devicePicture(scene.photo, breakpoint.value, scene.framing.narrow, frame)
     result[kind] = {
       scene: picture ? sceneOnPicture(scene, picture, viewport.value) : scene,
       picture,
@@ -390,6 +393,38 @@ function paintContact(index: number, amount: number) {
   }
 }
 
+// --- Phase 4.5: the zones' pictures load in order (experience/zoneLoading.ts). ---
+
+/** The Scene Editor's viewport shows any zone at any moment: everything loads at once. */
+const editorFrame =
+  import.meta.env.DEV && new URLSearchParams(window.location.search).get('scene-frame') === '1'
+
+/** What each zone waits for before it counts as ready. */
+function expectedParts(index: number): string[] {
+  const parts: string[] = []
+  const entry = sceneZones.value.find((candidate) => candidate.index === index)
+  if (entry) {
+    parts.push('photo')
+    if (entry.decorBack.length) parts.push('back')
+    if (entry.decorFront.length) parts.push('front')
+  }
+  if (index === 0)
+    props.experience.ingredients.forEach((_, i) => parts.push(`portrait:${String(i)}`))
+  return parts
+}
+const loading = createZoneLoading({
+  count: ZONES.length,
+  expected: expectedParts,
+  schedule: idleSchedule(),
+  all: editorFrame,
+})
+const zoneLoads = (index: number) => index < loading.allowed.value
+/** Light previews go one zone ahead of the real pictures (Phase 4.5.1). */
+const zonePreviews = (index: number) => index <= loading.allowed.value
+onBeforeUnmount(() => {
+  loading.dispose()
+})
+
 const zones = useZoneNavigation(sections, {
   // Gestures only once the product has arrived, and never while leaving.
   enabled: () => stage.value === 'shown',
@@ -402,6 +437,8 @@ const zones = useZoneNavigation(sections, {
     if (kind && standsOnPedestal(scenes.value[kind])) return 'fixed'
     return kind === 'ingredients' ? 'bottom' : 'top'
   },
+  // The pictures on the way are decoded before a move starts (bounded wait).
+  prepare: editorFrame ? undefined : (index, from) => loading.prepare(index, from),
 })
 const zone = zones.zone
 
@@ -615,6 +652,10 @@ onBeforeUnmount(() => {
           :viewport="viewport"
           :narrow="narrow"
           :look="entry.look"
+          :load="zoneLoads(entry.index)"
+          :preview="zonePreviews(entry.index)"
+          @ready="loading.report(entry.index, 'photo')"
+          @preview-ready="loading.report(entry.index, 'preview')"
         />
         <ParallaxScene
           v-if="entry.decorBack.length"
@@ -622,6 +663,8 @@ onBeforeUnmount(() => {
           :rect="entry.rect"
           :tone="entry.scene.decorTone"
           :zone="entry.index"
+          :load="zoneLoads(entry.index)"
+          @ready="loading.report(entry.index, 'back')"
         />
       </div>
     </div>
@@ -642,6 +685,8 @@ onBeforeUnmount(() => {
             :rect="entry.rect"
             :tone="entry.scene.decorTone"
             :zone="entry.index"
+            :load="zoneLoads(entry.index)"
+            @ready="loading.report(entry.index, 'front')"
           />
         </div>
       </template>
@@ -690,7 +735,10 @@ onBeforeUnmount(() => {
               :style="ingredientStyle(i)"
             >
               <div class="ingredient__photo reveal">
-                <IngredientPortrait :ingredient="ingredient" />
+                <IngredientPortrait
+                  :ingredient="ingredient"
+                  @ready="loading.report(0, `portrait:${String(i)}`)"
+                />
               </div>
               <h3 class="ingredient__name reveal">{{ ingredient.name }}</h3>
               <p class="ingredient__text reveal">{{ ingredient.text }}</p>

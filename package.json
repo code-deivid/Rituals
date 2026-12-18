@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "optimize:images": "node tools/optimize-images.mjs",
-    "optimize:models": "node tools/optimize-models.mjs"
+    "optimize:models": "node tools/optimize-models.mjs",
+    "optimize:sizes": "node tools/image-sizes.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

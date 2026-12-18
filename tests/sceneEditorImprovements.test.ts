@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import SceneBackdrop from '@/components/experience/SceneBackdrop.vue'
 import carouselImages from '@/data/carouselImages.json'
 import { getExperience } from '@/data/experiences'
+import type { RitualId } from '@/types/ritual'
 import { rituals } from '@/data/rituals'
 import sceneImages from '@/data/sceneImages.json'
 import {
@@ -284,13 +285,27 @@ describe('calibrated mobile pictures (src/data/mobilePictures.json)', () => {
   })
 
   it('keeps the product on screen on every phone scene', () => {
+    // As the site draws it: the scene on its picture plus the phone staging the
+    // user gave it in the Scene Editor (an uncalibrated picture's own pedestal
+    // point may fall outside it; the staging is what puts the product there).
     for (const { id, scene } of pedestalScenes()) {
-      const picture = devicePicture(scene.photo, 'mobile', scene.framing.narrow)
+      const [collection = '', zone = 'properties'] = id.split('/')
+      // On the crop its composition was made on (pictureForFrame), as the site.
+      const composition = getComposition(collection, zone)
+      const picture = devicePicture(
+        scene.photo,
+        'mobile',
+        scene.framing.narrow,
+        composition?.mobileFrame,
+      )
       const shown = picture ? sceneOnPicture(scene, picture, PHONE) : scene
-      const framing = sceneFraming(shown, PHONE)
-      const rect = coverRect(framing, PHONE)
-      const x = rect.left + framing.contactX * rect.width
-      const y = rect.top + framing.contactY * rect.height
+      const source = sceneFraming(scene, PHONE)
+      const staging = composition
+        ? compositionOnDevice(composition, 'mobile', picture, source.width / source.height).staging
+        : null
+      const aspect = getExperience(collection as RitualId)?.productAspect ?? 1
+      const { anchor } = stageScene(shown, PHONE, aspect, staging)
+      const { x, y } = anchor
       expect(x, id).toBeGreaterThan(0)
       expect(x, id).toBeLessThan(PHONE.width)
       expect(y, id).toBeGreaterThan(0)
@@ -468,10 +483,21 @@ describe('framing and look of the background', () => {
   it('starts neutral: no filter, no overlay, nothing written', () => {
     expect(lookLayers(null)).toEqual({})
     expect(lookLayers({ ...NEUTRAL_LOOK })).toEqual({})
+    // The user has since given some backgrounds a look (an artistic choice):
+    // what must hold is that a composition without one stays without one.
     for (const composition of savedCompositions()) {
+      const plain = JSON.parse(serializeComposition(composition)) as SceneComposition
       for (const breakpoint of ['desktop', 'tablet', 'mobile'] as const) {
-        expect(composition.staging[breakpoint]?.look).toBeUndefined()
+        const staging = plain.staging[breakpoint]
+        if (staging) delete staging.look
       }
+      const result = validateComposition(plain)
+      expect(result.ok).toBe(true)
+      if (!result.ok) continue
+      for (const breakpoint of ['desktop', 'tablet', 'mobile'] as const) {
+        expect(result.value.staging[breakpoint]?.look).toBeUndefined()
+      }
+      expect(serializeComposition(result.value)).not.toContain('"look"')
     }
   })
 

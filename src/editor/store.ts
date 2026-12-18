@@ -60,6 +60,7 @@ import {
   devicePicture,
   frameMap,
   frameOf,
+  pictureForFrame,
   itemFromPicture,
   itemToPicture,
   pictureMap,
@@ -600,7 +601,10 @@ function mobilePictureOf(composition: SceneComposition): {
     if (!scene) return { picture: null, aspect: 1 }
     const framing = carouselFraming(scene, mobile)
     return {
-      picture: customMobilePicture(scene.photo, scene.framing.narrow),
+      picture: pictureForFrame(
+        customMobilePicture(scene.photo, scene.framing.narrow),
+        composition.mobileFrame,
+      ),
       aspect: framing.width / framing.height,
     }
   }
@@ -612,7 +616,10 @@ function mobilePictureOf(composition: SceneComposition): {
   if (!scene) return { picture: null, aspect: 1 }
   const framing = sceneFraming(scene, mobile)
   return {
-    picture: customMobilePicture(scene.photo, scene.framing.narrow),
+    picture: pictureForFrame(
+      customMobilePicture(scene.photo, scene.framing.narrow),
+      composition.mobileFrame,
+    ),
     aspect: framing.width / framing.height,
   }
 }
@@ -638,7 +645,12 @@ export function currentFramingDefaults(): {
   if (editor.zone === 'carousel') {
     const scene = ritual?.carouselScene
     if (!scene) return null
-    const picture = devicePicture(scene.photo, target, scene.framing.narrow)
+    const picture = devicePicture(
+      scene.photo,
+      target,
+      scene.framing.narrow,
+      document.composition.mobileFrame,
+    )
     framing = carouselFraming(picture ? sceneOnPicture(scene, picture, viewport) : scene, viewport)
   } else {
     const experience = ritual ? getExperience(ritual.id) : null
@@ -648,7 +660,12 @@ export function currentFramingDefaults(): {
       kind === zone ? document.composition : getComposition(editor.collection, kind),
     )[zone]
     if (!scene) return null
-    const picture = devicePicture(scene.photo, target, scene.framing.narrow)
+    const picture = devicePicture(
+      scene.photo,
+      target,
+      scene.framing.narrow,
+      document.composition.mobileFrame,
+    )
     framing = sceneFraming(picture ? sceneOnPicture(scene, picture, viewport) : scene, viewport)
   }
   return {

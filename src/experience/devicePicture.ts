@@ -119,13 +119,41 @@ export function customMobilePicture(
   return { src: mobile.src, width: mobile.width, height: mobile.height, crop }
 }
 
-/** The picture a screen class draws instead of the main photograph (mobile only). */
+/**
+ * The picture a screen class draws instead of the main photograph (mobile
+ * only). With the composition's `mobileFrame`, the crop is the one it was
+ * composed on (`pictureForFrame`).
+ */
 export function devicePicture(
   photo: CarouselPhoto | null | undefined,
   breakpoint: Breakpoint,
   source?: SourcePedestal | null,
+  frame?: MobileFrame | null,
 ): DevicePicture | null {
-  return breakpoint === 'mobile' ? customMobilePicture(photo, source) : null
+  return breakpoint === 'mobile' ? pictureForFrame(customMobilePicture(photo, source), frame) : null
+}
+
+/**
+ * The picture with the crop its composition was made on (Phase 4.5.1).
+ *
+ * A composition's mobile staging is measured from where the scene's pedestal
+ * point fell on the picture when it was saved, and `mobileFrame.crop`
+ * records that crop (calibrated, or the manifest's centred one). Drawing it
+ * with another crop, because a calibration was added, updated or stopped
+ * applying, would move the product away from the pedestal the user put it
+ * on. So the frame's crop is used whenever the frame describes a picture of
+ * the same shape (a picture only re-exported at another resolution keeps its
+ * fractions); a picture of another shape keeps its own crop.
+ */
+export function pictureForFrame(
+  picture: DevicePicture | null,
+  frame: MobileFrame | null | undefined,
+): DevicePicture | null {
+  if (!picture || !frame) return picture
+  const shape = picture.width / picture.height
+  const framed = frame.width / frame.height
+  if (Math.abs(framed - shape) > shape * 0.01) return picture
+  return { ...picture, crop: { ...frame.crop } }
 }
 
 /**

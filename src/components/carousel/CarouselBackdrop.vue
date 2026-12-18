@@ -173,9 +173,13 @@ async function handleLoad(index: number, event: Event) {
   })
 }
 
-function handleError(index: number, src: string) {
+function handleError(index: number, src: string, event?: Event) {
   prime()
-  failed.value = new Set(failed.value).add(src)
+  // The file that failed may be one of the copies in `srcset`: neither is tried again.
+  const current = (event?.target as HTMLImageElement | undefined)?.currentSrc
+  const next = new Set(failed.value).add(src)
+  if (current) next.add(new URL(current, window.location.href).pathname)
+  failed.value = next
   const stage = props.stages[index]
   if (stage && !photoFile(stage.photo, stage.rect)) {
     // Nothing left to try: this collection shows the black studio.
@@ -380,7 +384,7 @@ onBeforeUnmount(() => {
             draggable="false"
             alt=""
             @load="handleLoad(layer.index, $event)"
-            @error="handleError(layer.index, layer.file.src)"
+            @error="handleError(layer.index, layer.file.src, $event)"
           />
           <!-- The look of the photograph only (Scene Editor): temperature and veil. -->
           <div

@@ -1,0 +1,2607 @@
+{
+  "$comment": "Written by `npm run optimize:sizes` (tools/image-sizes.mjs): hash and kind of every original with smaller copies. Do not edit.",
+  "files": {
+    "/images/carousel/amsterdam.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "513476d1dac0",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/ayurveda.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "4765a91ca13d",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/hammam.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "0846e15062bc",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/jing.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "1e83a63751ed",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/karma.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "3d552e1c5739",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/mehr.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "775ec9579d5d",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/carousel/sakura.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "2d4d91abefa4",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/carousel/yozakura.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "f9a57c6192f1",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/ingredients/amsterdam/tulipan-holandes.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "de8ca15ebbb0",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/amsterdam/yuzu.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "14a6b8457798",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/ayurveda/aceite-de-almendra-dulce.webp": {
+      "kind": "ingredient",
+      "width": 2000,
+      "height": 2000,
+      "hash": "67fd98189181",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/ayurveda/rosa-de-la-india.webp": {
+      "kind": "ingredient",
+      "width": 2000,
+      "height": 2000,
+      "hash": "aa36a4f826ca",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/hammam/aceite-de-argan.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "556781ad2887",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/hammam/eucalipto.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "c2548bd92d07",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/jing/flor-de-loto-rosa.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "d9b9a64a5d68",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/jing/jinjolero.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "f3f343e5fa09",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/karma/flor-de-loto-blanca.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "70f482808103",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/karma/te-blanco.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "c81960271e70",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/mehr/madera-de-cedro.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "6875e07ff448",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/mehr/naranja-dulce.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "9d632168f2ff",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/sakura/flor-de-cerezo.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "c1cdfca16f0e",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/sakura/leche-de-arroz.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "e20806c24ef0",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/yozakura/arroz-negro.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "ca6891d3ae55",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/ingredients/yozakura/cereza-yoshino.webp": {
+      "kind": "ingredient",
+      "width": 1024,
+      "height": 1024,
+      "hash": "bcae50319ed0",
+      "sizes": [
+        320,
+        480
+      ]
+    },
+    "/images/scenes/amsterdam/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "1c7bae03ed74",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "3b346633a427",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/amsterdam/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "1ef055b929d8",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/amsterdam/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "7db450e16370",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/04_ramo_tulipanes_blancos_y_amarillos.webp": {
+      "kind": "decor",
+      "width": 431,
+      "height": 438,
+      "hash": "3ecefa8e077d",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/05_conjunto_tulipanes_inclinado_izquierda.webp": {
+      "kind": "decor",
+      "width": 392,
+      "height": 432,
+      "hash": "329a45cecb20",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/06_conjunto_tulipanes_inclinado_derecha.webp": {
+      "kind": "decor",
+      "width": 426,
+      "height": 436,
+      "hash": "ad0d5511aada",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/07_flor_tulipan_sin_tallo.webp": {
+      "kind": "decor",
+      "width": 379,
+      "height": 362,
+      "hash": "c6371f985788",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/15_conjunto_pequeno_hojas_verdes_tulipan.webp": {
+      "kind": "decor",
+      "width": 391,
+      "height": 423,
+      "hash": "05abc437cd49",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/16_yuzu_entero.webp": {
+      "kind": "decor",
+      "width": 479,
+      "height": 452,
+      "hash": "2f6c33256a39",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/17_mitad_yuzu_corte_transversal.webp": {
+      "kind": "decor",
+      "width": 452,
+      "height": 434,
+      "hash": "69d154afdcbb",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/18_rodajas_yuzu.webp": {
+      "kind": "decor",
+      "width": 508,
+      "height": 406,
+      "hash": "c39de58c03f1",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/19_conjunto_pequeno_yuzus_con_hojas.webp": {
+      "kind": "decor",
+      "width": 530,
+      "height": 460,
+      "hash": "33a837822d23",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/20_rama_yuzu_con_hojas_y_frutos.webp": {
+      "kind": "decor",
+      "width": 508,
+      "height": 477,
+      "hash": "1680f36cc0c5",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/21_cuenco_porcelana_azul_blanca_con_yuzus.webp": {
+      "kind": "decor",
+      "width": 525,
+      "height": 493,
+      "hash": "bfb01d21b12c",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/22_jarron_delft_con_tulipanes.webp": {
+      "kind": "decor",
+      "width": 466,
+      "height": 528,
+      "hash": "f525168f996b",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/23_jarron_delft_vacio.webp": {
+      "kind": "decor",
+      "width": 377,
+      "height": 497,
+      "hash": "42d65ac0fed2",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/24_cuenco_porcelana_artesanal_azul_blanca.webp": {
+      "kind": "decor",
+      "width": 509,
+      "height": 379,
+      "hash": "5ce4f3e0b4f1",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/25_plato_decorativo_porcelana_azul_delft.webp": {
+      "kind": "decor",
+      "width": 499,
+      "height": 497,
+      "hash": "3454f7e8e7c8",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/26_coleccion_azulejos_historicos_neerlandeses.webp": {
+      "kind": "decor",
+      "width": 467,
+      "height": 456,
+      "hash": "99081554bf38",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/27_bandeja_madera_natural.webp": {
+      "kind": "decor",
+      "width": 515,
+      "height": 358,
+      "hash": "85c56059857e",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/28_tela_lino_blanco_beige.webp": {
+      "kind": "decor",
+      "width": 501,
+      "height": 445,
+      "hash": "cbbf422b9240",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/29_tela_seda_azul_cobalto.webp": {
+      "kind": "decor",
+      "width": 517,
+      "height": 462,
+      "hash": "8656a3d5b729",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/30_candelabro_laton_envejecido_con_vela.webp": {
+      "kind": "decor",
+      "width": 379,
+      "height": 489,
+      "hash": "ac22a85572d1",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/31_libro_antiguo_tapa_elegante.webp": {
+      "kind": "decor",
+      "width": 500,
+      "height": 477,
+      "hash": "4f493bf86510",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/32_pieza_piedra_natural_clara.webp": {
+      "kind": "decor",
+      "width": 495,
+      "height": 399,
+      "hash": "4cd3d3e7bc7d",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/amsterdam/parallax/33_conjunto_abundante_tulipanes_primer_plano.webp": {
+      "kind": "decor",
+      "width": 438,
+      "height": 418,
+      "hash": "b7be16561e49",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/ayurveda/ingredients.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "5e3445f91692",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/01-rosa-india.webp": {
+      "kind": "decor",
+      "width": 472,
+      "height": 422,
+      "hash": "7b4cef25ce94",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/02-grupo-rosas.webp": {
+      "kind": "decor",
+      "width": 668,
+      "height": 435,
+      "hash": "0708b6c27447",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/03-aceite-almendra-dulce.webp": {
+      "kind": "decor",
+      "width": 640,
+      "height": 986,
+      "hash": "de176dcf835d",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/04-cuenco-almendras.webp": {
+      "kind": "decor",
+      "width": 365,
+      "height": 276,
+      "hash": "323cb9ec03ad",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/05-almendras-sueltas.webp": {
+      "kind": "decor",
+      "width": 338,
+      "height": 217,
+      "hash": "46636eb24812",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/06-petalos-rosa.webp": {
+      "kind": "decor",
+      "width": 1756,
+      "height": 846,
+      "hash": "83d1bfa896ae",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/07-jarron-rosas.webp": {
+      "kind": "decor",
+      "width": 439,
+      "height": 535,
+      "hash": "52372bde8c32",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/08-cuenco-dorado-rosas.webp": {
+      "kind": "decor",
+      "width": 556,
+      "height": 414,
+      "hash": "e19e0c3f3574",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/ayurveda/parallax/09-rama-almendro.webp": {
+      "kind": "decor",
+      "width": 741,
+      "height": 464,
+      "hash": "f2b1c98673e4",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/hammam/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "88758e697a16",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/hammam/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "f2155565ec47",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/hammam/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "36ff90038d67",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/hammam/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "1bde207f78c0",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/hammam/parallax/bandeja-cobre.webp": {
+      "kind": "decor",
+      "width": 311,
+      "height": 164,
+      "hash": "86ce6997536d",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/composicion-eucalipto-argan-cuencos.webp": {
+      "kind": "decor",
+      "width": 506,
+      "height": 241,
+      "hash": "1c8b43be0172",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/hammam/parallax/conjunto-ramas-eucalipto.webp": {
+      "kind": "decor",
+      "width": 372,
+      "height": 295,
+      "hash": "6dec666a706e",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/conjunto-ramas-romero.webp": {
+      "kind": "decor",
+      "width": 400,
+      "height": 294,
+      "hash": "19a40ee1e3c9",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/hojas-eucalipto-caidas.webp": {
+      "kind": "decor",
+      "width": 476,
+      "height": 233,
+      "hash": "b489e5673328",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/hammam/parallax/rama-argan-frutos.webp": {
+      "kind": "decor",
+      "width": 286,
+      "height": 195,
+      "hash": "8d70835f0262",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/rama-eucalipto-derecha.webp": {
+      "kind": "decor",
+      "width": 513,
+      "height": 344,
+      "hash": "8858d2cee2d9",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/hammam/parallax/rama-eucalipto-grande.webp": {
+      "kind": "decor",
+      "width": 495,
+      "height": 353,
+      "hash": "475300d54a00",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/hammam/parallax/rama-eucalipto-izquierda.webp": {
+      "kind": "decor",
+      "width": 421,
+      "height": 305,
+      "hash": "33d6a429fa31",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/rama-romero.webp": {
+      "kind": "decor",
+      "width": 377,
+      "height": 313,
+      "hash": "ae97c071d570",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/ramas-eucalipto-primer-plano.webp": {
+      "kind": "decor",
+      "width": 317,
+      "height": 163,
+      "hash": "cbdc8dafd51d",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/ramo-eucalipto-fresco.webp": {
+      "kind": "decor",
+      "width": 376,
+      "height": 361,
+      "hash": "47f1d34100de",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/vapor-1.webp": {
+      "kind": "decor",
+      "width": 354,
+      "height": 179,
+      "hash": "871384968caf",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/hammam/parallax/vapor-2.webp": {
+      "kind": "decor",
+      "width": 346,
+      "height": 179,
+      "hash": "e66a0f02fb85",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/jing/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "a48ca7a2665d",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/jing/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "93bcd0f538e7",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/jing/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "b6f07530ff76",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/jing/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "ebceb8af6a6f",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/jing/parallax/azufaifo-cortado.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 641,
+      "hash": "db9f9c02dca5",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/azufaifo-frescos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 528,
+      "hash": "987994240526",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/azufaifo-individual.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 760,
+      "hash": "59d8673a7696",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/azufaifo-secos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 565,
+      "hash": "85698fbd71f1",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/bambu-abundante.webp": {
+      "kind": "decor",
+      "width": 1024,
+      "height": 808,
+      "hash": "d80836534d98",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/jing/parallax/bambu-derecha.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 565,
+      "hash": "8ea675a9efa4",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/bambu-izquierda.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 516,
+      "hash": "be43de33dcf2",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/bambu-rama.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 503,
+      "hash": "326c3d474aad",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/bandeja-madera.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 398,
+      "hash": "0481a5c4bf36",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/capsula-semillas-loto.webp": {
+      "kind": "decor",
+      "width": 617,
+      "height": 768,
+      "hash": "7d67a507bc90",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/capullo-loto.webp": {
+      "kind": "decor",
+      "width": 394,
+      "height": 768,
+      "hash": "19b326cd76eb",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/jing/parallax/composicion-jing.webp": {
+      "kind": "decor",
+      "width": 1024,
+      "height": 903,
+      "hash": "eb931ce22253",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/jing/parallax/cuenco-azufaifo.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 628,
+      "hash": "853a7256b9b7",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/cuenco-celadon.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 483,
+      "hash": "0d37826d4de8",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/cuenco-piedra-loto.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 474,
+      "hash": "b2ba6c0c832c",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/esterilla-bambu.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 515,
+      "hash": "9148be7f7d9e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/farol-chino.webp": {
+      "kind": "decor",
+      "width": 623,
+      "height": 768,
+      "hash": "ff1b872dc9f9",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/helechos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 575,
+      "hash": "d9f5ada99916",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-1.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 692,
+      "hash": "ec668a820a18",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-2.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 681,
+      "hash": "94e184ef4f05",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-3.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 738,
+      "hash": "1a30ff6c062e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-4.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 749,
+      "hash": "83bedf3a05bc",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-5.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 571,
+      "hash": "3856d36bc5e1",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-bambu-6.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 540,
+      "hash": "b29918f816b0",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-loto-gotas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 676,
+      "hash": "f935bb2d6337",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hoja-loto-grande.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 677,
+      "hash": "eb8c4ccf20d5",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hojas-bambu-caidas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 327,
+      "hash": "e336d5580421",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/hojas-jinjolero.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 676,
+      "hash": "f8bacc060b82",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/humo-incienso.webp": {
+      "kind": "decor",
+      "width": 399,
+      "height": 768,
+      "hash": "0376ce6a5362",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/jing/parallax/incensario-bronce.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 638,
+      "hash": "6ce05610890b",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/jarron-celadon-lotos.webp": {
+      "kind": "decor",
+      "width": 705,
+      "height": 768,
+      "hash": "020cb6ca2a91",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/jarron-jade.webp": {
+      "kind": "decor",
+      "width": 611,
+      "height": 768,
+      "hash": "e279f1320a86",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/jinjolero-derecha.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 553,
+      "hash": "baad662c240d",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/jinjolero-izquierda.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 513,
+      "hash": "357bc870352d",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/jinjolero-rama.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 602,
+      "hash": "26c2ca6a2239",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/lino-beige.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 578,
+      "hash": "21dbad0f9374",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/loto-blanco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 595,
+      "hash": "fd23081d3af0",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/loto-con-hojas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 607,
+      "hash": "13975484ef84",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/loto-parcial.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 768,
+      "hash": "a57cc1dc6522",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/loto-rosa.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 574,
+      "hash": "4565de9c2e13",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/lotos-abundantes.webp": {
+      "kind": "decor",
+      "width": 1024,
+      "height": 834,
+      "hash": "b83f1792ccc8",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/jing/parallax/lotos-conjunto.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 634,
+      "hash": "6d3a2e471a7c",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/lotos-derecha.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 694,
+      "hash": "0aa24a6f34a7",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/lotos-izquierda.webp": {
+      "kind": "decor",
+      "width": 724,
+      "height": 768,
+      "hash": "8259582b022e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/lotos-petalos-caidos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 573,
+      "hash": "62865d51e347",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/neblina-1.webp": {
+      "kind": "decor",
+      "width": 1024,
+      "height": 358,
+      "hash": "d752c74a2110",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/jing/parallax/neblina-2.webp": {
+      "kind": "decor",
+      "width": 1024,
+      "height": 839,
+      "hash": "99c0014712fe",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-1.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 546,
+      "hash": "8bb3d5953e8f",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-2.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 639,
+      "hash": "3883758cb65c",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-3.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 707,
+      "hash": "41ed4521945a",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-4.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 699,
+      "hash": "c8847c132e88",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-5.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 494,
+      "hash": "1fe6be3cd232",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/petalo-loto-6.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 589,
+      "hash": "ac0486b9830a",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/piedras-meditacion.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 656,
+      "hash": "7bda3849b6ea",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/roca-ornamental.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 768,
+      "hash": "d67e826dd2c6",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/seda-jade.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 625,
+      "hash": "49f155865b3a",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/tallos-bambu.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 652,
+      "hash": "9710fe1cdcd9",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/tazas-chinas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 493,
+      "hash": "3d3af874e5c3",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/tetera-yixing.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 592,
+      "hash": "3de979c5110e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/jing/parallax/vela-piedra.webp": {
+      "kind": "decor",
+      "width": 762,
+      "height": 768,
+      "hash": "132699c9bdcc",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/generated/ingredients/full.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "3fa7cb025b08",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/karma/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "878148cad5f9",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/karma/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "1aba882b2ee5",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/karma/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "905f264ad146",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/karma/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "e70e5b3255c8",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/karma/parallax/bandeja-madera.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 332,
+      "hash": "b2f07538dfd4",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/bandeja-travertino.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 344,
+      "hash": "5d1cad6639cd",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/brotes-te-blanco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 534,
+      "hash": "028ce72a6450",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/capullo-loto-tallo.webp": {
+      "kind": "decor",
+      "width": 343,
+      "height": 768,
+      "hash": "d224924645a3",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/composicion-primer-plano.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 378,
+      "hash": "9e6a6cffe7e9",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/conchas-marinas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 386,
+      "hash": "bae554bed55a",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/conjunto-loto-derecha.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 526,
+      "hash": "20a490e8c65f",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/conjunto-loto-izquierda.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 514,
+      "hash": "d8caa62faa3e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/cuenco-aguamarina.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 510,
+      "hash": "d4c4e2d3081e",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/cuenco-piedra-loto-flotante.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 492,
+      "hash": "b2dff0ddbecc",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/cuenco-te-blanco-seco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 556,
+      "hash": "a3066980ca50",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/farol-mediterraneo.webp": {
+      "kind": "decor",
+      "width": 502,
+      "height": 768,
+      "hash": "4b4dd57b340a",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/karma/parallax/flores-petalos-caidos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 382,
+      "hash": "749825b0894f",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/gotas-agua.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 511,
+      "hash": "13e40cad9e0d",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/hoja-loto-gotas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 524,
+      "hash": "eab91154f6d8",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/hoja-te-01.webp": {
+      "kind": "decor",
+      "width": 408,
+      "height": 512,
+      "hash": "7b20e48ffc50",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/hoja-te-02.webp": {
+      "kind": "decor",
+      "width": 371,
+      "height": 512,
+      "hash": "2a37c2b90326",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/hoja-te-03.webp": {
+      "kind": "decor",
+      "width": 448,
+      "height": 512,
+      "hash": "03830a6b4758",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/karma/parallax/hoja-te-04.webp": {
+      "kind": "decor",
+      "width": 454,
+      "height": 512,
+      "hash": "7aeec6013733",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/karma/parallax/jarron-blanco-loto.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 768,
+      "hash": "bc584c4d19e5",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/jarron-turquesa.webp": {
+      "kind": "decor",
+      "width": 764,
+      "height": 768,
+      "hash": "3a6fa588fcdd",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/loto-blanco-abierto.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 590,
+      "hash": "e766a2866086",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/loto-blanco-semiabierto.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 685,
+      "hash": "cb2e41a787b9",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/loto-blanco-tallo-hojas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 587,
+      "hash": "0c5ded5cb2c8",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/loto-primer-plano.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 477,
+      "hash": "6accc75bac13",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-01.webp": {
+      "kind": "decor",
+      "width": 407,
+      "height": 512,
+      "hash": "bb2f4d174753",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-02.webp": {
+      "kind": "decor",
+      "width": 512,
+      "height": 504,
+      "hash": "5c96fb5f3b35",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-03.webp": {
+      "kind": "decor",
+      "width": 389,
+      "height": 512,
+      "hash": "81c8affc5c23",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-04.webp": {
+      "kind": "decor",
+      "width": 450,
+      "height": 512,
+      "hash": "debe304bc589",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-05.webp": {
+      "kind": "decor",
+      "width": 384,
+      "height": 512,
+      "hash": "f5d65f6de094",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/petalo-loto-06.webp": {
+      "kind": "decor",
+      "width": 417,
+      "height": 512,
+      "hash": "9bde3941516f",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/karma/parallax/piedras-redondeadas.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 429,
+      "hash": "b87f0aa5450d",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/rama-te-blanco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 567,
+      "hash": "4b5e4ea2a585",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/rama-te-derecha.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 479,
+      "hash": "e1f13b7bcacb",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/rama-te-izquierda.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 499,
+      "hash": "141165ec2a8a",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/reflejos-acuaticos.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 391,
+      "hash": "f03a64f8a99f",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/taza-infusion-te-blanco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 685,
+      "hash": "0c6aca446155",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/te-blanco-seco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 364,
+      "hash": "920062a87d89",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/tela-lino-blanco.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 396,
+      "hash": "0a6bead399b0",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/tela-seda-turquesa.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 371,
+      "hash": "0e276d231b7f",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/tetera-porcelana.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 645,
+      "hash": "1a60eeb590d4",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/karma/parallax/velas-soporte-piedra.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 736,
+      "hash": "8ed0ac41778c",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "38b8ee330dde",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "da702aa52180",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/mehr/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "51557a2b4e9a",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/mehr/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "bb51e4a68033",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/mehr/parallax/composicion-naranjas-azahar.webp": {
+      "kind": "decor",
+      "width": 381,
+      "height": 235,
+      "hash": "8a2e9d62ca29",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/mehr/parallax/conjunto-flores-azahar.webp": {
+      "kind": "decor",
+      "width": 426,
+      "height": 252,
+      "hash": "260564ae7b91",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/mehr/parallax/conjunto-naranjas.webp": {
+      "kind": "decor",
+      "width": 330,
+      "height": 160,
+      "hash": "fa54bfce1404",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/mehr/parallax/cuenco-cobre-rodajas.webp": {
+      "kind": "decor",
+      "width": 305,
+      "height": 140,
+      "hash": "a32e1d9b8f36",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/mehr/parallax/hojas-flores-caidas.webp": {
+      "kind": "decor",
+      "width": 547,
+      "height": 207,
+      "hash": "18449a651e5a",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/mehr/parallax/rama-naranjo-azahar.webp": {
+      "kind": "decor",
+      "width": 745,
+      "height": 287,
+      "hash": "b72b430d6134",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/mehr/parallax/rama-naranjo-derecha.webp": {
+      "kind": "decor",
+      "width": 664,
+      "height": 282,
+      "hash": "536baa120336",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/mehr/parallax/rama-naranjo-frutos.webp": {
+      "kind": "decor",
+      "width": 706,
+      "height": 307,
+      "hash": "59089820f956",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/mehr/parallax/rama-naranjo-izquierda.webp": {
+      "kind": "decor",
+      "width": 690,
+      "height": 323,
+      "hash": "78eb36da5dd2",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/mehr/parallax/ramas-naranjo-primer-plano.webp": {
+      "kind": "decor",
+      "width": 368,
+      "height": 186,
+      "hash": "5b1d55383c5d",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/sakura/generated/scene-wide-2/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "9df0e585a135",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/sakura/generated/scene-wide-2/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "7dccb292fca0",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/sakura/generated/scene-wide/desktop.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "af6f6656fc50",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/sakura/generated/scene-wide/mobile.webp": {
+      "kind": "background",
+      "width": 2160,
+      "height": 3840,
+      "hash": "1dc17f4881c7",
+      "sizes": [
+        1080,
+        1440
+      ]
+    },
+    "/images/scenes/sakura/parallax/bandeja-madera.webp": {
+      "kind": "decor",
+      "width": 555,
+      "height": 174,
+      "hash": "3fe74eed91d1",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/sakura/parallax/conjunto-flores.webp": {
+      "kind": "decor",
+      "width": 312,
+      "height": 233,
+      "hash": "2042d67520f7",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/sakura/parallax/flores-caidas.webp": {
+      "kind": "decor",
+      "width": 531,
+      "height": 157,
+      "hash": "d19067053232",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/sakura/parallax/flores-primer-plano.webp": {
+      "kind": "decor",
+      "width": 415,
+      "height": 188,
+      "hash": "bf6498579610",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/sakura/parallax/jarron-cerezo.webp": {
+      "kind": "decor",
+      "width": 331,
+      "height": 357,
+      "hash": "de2d67bb262a",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/sakura/parallax/piedra.webp": {
+      "kind": "decor",
+      "width": 350,
+      "height": 187,
+      "hash": "41aee5612a99",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/sakura/parallax/rama-cerezo-derecha.webp": {
+      "kind": "decor",
+      "width": 1036,
+      "height": 481,
+      "hash": "006de803802d",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/sakura/parallax/rama-cerezo-izquierda.webp": {
+      "kind": "decor",
+      "width": 1018,
+      "height": 484,
+      "hash": "32d32c1eb437",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/sakura/parallax/rama-cerezo.webp": {
+      "kind": "decor",
+      "width": 1060,
+      "height": 540,
+      "hash": "f91f7a972cfe",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/sakura/parallax/tela-lino.webp": {
+      "kind": "decor",
+      "width": 466,
+      "height": 225,
+      "hash": "f3837bda92ea",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/ingredients.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "2b49d9bb64b2",
+      "sizes": [
+        1920,
+        2560
+      ]
+    },
+    "/images/scenes/yozakura/parallax/bandeja-madera.webp": {
+      "kind": "decor",
+      "width": 468,
+      "height": 197,
+      "hash": "657ff88e4355",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/parallax/conjunto-flores.webp": {
+      "kind": "decor",
+      "width": 350,
+      "height": 284,
+      "hash": "0af161691754",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/yozakura/parallax/cuenco-arroz-negro.webp": {
+      "kind": "decor",
+      "width": 290,
+      "height": 204,
+      "hash": "a06cf86e4a36",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/yozakura/parallax/farol-piedra.webp": {
+      "kind": "decor",
+      "width": 287,
+      "height": 349,
+      "hash": "f58862231b89",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/yozakura/parallax/flores-caidas.webp": {
+      "kind": "decor",
+      "width": 350,
+      "height": 157,
+      "hash": "c954a7edec5b",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/yozakura/parallax/flores-primer-plano.webp": {
+      "kind": "decor",
+      "width": 768,
+      "height": 427,
+      "hash": "71f460d61af3",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/yozakura/parallax/incensario.webp": {
+      "kind": "decor",
+      "width": 331,
+      "height": 292,
+      "hash": "cd93bf2149e9",
+      "sizes": [
+        256
+      ]
+    },
+    "/images/scenes/yozakura/parallax/jarron-cerezo.webp": {
+      "kind": "decor",
+      "width": 562,
+      "height": 556,
+      "hash": "dcbd31312b92",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/parallax/piedra.webp": {
+      "kind": "decor",
+      "width": 441,
+      "height": 255,
+      "hash": "e30471a19751",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/parallax/rama-cerezo-derecha.webp": {
+      "kind": "decor",
+      "width": 531,
+      "height": 448,
+      "hash": "f98e92b35021",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/parallax/rama-cerezo-izquierda.webp": {
+      "kind": "decor",
+      "width": 494,
+      "height": 457,
+      "hash": "0d131c4da302",
+      "sizes": [
+        256,
+        384
+      ]
+    },
+    "/images/scenes/yozakura/parallax/rama-cerezo.webp": {
+      "kind": "decor",
+      "width": 956,
+      "height": 243,
+      "hash": "7b6f58a68c0c",
+      "sizes": [
+        256,
+        384,
+        512,
+        768
+      ]
+    },
+    "/images/scenes/yozakura/parallax/tela-seda.webp": {
+      "kind": "decor",
+      "width": 821,
+      "height": 354,
+      "hash": "d4f56c69c201",
+      "sizes": [
+        256,
+        384,
+        512
+      ]
+    },
+    "/images/scenes/yozakura/scene-wide-2.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "b97dd6d0402b",
+      "sizes": [
+        1920
+      ]
+    },
+    "/images/scenes/yozakura/scene-wide.webp": {
+      "kind": "background",
+      "width": 3840,
+      "height": 2160,
+      "hash": "c657b0e37bff",
+      "sizes": [
+        1920
+      ]
+    }
+  },
+  "previews": {
+    "/images/scenes/amsterdam/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "1c7bae03ed74",
+      "preview": 640
+    },
+    "/images/scenes/amsterdam/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "3b346633a427",
+      "preview": 360
+    },
+    "/images/scenes/amsterdam/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "1ef055b929d8",
+      "preview": 640
+    },
+    "/images/scenes/amsterdam/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "7db450e16370",
+      "preview": 360
+    },
+    "/images/scenes/ayurveda/generated/scene-wide-2/desktop.webp": {
+      "width": 1586,
+      "height": 992,
+      "hash": "aac211ea2588",
+      "preview": 640
+    },
+    "/images/scenes/ayurveda/generated/scene-wide/desktop.webp": {
+      "width": 1672,
+      "height": 941,
+      "hash": "a9ec1cf0c382",
+      "preview": 640
+    },
+    "/images/scenes/ayurveda/generated/scene-wide/mobile.webp": {
+      "width": 941,
+      "height": 1672,
+      "hash": "731845472d67",
+      "preview": 360
+    },
+    "/images/scenes/ayurveda/ingredients.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "5e3445f91692",
+      "preview": 640
+    },
+    "/images/scenes/hammam/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "88758e697a16",
+      "preview": 640
+    },
+    "/images/scenes/hammam/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "f2155565ec47",
+      "preview": 360
+    },
+    "/images/scenes/hammam/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "36ff90038d67",
+      "preview": 640
+    },
+    "/images/scenes/hammam/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "1bde207f78c0",
+      "preview": 360
+    },
+    "/images/scenes/jing/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "a48ca7a2665d",
+      "preview": 640
+    },
+    "/images/scenes/jing/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "93bcd0f538e7",
+      "preview": 360
+    },
+    "/images/scenes/jing/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "b6f07530ff76",
+      "preview": 640
+    },
+    "/images/scenes/jing/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "ebceb8af6a6f",
+      "preview": 360
+    },
+    "/images/scenes/karma/generated/ingredients/full.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "3fa7cb025b08",
+      "preview": 640
+    },
+    "/images/scenes/karma/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "878148cad5f9",
+      "preview": 640
+    },
+    "/images/scenes/karma/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "1aba882b2ee5",
+      "preview": 360
+    },
+    "/images/scenes/karma/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "905f264ad146",
+      "preview": 640
+    },
+    "/images/scenes/karma/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "e70e5b3255c8",
+      "preview": 360
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "38b8ee330dde",
+      "preview": 640
+    },
+    "/images/scenes/mehr/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "da702aa52180",
+      "preview": 360
+    },
+    "/images/scenes/mehr/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "51557a2b4e9a",
+      "preview": 640
+    },
+    "/images/scenes/mehr/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "bb51e4a68033",
+      "preview": 360
+    },
+    "/images/scenes/sakura/generated/scene-wide-2/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "9df0e585a135",
+      "preview": 640
+    },
+    "/images/scenes/sakura/generated/scene-wide-2/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "7dccb292fca0",
+      "preview": 360
+    },
+    "/images/scenes/sakura/generated/scene-wide/desktop.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "af6f6656fc50",
+      "preview": 640
+    },
+    "/images/scenes/sakura/generated/scene-wide/mobile.webp": {
+      "width": 2160,
+      "height": 3840,
+      "hash": "1dc17f4881c7",
+      "preview": 360
+    },
+    "/images/scenes/yozakura/generated/scene-wide/desktop.webp": {
+      "width": 1920,
+      "height": 1080,
+      "hash": "d42df4d22154",
+      "preview": 640
+    },
+    "/images/scenes/yozakura/generated/scene-wide/mobile.webp": {
+      "width": 941,
+      "height": 1672,
+      "hash": "418f507be3b8",
+      "preview": 360
+    },
+    "/images/scenes/yozakura/scene-wide-2.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "b97dd6d0402b",
+      "preview": 640
+    },
+    "/images/scenes/yozakura/scene-wide.webp": {
+      "width": 3840,
+      "height": 2160,
+      "hash": "c657b0e37bff",
+      "preview": 640
+    }
+  }
+}

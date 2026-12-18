@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { CoverRect, SceneAnchor } from '@/experience/choreography'
 import { lookLayers } from '@/experience/backdropLook'
 import type { BackdropLook } from '@/experience/compositionSchema'
 import { contactShadow, type ShadowBox } from '@/experience/contactShadow'
+import { previewOf } from '@/experience/imageSizes'
 import { choosePhotoFile } from '@/experience/photoVariants'
 import { isDarkInk } from '@/experience/sceneInk'
 import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experience'
@@ -36,18 +37,38 @@ import type { ExperienceScene, SceneFraming, SceneImage } from '@/types/experien
  * A scene with a pedestal may also set a scrim (Yozakura's closing: the words
  * over the blossom of the night garden); Ayurveda's scenes have none.
  */
-const props = defineProps<{
-  scene: ExperienceScene
-  image: SceneImage | null
-  framing: SceneFraming
-  rect: CoverRect
-  drawPedestal?: boolean
-  anchor: SceneAnchor
-  productWidth: number
-  viewport: { width: number; height: number }
-  narrow: boolean
-  /** Look of the photograph only (Scene Editor, per screen class): neutral when absent. */
-  look?: BackdropLook | null
+const props = withDefaults(
+  defineProps<{
+    scene: ExperienceScene
+    image: SceneImage | null
+    framing: SceneFraming
+    rect: CoverRect
+    drawPedestal?: boolean
+    anchor: SceneAnchor
+    productWidth: number
+    viewport: { width: number; height: number }
+    narrow: boolean
+    /** Look of the photograph only (Scene Editor, per screen class): neutral when absent. */
+    look?: BackdropLook | null
+    /**
+     * Whether the photograph may be requested now (Phase 4.5: the ritual loads
+     * its zones in order). Absent: at once.
+     */
+    load?: boolean
+    /**
+     * Whether the light preview may be requested now (Phase 4.5.1: one zone
+     * ahead of the real pictures). Null: together with the photograph.
+     */
+    preview?: boolean | null
+  }>(),
+  { load: true, look: null, preview: null },
+)
+
+const emit = defineEmits<{
+  /** The photograph is decoded (or there is none to wait for, or every file failed). */
+  ready: []
+  /** Something can stand for the photograph: its preview or itself is decoded (or neither exists). */
+  previewReady: []
 }>()
 
 /** Filter and overlays of the photograph's look (none when neutral). */
@@ -72,11 +93,63 @@ const file = computed(() =>
     ? choosePhotoFile(props.scene.photo, props.rect, props.viewport, props.narrow, failed.value)
     : null,
 )
+const deferred = computed(() => !props.load)
 watch(
   () => file.value?.src,
   () => {
     loaded.value = false
   },
+)
+
+// --- Phase 4.5.1: the light preview, under the photograph until it has faded in. ---
+
+const previewSrc = computed(() => (file.value ? previewOf(file.value) : null))
+const previewAllowed = computed(() => props.preview ?? props.load)
+const previewDecoded = ref(false)
+/** Removed once the photograph has faded in over it (frees its memory). */
+const previewDone = ref(false)
+let previewTimer = 0
+watch(previewSrc, () => {
+  previewDecoded.value = false
+  previewDone.value = false
+})
+watch(loaded, (value) => {
+  window.clearTimeout(previewTimer)
+  if (value) {
+    previewTimer = window.setTimeout(() => {
+      previewDone.value = true
+    }, 700)
+  } else previewDone.value = false
+})
+onBeforeUnmount(() => {
+  window.clearTimeout(previewTimer)
+})
+const showPreview = computed(
+  () => Boolean(previewSrc.value) && previewAllowed.value && !previewDone.value,
+)
+
+async function handlePreviewLoad(event: Event) {
+  await (event.target as HTMLImageElement).decode().catch(() => undefined)
+  previewDecoded.value = true
+}
+
+watch(
+  () =>
+    (previewAllowed.value || !deferred.value) &&
+    (previewDecoded.value || loaded.value || !previewSrc.value || !file.value),
+  (ready) => {
+    if (ready) emit('previewReady')
+  },
+  { immediate: true },
+)
+
+/** Ready when decoded, or with nothing to load (no photograph, or every file failed). */
+watch(
+  () => !deferred.value && (loaded.value || !file.value || !props.scene.photo),
+  (ready) => {
+    if (ready) emit('ready')
+  },
+  { immediate: true },
 )
 
 async function handleLoad(event: Event) {
@@ -89,8 +162,12 @@ async function handleLoad(event: Event) {
   loaded.value = true
 }
 
-function handleError(src: string) {
-  failed.value = new Set(failed.value).add(src)
+function handleError(event: Event, src: string) {
+  // The file that failed may be one of the copies in `srcset`: neither is tried again.
+  const current = (event.target as HTMLImageElement).currentSrc
+  const next = new Set(failed.value).add(src)
+  if (current) next.add(new URL(current, window.location.href).pathname)
+  failed.value = next
 }
 
 const shadowStyles = computed(() => {
@@ -138,7 +215,23 @@ const frameStyle = computed(() => ({
 <template>
   <div class="backdrop__frame" :style="frameStyle">
     <img
-      v-if="file"
+      v-if="file && showPreview"
+      :key="`preview:${previewSrc}`"
+      class="backdrop__photo backdrop__photo--variant backdrop__photo--preview"
+      :class="{ 'is-loaded': previewDecoded }"
+      :src="previewSrc ?? undefined"
+      :width="file.width"
+      :height="file.height"
+      :style="{ ...file.box, objectFit: file.fit, filter: layers.filter }"
+      alt=""
+      decoding="async"
+      data-preview
+      fetchpriority="high"
+      @load="handlePreviewLoad"
+      @error="previewDone = true"
+    />
+    <img
+      v-if="file && !deferred"
       :key="file.src"
       class="backdrop__photo backdrop__photo--variant"
       :class="{ 'is-loaded': loaded }"
@@ -152,7 +245,7 @@ const frameStyle = computed(() => ({
       alt=""
       decoding="async"
       @load="handleLoad"
-      @error="handleError(file.src)"
+      @error="handleError($event, file.src)"
     />
     <img
       v-else-if="image && !scene.photo"
@@ -226,6 +319,11 @@ const frameStyle = computed(() => ({
   &.is-loaded {
     opacity: 1;
   }
+}
+
+// The light preview (Phase 4.5.1) fades in quickly: the photograph then fades in over it.
+.backdrop__photo--preview {
+  transition-duration: 0.25s;
 }
 
 .backdrop__tint,
