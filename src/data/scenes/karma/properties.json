@@ -3,7 +3,8 @@
   "collection": "karma",
   "zone": "properties",
   "breakpoints": {
-    "desktop": [
+    "desktop": [],
+    "tablet": [
       {
         "id": "tela-lino-blanco",
         "name": "tela-lino-blanco",
@@ -463,142 +464,7 @@
         "locked": false
       }
     ],
-    "tablet": null,
     "mobile": [
-      {
-        "id": "tela-lino-blanco",
-        "name": "tela-lino-blanco",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/tela-lino-blanco.webp",
-          "width": 768,
-          "height": 396
-        },
-        "x": 0.9746,
-        "y": 0.682,
-        "size": 0.2009,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 1,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.32
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-te-blanco-seco",
-        "name": "cuenco-te-blanco-seco",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/cuenco-te-blanco-seco.webp",
-          "width": 768,
-          "height": 556
-        },
-        "x": 0.9264,
-        "y": 0.6902,
-        "size": 0.0607,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-piedra-loto-flotante",
-        "name": "cuenco-piedra-loto-flotante",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/cuenco-piedra-loto-flotante.webp",
-          "width": 768,
-          "height": 492
-        },
-        "x": 1.0089,
-        "y": 0.6926,
-        "size": 0.0824,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 5,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "jarron-turquesa",
-        "name": "jarron-turquesa",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/jarron-turquesa.webp",
-          "width": 764,
-          "height": 768
-        },
-        "x": 0.9845,
-        "y": 0.6769,
-        "size": 0.0802,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 3,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
       {
         "id": "farol-mediterraneo",
         "name": "farol-mediterraneo",
@@ -630,455 +496,30 @@
         "drift": null,
         "visible": true,
         "locked": false
-      },
-      {
-        "id": "bandeja-travertino",
-        "name": "bandeja-travertino",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/bandeja-travertino.webp",
-          "width": 768,
-          "height": 344
-        },
-        "x": 0.5347,
-        "y": 0.686,
-        "size": 0.1097,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 6,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": 0.04,
-          "offsetY": 0.27
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "jarron-blanco-loto",
-        "name": "jarron-blanco-loto",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/jarron-blanco-loto.webp",
-          "width": 768,
-          "height": 768
-        },
-        "x": 0.5319,
-        "y": 0.6613,
-        "size": 0.1094,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 7,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "conjunto-loto-derecha",
-        "name": "conjunto-loto-derecha",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/conjunto-loto-derecha.webp",
-          "width": 768,
-          "height": 526
-        },
-        "x": 0.0422,
-        "y": 0.7332,
-        "size": 0.1242,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 8,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.88,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.32
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "hoja-loto-gotas",
-        "name": "hoja-loto-gotas",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/hoja-loto-gotas.webp",
-          "width": 768,
-          "height": 524
-        },
-        "x": 0.492,
-        "y": 0.7008,
-        "size": 0.0474,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 9,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.9,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.36
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "tetera-porcelana",
-        "name": "tetera-porcelana",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/tetera-porcelana.webp",
-          "width": 768,
-          "height": 645
-        },
-        "x": 0.9845,
-        "y": 0.7143,
-        "size": 0.1052,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 11,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1.01,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "bandeja-madera",
-        "name": "bandeja-madera",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/bandeja-madera.webp",
-          "width": 768,
-          "height": 332
-        },
-        "x": 0.9918,
-        "y": 0.7312,
-        "size": 0.1526,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 10,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.97,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.31
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-aguamarina",
-        "name": "cuenco-aguamarina",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/cuenco-aguamarina.webp",
-          "width": 768,
-          "height": 510
-        },
-        "x": 0.882,
-        "y": 0.6904,
-        "size": 0.0706,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 12,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.35
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "conchas-marinas",
-        "name": "conchas-marinas",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/conchas-marinas.webp",
-          "width": 768,
-          "height": 386
-        },
-        "x": 0.3984,
-        "y": 0.6497,
-        "size": 0.0695,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 13,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.23
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-aguamarina-2",
-        "name": "cuenco-aguamarina",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/cuenco-aguamarina.webp",
-          "width": 768,
-          "height": 510
-        },
-        "x": 0.8374,
-        "y": 0.9055,
-        "size": 0.2912,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 14,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.38
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-piedra-loto-flotante-2",
-        "name": "cuenco-piedra-loto-flotante",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/cuenco-piedra-loto-flotante.webp",
-          "width": 768,
-          "height": 492
-        },
-        "x": 0.2908,
-        "y": 0.8566,
-        "size": 0.2604,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 15,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.38
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "farol-mediterraneo-2",
-        "name": "farol-mediterraneo",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/farol-mediterraneo.webp",
-          "width": 502,
-          "height": 768
-        },
-        "x": 0.0577,
-        "y": 0.8017,
-        "size": 0.1182,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 16,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.41
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "composicion-primer-plano",
-        "name": "composicion-primer-plano",
-        "asset": {
-          "src": "/images/scenes/karma/parallax/composicion-primer-plano.webp",
-          "width": 768,
-          "height": 378
-        },
-        "x": 0.6954,
-        "y": 0.7627,
-        "size": 0.2898,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 17,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.3
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
       }
     ]
   },
   "staging": {
     "desktop": {
+      "product": {
+        "x": 0.0091,
+        "y": 0,
+        "z": 0,
+        "rotateX": 0,
+        "rotateY": 1.5,
+        "rotateZ": 0,
+        "scale": 1.21
+      },
+      "backdrop": {
+        "focusX": null,
+        "focusY": null,
+        "zoom": null,
+        "contactX": null,
+        "contactY": null,
+        "shadow": null
+      }
+    },
+    "tablet": {
       "product": {
         "x": 0,
         "y": 0,
@@ -1097,16 +538,15 @@
         "shadow": null
       }
     },
-    "tablet": null,
     "mobile": {
       "product": {
-        "x": 0,
-        "y": 0,
+        "x": 0.4328,
+        "y": -0.0416,
         "z": 0,
         "rotateX": 0,
         "rotateY": -6.5,
         "rotateZ": 0,
-        "scale": 2
+        "scale": 0.935
       },
       "backdrop": {
         "focusX": null,
@@ -1114,18 +554,18 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
     }
   },
   "mobileFrame": {
-    "width": 941,
-    "height": 1672,
+    "width": 2160,
+    "height": 3840,
     "crop": {
-      "left": 0.0181,
-      "top": -1.1397,
-      "width": 0.8915,
-      "height": 2.8161
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }

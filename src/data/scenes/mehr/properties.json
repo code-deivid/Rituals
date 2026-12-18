@@ -5,6 +5,192 @@
   "breakpoints": {
     "desktop": [
       {
+        "id": "ceramica-geometrica-persa",
+        "name": "ceramica-geometrica-persa",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/ceramica-geometrica-persa.webp",
+          "width": 196,
+          "height": 192
+        },
+        "x": 0.2359,
+        "y": 0.8841,
+        "size": 0.0541,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 6,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": null,
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "frasco-aceite-cedro",
+        "name": "frasco-aceite-cedro",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/frasco-aceite-cedro.webp",
+          "width": 105,
+          "height": 159
+        },
+        "x": 0.1,
+        "y": 0.7486,
+        "size": 0.0395,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 7,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.45
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "hojas-flores-caidas",
+        "name": "hojas-flores-caidas",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/hojas-flores-caidas.webp",
+          "width": 547,
+          "height": 207
+        },
+        "x": 0.3825,
+        "y": 0.7629,
+        "size": 0.0587,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 8,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.9,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.19
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "virutas-cedro",
+        "name": "virutas-cedro",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/virutas-cedro.webp",
+          "width": 253,
+          "height": 138
+        },
+        "x": 0.3615,
+        "y": 0.7975,
+        "size": 0.0408,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 9,
+        "opacity": 1,
+        "blur": 0,
+        "light": 0.9,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.34
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      },
+      {
+        "id": "flor-azahar",
+        "name": "flor-azahar",
+        "asset": {
+          "src": "/images/scenes/mehr/parallax/flor-azahar.webp",
+          "width": 128,
+          "height": 127
+        },
+        "x": 0.1283,
+        "y": 0.792,
+        "size": 0.0307,
+        "rotate": 0,
+        "flip": false,
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "depth": 0,
+        "parallax": {
+          "x": 1,
+          "y": 1
+        },
+        "layer": "back",
+        "order": 12,
+        "opacity": 1,
+        "blur": 0,
+        "light": 1,
+        "shadow": {
+          "width": 1.05,
+          "height": 0.16,
+          "opacity": 0.5,
+          "offsetX": -0.06,
+          "offsetY": 0.19
+        },
+        "drift": null,
+        "visible": true,
+        "locked": false
+      }
+    ],
+    "tablet": [
+      {
         "id": "tronco-cedro",
         "name": "tronco-cedro",
         "asset": {
@@ -481,154 +667,7 @@
         "locked": false
       }
     ],
-    "tablet": null,
     "mobile": [
-      {
-        "id": "tronco-cedro",
-        "name": "tronco-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/tronco-cedro.webp",
-          "width": 243,
-          "height": 139
-        },
-        "x": 1.0621,
-        "y": 0.6728,
-        "size": 0.0888,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 3,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.39
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "fragmentos-cedro",
-        "name": "fragmentos-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/fragmentos-cedro.webp",
-          "width": 261,
-          "height": 151
-        },
-        "x": 1.0217,
-        "y": 0.6733,
-        "size": 0.1095,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 4,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.32
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "media-naranja",
-        "name": "media-naranja",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/media-naranja.webp",
-          "width": 133,
-          "height": 123
-        },
-        "x": 1.0534,
-        "y": 0.6828,
-        "size": 0.0456,
-        "rotate": 0,
-        "flip": true,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 5,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.45
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "naranja-con-hojas",
-        "name": "naranja-con-hojas",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/naranja-con-hojas.webp",
-          "width": 189,
-          "height": 163
-        },
-        "x": 1.0336,
-        "y": 0.6609,
-        "size": 0.0626,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 2,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": null,
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
       {
         "id": "ceramica-geometrica-persa",
         "name": "ceramica-geometrica-persa",
@@ -694,82 +733,6 @@
           "opacity": 0.5,
           "offsetX": -0.06,
           "offsetY": 0.45
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "hojas-flores-caidas",
-        "name": "hojas-flores-caidas",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/hojas-flores-caidas.webp",
-          "width": 547,
-          "height": 207
-        },
-        "x": 0.4279,
-        "y": 0.6367,
-        "size": 0.0695,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 8,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.9,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.19
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "virutas-cedro",
-        "name": "virutas-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/virutas-cedro.webp",
-          "width": 253,
-          "height": 138
-        },
-        "x": 0.403,
-        "y": 0.6497,
-        "size": 0.0483,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 9,
-        "opacity": 1,
-        "blur": 0,
-        "light": 0.9,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.34
         },
         "drift": null,
         "visible": true,
@@ -850,234 +813,6 @@
         "drift": null,
         "visible": true,
         "locked": false
-      },
-      {
-        "id": "flor-azahar",
-        "name": "flor-azahar",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/flor-azahar.webp",
-          "width": 128,
-          "height": 127
-        },
-        "x": 0.127,
-        "y": 0.6476,
-        "size": 0.0363,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 12,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.19
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "pina-cedro",
-        "name": "pina-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/pina-cedro.webp",
-          "width": 96,
-          "height": 113
-        },
-        "x": 1.0855,
-        "y": 0.681,
-        "size": 0.0366,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 13,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 1.05,
-          "height": 0.16,
-          "opacity": 0.5,
-          "offsetX": -0.06,
-          "offsetY": 0.47
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "espiral-piel-naranja",
-        "name": "espiral-piel-naranja",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/espiral-piel-naranja.webp",
-          "width": 240,
-          "height": 104
-        },
-        "x": 0.3954,
-        "y": 0.6234,
-        "size": 0.0385,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 14,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.46
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "virutas-cedro-2",
-        "name": "virutas-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/virutas-cedro.webp",
-          "width": 253,
-          "height": 138
-        },
-        "x": 0.1288,
-        "y": 0.8652,
-        "size": 0.1395,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 15,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.46
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "cuenco-fragmentos-cedro",
-        "name": "cuenco-fragmentos-cedro",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/cuenco-fragmentos-cedro.webp",
-          "width": 233,
-          "height": 133
-        },
-        "x": 0.7687,
-        "y": 0.8687,
-        "size": 0.2661,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 16,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.34
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
-      },
-      {
-        "id": "incensario",
-        "name": "incensario",
-        "asset": {
-          "src": "/images/scenes/mehr/parallax/incensario.webp",
-          "width": 159,
-          "height": 173
-        },
-        "x": 0.3227,
-        "y": 0.8738,
-        "size": 0.1985,
-        "rotate": 0,
-        "flip": false,
-        "anchor": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "depth": 0,
-        "parallax": {
-          "x": 1,
-          "y": 1
-        },
-        "layer": "back",
-        "order": 17,
-        "opacity": 1,
-        "blur": 0,
-        "light": 1,
-        "shadow": {
-          "width": 0.9,
-          "height": 0.14,
-          "opacity": 0.35,
-          "offsetX": 0,
-          "offsetY": 0.45
-        },
-        "drift": null,
-        "visible": true,
-        "locked": false
       }
     ]
   },
@@ -1104,13 +839,13 @@
     "tablet": null,
     "mobile": {
       "product": {
-        "x": -0.0084,
-        "y": 0.0037,
+        "x": 0.4449,
+        "y": -0.1411,
         "z": 0,
         "rotateX": 0,
         "rotateY": -6,
         "rotateZ": 0,
-        "scale": 1.48
+        "scale": 0.965
       },
       "backdrop": {
         "focusX": null,
@@ -1118,18 +853,18 @@
         "zoom": null,
         "contactX": null,
         "contactY": null,
-        "shadow": null
+        "shadow": 0
       }
     }
   },
   "mobileFrame": {
-    "width": 941,
-    "height": 1672,
+    "width": 2160,
+    "height": 3840,
     "crop": {
-      "left": 0.021,
-      "top": -0.9365,
-      "width": 0.8449,
-      "height": 2.669
+      "left": 0.3125,
+      "top": 0,
+      "width": 0.375,
+      "height": 1
     }
   }
 }
