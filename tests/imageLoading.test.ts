@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
@@ -358,5 +358,40 @@ describe('Phase 4.5.1: a composition keeps the crop it was made on', () => {
       const calibration = pictureCalibration({ src, width: entry.width, height: entry.height })
       expect(calibration, id).not.toBeNull()
     }
+  })
+})
+
+describe('Phase 4.5.1: decor copies only for placed cut-outs', () => {
+  const placed = new Set<string>()
+  const scenesFolder = path.join(ROOT, 'src/data/scenes')
+  for (const collection of readdirSync(scenesFolder)) {
+    for (const name of readdirSync(path.join(scenesFolder, collection))) {
+      if (!name.endsWith('.json')) continue
+      const composition = JSON.parse(
+        readFileSync(path.join(scenesFolder, collection, name), 'utf8'),
+      ) as { breakpoints: Record<string, { asset: { src: string } }[] | null> }
+      for (const items of Object.values(composition.breakpoints)) {
+        for (const item of items ?? []) placed.add(item.asset.src)
+      }
+    }
+  }
+  const library = readdirSync(path.join(ROOT, 'public/images/scenes'), { recursive: true })
+    .map(String)
+    .filter((file) => /[\\/]parallax[\\/].+\.webp$/.test(file))
+    .map((file) => `/images/scenes/${file.replaceAll('\\', '/')}`)
+
+  it('every cut-out of the library keeps its original; only placed ones have copies', () => {
+    expect(library.length).toBeGreaterThan(placed.size)
+    for (const src of library) {
+      expect(existsSync(path.join(ROOT, 'public', src)), src).toBe(true)
+      if (!placed.has(src)) expect(files[src], src).toBeUndefined()
+    }
+  })
+
+  it('a cut-out placed later, without copies yet, is drawn from its original', () => {
+    const fresh = library.find((src) => !placed.has(src))
+    if (!fresh) return
+    // No srcset: the <img> keeps its `src`, the original.
+    expect(srcsetOf([{ src: fresh, width: 600, height: 400 }])).toBeUndefined()
   })
 })

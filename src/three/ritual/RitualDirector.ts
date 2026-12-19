@@ -186,6 +186,8 @@ export class RitualDirector {
 
   private updateTransition(): void {
     const t = this.motion.transition
+    // Measurement builds only (Phase 4.6): the transition's progress per frame.
+    if (__RENDER_LAB__) (window.__ritualTransition ??= []).push([performance.now(), t])
     // The other products leave a little ahead of the active one.
     this.carousel.setFocus(clamp(t * 1.35), this.index)
     this.applyLighting(t)
@@ -311,5 +313,12 @@ export class RitualDirector {
     pose.glow = blended.glow
     // The product never fades: it is the thread of the whole story.
     pose.presence = lerp(pose.presence, 1, t)
+  }
+}
+
+declare global {
+  interface Window {
+    /** Measurement builds only: [time, progress] of the carousel ↔ ritual transition. */
+    __ritualTransition?: [number, number][]
   }
 }

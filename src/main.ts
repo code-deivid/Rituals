@@ -7,6 +7,11 @@ import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource-variable/geist'
 import './styles/main.scss'
 import App from './App.vue'
+import { configureMotionTiming } from './experience/motionTiming'
+import { renderLab } from './three/core/renderQuality'
+
+// A stalled frame pauses the movement instead of making it jump (Phase 4.6).
+configureMotionTiming({ gsapDefault: renderLab().lag === 'gsap' })
 
 /**
  * Development only: `?editor=1` is the Scene Editor's own page (panels around

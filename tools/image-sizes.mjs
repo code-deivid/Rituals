@@ -16,8 +16,12 @@
 //     landscape: 1920 and 2560 px wide; portrait: 1080 and 1440 px wide
 //     (WebP q85, effort 6; chosen in PERFORMANCE-PHASE-4.5.md §2)
 //   ingredient photographs (public/images/ingredients): 320 and 480 px
-//   decor cut-outs (public/images/scenes/<collection>/parallax): 256, 384, 512
-//     and 768 px, with their transparency (lossy colour q85, lossless alpha)
+//   decor cut-outs placed in a composition (src/data/scenes/<collection>/<zone>.json,
+//     any screen class): 256, 384, 512 and 768 px, with their transparency
+//     (lossy colour q85, lossless alpha). Since Phase 4.5.1, cut-outs that only
+//     sit in the Scene Editor's library get no copies: the library still lists
+//     every original, and an element placed later is drawn from its original
+//     until this command is run again (`--check` lists it, without failing).
 // A copy is only kept when it saves at least 25 % of the original's bytes.
 //
 // Phase 4.5.1 — previews: every scene background of at least 150 KB also gets
@@ -107,13 +111,29 @@ function inputs() {
   for (const file of walk(path.join(PUBLIC, 'images/ingredients'))) {
     files.set(publicPath(file), 'ingredient')
   }
-  const scenes = path.join(PUBLIC, 'images/scenes')
-  for (const collection of existsSync(scenes) ? readdirSync(scenes) : []) {
-    for (const file of walk(path.join(scenes, collection, 'parallax'))) {
-      if (file.toLowerCase().endsWith('.webp')) files.set(publicPath(file), 'decor')
+  for (const src of placedCutouts()) files.set(src, 'decor')
+  return [...files].filter(([src]) => existsSync(disk(src)))
+}
+
+/** Every cut-out a composition places, on any screen class. */
+function placedCutouts() {
+  const placed = new Set()
+  const folder = path.join(ROOT, 'src/data/scenes')
+  for (const collection of existsSync(folder) ? readdirSync(folder) : []) {
+    for (const name of readdirSync(path.join(folder, collection))) {
+      if (!name.endsWith('.json')) continue
+      const composition = JSON.parse(readFileSync(path.join(folder, collection, name), 'utf8'))
+      for (const items of Object.values(composition.breakpoints ?? {})) {
+        for (const item of items ?? []) {
+          const src = item?.asset?.src
+          if (typeof src === 'string' && /\.webp$/i.test(src) && !src.startsWith(SIZES_PREFIX)) {
+            placed.add(src)
+          }
+        }
+      }
     }
   }
-  return [...files].filter(([src]) => existsSync(disk(src)))
+  return placed
 }
 
 function ladder(kind, width, height) {
@@ -127,6 +147,8 @@ const previousPreviews = registry.previews ?? {}
 const next = {}
 const nextPreviews = {}
 const stale = []
+// Pictures with no copies yet (a cut-out just placed): drawn from the original.
+const waiting = []
 let made = 0
 let savedBytes = 0
 
@@ -142,6 +164,7 @@ for (const [src, kind] of inputs().sort(([a], [b]) => a.localeCompare(b))) {
     old && old.hash === hash && old.sizes.every((w) => existsSync(disk(sizeSrc(src, w))))
   if (CHECK) {
     if (old && !upToDate) stale.push(src)
+    else if (!old) waiting.push(src)
     if (old) next[src] = old
     continue
   }
@@ -213,6 +236,11 @@ if (CHECK) {
       `Copias desactualizadas (ejecuta npm run optimize:sizes):\n  ${stale.join('\n  ')}`,
     )
     process.exit(1)
+  }
+  if (waiting.length) {
+    console.log(
+      `Sin copias todavía (se dibujan con su original; ejecuta npm run optimize:sizes):\n  ${waiting.join('\n  ')}`,
+    )
   }
   console.log('imageSizes.json al día.')
 } else {
